@@ -165,7 +165,7 @@ $faq = array_values(array_filter(array_map(static function ($f) {
 }, $faqRaw)));
 if (count($faq) > 10) fail('faq', 422);
 $faqComplete = count(array_filter($faq, static fn(array $f): bool => trim((string)($f[1] ?? '')) !== ''));
-// Yayın/planlanan sayfada en az 3 SSS gerekir — ancak yalnız (yeniden) yayın
+// Yayın/planlanan sayfada en az 3 SSS gerekir - ancak yalnız (yeniden) yayın
 // geçişlerinde (taslak/arşiv -> yayın/planlı). Zaten yayındaki sayfanın CTA
 // gibi ilgisiz düzenlemeleri SSS yok diye kilitlenmemeli.
 $storedStatus = 'draft';
@@ -266,7 +266,7 @@ try {
     
     $pdo->commit();
 
-    // Siteyi yeniden oluştur — sonucu yok sayma: yayın patlarsa DB kayıtlı
+    // Siteyi yeniden oluştur - sonucu yok sayma: yayın patlarsa DB kayıtlı
     // ama site eski kalır, istemci bunu bilmeli (saved:true + publish_failed).
     out_with_publication(['ok' => true, 'id' => $id], site_rebuild());
 } catch (Throwable $e) {

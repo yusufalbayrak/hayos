@@ -721,7 +721,7 @@ trait ThemePublisherRenderTrait
             $title = '';
             if (preg_match('/<title[^>]*>(.*?)<\/title>/is', $body, $m)) {
                 $title = trim(html_entity_decode((string)$m[1], ENT_QUOTES, 'UTF-8'));
-                $title = (string)preg_replace('/\s*[·|–—-]\s*(.+)$/u', '', $title);
+                $title = (string)preg_replace('/\s*[·|-]\s*(.+)$/u', '', $title);
             }
             if ($title === '') $title = ucwords(str_replace(['-', '_'], ' ', $slug));
             $title = mb_substr(trim($title), 0, 200);

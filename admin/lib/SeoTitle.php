@@ -1,6 +1,6 @@
 <?php
 /**
- * SeoTitle — <title> / meta başlık normalizasyonu.
+ * SeoTitle - <title> / meta başlık normalizasyonu.
  *
  * SeoAudit ve SeoGate'in ölçtüğü aralık 25-65 karakter (TITLE_MIN/TITLE_MAX).
  * Migrasyon sayfalarında başlık çoğu zaman yalın sayfa adıdır ("Contact",
@@ -34,7 +34,7 @@ final class SeoTitle
             $done = false;
             if ($hasBrand) {
                 $pos = mb_strripos($title, $brand);
-                $head = rtrim((string)preg_replace('/[\s\-–—|:,·]+$/u', '', mb_substr($title, 0, $pos)));
+                $head = rtrim((string)preg_replace('/[\s\-|:,·]+$/u', '', mb_substr($title, 0, $pos)));
                 $budget = self::MAX - mb_strlen($brand) - mb_strlen(self::SEP);
                 if ($head !== '' && $budget >= self::MIN) {
                     $title = self::truncate($head, $budget) . self::SEP . $brand;
@@ -55,10 +55,10 @@ final class SeoTitle
 
         // 3) Hâlâ kısa: slogan ekle (ör. "İletişim - Grafin Medya" 23 kalıyorsa)
         if (mb_strlen($title) < self::MIN && $tag !== '') {
-            $room = self::MAX - mb_strlen($title) - mb_strlen(' – ');
+            $room = self::MAX - mb_strlen($title) - mb_strlen(' - ');
             if ($room >= 6) {
                 $part = self::truncate($tag, $room);
-                if ($part !== '') $title .= ' – ' . $part;
+                if ($part !== '') $title .= ' - ' . $part;
             }
         }
         return $title;
@@ -68,7 +68,7 @@ final class SeoTitle
     private static function clean(string $s): string
     {
         $s = trim((string)preg_replace('/\s+/u', ' ', $s));
-        return trim((string)preg_replace('/[\s\-–—|:,·]+$/u', '', $s));
+        return trim((string)preg_replace('/[\s\-|:,·]+$/u', '', $s));
     }
 
     /** Kelime sınırından kırp; noktalama artığı bırakma. */
@@ -79,6 +79,6 @@ final class SeoTitle
         $cut = mb_substr($s, 0, $max);
         $sp = mb_strrpos($cut, ' ');
         if ($sp !== false && $sp >= (int)($max * 0.5)) $cut = mb_substr($cut, 0, $sp);
-        return rtrim((string)preg_replace('/[\s\-–—|:,;·]+$/u', '', $cut));
+        return rtrim((string)preg_replace('/[\s\-|:,;·]+$/u', '', $cut));
     }
 }

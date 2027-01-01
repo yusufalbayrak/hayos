@@ -1,6 +1,6 @@
 <?php
 /**
- * GeoNotify — haftalik GEO olcum ozetini Telegram ve/veya e-posta ile bildirir.
+ * GeoNotify - haftalik GEO olcum ozetini Telegram ve/veya e-posta ile bildirir.
  *
  * Ayarlar: settings.geo_auto_notify = "telegram,email" (bos = kapali).
  * Telegram: entegrasyon kasasindaki `telegram` (bot_token, chat_id) ile

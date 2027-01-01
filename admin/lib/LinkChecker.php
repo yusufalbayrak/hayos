@@ -1,6 +1,6 @@
 <?php
 /**
- * LinkChecker — yayin ciktisinin ic baglanti ve kaynak denetimi.
+ * LinkChecker - yayin ciktisinin ic baglanti ve kaynak denetimi.
  *
  * Yayinlanan HTML sayfalarindaki ic baglantilari (a[href]) ve yerel kaynak
  * referanslarini (link[href], script[src], img[src]) router'in gercek

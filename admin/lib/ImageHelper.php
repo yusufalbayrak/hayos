@@ -1,6 +1,6 @@
 <?php
 /**
- * ImageHelper — responsive gorsel (srcset) ve <img> etiket yardimcilari.
+ * ImageHelper - responsive gorsel (srcset) ve <img> etiket yardimcilari.
  *
  * Medya hatti 600/900/1200 WebP varyantlari uretir (MediaService) ve tema
  * gorselleri zaten `x-1200.webp` + `x-600.webp` / `x-900.webp` adlandirmasiyla

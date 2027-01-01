@@ -1,6 +1,6 @@
 <?php
 /**
- * GeoProviders — GEO coklu AI saglayici profilleri (geo_providers tablosu).
+ * GeoProviders - GEO coklu AI saglayici profilleri (geo_providers tablosu).
  *
  * Her profil bir motor icin OpenAI uyumlu /chat/completions ucu tanimlar:
  * name, engine (GeoStore::ENGINES anahtari), base_url (https), model, api_key.

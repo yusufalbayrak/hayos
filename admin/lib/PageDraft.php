@@ -1,6 +1,6 @@
 <?php
 /**
- * PageDraft — içerik brifinden sayfa taslağı oluşturur.
+ * PageDraft - içerik brifinden sayfa taslağı oluşturur.
  *
  * Taslak sayfa `pages` tablosuna status='draft' olarak yazılır; yayınlanmaz,
  * site yeniden oluşturulmaz. Gövde brifteki H2 başlıklarını ve doldurma

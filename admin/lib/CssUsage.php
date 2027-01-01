@@ -1,6 +1,6 @@
 <?php
 /**
- * CssUsage — yayindaki HTML belgelerine karsi CSS secici eslestirmesi.
+ * CssUsage - yayindaki HTML belgelerine karsi CSS secici eslestirmesi.
  *
  * Amac: CssPipeline::pruneUnused() icin "bu kural yayinda bir yerde karsilik
  * buluyor mu?" sorusunu DOM uzerinde cevaplamak. Token (sinif adi geciyor mu)

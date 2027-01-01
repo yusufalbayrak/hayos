@@ -1,6 +1,6 @@
 <?php
 /**
- * DuplicateDetector — ayni title + ayni icerik hash'ine sahip sayfa/yazilari
+ * DuplicateDetector - ayni title + ayni icerik hash'ine sahip sayfa/yazilari
  * gruplar. Amac: kopya sayfalari yayinda yakalamak ve panelden tek tikla
  * 301 ile kanonik olana yonlendirmek (kaynak RedirectService / redirects).
  *

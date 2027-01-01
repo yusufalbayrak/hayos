@@ -1,6 +1,6 @@
 <?php
 /**
- * GeoProbe — GEO otomatik ölçümü.
+ * GeoProbe - GEO otomatik ölçümü.
  *
  * Entegrasyon kasasındaki `ai_visibility` kimlik bilgileriyle (OpenAI uyumlu
  * /chat/completions uç noktası) aktif soru setini tek tek sorar; cevapta marka

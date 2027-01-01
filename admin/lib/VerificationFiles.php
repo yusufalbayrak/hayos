@@ -1,6 +1,6 @@
 <?php
 /**
- * VerificationFiles — arama motoru dogrulama dosyalari (GSC / Bing Webmaster).
+ * VerificationFiles - arama motoru dogrulama dosyalari (GSC / Bing Webmaster).
  *
  * Google Search Console HTML dosyasi (google<hex>.html) ve Bing
  * BingSiteAuth.xml site KOKUNDE sunulmak zorundadir. Panelden yuklenen

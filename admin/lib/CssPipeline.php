@@ -1,6 +1,6 @@
 <?php
 /**
- * CssPipeline — yayin CSS hatti (Katman 3).
+ * CssPipeline - yayin CSS hatti (Katman 3).
  *
  *  - minify(): yorumlari ve gereksiz bosluklari atar. String, url(), calc()
  *    ve secici bosluklarina (ornek: `a :hover` ile `a:hover` farki) dokunmaz.

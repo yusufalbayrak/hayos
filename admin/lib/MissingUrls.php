@@ -1,6 +1,6 @@
 <?php
 /**
- * MissingUrls — kayip URL (404) izleme.
+ * MissingUrls - kayip URL (404) izleme.
  *
  * Yayindaki 404 sayfasindaki beacon, bulunamayan yolu `event=404` ile
  * track.php'ye bildirir; burada yol bazinda sayilir. Panelde (SEO Denetimi)

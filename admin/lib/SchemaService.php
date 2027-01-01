@@ -1,6 +1,6 @@
 <?php
 /**
- * SchemaService — schema.org JSON-LD uretimi, dogrulanmasi ve FAQ cikarimi.
+ * SchemaService - schema.org JSON-LD uretimi, dogrulanmasi ve FAQ cikarimi.
  *
  * HayOS'un "sema uretilir, tema yazmaz" kuralinin tek kaynagi. Tema
  * `{{{ page.json_ld }}}` yazsa da yazmasa da yayin hattindaki JSON-LD buradan
@@ -273,7 +273,7 @@ class SchemaService
     }
 
     /* ---------------------------------------------------------------------
-     * FAQ — DB satirlari ve govdedeki gorunur akordeonlar
+     * FAQ - DB satirlari ve govdedeki gorunur akordeonlar
      * ------------------------------------------------------------------- */
 
     /**

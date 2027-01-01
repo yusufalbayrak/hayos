@@ -1,6 +1,6 @@
 <?php
 /**
- * ResilientPdo — uzun sureli yayin islerinde (CPU agirlikli 10+ dakikalik
+ * ResilientPdo - uzun sureli yayin islerinde (CPU agirlikli 10+ dakikalik
  * adimlar) sunucu MySQL baglantisini kesebilir ("MySQL server has gone away",
  * 2006/2013). Bu sinif query/prepare/exec sirasinda bu hatayi yakalar,
  * ayni DSN + kimlik bilgileriyle yeniden baglanir ve islemi tekrar dener.

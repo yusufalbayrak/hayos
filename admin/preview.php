@@ -52,7 +52,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'none'; style-sr
     </style>
 </head>
 <body>
-    <div class="badge">Önizleme — yayınlanmamış içerik</div>
+    <div class="badge">Önizleme - yayınlanmamış içerik</div>
     <h1><?= htmlspecialchars($post['title'] ?? 'Başlıksız') ?></h1>
     <div class="meta">Yazar: <?= htmlspecialchars($post['author_name'] ?? '') ?> · <?= $post['published_at'] ? date('d.m.Y', strtotime($post['published_at'])) : 'Taslak' ?></div>
     <div class="content">

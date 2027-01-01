@@ -1,6 +1,6 @@
 <?php
 /**
- * IndexNow — yayin sonrasi degisen URL'leri Bing/Yandex'e bildirir (Faz 3).
+ * IndexNow - yayin sonrasi degisen URL'leri Bing/Yandex'e bildirir (Faz 3).
  *
  * Protokol: site kokunde `<anahtar>.txt` icinde anahtar metni yayinlanir;
  * `POST https://api.indexnow.org/indexnow` govdesi:

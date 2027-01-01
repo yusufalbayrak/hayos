@@ -1,6 +1,6 @@
 <?php
 /**
- * SeoGate — yayin aninda sayfa sayfa SEO kalite kapisi.
+ * SeoGate - yayin aninda sayfa sayfa SEO kalite kapisi.
  *
  * Yayinlanacak release klasorundeki HTML'leri olcer ve her sayfa icin
  * hata/uyari listesi uretir. Katmanlar:

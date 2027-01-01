@@ -1,6 +1,6 @@
 <?php
 /**
- * GscClient — Google Search Console (Search Analytics) istemcisi (Faz 4).
+ * GscClient - Google Search Console (Search Analytics) istemcisi (Faz 4).
  *
  * Kimlik: servis hesabi JSON anahtari (storage/gsc/service-account.json).
  * Akis: JWT (RS256, openssl_sign) -> OAuth2 token (cache'li) ->

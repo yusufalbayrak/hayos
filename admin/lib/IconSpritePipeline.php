@@ -1,6 +1,6 @@
 <?php
 /**
- * IconSpritePipeline — ikon fontlarini SVG sprite'a cevirir (yayin hatti).
+ * IconSpritePipeline - ikon fontlarini SVG sprite'a cevirir (yayin hatti).
  *
  * Ikon fontu nedir: cmap kod noktalarinin cogu Private Use Area'da (U+E000-
  * U+F8FF) olan font (fontTools inspect: puaRatio >= 0.6). Poppins/Roboto gibi

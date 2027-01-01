@@ -1,6 +1,6 @@
 <?php
 /**
- * ArchiveLinks — yazi ve kategori arsivlerine ic baglanti ekler.
+ * ArchiveLinks - yazi ve kategori arsivlerine ic baglanti ekler.
  *
  * Arsiv sayfalari (yazi listesi /notlar, /kategori/<slug>) pages tablosunda
  * yer almaz; InternalLinks yalnizca sayfalari gordugu icin bu arsivler

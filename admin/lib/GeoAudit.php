@@ -129,7 +129,7 @@ final class GeoAudit
             if (ContentBrief::isNonContentPath((string)($pl['path'] ?? ''))) continue;
             $title = trim((string)($pl['title'] ?? ''));
             $subject = $title;
-            if (preg_match('/^(.+?)\s[-–—|]\s.+$/u', $title, $tm)) $subject = trim($tm[1]);
+            if (preg_match('/^(.+?)\s[-|]\s.+$/u', $title, $tm)) $subject = trim($tm[1]);
             if (mb_strlen($subject) < 3) continue;
             $faqDrafts[] = [
                 'path' => (string)$pl['path'],
@@ -155,7 +155,7 @@ final class GeoAudit
             if (ContentBrief::isNonContentPath($path)) continue;
             $title = trim((string)($pl['title'] ?? ''));
             $subject = $title;
-            if (preg_match('/^(.+?)\s[-–—|]\s.+$/u', $title, $tm)) $subject = trim($tm[1]);
+            if (preg_match('/^(.+?)\s[-|]\s.+$/u', $title, $tm)) $subject = trim($tm[1]);
             if (mb_strlen($subject) < 3) continue;
             $checklist = [];
             foreach ($issues as $code) {

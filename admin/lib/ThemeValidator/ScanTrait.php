@@ -263,7 +263,7 @@ trait ThemeValidatorScanTrait
         }
         foreach (array_keys($found) as $fn) {
             $why = $fn === 'variable-call'
-                ? 'değişkenle fonksiyon çağrısı ($var(...)) — yasaklı işlev seçimini gizleyebilir'
+                ? 'değişkenle fonksiyon çağrısı ($var(...)) - yasaklı işlev seçimini gizleyebilir'
                 : ($fn === 'backtick-shell' ? 'geritırnak içinde kabuk komutu' : "yasaklı işlev: $fn()");
             $this->errors[] = ['code' => 'UNSAFE_PHP', 'message' => "PHP dosyasında $why: $rel"];
         }

@@ -1,6 +1,6 @@
 <?php
 /**
- * GeoStore — GEO (Generative Engine Optimization) takibi (Faz 4).
+ * GeoStore - GEO (Generative Engine Optimization) takibi (Faz 4).
  *
  * Sabit soru seti (geo_prompts) + aylik kayit tablosu (geo_runs):
  * her soru icin motor bazinda "marka gecti mi" ve "hangi URL kaynak"

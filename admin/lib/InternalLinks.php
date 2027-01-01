@@ -1,6 +1,6 @@
 <?php
 /**
- * InternalLinks — yetim (orphan) sayfalari ic baglantiyla kapatan yayin adimi.
+ * InternalLinks - yetim (orphan) sayfalari ic baglantiyla kapatan yayin adimi.
  *
  * Yayin oncesi sayfa govdeleri taranir; HICBIR sayfadan link almayan sayfalar
  * icin anahtar kelime ortusune gore en uygun kaynak sayfalar secilir ve

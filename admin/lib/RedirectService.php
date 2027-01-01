@@ -1,6 +1,6 @@
 <?php
 /**
- * RedirectService — 301 yonlendirme kurallarinin tek kaynagi.
+ * RedirectService - 301 yonlendirme kurallarinin tek kaynagi.
  *
  * Iki kaynak birlestirilir:
  *  - `redirects` tablosu: otomatik kayitlar (slug degisikliginde yazilir;

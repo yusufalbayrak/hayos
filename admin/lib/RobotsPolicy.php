@@ -1,6 +1,6 @@
 <?php
 /**
- * RobotsPolicy — robots.txt AI tarayici politikasi (Faz 3, GEO altyapisi).
+ * RobotsPolicy - robots.txt AI tarayici politikasi (Faz 3, GEO altyapisi).
  *
  * Bilinen AI tarayicilari robots.txt'te ACIKCA yazilir: engellenmeyenler
  * `Allow: /`, engellenenler `Disallow: /` grubunda listelenir (izin varsayilan

@@ -1,6 +1,6 @@
 <?php
 /**
- * IndexPolicy — hangi sayfa arama motoruna kapali (noindex) olmali?
+ * IndexPolicy - hangi sayfa arama motoruna kapali (noindex) olmali?
  *
  * Iki kural:
  *  1. Yardimci (utility) sayfalar: sepet, odeme, hesap, istek listesi,

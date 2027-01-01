@@ -1,6 +1,6 @@
 <?php
 /**
- * SitemapService — sitemap girdileri icin gorsel (image sitemap) yardimcilari.
+ * SitemapService - sitemap girdileri icin gorsel (image sitemap) yardimcilari.
  *
  * Google Image sitemap eki: <url> icinde <image:image><image:loc>...
  * Gorseller iki kaynaktan gelir:

@@ -1,6 +1,6 @@
 <?php
 /**
- * SeoDescription — sayfa meta aciklamasini 70-155 karakter araligina oturtur.
+ * SeoDescription - sayfa meta aciklamasini 70-155 karakter araligina oturtur.
  *
  * Sorunlar (goc sitelerinde tipik):
  *  - govdeden gelen aciklama 190-200 karakter: arama sonucunda kesilir;
@@ -219,6 +219,6 @@ final class SeoDescription
         }
         $sp = mb_strrpos($cut, ' ', 0, 'UTF-8');
         $out = ($sp !== false && $sp > 40) ? mb_substr($cut, 0, $sp, 'UTF-8') : mb_substr($s, 0, $max, 'UTF-8');
-        return rtrim($out, " ,;:-–—");
+        return rtrim($out, " ,;:---");
     }
 }

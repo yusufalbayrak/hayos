@@ -1026,7 +1026,7 @@ trait ThemePublisherSeoFilesTrait
             if (preg_match('#<h1\b[^>]*>(.*?)</h1>#is', $html, $hm)) $pageAltHint = trim(html_entity_decode(strip_tags((string)preg_replace('#<[^>]+>#', ' ', $hm[1])), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
             if ($pageAltHint === '' && preg_match('#<title\b[^>]*>(.*?)</title>#is', $html, $tm)) {
                 $t = trim(html_entity_decode(strip_tags($tm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-                $parts = preg_split('/\s+[-–—|]\s+/u', $t) ?: [];
+                $parts = preg_split('/\s+[-|]\s+/u', $t) ?: [];
                 $pageAltHint = trim((string)($parts[0] ?? $t));
             }
             $resolve = static function (string $cand) use ($releasePath, $baseDir, $uploads): string {

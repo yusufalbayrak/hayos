@@ -1,6 +1,6 @@
 <?php
 /**
- * SeoHealth — SEO/GEO/hız/kapı raporlarını tek "sağlık" özetinde toplar.
+ * SeoHealth - SEO/GEO/hız/kapı raporlarını tek "sağlık" özetinde toplar.
  *
  * Panel ana sayfasındaki tek kart için: her parça 0-100 arası bir puana
  * indirgenir (raporlar yoksa ilgili parça null kalır ve ortalamaya girmez):

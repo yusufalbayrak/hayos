@@ -297,7 +297,7 @@ trait ThemePublisherPublishTrait
                 error_log('theme publish cleanup: ' . $e->getMessage());
             }
             // CMS senkronu (Faz 9): temada statik olarak yayinlanan ekstra
-            // sayfalar DB pages'e import edilir — panelden yonetilebilsin.
+            // sayfalar DB pages'e import edilir - panelden yonetilebilsin.
             // Kural: DB'de ayni slug'da PUBLISHED sayfa varsa dokunulmaz
             // (panel icerigi kazanir); yoksa/draft ise temanin render edilmis
             // ciktisi document sayfa olarak yazilir ve published yapilir.

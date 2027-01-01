@@ -1,6 +1,6 @@
 <?php
 /**
- * FontPipeline — @font-face analizi ve kritik font secimi.
+ * FontPipeline - @font-face analizi ve kritik font secimi.
  *
  * Katman 3 (font hatti): tema CSS'inden @font-face yuzlerini okur, hangi
  * aile/agirliklarin gercekten kullanildigi ile karsilastirir (kullanilmayan

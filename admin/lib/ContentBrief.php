@@ -1,6 +1,6 @@
 <?php
 /**
- * ContentBrief — ince (thin) ya da dusuk puanli sayfalar icin editor taslagi.
+ * ContentBrief - ince (thin) ya da dusuk puanli sayfalar icin editor taslagi.
  *
  * Otomatik icerik URETMEZ; yalnizca denetim verisinden yazim brifi cikarir:
  *  - hedef kelimeler (sayfa baslik + path kelimeleri),
@@ -82,7 +82,7 @@ final class ContentBrief
         $suffixCount = [];
         foreach ($pages as $pl) {
             $title = (string)($pl['title'] ?? '');
-            if (!preg_match('/\s[-–—|]\s(.+)$/u', $title, $tm)) continue;
+            if (!preg_match('/\s[-|]\s(.+)$/u', $title, $tm)) continue;
             foreach (preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($tm[1]), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $t) {
                 $suffixCount[$t] = ($suffixCount[$t] ?? 0) + 1;
             }
@@ -136,7 +136,7 @@ final class ContentBrief
     {
         $title = trim($title);
         if ($title === '') return '';
-        $parts = preg_split('/\s+[-–—|]\s+/u', $title) ?: [];
+        $parts = preg_split('/\s+[-|]\s+/u', $title) ?: [];
         $head = trim((string)($parts[0] ?? $title));
         return $head !== '' ? $head : $title;
     }
@@ -162,7 +162,7 @@ final class ContentBrief
             'words' => 250,
             'h2' => [
                 'Kısa cevap (ilk 40-60 kelime, sorunun net yanıtı)',
-                mb_substr($subject, 0, 60) . ' — ayrıntılar ve gerekçe',
+                mb_substr($subject, 0, 60) . ' - ayrıntılar ve gerekçe',
                 'Sık sorulan benzer sorular',
             ],
             'faq' => [$q],

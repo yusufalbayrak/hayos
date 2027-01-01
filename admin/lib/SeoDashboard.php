@@ -1,6 +1,6 @@
 <?php
 /**
- * SeoDashboard — panel SEO panosu verisi (Faz 4).
+ * SeoDashboard - panel SEO panosu verisi (Faz 4).
  *
  * Tek cagrida mevcut raporlardan ozet kartlar + sayfa bazli "eksik" listesi
  * kurar: SEO kapisi (gate-latest), performans (perf-latest), IndexNow,

@@ -1,6 +1,6 @@
 <?php
 /**
- * PerfGate — yayin aninda sayfa basina hiz butcesi olcumu.
+ * PerfGate - yayin aninda sayfa basina hiz butcesi olcumu.
  *
  * Katman 4 (HayOS SEO/GEO plani): her sayfa icin olculur ve raporlanir:
  *   - render-blocking CSS dosyasi sayisi (hedef <= 2)

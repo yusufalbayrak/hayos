@@ -1,6 +1,6 @@
 <?php
 /**
- * ContrastChecker — tema renk token'lari ve WCAG kontrast denetimi (Katman 5).
+ * ContrastChecker - tema renk token'lari ve WCAG kontrast denetimi (Katman 5).
  *
  * Tema CSS'inden :root/html/body ozel ozelliklerini (--bg, --ink, --muted,
  * --brand, --surface, --line ve esdegerleri) toplar; var() zincirlerini
@@ -149,7 +149,7 @@ final class ContrastChecker
         return 0.2126 * $lin($c['r']) + 0.7152 * $lin($c['g']) + 0.0722 * $lin($c['b']);
     }
 
-    /** WCAG kontrast orani (1.0 – 21.0). fg yari saydamsa bg uzerine bindirilir. */
+    /** WCAG kontrast orani (1.0 - 21.0). fg yari saydamsa bg uzerine bindirilir. */
     public static function ratio(array $fg, array $bg): float
     {
         $fg2 = self::blend($fg, $bg);
