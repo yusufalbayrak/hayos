@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { Globe2, RefreshCw, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ErrorState, LoadingState, PageBody, PageHeader } from '@/components/shared/page'
@@ -20,18 +22,18 @@ type Resp = { ok: true; report: Report | null; configured: { gsc: boolean; ga4?:
 function NotConnected({ provider }: { provider: string }) {
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">Bu motor için entegrasyon kaydı yok. Kimlik bilgilerini ekleyince indeks ve trafik verisi burada görünür.</p>
-      <Link to="/integrations" className="text-sm font-medium text-primary hover:underline" aria-label={`${provider} entegrasyonuna git`}>Entegrasyonlara git →</Link>
+      <p className="text-sm text-muted-foreground">{pt('idx_no_integration')}</p>
+      <Link to="/integrations" className="text-sm font-medium text-primary hover:underline" aria-label={pt('idx_go_integration_aria', { provider })}>{pt('idx_go_integrations')}</Link>
     </div>
   )
 }
 function fmt(n: number | undefined | null): string {
-  return (n ?? 0).toLocaleString('tr-TR')
+  return (n ?? 0).toLocaleString(panelLocale())
 }
 function TotalsLine({ totals }: { totals?: Totals }) {
   return (
     <p className="text-xs text-muted-foreground">
-      {fmt(totals?.clicks)} tıklama · {fmt(totals?.impressions)} gösterim · CTR {((totals?.ctr ?? 0) * 100).toFixed(2)}% · ort. pozisyon {(totals?.position ?? 0).toFixed(1)}
+      {pt('idx_totals_line', { tik: fmt(totals?.clicks), gosterim: fmt(totals?.impressions), ctr: ((totals?.ctr ?? 0) * 100).toFixed(2), poz: (totals?.position ?? 0).toFixed(1) })}
     </p>
   )
 }
@@ -39,11 +41,11 @@ function Queries({ rows }: { rows?: QueryRow[] }) {
   if (!rows || rows.length === 0) return null
   return (
     <div className="space-y-1">
-      <p className="text-xs font-medium text-muted-foreground">Öne çıkan sorgular</p>
+      <p className="text-xs font-medium text-muted-foreground">{pt('idx_top_queries')}</p>
       {rows.slice(0, 5).map((r, i) => (
         <p key={`${r.query ?? r.key ?? i}`} className="flex justify-between gap-2 text-xs">
           <span className="truncate">{r.query ?? r.key}</span>
-          <span className="shrink-0 text-muted-foreground">{fmt(r.clicks)} tık · {fmt(r.impressions)} gör</span>
+          <span className="shrink-0 text-muted-foreground">{pt('idx_row_stats', { tik: fmt(r.clicks), gor: fmt(r.impressions) })}</span>
         </p>
       ))}
     </div>
@@ -58,7 +60,7 @@ export default function SeoIndexPage() {
     onSuccess: (res) => {
       const total = Object.values(res.report.providers).length
       const okCount = Object.values(res.report.providers).filter((p) => p?.ok).length
-      toast.success(`İndeks verisi tazelendi (${okCount}/${total} motor başarılı).`)
+      toast.success(pt('idx_refreshed', { ok: okCount, toplam: total }))
       client.setQueryData(['seo-index'], { ok: true, report: res.report, configured: res.configured, domain: res.report.domain, schedule: res.schedule })
     },
     onError: (error: Error) => toast.error(error.message),
@@ -79,29 +81,29 @@ export default function SeoIndexPage() {
   return (
     <PageBody>
       <PageHeader
-        title="İndeks Takibi"
+        title={pt('indeks_takibi')}
         action={
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => void q.refetch()}><RefreshCw className="mr-1 h-4 w-4" /> Yenile</Button>
-            <Button size="sm" onClick={() => refresh.mutate()} disabled={refresh.isPending || !anyConfigured}><Search className="mr-1 h-4 w-4" /> {refresh.isPending ? 'Çekiliyor…' : 'Verileri tazele'}</Button>
+            <Button variant="outline" size="sm" onClick={() => void q.refetch()}><RefreshCw className="mr-1 h-4 w-4" /> {pt('yenile')}</Button>
+            <Button size="sm" onClick={() => refresh.mutate()} disabled={refresh.isPending || !anyConfigured}><Search className="mr-1 h-4 w-4" /> {refresh.isPending ? pt('idx_fetching') : pt('idx_refresh')}</Button>
           </div>
         }
       />
-      <p className="text-sm text-muted-foreground">Google Search Console, Google Analytics 4, Bing Webmaster ve Yandex Webmaster verileri bağlı hesaplardan çekilir; son rapordan okunur. {data.domain ? <>Alan adı: <span className="font-medium text-foreground">{data.domain}</span></> : null}</p>
-      {report ? <p className="text-xs text-muted-foreground">Son tazeleme: {new Date(report.generated_at).toLocaleString('tr-TR')}</p> : null}
+      <p className="text-sm text-muted-foreground">{pt('idx_intro')} {data.domain ? <>{pt('idx_domain')} <span className="font-medium text-foreground">{data.domain}</span></> : null}</p>
+      {report ? <p className="text-xs text-muted-foreground">{pt('idx_last_refresh', { tarih: new Date(report.generated_at).toLocaleString(panelLocale()) })}</p> : null}
       {schedule ? (
         <p className="text-xs text-muted-foreground">
-          Otomatik tazeleme: {schedule.enabled ? `günlük açık (${schedule.interval_hours} saat)` : 'kapalı'}
-          {schedule.last_run ? ` · son otomatik çalışma: ${new Date(schedule.last_run * 1000).toLocaleString('tr-TR')}` : ''}
-          {schedule.enabled && schedule.next_run ? ` · sıradaki: ${new Date(schedule.next_run * 1000).toLocaleString('tr-TR')}` : ''}
+          {pt('idx_auto_refresh')} {schedule.enabled ? pt('idx_auto_on', { saat: schedule.interval_hours }) : pt('idx_auto_off')}
+          {schedule.last_run ? pt('idx_last_run', { tarih: new Date(schedule.last_run * 1000).toLocaleString(panelLocale()) }) : ''}
+          {schedule.enabled && schedule.next_run ? pt('idx_next_run', { tarih: new Date(schedule.next_run * 1000).toLocaleString(panelLocale()) }) : ''}
         </p>
       ) : null}
 
       {!anyConfigured ? (
         <Card className="shadow-none">
           <CardContent className="flex flex-col items-start gap-3 py-6">
-            <p className="text-sm text-muted-foreground">Henüz arama motoru entegrasyonu yok. Google Search Console, Bing Webmaster ve Yandex Webmaster verilerini burada görmek için bağlantı bilgilerini ekleyin.</p>
-            <Button asChild size="sm" variant="outline"><Link to="/integrations">Entegrasyonlara git →</Link></Button>
+            <p className="text-sm text-muted-foreground">{pt('idx_no_integrations_intro')}</p>
+            <Button asChild size="sm" variant="outline"><Link to="/integrations">{pt('idx_go_integrations')}</Link></Button>
           </CardContent>
         </Card>
       ) : (
@@ -110,14 +112,14 @@ export default function SeoIndexPage() {
             <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Globe2 className="h-4 w-4" /> Google Search Console</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {!data.configured.gsc ? <NotConnected provider="Google Search Console" /> : !gsc ? (
-                <p className="text-sm text-muted-foreground">Henüz veri çekilmedi. "Verileri tazele" düğmesine basın.</p>
+                <p className="text-sm text-muted-foreground">{pt('idx_no_data_hint')}</p>
               ) : !gsc.ok ? (
-                <p className="text-sm text-red-600">{gsc.error || 'GSC verisi alınamadı.'}</p>
+                <p className="text-sm text-red-600">{gsc.error || pt('idx_gsc_error')}</p>
               ) : (
                 <>
-                  <p className="text-3xl font-bold">{gsc.in_index !== null && gsc.in_index !== undefined ? fmt(gsc.in_index) : fmt(gsc.submitted)} <span className="text-sm font-normal text-muted-foreground">{gsc.in_index !== null && gsc.in_index !== undefined ? 'indekste' : 'sitemap sayfası'}</span></p>
-                  {gsc.submitted !== null && gsc.submitted !== undefined ? <p className="text-xs text-muted-foreground">Sitemap: gönderilen {fmt(gsc.submitted)} · indekslenen {fmt(gsc.in_index)}</p> : null}
-                  <p className="text-xs text-muted-foreground">Son {gsc.days ?? 28} gün · {gsc.property}</p>
+                  <p className="text-3xl font-bold">{gsc.in_index !== null && gsc.in_index !== undefined ? fmt(gsc.in_index) : fmt(gsc.submitted)} <span className="text-sm font-normal text-muted-foreground">{gsc.in_index !== null && gsc.in_index !== undefined ? pt('idx_in_index') : pt('idx_sitemap_pages')}</span></p>
+                  {gsc.submitted !== null && gsc.submitted !== undefined ? <p className="text-xs text-muted-foreground">{pt('idx_sitemap_line', { gonderilen: fmt(gsc.submitted), indekslenen: fmt(gsc.in_index) })}</p> : null}
+                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_property', { gun: gsc.days ?? 28, mulk: gsc.property })}</p>
                   <TotalsLine totals={gsc.totals} />
                   <Queries rows={gsc.top_queries} />
                 </>
@@ -129,17 +131,17 @@ export default function SeoIndexPage() {
             <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Globe2 className="h-4 w-4" /> Google Analytics 4</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {!data.configured.ga4 ? <NotConnected provider="Google Analytics 4" /> : !ga4 ? (
-                <p className="text-sm text-muted-foreground">Henüz veri çekilmedi. "Verileri tazele" düğmesine basın.</p>
+                <p className="text-sm text-muted-foreground">{pt('idx_no_data_hint')}</p>
               ) : !ga4.ok ? (
-                <p className="text-sm text-red-600">{ga4.error || 'GA4 verisi alınamadı.'}</p>
+                <p className="text-sm text-red-600">{ga4.error || pt('idx_ga4_error')}</p>
               ) : (
                 <>
-                  <p className="text-3xl font-bold">{fmt(ga4.totals?.active_users)} <span className="text-sm font-normal text-muted-foreground">aktif kullanıcı</span></p>
-                  <p className="text-xs text-muted-foreground">{fmt(ga4.totals?.sessions)} oturum · {fmt(ga4.totals?.page_views)} sayfa görüntüleme</p>
-                  <p className="text-xs text-muted-foreground">Son {ga4.days ?? 28} gün · Property {ga4.property_id}</p>
+                  <p className="text-3xl font-bold">{fmt(ga4.totals?.active_users)} <span className="text-sm font-normal text-muted-foreground">{pt('idx_active_users')}</span></p>
+                  <p className="text-xs text-muted-foreground">{pt('idx_ga4_line', { oturum: fmt(ga4.totals?.sessions), goruntuleme: fmt(ga4.totals?.page_views) })}</p>
+                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_prop_id', { gun: ga4.days ?? 28, id: ga4.property_id })}</p>
                   {ga4.top_channels && ga4.top_channels.length > 0 ? (
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground">Kanallar</p>
+                      <p className="text-xs font-medium text-muted-foreground">{pt('idx_channels')}</p>
                       {ga4.top_channels.slice(0, 4).map((c) => (
                         <p key={c.channel} className="flex justify-between gap-2 text-xs">
                           <span className="truncate">{c.channel}</span>
@@ -157,14 +159,14 @@ export default function SeoIndexPage() {
             <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Globe2 className="h-4 w-4" /> Bing Webmaster</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {!data.configured.bing ? <NotConnected provider="Bing Webmaster" /> : !bing ? (
-                <p className="text-sm text-muted-foreground">Henüz veri çekilmedi.</p>
+                <p className="text-sm text-muted-foreground">{pt('idx_no_data')}</p>
               ) : !bing.ok ? (
-                <p className="text-sm text-red-600">{bing.error || 'Bing verisi alınamadı.'}</p>
+                <p className="text-sm text-red-600">{bing.error || pt('idx_bing_error')}</p>
               ) : (
                 <>
                   <p className="text-3xl font-bold">{fmt(bing.in_index)} <span className="text-sm font-normal text-muted-foreground">indekste</span></p>
-                  <p className="text-xs text-muted-foreground">Taranan {fmt(bing.crawled_pages)} sayfa · {fmt(bing.crawl_errors)} tarama hatası</p>
-                  {(bing.quota?.daily || bing.quota?.monthly) ? <p className="text-xs text-muted-foreground">Gönderim kotası: günlük {fmt(bing.quota?.daily)} · aylık {fmt(bing.quota?.monthly)}</p> : null}
+                  <p className="text-xs text-muted-foreground">{pt('idx_bing_crawl', { sayfa: fmt(bing.crawled_pages), hata: fmt(bing.crawl_errors) })}</p>
+                  {(bing.quota?.daily || bing.quota?.monthly) ? <p className="text-xs text-muted-foreground">{pt('idx_bing_quota', { gunluk: fmt(bing.quota?.daily), aylik: fmt(bing.quota?.monthly) })}</p> : null}
                   <TotalsLine totals={bing.totals} />
                   <Queries rows={bing.top_queries} />
                 </>
@@ -176,12 +178,12 @@ export default function SeoIndexPage() {
             <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Globe2 className="h-4 w-4" /> Yandex Webmaster</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {!data.configured.yandex ? <NotConnected provider="Yandex Webmaster" /> : !yandex ? (
-                <p className="text-sm text-muted-foreground">Henüz veri çekilmedi.</p>
+                <p className="text-sm text-muted-foreground">{pt('idx_no_data')}</p>
               ) : !yandex.ok ? (
-                <p className="text-sm text-red-600">{yandex.error || 'Yandex verisi alınamadı.'}</p>
+                <p className="text-sm text-red-600">{yandex.error || pt('idx_yandex_error')}</p>
               ) : (
                 <>
-                  <p className="text-3xl font-bold">{yandex.in_search !== null && yandex.in_search !== undefined ? fmt(yandex.in_search) : '—'} <span className="text-sm font-normal text-muted-foreground">aramada</span></p>
+                  <p className="text-3xl font-bold">{yandex.in_search !== null && yandex.in_search !== undefined ? fmt(yandex.in_search) : '—'} <span className="text-sm font-normal text-muted-foreground">{pt('idx_in_search')}</span></p>
                   {yandex.indexing && Object.keys(yandex.indexing).length > 0 ? (
                     <p className="flex flex-wrap gap-1 text-xs">
                       {Object.entries(yandex.indexing).map(([code, val]) => (
@@ -189,7 +191,7 @@ export default function SeoIndexPage() {
                       ))}
                     </p>
                   ) : null}
-                  <p className="text-xs text-muted-foreground">Son {yandex.days ?? 30} gün · <code>{yandex.host_id}</code></p>
+                  <p className="text-xs text-muted-foreground">{pt('idx_last_days', { gun: yandex.days ?? 30 })} · <code>{yandex.host_id}</code></p>
                 </>
               )}
             </CardContent>

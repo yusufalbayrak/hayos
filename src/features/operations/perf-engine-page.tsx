@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { Gauge, RefreshCw, Trash2, Zap } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
@@ -22,12 +24,12 @@ type Summary = {
 type PurgeLast = { ok: boolean; at?: string; message?: string; http?: number; skipped?: boolean } | null
 type Resp = { ok: true; summary: Summary; ratings: Record<string, string>; cloudflare: { configured: boolean; last: PurgeLast } }
 
-const RANGES: Array<[number, string]> = [[7, '7 gün'], [30, '30 gün'], [90, '90 gün']]
+const RANGES: Array<[number, string]> = [[7, pt('perf_range_7')], [30, pt('perf_range_30')], [90, pt('perf_range_90')]]
 
 const ratingMeta = (r: string): { label: string; cls: string } => {
-  if (r === 'good') return { label: 'İyi', cls: 'bg-emerald-500/15 text-emerald-600' }
-  if (r === 'ni') return { label: 'Geliştirilmeli', cls: 'bg-amber-500/15 text-amber-600' }
-  if (r === 'poor') return { label: 'Zayıf', cls: 'bg-red-500/15 text-red-600' }
+  if (r === 'good') return { label: pt('perf_good'), cls: 'bg-emerald-500/15 text-emerald-600' }
+  if (r === 'ni') return { label: pt('perf_ni'), cls: 'bg-amber-500/15 text-amber-600' }
+  if (r === 'poor') return { label: pt('perf_poor'), cls: 'bg-red-500/15 text-red-600' }
   return { label: 'Veri yok', cls: 'bg-muted text-muted-foreground' }
 }
 const ratingColor = (r: string | null): string => r === 'good' ? 'text-emerald-600' : r === 'ni' ? 'text-amber-600' : r === 'poor' ? 'text-red-600' : 'text-muted-foreground'
@@ -39,7 +41,7 @@ function MetricCard({ title, value, unit, metric }: { title: string; value: stri
       <CardHeader className="pb-1"><CardTitle className="flex items-center justify-between text-sm text-muted-foreground">{title}<span className={`rounded px-2 py-0.5 text-[11px] font-medium ${rm.cls}`}>{rm.label}</span></CardTitle></CardHeader>
       <CardContent>
         <p className="text-3xl font-bold">{metric.samples > 0 ? value : '—'} <span className="text-sm font-normal text-muted-foreground">{metric.samples > 0 ? unit : ''}</span></p>
-        <p className="text-xs text-muted-foreground">{metric.samples.toLocaleString('tr-TR')} örnek · iyi {metric.distribution.good} · orta {metric.distribution.ni} · zayıf {metric.distribution.poor}</p>
+        <p className="text-xs text-muted-foreground">{pt('perf_samples_line', { sayi: metric.samples.toLocaleString(panelLocale()), iyi: metric.distribution.good, orta: metric.distribution.ni, zayif: metric.distribution.poor })}</p>
       </CardContent>
     </Card>
   )
@@ -70,7 +72,7 @@ export default function PerfEnginePage() {
   return (
     <PageBody>
       <PageHeader
-        title="Hız Motoru"
+        title={pt('hiz_motoru')}
         action={
           <div className="flex gap-2">
             <div className="flex overflow-hidden rounded-md border border-input">
@@ -82,14 +84,14 @@ export default function PerfEnginePage() {
           </div>
         }
       />
-      <p className="text-sm text-muted-foreground">Ziyaretçilerin gerçek sayfa hızı ölçümleri (LCP, CLS, INP) toplanır; panel seçilen dönemin p75 değerlerini ve sayfa bazlı yavaşlıkları gösterir. Eşikler: LCP 2,5 / 4 sn, CLS 0,1 / 0,25, INP 200 / 500 ms.</p>
+      <p className="text-sm text-muted-foreground">{pt('perf_intro')}</p>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card className="shadow-none">
           <CardHeader className="pb-1"><CardTitle className="flex items-center gap-2 text-sm text-muted-foreground"><Gauge className="h-4 w-4" /> Core Web Vitals</CardTitle></CardHeader>
           <CardContent>
             <span className={`rounded px-2 py-0.5 text-sm font-semibold ${overall.cls}`}>{overall.label}</span>
-            <p className="mt-2 text-xs text-muted-foreground">Son {s.days} gün · {s.pages.length} sayfada veri</p>
+            <p className="mt-2 text-xs text-muted-foreground">{pt('perf_last_days', { gun: s.days, sayfa: s.pages.length })}</p>
           </CardContent>
         </Card>
         <MetricCard title="LCP (p75)" value={s.totals.lcp.p75.toLocaleString('tr-TR')} unit="ms" metric={s.totals.lcp} />
@@ -98,10 +100,10 @@ export default function PerfEnginePage() {
       </div>
 
       {!s.has_data ? (
-        <Card className="shadow-none"><CardContent className="py-5 text-sm text-muted-foreground">Son {s.days} günde Core Web Vitals örneği yok. Siteyi yeniden yayınlayın (ölçüm betiği güncellenir) ve ziyaretçiler geldikçe veriler burada birikir.</CardContent></Card>
+        <Card className="shadow-none"><CardContent className="py-5 text-sm text-muted-foreground">{pt('perf_no_vitals', { gun: s.days })}</CardContent></Card>
       ) : (
         <Card className="shadow-none">
-          <CardHeader><CardTitle className="text-base">Sayfa bazlı p75 (en yavaş LCP önce)</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">{pt('perf_per_page')}</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {s.pages.map((p) => (
               <div key={p.path} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-2.5 text-sm">
@@ -110,7 +112,7 @@ export default function PerfEnginePage() {
                   <span className={ratingColor(p.lcp_rating)}>LCP {p.lcp_p75 === null ? '—' : `${p.lcp_p75.toLocaleString('tr-TR')} ms`}</span>
                   <span className={ratingColor(p.cls_rating)}>CLS {p.cls_p75 === null ? '—' : p.cls_p75.toFixed(3)}</span>
                   <span className={ratingColor(p.inp_rating)}>INP {p.inp_p75 === null ? '—' : `${p.inp_p75.toLocaleString('tr-TR')} ms`}</span>
-                  <span className="text-muted-foreground">{p.samples} örnek</span>
+                  <span className="text-muted-foreground">{pt('perf_samples', { sayi: p.samples })}</span>
                 </div>
               </div>
             ))}
@@ -119,32 +121,32 @@ export default function PerfEnginePage() {
       )}
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Zap className="h-4 w-4" /> Cloudflare önbelleği</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Zap className="h-4 w-4" /> {pt('perf_cloudflare')}</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {cf.configured ? (
             <>
-              <p className="text-sm text-muted-foreground">Cloudflare entegrasyonu bağlı. Site yayınlandığında edge önbelleği otomatik temizlenir; buradan elle de temizleyebilirsiniz.</p>
+              <p className="text-sm text-muted-foreground">{pt('perf_cf_connected')}</p>
               {cf.last ? (
                 <p className={`text-xs ${cf.last.ok ? 'text-emerald-600' : 'text-red-600'}`}>Son temizleme: {cf.last.at ?? ''} · {cf.last.message ?? ''}</p>
-              ) : <p className="text-xs text-muted-foreground">Henüz önbellek temizliği yapılmadı.</p>}
+              ) : <p className="text-xs text-muted-foreground">{pt('perf_cf_not_purged')}</p>}
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button size="sm" variant="outline" disabled={purge.isPending}><Trash2 className="mr-1 h-4 w-4" /> {purge.isPending ? 'Temizleniyor…' : 'Önbelleği temizle'}</Button>
+                  <Button size="sm" variant="outline" disabled={purge.isPending}><Trash2 className="mr-1 h-4 w-4" /> {purge.isPending ? pt('perf_purging') : pt('perf_purge')}</Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Cloudflare önbelleği temizlensin mi?</AlertDialogTitle>
-                    <AlertDialogDescription>Cloudflare bölge önbelleğinin tamamı temizlenecek; ilk ziyaretlerde içerik yeniden çekilir.</AlertDialogDescription>
+                    <AlertDialogTitle>{pt('perf_purge_q')}</AlertDialogTitle>
+                    <AlertDialogDescription>{pt('perf_purge_desc')}</AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Vazgeç</AlertDialogCancel>
+                    <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
                     <AlertDialogAction onClick={() => purge.mutate()} disabled={purge.isPending}>Temizle</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">Cloudflare entegrasyonu tanımlı değil. Otomatik önbellek temizliği için <Link to="/integrations" className="font-medium text-primary hover:underline">Entegrasyonlar</Link> ekranından Cloudflare bağlantısını kurun.</p>
+            <p className="text-sm text-muted-foreground">{pt('perf_cf_missing_a')}<Link to="/integrations" className="font-medium text-primary hover:underline">{pt('entegrasyonlar')}</Link>{pt('perf_cf_missing_b')}</p>
           )}
         </CardContent>
       </Card>

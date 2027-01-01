@@ -47,7 +47,7 @@ export default function SystemPage() {
     <PageBody>
       <PageHeader title={pt("sistem_durumu")} action={<div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => { void health.refetch(); void backups.refetch() }} disabled={health.isFetching || backups.isFetching}><RefreshCcw aria-hidden="true" />{pt('yenile')}</Button><Button variant="outline" onClick={() => rehearse.mutate()} disabled={rehearse.isPending || (backups.data?.length ?? 0) === 0}><ShieldCheck aria-hidden="true" />{rehearse.isPending ? pt('yukleniyor') : pt('yedek_provasi')}</Button><Button onClick={() => createBackup.mutate()} disabled={createBackup.isPending}><DatabaseBackup aria-hidden="true" />{pt('yedek_olustur')}</Button></div>} />
       <InfoCard h={h} />
-      {rehearsal ? <Card className="shadow-none"><CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck aria-hidden="true" className={cn('size-4', rehearsal.ok ? 'text-emerald-600' : 'text-destructive')} />{pt('yedek_provasi')}</CardTitle></CardHeader><CardContent className="space-y-1 text-sm text-muted-foreground"><p>{rehearsal.ok ? pt('yedek_provasi_basarili') : pt('eksik')} · {rehearsal.stamp} · {rehearsal.mode}{typeof rehearsal.tables === 'number' ? ` · ${rehearsal.tables} tablo` : ''}{typeof rehearsal.inserts === 'number' ? ` · ${rehearsal.inserts} INSERT` : ''}{typeof rehearsal.scratch_tables === 'number' && rehearsal.mode === 'scratch_db' ? ` · geçici DB ${rehearsal.scratch_tables} tablo` : ''}</p>{rehearsal.scratch_error ? <p className="text-xs">Geçici DB denenemedi; yapısal kontrol yapıldı: {rehearsal.scratch_error}</p> : null}</CardContent></Card> : null}
+      {rehearsal ? <Card className="shadow-none"><CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck aria-hidden="true" className={cn('size-4', rehearsal.ok ? 'text-emerald-600' : 'text-destructive')} />{pt('yedek_provasi')}</CardTitle></CardHeader><CardContent className="space-y-1 text-sm text-muted-foreground"><p>{rehearsal.ok ? pt('yedek_provasi_basarili') : pt('eksik')} · {rehearsal.stamp} · {rehearsal.mode}{typeof rehearsal.tables === 'number' ? ` · ${rehearsal.tables} tablo` : ''}{typeof rehearsal.inserts === 'number' ? ` · ${rehearsal.inserts} INSERT` : ''}{typeof rehearsal.scratch_tables === 'number' && rehearsal.mode === 'scratch_db' ? pt('sys_scratch_db', { sayi: rehearsal.scratch_tables }) : ''}</p>{rehearsal.scratch_error ? <p className="text-xs">{pt('sys_scratch_failed', { hata: rehearsal.scratch_error })}</p> : null}</CardContent></Card> : null}
       {Array.isArray(h?.missing) && h.missing.length ? <Card className="border-amber-500/40 shadow-none"><CardHeader><CardTitle className="flex items-center gap-2 text-amber-600"><TriangleAlert aria-hidden="true" className="size-4" />{pt('eksik_zorunlu_ayarlar')}</CardTitle></CardHeader><CardContent className="space-y-1">{h.missing.map((item) => <p key={item} className="text-sm text-muted-foreground">• {item}</p>)}</CardContent></Card> : null}
       {Array.isArray(h?.errors) && h.errors.length ? <Card className="border-destructive/30 shadow-none"><CardHeader><CardTitle className="flex items-center gap-2 text-destructive"><TriangleAlert aria-hidden="true" className="size-4" />{pt('son_uygulama_hatalari')}</CardTitle></CardHeader><CardContent className="space-y-2">{h.errors.map((line) => <pre key={line} className="overflow-x-auto whitespace-pre-wrap rounded-md border border-border bg-muted/50 p-2 font-mono text-xs">• {line}</pre>)}</CardContent></Card> : null}
       <div className="grid gap-[13px] sm:grid-cols-2 xl:grid-cols-3">
@@ -73,25 +73,25 @@ export default function SystemPage() {
 }
 
 const infoRows: Array<{ key: string; label: string }> = [
-  { key: 'app_version', label: 'Sürüm' },
-  { key: 'schema_version', label: 'Şema Sürümü' },
-  { key: 'base_url', label: 'Site Adresi' },
+  { key: 'app_version', label: pt('sys_version') },
+  { key: 'schema_version', label: pt('sys_schema_version') },
+  { key: 'base_url', label: pt('sys_site_url') },
   { key: 'https', label: 'HTTPS' },
-  { key: 'publication', label: 'Son Yayın' },
-  { key: 'cron_last', label: 'Son Cron' },
-  { key: 'scheduled', label: 'Planlı Yayın' },
-  { key: 'backup', label: 'Son Yedek' },
-  { key: 'disk_free', label: 'Boş Disk' },
-  { key: 'uploads', label: 'Yüklenenler' },
-  { key: 'writable', label: 'Yazma İzni' },
-  { key: 'redirects', label: 'Yönlendirme' },
-  { key: 'plugins', label: 'Eklentiler' },
-  { key: 'translate_provider', label: 'Çeviri Sağlayıcı' },
-  { key: 'newsletter_provider', label: 'Bülten Sağlayıcı' },
-  { key: 'content_pages', label: 'Sayfa Sayısı' },
-  { key: 'content_posts', label: 'Yazı Sayısı' },
-  { key: 'content_categories', label: 'Kategori Sayısı' },
-  { key: 'content_media', label: 'Medya Sayısı' },
+  { key: 'publication', label: pt('sys_last_publish') },
+  { key: 'cron_last', label: pt('sys_last_cron') },
+  { key: 'scheduled', label: pt('sys_scheduled') },
+  { key: 'backup', label: pt('sys_last_backup') },
+  { key: 'disk_free', label: pt('sys_free_disk') },
+  { key: 'uploads', label: pt('sys_uploads') },
+  { key: 'writable', label: pt('sys_writable') },
+  { key: 'redirects', label: pt('sys_redirects') },
+  { key: 'plugins', label: pt('eklentiler') },
+  { key: 'translate_provider', label: pt('sys_translate_provider') },
+  { key: 'newsletter_provider', label: pt('sys_newsletter_provider') },
+  { key: 'content_pages', label: pt('sys_content_pages') },
+  { key: 'content_posts', label: pt('sys_content_posts') },
+  { key: 'content_categories', label: pt('sys_content_categories') },
+  { key: 'content_media', label: pt('sys_content_media') },
 ]
 
 function InfoCard({ h }: { h?: Health }) {
@@ -215,7 +215,7 @@ function DebugLogCard() {
 }
 
 type TransferCounts = Record<string, { insert: number; skip: number }>
-const siteLangOptions = () => [['en', pt('ingilizce')], ['ar', pt('arapca')], ['es', pt('ispanyolca')], ['fr', pt('fransizca')], ['it', pt('italyanca')], ['de', 'Almanca'], ['pt', 'Portekizce'], ['ru', pt('rusca')]] as const
+const siteLangOptions = () => [['en', pt('ingilizce')], ['ar', pt('arapca')], ['es', pt('ispanyolca')], ['fr', pt('fransizca')], ['it', pt('italyanca')], ['de', pt('sys_lang_de')], ['pt', pt('sys_lang_pt')], ['ru', pt('rusca')]] as const
 
 type SiteTranslateReport = { translated: number; skipped: number; failed: string[]; quota_hit: boolean }
 
@@ -226,7 +226,7 @@ function TranslateCard() {
     mutationFn: (publish: boolean) => api.post<{ lang: string; report: SiteTranslateReport }>('post_translate_auto.php', { action: 'site', lang, publish }),
     onSuccess: (data) => {
       const rep = data.report
-      setSummary(`${data.lang}: ${rep.translated} çevrildi, ${rep.skipped} atlandı${rep.quota_hit ? pt('gunluk_kota_doldu_kalan_yarin_devam_eder') : ''}${rep.failed.length ? ` · hata: ${rep.failed.join(', ')}` : ''}`)
+      setSummary(`${pt('sys_translated_summary', { dil: data.lang, cevrilen: rep.translated, atlanan: rep.skipped })}${rep.quota_hit ? pt('gunluk_kota_doldu_kalan_yarin_devam_eder') : ''}${rep.failed.length ? `${pt('sys_error_prefix')}${rep.failed.join(', ')}` : ''}`)
       toast.success(pt('site_cevirisi_tamamlandi'))
     },
     onError: (error: Error) => toast.error(error.message),
@@ -283,7 +283,7 @@ function UpdateCard() {
     onError: (error: Error) => toast.error(error.message),
   })
   const urlOk = zipUrl.trim().startsWith('https://')
-  return <Card className="shadow-none"><CardHeader><CardTitle className="flex items-center gap-2"><ArrowUpCircle aria-hidden="true" className="size-4" />{pt('guncelleme')}</CardTitle></CardHeader><CardContent className="space-y-3"><p className="text-sm text-muted-foreground">{pt('release_zip_adresini_yapistirin_orn_gith')}<span className="font-mono text-xs">hayos-vX.Y.Z.zip</span>{pt('once_veritabani_yedegi_alinir_dosyalar_k')}</p><div className="space-y-2"><Label htmlFor="upd-url">{pt('zip_adresi_https')}</Label><Input id="upd-url" value={zipUrl} onChange={(event) => setZipUrl(event.target.value)} placeholder="https://…/hayos-v1.0.0.zip" autoComplete="off" /></div><div className="space-y-2"><Label htmlFor="upd-sha">{pt('sha_256_onerilir')}</Label><Input id="upd-sha" value={sha} onChange={(event) => setSha(event.target.value.replace(/[^a-fA-F0-9]/g, ''))} placeholder={pt("64_karakter_hex")} autoComplete="off" className="font-mono text-xs" /></div><div><AlertDialog><AlertDialogTrigger asChild><Button size="sm" disabled={!urlOk || apply.isPending}><ArrowUpCircle aria-hidden="true" />{pt('guncellemeyi_uygula')}</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>{pt('guncelleme_uygulansin_mi')}</AlertDialogTitle><AlertDialogDescription>{pt('site_kisa_sureli_bakim_moduna_alinir_onc')}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel><AlertDialogAction onClick={() => apply.mutate()}>{pt('evet_uygula')}</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog></div>{result ? <p className="text-sm text-muted-foreground">Sürüm {result.version} · {result.steps.join(' → ')} · yedek {result.db_backup}</p> : null}</CardContent></Card>
+  return <Card className="shadow-none"><CardHeader><CardTitle className="flex items-center gap-2"><ArrowUpCircle aria-hidden="true" className="size-4" />{pt('guncelleme')}</CardTitle></CardHeader><CardContent className="space-y-3"><p className="text-sm text-muted-foreground">{pt('release_zip_adresini_yapistirin_orn_gith')}<span className="font-mono text-xs">hayos-vX.Y.Z.zip</span>{pt('once_veritabani_yedegi_alinir_dosyalar_k')}</p><div className="space-y-2"><Label htmlFor="upd-url">{pt('zip_adresi_https')}</Label><Input id="upd-url" value={zipUrl} onChange={(event) => setZipUrl(event.target.value)} placeholder="https://…/hayos-v1.0.0.zip" autoComplete="off" /></div><div className="space-y-2"><Label htmlFor="upd-sha">{pt('sha_256_onerilir')}</Label><Input id="upd-sha" value={sha} onChange={(event) => setSha(event.target.value.replace(/[^a-fA-F0-9]/g, ''))} placeholder={pt("64_karakter_hex")} autoComplete="off" className="font-mono text-xs" /></div><div><AlertDialog><AlertDialogTrigger asChild><Button size="sm" disabled={!urlOk || apply.isPending}><ArrowUpCircle aria-hidden="true" />{pt('guncellemeyi_uygula')}</Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>{pt('guncelleme_uygulansin_mi')}</AlertDialogTitle><AlertDialogDescription>{pt('site_kisa_sureli_bakim_moduna_alinir_onc')}</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel><AlertDialogAction onClick={() => apply.mutate()}>{pt('evet_uygula')}</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog></div>{result ? <p className="text-sm text-muted-foreground">{pt('sys_result_line', { surum: result.version, adimlar: result.steps.join(' → '), yedek: result.db_backup })}</p> : null}</CardContent></Card>
 }
 
 
@@ -304,20 +304,20 @@ function ChannelUpdateCard() {
   const invalidate = () => void client.invalidateQueries({ queryKey: ['update-channel'] })
   const save = useMutation({
     mutationFn: () => api.post<{ ok: true; config: ChannelConfig }>('update_channel.php', { action: 'save', ...(form ?? {}) }),
-    onSuccess: () => { toast.success('Güncelleme kanalı ayarları kaydedildi.'); invalidate() },
+    onSuccess: () => { toast.success(pt('sys_channel_saved')); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
   const check = useMutation({
     mutationFn: () => api.post<{ ok: true; result: ChannelCheck }>('update_channel.php', { action: 'check' }),
     onSuccess: (res) => {
-      toast.success(res.result.update_available ? `Yeni sürüm var: v${res.result.release?.version ?? '?'}` : 'Sistem güncel görünüyor.')
+      toast.success(res.result.update_available ? pt('sys_new_version', { surum: res.result.release?.version ?? '?' }) : pt('sys_up_to_date'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
   })
   const apply = useMutation({
     mutationFn: () => api.post<{ ok: true; version: string; steps: string[]; db_backup: string }>('update_channel.php', { action: 'apply' }),
-    onSuccess: (res) => { toast.success(`v${res.version} kuruldu.`); invalidate() },
+    onSuccess: (res) => { toast.success(pt('sys_installed_toast', { surum: res.version })); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
   if (q.isLoading || !q.data || !form) return null
@@ -325,59 +325,59 @@ function ChannelUpdateCard() {
   const rel = last?.release ?? null
   return (
     <Card className="shadow-none">
-      <CardHeader><CardTitle className="flex items-center gap-2"><RefreshCcw aria-hidden="true" className="size-4" />Güncelleme kanalı</CardTitle></CardHeader>
+      <CardHeader><CardTitle className="flex items-center gap-2"><RefreshCcw aria-hidden="true" className="size-4" />{pt('sys_channel_title')}</CardTitle></CardHeader>
       <CardContent className="space-y-3">
-        <p className="text-sm text-muted-foreground">Güncelleme feed'i imzalı sürüm bilgilerini kullanır. Feed adresi, kanal ve açık anahtar burada saklanır; son kontrol sonucu aşağıda görünür.</p>
+        <p className="text-sm text-muted-foreground">{pt('sys_channel_intro')}</p>
         <div className="grid gap-2">
-          <Label htmlFor="upd-feed">Feed adresi (https)</Label>
+          <Label htmlFor="upd-feed">{pt('sys_feed_url')}</Label>
           <Input id="upd-feed" value={form.feed_url} placeholder="https://dl.ornek.com/feed.json" onChange={(e) => setForm((f) => f ? { ...f, feed_url: e.target.value } : f)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="upd-channel">Kanal</Label>
+          <Label htmlFor="upd-channel">{pt('sys_channel_label')}</Label>
           <select id="upd-channel" value={form.channel} onChange={(e) => setForm((f) => f ? { ...f, channel: e.target.value } : f)} className="rounded-md border border-input bg-background px-3 py-2 text-sm">
-            <option value="stable">stable (kararlı)</option>
-            <option value="beta">beta (deneme)</option>
+            <option value="stable">{pt('sys_channel_stable')}</option>
+            <option value="beta">{pt('sys_channel_beta')}</option>
           </select>
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="upd-key">Açık anahtar (base64 Ed25519)</Label>
+          <Label htmlFor="upd-key">{pt('sys_public_key')}</Label>
           <textarea id="upd-key" rows={2} value={form.public_key} placeholder="base64..." onChange={(e) => setForm((f) => f ? { ...f, public_key: e.target.value } : f)} className="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs" />
-          <p className="text-xs text-muted-foreground">Boş bırakılırsa güncelleme kontrolü reddedilir. Açık anahtar, sürüm imzasını doğrulamak için kullanılır.</p>
+          <p className="text-xs text-muted-foreground">{pt('sys_public_key_note')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => save.mutate()} disabled={!ready || save.isPending}>{save.isPending ? 'Kaydediliyor…' : 'Kaydet'}</Button>
-          <Button size="sm" onClick={() => check.mutate()} disabled={check.isPending || form.feed_url.trim() === '' || form.public_key.trim() === ''}>{check.isPending ? 'Kontrol ediliyor…' : 'Kontrol et'}</Button>
+          <Button size="sm" variant="outline" onClick={() => save.mutate()} disabled={!ready || save.isPending}>{save.isPending ? pt('store_saving') : pt('kaydet')}</Button>
+          <Button size="sm" onClick={() => check.mutate()} disabled={check.isPending || form.feed_url.trim() === '' || form.public_key.trim() === ''}>{check.isPending ? pt('sys_checking') : pt('sys_check')}</Button>
         </div>
-        <p className="text-xs text-muted-foreground">Kurulu sürüm: v{q.data.current}{last ? ` · Son kontrol: ${last.checked_at}` : ' · Henüz kontrol edilmedi'}</p>
+        <p className="text-xs text-muted-foreground">{pt('sys_current_version', { surum: q.data.current })}{last ? pt('sys_last_check', { tarih: last.checked_at }) : pt('sys_never_checked')}</p>
         {last && rel ? (
           <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-3">
-            <p className="text-sm font-medium">Yeni sürüm: v{rel.version} <span className="text-xs font-normal text-muted-foreground">({rel.channel}{rel.released_at ? ` · ${rel.released_at}` : ''})</span></p>
+            <p className="text-sm font-medium">{pt('sys_new_version_line', { surum: rel.version })} <span className="text-xs font-normal text-muted-foreground">({rel.channel}{rel.released_at ? ` · ${rel.released_at}` : ''})</span></p>
             {rel.notes ? <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">{rel.notes}</p> : null}
-            <p className="mt-2 text-xs text-muted-foreground">SHA-256: <code>{rel.sha256.slice(0, 16)}…</code> · İmza doğrulandı</p>
+            <p className="mt-2 text-xs text-muted-foreground">SHA-256: <code>{rel.sha256.slice(0, 16)}…</code>{pt('sys_signature_ok')}</p>
             <div className="mt-3">
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button size="sm" disabled={apply.isPending}>Güncellemeyi uygula</Button>
+                  <Button size="sm" disabled={apply.isPending}>{pt('sys_apply_update')}</Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Güncelleme uygulansın mı?</AlertDialogTitle>
-                    <AlertDialogDescription>v{rel.version} kurulacak; önce veritabanı ve kod yedeği alınır, hata olursa kod geri yüklenir.</AlertDialogDescription>
+                    <AlertDialogTitle>{pt('sys_apply_q')}</AlertDialogTitle>
+                    <AlertDialogDescription>{pt('sys_apply_desc', { surum: rel.version })}</AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Vazgeç</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => apply.mutate()} disabled={apply.isPending}>{apply.isPending ? 'Uygulanıyor…' : 'Uygula'}</AlertDialogAction>
+                    <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => apply.mutate()} disabled={apply.isPending}>{apply.isPending ? pt('sys_applying') : pt('uygula')}</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
             </div>
           </div>
         ) : last ? (
-          <p className="text-sm text-emerald-600">Güncel: seçili kanalda yeni sürüm yok.</p>
+          <p className="text-sm text-emerald-600">{pt('sys_current')}</p>
         ) : null}
         {q.data.history.length > 0 ? (
           <div className="space-y-1">
-            <p className="text-xs font-medium text-muted-foreground">Son uygulamalar</p>
+            <p className="text-xs font-medium text-muted-foreground">{pt('sys_recent')}</p>
             {q.data.history.slice(0, 3).map((h, i) => (
               <p key={`${h.at}-${i}`} className="text-xs text-muted-foreground">v{h.from ?? '?'} → v{h.version} · {h.at}</p>
             ))}

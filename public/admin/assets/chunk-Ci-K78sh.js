@@ -1,1 +1,0 @@
-import{n as e}from"./chunk-BQACa1Kx.js";function t(){return e()===`en`?`en-GB`:`tr-TR`}function n(e){let n=new Date(e.endsWith(`Z`)||e.includes(`T`)?e:e.replace(` `,`T`)+`+03:00`);return Number.isNaN(n.getTime())?e:new Intl.DateTimeFormat(t(),{dateStyle:`short`,timeStyle:`short`}).format(n)}export{t as n,n as t};
