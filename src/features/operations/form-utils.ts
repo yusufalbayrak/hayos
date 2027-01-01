@@ -25,7 +25,7 @@ export const FIELD_TYPES: { value: FormField['type']; label: string }[] = [
   { value: 'textarea', label: pt('cok_satirli_metin') },
   { value: 'select', label: pt('acilir_liste') },
   { value: 'radio', label: pt('tek_secim_radio') },
-  { value: 'checkbox', label: 'Onay kutusu' },
+  { value: 'checkbox', label: pt('fld_checkbox') },
   { value: 'file', label: pt('dosya_yukleme') },
 ]
 

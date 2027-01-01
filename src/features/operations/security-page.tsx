@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { toast } from 'sonner'
 import { validateFirst } from '@/lib/form-guard'
+import { panelLocale } from '@/lib/format-date'
 import { ErrorState, LoadingState, PageBody, PageHeader } from '@/components/shared/page'
 import { pt } from '@/lib/i18n'
 
@@ -41,7 +42,7 @@ export default function SecurityPage() {
     mutationFn: () => api.post('auth_passwd.php', { old: oldPassword, next: nextPassword }),
     onSuccess: () => {
       setOldPassword(''); setNextPassword('')
-      setChangedAt(new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }))
+      setChangedAt(new Date().toLocaleTimeString(panelLocale(), { hour: '2-digit', minute: '2-digit' }))
       toast.success(pt('parola_degistirildi'))
     },
     onError: (error: Error) => toast.error(passwordErrorMessage(error)),

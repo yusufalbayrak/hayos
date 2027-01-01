@@ -97,7 +97,7 @@ export default function MenusPage() {
   }
 
   const addItem = (path: number[] = []) => {
-    const newItem: MenuItem = { label: 'Yeni Item', url: '/', target: '_self', sort_order: 999 }
+    const newItem: MenuItem = { label: pt('menu_new_item'), url: '/', target: '_self', sort_order: 999 }
     setItems((prev) => {
       const next = structuredClone(prev)
       if (path.length === 0) {

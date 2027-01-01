@@ -1,5 +1,6 @@
 import type { MediaFolder, MediaRow, MediaTag, ThemeAsset } from '@/lib/api/types'
 import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 
 export const ALL = '__all__'
 export const NONE = '__none__'
@@ -80,6 +81,6 @@ export function formatKb(sizeKb: number): string {
 export function monthLabel(ym: string): string {
   const [y, m] = ym.split('-').map(Number)
   if (!y || !m) return ym
-  return new Date(y, m - 1, 1).toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' })
+  return new Date(y, m - 1, 1).toLocaleDateString(panelLocale(), { month: 'long', year: 'numeric' })
 }
 

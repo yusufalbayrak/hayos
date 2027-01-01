@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
 import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 import type { RevealRequest } from '@/components/shared/code-editor'
 import {
   EDITOR_PREVIEW_STORE,
@@ -221,7 +222,7 @@ export function useThemeLivePreview({
       setFrameError('')
       setLiveBusy(true)
       api.post<{ token: string }>('themes_live_frame.php', { path: previewTemplatePath, drafts: previewDrafts })
-        .then((result) => { if (!cancelled) { setFrameToken(result.token); setFrameError(''); setLiveAt(new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })) } })
+        .then((result) => { if (!cancelled) { setFrameToken(result.token); setFrameError(''); setLiveAt(new Date().toLocaleTimeString(panelLocale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })) } })
         .catch((error: Error) => { if (!cancelled) { setFrameError(error.message); setFrameToken('') } })
         .finally(() => { if (!cancelled) setLiveBusy(false) })
     }, 600)

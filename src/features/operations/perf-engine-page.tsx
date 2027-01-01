@@ -94,9 +94,9 @@ export default function PerfEnginePage() {
             <p className="mt-2 text-xs text-muted-foreground">{pt('perf_last_days', { gun: s.days, sayfa: s.pages.length })}</p>
           </CardContent>
         </Card>
-        <MetricCard title="LCP (p75)" value={s.totals.lcp.p75.toLocaleString('tr-TR')} unit="ms" metric={s.totals.lcp} />
+        <MetricCard title="LCP (p75)" value={s.totals.lcp.p75.toLocaleString(panelLocale())} unit="ms" metric={s.totals.lcp} />
         <MetricCard title="CLS (p75)" value={s.totals.cls.p75.toFixed(3)} unit="" metric={s.totals.cls} />
-        <MetricCard title="INP (p75)" value={s.totals.inp.p75.toLocaleString('tr-TR')} unit="ms" metric={s.totals.inp} />
+        <MetricCard title="INP (p75)" value={s.totals.inp.p75.toLocaleString(panelLocale())} unit="ms" metric={s.totals.inp} />
       </div>
 
       {!s.has_data ? (
@@ -109,9 +109,9 @@ export default function PerfEnginePage() {
               <div key={p.path} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-2.5 text-sm">
                 <code className="min-w-0 flex-1 truncate">{p.path}</code>
                 <div className="flex flex-wrap gap-3 text-xs">
-                  <span className={ratingColor(p.lcp_rating)}>LCP {p.lcp_p75 === null ? '—' : `${p.lcp_p75.toLocaleString('tr-TR')} ms`}</span>
+                  <span className={ratingColor(p.lcp_rating)}>LCP {p.lcp_p75 === null ? '—' : `${p.lcp_p75.toLocaleString(panelLocale())} ms`}</span>
                   <span className={ratingColor(p.cls_rating)}>CLS {p.cls_p75 === null ? '—' : p.cls_p75.toFixed(3)}</span>
-                  <span className={ratingColor(p.inp_rating)}>INP {p.inp_p75 === null ? '—' : `${p.inp_p75.toLocaleString('tr-TR')} ms`}</span>
+                  <span className={ratingColor(p.inp_rating)}>INP {p.inp_p75 === null ? '—' : `${p.inp_p75.toLocaleString(panelLocale())} ms`}</span>
                   <span className="text-muted-foreground">{pt('perf_samples', { sayi: p.samples })}</span>
                 </div>
               </div>

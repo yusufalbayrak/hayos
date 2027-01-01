@@ -28,7 +28,7 @@ export function FleetSchedulePanel({ sites, schedules, schedForm, setSchedForm, 
             <CardHeader><CardTitle className="flex items-center gap-2 text-base"><Clock className="h-4 w-4" /> {pt('fl_schedules_title', { sayi: schedules.length })}</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <div className="space-y-3 rounded-lg border border-border p-3">
-                <p className="text-sm font-medium">Yeni plan</p>
+                <p className="text-sm font-medium">{pt('fl_yeni_plan')}</p>
                 <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
                   <label className="text-xs text-muted-foreground">{pt('fl_plan_name')}
                     <Input className="mt-1 h-9" placeholder={pt('fl_plan_name_ph')} value={schedForm.name} onChange={(e) => setSchedForm((f) => ({ ...f, name: e.target.value }))} />

@@ -71,6 +71,12 @@ const scoreClass = (score: number): string =>
 const gradeBadge = (grade: string): string =>
   grade === 'A' ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : grade === 'B' ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300' : grade === 'C' ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300' : 'bg-red-500/15 text-red-700 dark:text-red-300'
 
+function issueLabel(code: string, labels: Record<string, string>): string {
+  const key = `al_${code}`
+  const t = pt(key)
+  return t === key ? (labels[code] ?? code) : t
+}
+
 export default function SeoAuditPage() {
   const client = useQueryClient()
   const navigate = useNavigate()
@@ -180,7 +186,7 @@ export default function SeoAuditPage() {
               <CardContent>
                 <div className="flex flex-wrap gap-1">
                   {Object.entries(report.summary.issues).filter(([code]) => code !== 'noindex').map(([code, count]) => (
-                    <span key={code} className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-foreground/75">{labels[code] ?? code}: {count}</span>
+                    <span key={code} className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-foreground/75">{issueLabel(code, labels)}: {count}</span>
                   ))}
                   {Object.keys(report.summary.issues).filter((c) => c !== 'noindex').length === 0 ? <span className="text-xs text-emerald-700 dark:text-emerald-400">{pt('geo_no_issue')}</span> : null}
                 </div>
@@ -271,7 +277,7 @@ export default function SeoAuditPage() {
                 className="h-8 rounded-md border border-border bg-background px-2 text-xs"
                 value={issueFilter}
                 onChange={(e) => setIssueFilter(e.target.value === 'hreflang' ? 'hreflang' : 'all')}
-                aria-label="Sorun filtresi"
+                aria-label={pt('audit_issue_filter')}
               >
                 <option value="all">{pt('audit_all')}</option>
                 <option value="hreflang">{pt('audit_only_hreflang')}</option>
@@ -289,7 +295,7 @@ export default function SeoAuditPage() {
                     {p.issues.length > 0 ? (
                       <p className="mt-1.5 flex flex-wrap gap-1">
                         {p.issues.map((code) => (
-                          <span key={code} className={`rounded px-1.5 py-0.5 text-[11px] ${code === 'noindex' ? 'bg-muted text-foreground/75' : 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'}`}>{labels[code] ?? code}</span>
+                          <span key={code} className={`rounded px-1.5 py-0.5 text-[11px] ${code === 'noindex' ? 'bg-muted text-foreground/75' : 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'}`}>{issueLabel(code, labels)}</span>
                         ))}
                       </p>
                     ) : null}

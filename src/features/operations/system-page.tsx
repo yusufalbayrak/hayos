@@ -14,7 +14,7 @@ import { pt } from '@/lib/i18n'
 
 type HealthPhp = { version: string; ready: boolean; requirements: Record<string, boolean>; runtime_limits: Record<string, string> }
 type HealthMaintenance = { enabled: boolean; message: string; updated_at?: string }
-type HealthPreflight = { ok: boolean; checks: Array<{ key: string; label: string; ok: boolean; detail: string }> }
+type HealthPreflight = { ok: boolean; checks: Array<{ key: string; label: string; label_code?: string; ok: boolean; detail: string; detail_code?: string }> }
 type Rehearsal = { ok: boolean; stamp?: string; mode?: string; tables?: number; inserts?: number; required_missing?: string[]; uploads?: { ok: boolean; mode: string }; scratch_tables?: number; scratch_error?: string }
 type LiveReport = { ok: boolean; base_url?: string; checked_at?: string; pages_checked?: number; avg_ms?: number; broken_count?: number; slow_count?: number; broken?: Array<{ url: string; status: number }>; slow?: Array<{ url: string; time_ms: number }>; error?: string }
 type Health404 = { path: string; hits: number }
@@ -94,6 +94,19 @@ const infoRows: Array<{ key: string; label: string }> = [
   { key: 'content_media', label: pt('sys_content_media') },
 ]
 
+function systemValue(raw: unknown): string {
+  if (raw === true) return pt('evet')
+  if (raw === false) return pt('hayir')
+  const s = String(raw)
+  if (s === 'yok') return pt('sysv_none')
+  if (s === 'bilinmiyor') return pt('sysv_unknown')
+  if (s === '(eksik)') return pt('sysv_missing_value')
+  if (s === 'açık' || s === 'acik') return pt('sysv_on')
+  if (s === 'kapalı' || s === 'kapali') return pt('sysv_off')
+  if (s === 'tablo yok') return pt('sysv_table_missing')
+  return s.replace(/ GB boş$/, ' GB ' + pt('sysv_free')).replace(/:HATA\b/g, ':' + pt('sysv_error'))
+}
+
 function InfoCard({ h }: { h?: Health }) {
   if (!h) return null
   return (
@@ -107,7 +120,7 @@ function InfoCard({ h }: { h?: Health }) {
           return (
             <div key={key} className="flex items-baseline justify-between gap-3 border-b border-border py-1.5 last:border-0">
               <span className="text-sm text-muted-foreground">{label}</span>
-              <span className="min-w-0 truncate text-right text-sm font-medium">{value === true ? pt('evet') : value === false ? pt('hayir') : String(value)}</span>
+              <span className="min-w-0 truncate text-right text-sm font-medium">{systemValue(value)}</span>
             </div>
           )
         })}
@@ -143,7 +156,7 @@ function PreflightCard({ data }: { data?: HealthPreflight }) {
   return (
     <Card className="shadow-none">
       <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck aria-hidden="true" className={cn('size-4', data.ok ? 'text-emerald-600' : 'text-destructive')} />{pt('ortam_on_kontrolu')}</CardTitle><CardDescription>{data.ok ? pt('hazir') : pt('eksik')}</CardDescription></CardHeader>
-      <CardContent className="space-y-2">{data.checks.map((check) => <div key={check.key} className="flex items-start justify-between gap-3 border-b border-border py-1.5 text-sm last:border-0"><div className="min-w-0"><p className="font-medium">{check.label}</p><p className="text-xs text-muted-foreground">{check.detail}</p></div>{check.ok ? <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <XCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />}</div>)}</CardContent>
+      <CardContent className="space-y-2">{data.checks.map((check) => <div key={check.key} className="flex items-start justify-between gap-3 border-b border-border py-1.5 text-sm last:border-0"><div className="min-w-0"><p className="font-medium">{check.label_code ? pt(check.label_code) : check.label}</p><p className="text-xs text-muted-foreground">{check.detail_code ? pt(check.detail_code, { deger: check.detail }) : check.detail}</p></div>{check.ok ? <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <XCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />}</div>)}</CardContent>
     </Card>
   )
 }

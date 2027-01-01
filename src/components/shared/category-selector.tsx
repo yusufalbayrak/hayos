@@ -76,7 +76,7 @@ export function CategorySelector({ value, onChange, placeholder = pt('kategori_s
                   className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-muted"
                   onClick={() => setCreateOpen(true)}
                 >
-                  <Plus className="size-4" /> Yeni kategori ekle
+                  <Plus className="size-4" /> {pt('cat_add_new')}
                 </button>
               </>
             )}
