@@ -4,11 +4,12 @@
   "slug": "minimal-theme",
   "version": "1.2.0",
   "author": "HayOS Core",
-  "description": "HayOS kalite tabanı başlangıç teması: AA kontrastlı token seti, partial'lı header/footer, erişilebilir ve SEO/GEO hazır.",
+  "description": "HayOS quality-baseline starter theme: AA-contrast token set, header/footer with partials, accessible and SEO/GEO ready.",
   "templates": {
     "home": "index.html",
     "posts": "posts.html",
     "post": "post.html",
+    "page": "page.html",
     "not_found": "404.html"
   },
   "assets": [

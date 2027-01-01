@@ -4,7 +4,7 @@
   "slug": "wildcard",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Yaratıcı ajans teması: büyük tipografi, kayan yazı, hizmet akordeonu, filtrelenebilir işler ve blog şablonları.",
+  "description": "Creative agency theme: large typography, marquee text, services accordion, filterable work and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

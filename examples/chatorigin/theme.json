@@ -4,7 +4,7 @@
   "slug": "chatorigin",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "AI sohbet/uygulama teması: koyu mor hero, ürün mockup’ları, entegrasyonlar, fiyatlandırma ve blog şablonları.",
+  "description": "AI chat/app theme: deep purple hero, product mockups, integrations, pricing and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

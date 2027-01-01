@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ page.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{#page.hreflangs}}<link rel="alternate" hreflang="{{ lang }}" href="{{ href }}">{{/page.hreflangs}}
+  {{#page.json_ld}}<script type="application/ld+json">{{{ page.json_ld }}}</script>{{/page.json_ld}}
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  {{#site.favicon}}<link rel="icon" href="{{ site.favicon }}">{{/site.favicon}}
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{> header }}
+<main id="main" class="site-main">
+  <article class="page-detail">
+    <div class="container">
+      <header class="page-header">
+        <h1>{{ page.h1 }}</h1>
+        {{#page.subtitle}}<p class="lede">{{ page.subtitle }}</p>{{/page.subtitle}}
+      </header>
+      <div class="page-content">
+        {{{ page.body }}}
+      </div>
+    </div>
+  </article>
+</main>
+{{> footer }}
+</body>
+</html>

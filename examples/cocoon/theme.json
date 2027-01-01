@@ -4,7 +4,7 @@
   "slug": "cocoon",
   "version": "1.0.0",
   "author": "templatedeck.com",
-  "description": "Karanlık, animasyonlu modern danışmanlık/AI teması: parçalı hero, hizmetler, ekip, fiyatlandırma, diyaloglar ve modern blog şablonları.",
+  "description": "Dark, animated modern consulting/AI theme: split hero, services, team, pricing, dialogs and modern blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

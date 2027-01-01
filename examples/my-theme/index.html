@@ -21,7 +21,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Home">
         {{#site.logo}}<img src="{{ site.logo }}" alt="" width="32" height="32">{{/site.logo}}
         <span>{{ site.name }}</span>
       </a>
@@ -45,9 +45,9 @@
             <p class="excerpt">{{ description }}</p>
             <div class="meta">
               <time datetime="{{ published_at }}">{{ published_at_formatted }}</time>
-              <span>{{ reading_minutes }} dk okuma</span>
+              <span>{{ reading_minutes }} min read</span>
             </div>
-            <a href="{{ url }}" class="btn btn-primary">Devamını oku</a>
+            <a href="{{ url }}" class="btn btn-primary">Read more</a>
           </article>
         </div>
       </section>
@@ -58,8 +58,8 @@
     <section class="posts-section" aria-labelledby="posts-heading">
       <div class="container">
         <header class="section-header">
-          <h2 id="posts-heading">Son Yazılar</h2>
-          <a href="{{ site.domain }}/notes.html" class="view-all">Tümünü gör</a>
+          <h2 id="posts-heading">Latest Posts</h2>
+          <a href="{{ site.domain }}/notes.html" class="view-all">View all</a>
         </header>
         <div class="posts-grid" role="list">
           {{#posts}}
@@ -90,8 +90,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
-      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
-      <nav class="footer-nav" aria-label="Alt menü">
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer menu">
         {{#navigation}}
         <a href="{{ url }}">{{ label }}</a>
         {{/navigation}}

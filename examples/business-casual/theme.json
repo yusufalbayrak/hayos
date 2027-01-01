@@ -4,7 +4,7 @@
   "slug": "business-casual",
   "version": "1.0.0",
   "author": "Start Bootstrap",
-  "description": "Sıcak işletme teması: vitrin açılışı, ürün kartları, blog arşivi, tek yazı, CMS sayfası ve 404 şablonları.",
+  "description": "Warm business theme: storefront opening, product cards, blog archive, single post, CMS page and 404 templates.",
   "engine": "mustache",
   "supports": [
     "home",

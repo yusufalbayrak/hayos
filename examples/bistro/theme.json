@@ -4,7 +4,7 @@
   "slug": "bistro",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Sıcak restoran teması: menü vitrini, şef hikâyesi, rezervasyon çağrısı, galeri ve blog şablonları.",
+  "description": "Warm restaurant theme: menu showcase, chef story, reservation call, gallery and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

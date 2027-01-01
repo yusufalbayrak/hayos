@@ -3,7 +3,7 @@
       <a class="logo" href="{{ site.domain }}/"><span class="logo-mark" aria-hidden="true">m</span><span data-zt="brandName">{{ site.name }}</span></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span></button>
       <nav id="nav-menu" class="nav-menu" aria-label="Primary">
-        <ul>{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul>
+        <ul>{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Home</a></li><li><a href="{{ site.posts_url }}">Posts</a></li>{{/navigation}}</ul>
       </nav>
     </div>
   </header>

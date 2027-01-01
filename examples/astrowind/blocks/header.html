@@ -1,19 +1,19 @@
-<a class="sr-only" href="#main">İçeriğe atla</a>
+<a class="sr-only" href="#main">Skip to content</a>
 <header class="aw-header" id="header">
   <div class="aw-header-inner">
     <a class="aw-brand" href="{{ site.domain }}/">{{ site.name }}</a>
-    <nav class="aw-nav" aria-label="Ana menü">
+    <nav class="aw-nav" aria-label="Main menu">
       {{#navigation}}
       <a class="aw-nav-link{{#is_active}} active{{/is_active}}" href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a>
       {{/navigation}}
       {{^navigation}}
-      <a class="aw-nav-link active" href="{{ site.domain }}/">Ana Sayfa</a>
-      <a class="aw-nav-link" href="{{ site.posts_url }}">Yazılar</a>
+      <a class="aw-nav-link active" href="{{ site.domain }}/">Home</a>
+      <a class="aw-nav-link" href="{{ site.posts_url }}">Posts</a>
       {{/navigation}}
     </nav>
     <div class="aw-actions">
       <button class="aw-icon-btn" type="button" data-theme-toggle aria-label="Açık veya koyu temaya geç" title="Tema">◐</button>
-      <button class="aw-icon-btn aw-menu-btn" type="button" data-menu-toggle aria-label="Menüyü aç veya kapat" aria-expanded="false">☰</button>
+      <button class="aw-icon-btn aw-menu-btn" type="button" data-menu-toggle aria-label="Open or close the menu" aria-expanded="false">☰</button>
     </div>
   </div>
   <nav class="aw-mobile-nav" data-mobile-nav hidden aria-label="Mobil menü">
@@ -21,8 +21,8 @@
     <a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a>
     {{/navigation}}
     {{^navigation}}
-    <a href="{{ site.domain }}/">Ana Sayfa</a>
-    <a href="{{ site.posts_url }}">Yazılar</a>
+    <a href="{{ site.domain }}/">Home</a>
+    <a href="{{ site.posts_url }}">Posts</a>
     {{/navigation}}
   </nav>
 </header>

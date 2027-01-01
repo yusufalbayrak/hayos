@@ -537,10 +537,10 @@
     <div class="mx-auto max-w-5xl px-6">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Günlük</p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Son yazılar</h2>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Journal</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Latest posts</h2>
         </div>
-        <a class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted" href="{{ site.posts_url }}">Tüm yazılar</a>
+        <a class="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted" href="{{ site.posts_url }}">All posts</a>
       </div>
       <div class="hayos-blog-grid mt-8">
         {{#posts}}
@@ -551,7 +551,7 @@
           <p class="hayos-muted">{{ description }}</p>
         </article>
         {{/posts}}
-        {{^posts}}<p class="hayos-muted">Henüz yazı yok.</p>{{/posts}}
+        {{^posts}}<p class="hayos-muted">No posts yet.</p>{{/posts}}
       </div>
     </div>
   </section>

@@ -4,7 +4,7 @@
   "slug": "pulse",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Karanlık SaaS teması: ürün analitiği dashboard görselli hero, özellik ızgarası, fiyatlandırma, müşteri yorumları, SSS ve modern blog şablonları.",
+  "description": "Dark SaaS theme: hero with product analytics dashboard, feature grid, pricing, customer reviews and modern blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

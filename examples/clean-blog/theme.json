@@ -4,7 +4,7 @@
   "slug": "clean-blog",
   "version": "1.0.0",
   "author": "Start Bootstrap",
-  "description": "Gerçek blog teması: Lora başlıklar, büyük kapak görselleri, yazı arşivi, tek yazı, kurumsal sayfa ve 404 şablonları.",
+  "description": "Classic blog theme: Lora headings, large cover images, post archive, single post, corporate page and 404 templates.",
   "engine": "mustache",
   "supports": [
     "home",

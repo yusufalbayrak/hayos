@@ -4,7 +4,7 @@
   "slug": "amelia-james",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Zarif düğün teması: hikaye, program, galeri, RSVP formu ve blog şablonları.",
+  "description": "Elegant wedding theme: story, schedule, gallery, RSVP form and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

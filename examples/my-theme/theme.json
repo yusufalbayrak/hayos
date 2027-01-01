@@ -4,7 +4,7 @@
   "slug": "my-theme",
   "version": "1.0.0",
   "author": "Sen",
-  "description": "HayOS icin baslangic temasi - minimal-theme kopyasi.",
+  "description": "Starter theme for HayOS — a copy of minimal-theme.",
   "templates": {
     "home": "index.html",
     "posts": "posts.html",

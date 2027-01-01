@@ -1,7 +1,7 @@
 <header class="site-header" id="top">
     <nav class="container nav" aria-label="Primary">
       <a class="logo" href="#top" aria-label="Sprout home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" style="fill:var(--brand)"/><path d="M18 28V16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 17c0-5 4-8 9-8 0 5-4 8-9 8ZM18 20c0-4-3-7-8-7 0 4 3 7 8 7Z" fill="#fff"/></svg><span data-zt="brandName">{{ site.name }}</span></a>
-      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul>
+      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Home</a></li><li><a href="{{ site.posts_url }}">Posts</a></li>{{/navigation}}</ul>
       <div class="nav-right">
         <a class="btn btn-primary" href="#download">Get the app</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>

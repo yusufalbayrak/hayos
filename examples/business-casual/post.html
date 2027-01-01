@@ -28,18 +28,18 @@
         <div class="row">
           <div class="col-xl-9 col-lg-10 mx-auto">
             <div class="bg-faded rounded p-5">
-              <p class="blog-meta">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+              <p class="blog-meta">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read</p>
               <h1 class="section-heading mb-3"><span class="section-heading-lower">{{ post.title }}</span></h1>
               {{#post.description}}<p class="lead">{{ post.description }}</p>{{/post.description}}
               {{#post.cover_image}}<figure class="my-4"><img class="img-fluid rounded w-100" src="{{ post.cover_image }}" alt="{{ post.cover_alt }}" width="1200" height="675"></figure>{{/post.cover_image}}
               <div class="post-body">{{{ post.body_html }}}</div>
               {{#has_related_posts}}
               <aside class="related-posts mt-5 pt-4 border-top">
-                <h2 class="h4 mb-3">İlgili yazılar</h2>
+                <h2 class="h4 mb-3">Related posts</h2>
                 <ul class="list-unstyled mb-0">{{#related_posts}}<li class="mb-2"><a class="fw-semibold" href="{{ url }}">{{ title }}</a></li>{{/related_posts}}</ul>
               </aside>
               {{/has_related_posts}}
-              <p class="mt-4 mb-0"><a class="btn btn-outline-dark" href="{{ site.posts_url }}">← Tüm yazılar</a></p>
+              <p class="mt-4 mb-0"><a class="btn btn-outline-dark" href="{{ site.posts_url }}">← All posts</a></p>
             </div>
           </div>
         </div>

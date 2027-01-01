@@ -5,7 +5,7 @@
         <span data-zt="brandName">{{ site.name }}</span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul>
+      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Home</a></li><li><a href="{{ site.posts_url }}">Posts</a></li>{{/navigation}}</ul>
       <a class="btn btn-primary" href="contact.html">Book a consultation</a>
     </nav>
   </header>

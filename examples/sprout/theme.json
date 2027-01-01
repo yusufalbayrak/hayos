@@ -4,7 +4,7 @@
   "slug": "sprout",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Parlak mobil uygulama teması: CSS telefon mockup'ları, özellik bölümleri, ekran görüntüleri, yorumlar, SSS ve blog şablonları.",
+  "description": "Bright mobile app theme: CSS phone mockups, feature sections, screenshots, reviews, FAQ and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

@@ -21,7 +21,7 @@
 {{{ blocks.header }}}
 <main id="main" class="hayos-main">
   <header class="hayos-page-head">
-    <span class="hayos-kicker">Günlük</span>
+    <span class="hayos-kicker">Journal</span>
     <h1>{{ page.h1 }}</h1>
     {{#page.subtitle}}<p>{{ page.subtitle }}</p>{{/page.subtitle}}
     {{^page.subtitle}}<p>{{ page.description }}</p>{{/page.subtitle}}
@@ -33,12 +33,12 @@
       <p class="hayos-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
       <h2><a href="{{ url }}">{{ title }}</a></h2>
       <p class="hayos-muted">{{ description }}</p>
-      <a class="hayos-link" href="{{ url }}">Devamını oku →</a>
+      <a class="hayos-link" href="{{ url }}">Read more →</a>
     </article>
     {{/posts}}
-    {{^posts}}<p class="hayos-muted hayos-empty">Henüz yazı yok.</p>{{/posts}}
+    {{^posts}}<p class="hayos-muted hayos-empty">No posts yet.</p>{{/posts}}
   </div>
-  {{#pagination}}<div class="hayos-pagination">{{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}{{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}</div>{{/pagination}}
+  {{#pagination}}<div class="hayos-pagination">{{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Newer posts</a>{{/has_prev}}{{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Older posts →</a>{{/has_next}}</div>{{/pagination}}
 </main>
 {{{ blocks.footer }}}
 <script src="assets/js/main.js" defer></script>

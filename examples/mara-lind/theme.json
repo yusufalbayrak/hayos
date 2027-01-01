@@ -4,7 +4,7 @@
   "slug": "mara-lind",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Tasarımcı portfolyo teması: proje vitrini, hakkında, iletişim ve blog şablonları.",
+  "description": "Designer portfolio theme: project showcase, about, contact and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

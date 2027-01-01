@@ -30,7 +30,7 @@
           {{#post.description}}<h2 class="subheading">{{ post.description }}</h2>{{/post.description}}
           <span class="meta">
             {{#post.category}}<span class="text-uppercase fw-semibold">{{ post.category }}</span> · {{/post.category}}
-            <time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma
+            <time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read
           </span>
         </div>
       </div>
@@ -53,7 +53,7 @@
           </div>
           {{#has_related_posts}}
           <aside class="related-posts mt-5 pt-4 border-top">
-            <h2 class="h4 mb-3">İlgili yazılar</h2>
+            <h2 class="h4 mb-3">Related posts</h2>
             <ul class="list-unstyled mb-0">
               {{#related_posts}}
               <li class="mb-2"><a class="fw-semibold" href="{{ url }}">{{ title }}</a></li>
@@ -61,7 +61,7 @@
             </ul>
           </aside>
           {{/has_related_posts}}
-          <p class="mt-4"><a class="btn btn-outline-primary" href="{{ site.posts_url }}">← Tüm yazılar</a></p>
+          <p class="mt-4"><a class="btn btn-outline-primary" href="{{ site.posts_url }}">← All posts</a></p>
         </div>
       </div>
     </div>

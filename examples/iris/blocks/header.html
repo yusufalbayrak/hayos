@@ -1,7 +1,7 @@
 <header class="site-header">
     <div class="container nav">
       <a class="logo" href="{{ site.domain }}/"><span class="logo-mark" aria-hidden="true">i</span><span data-zt="brandName">{{ site.name }}</span></a>
-      <nav id="nav-menu" class="nav-menu" aria-label="Primary"><ul>{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul></nav>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary"><ul>{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Home</a></li><li><a href="{{ site.posts_url }}">Posts</a></li>{{/navigation}}</ul></nav>
       <div class="nav-actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>

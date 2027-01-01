@@ -4,7 +4,7 @@
         <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand)"/><stop offset="1" style="stop-color:var(--brand-2)"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M6 17h5l3-7 4 13 3-6h5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span data-zt="brandName">{{ site.name }}</span>
       </a>
-      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul>
+      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Home</a></li><li><a href="{{ site.posts_url }}">Posts</a></li>{{/navigation}}</ul>
       <div class="nav-cta">
         <a class="btn btn-ghost" href="#pricing">Sign in</a>
         <a class="btn btn-primary" href="#cta">Start free</a>

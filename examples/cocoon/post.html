@@ -21,8 +21,8 @@
   <article>
     <section class="py-[calc(32px+5vh)]">
       <div class="mx-auto max-w-3xl px-6">
-        <a class="hayos-meta hover:text-foreground" href="{{ site.posts_url }}">← Tüm yazılar</a>
-        <p class="mt-8 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+        <a class="hayos-meta hover:text-foreground" href="{{ site.posts_url }}">← All posts</a>
+        <p class="mt-8 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read</p>
         <h1 class="mt-4 text-4xl font-medium tracking-tight sm:text-5xl">{{ post.title }}</h1>
         {{#post.description}}<p class="mt-5 text-lg leading-relaxed text-muted-foreground">{{ post.description }}</p>{{/post.description}}
       </div>
@@ -33,7 +33,7 @@
         <div class="hayos-prose">{{{ post.body_html }}}</div>
         {{#has_related_posts}}
         <aside class="mt-14 border-t border-border pt-8">
-          <h2 class="text-xl font-semibold tracking-tight">İlgili yazılar</h2>
+          <h2 class="text-xl font-semibold tracking-tight">Related posts</h2>
           <div class="hayos-blog-grid mt-5">
             {{#related_posts}}
             <article class="hayos-card">

@@ -4,7 +4,7 @@
   "slug": "jrdev",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Geliştirici portfolyo teması: kod odaklı koyu tasarım, proje vitrini, yetenekler, deneyim ve blog şablonları.",
+  "description": "Developer portfolio theme: code-driven dark design, project showcase, skills, experience and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

@@ -20,7 +20,7 @@
 <main id="main">
   <section class="py-[calc(32px+5vh)]">
     <div class="mx-auto max-w-5xl px-6 text-center">
-      <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Günlük</p>
+      <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Journal</p>
       <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">{{ page.h1 }}</h1>
       {{#page.subtitle}}<p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">{{ page.subtitle }}</p>{{/page.subtitle}}
       {{^page.subtitle}}<p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">{{ page.description }}</p>{{/page.subtitle}}
@@ -35,15 +35,15 @@
           <p class="hayos-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
           <h2 class="hayos-card-title"><a href="{{ url }}">{{ title }}</a></h2>
           <p class="hayos-muted">{{ description }}</p>
-          <a class="hayos-link" href="{{ url }}">Devamını oku →</a>
+          <a class="hayos-link" href="{{ url }}">Read more →</a>
         </article>
         {{/posts}}
-        {{^posts}}<p class="hayos-muted py-12 text-center">Henüz yazı yok.</p>{{/posts}}
+        {{^posts}}<p class="hayos-muted py-12 text-center">No posts yet.</p>{{/posts}}
       </div>
       {{#pagination}}
       <div class="hayos-pagination">
-        {{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}
-        {{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}
+        {{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Newer posts</a>{{/has_prev}}
+        {{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Older posts →</a>{{/has_next}}
       </div>
       {{/pagination}}
     </div>

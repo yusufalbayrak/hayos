@@ -26,11 +26,11 @@
         <img class="intro-img img-fluid mb-3 mb-lg-0 rounded" src="assets/img/intro.webp" alt="{{ site.name }} vitrin görseli" width="1200" height="900">
         <div class="intro-text left-0 text-center bg-faded p-5 rounded">
           <h2 class="section-heading mb-4">
-            <span class="section-heading-upper">Özenle hazırlandı</span>
-            <span class="section-heading-lower">Sizi ağırlamaktan mutluluk duyarız</span>
+            <span class="section-heading-upper">Crafted with care</span>
+            <span class="section-heading-lower">We look forward to welcoming you</span>
           </h2>
           <p class="mb-3">{{ site.description }}</p>
-          <div class="intro-button mx-auto"><a class="btn btn-primary btn-xl" href="#yazilar">Yazıları okuyun</a></div>
+          <div class="intro-button mx-auto"><a class="btn btn-primary btn-xl" href="#yazilar">Read the posts</a></div>
         </div>
       </div>
     </div>
@@ -41,8 +41,8 @@
         <div class="col-xl-9 mx-auto">
           <div class="cta-inner bg-faded text-center rounded">
             <h2 class="section-heading mb-4">
-              <span class="section-heading-upper">Günlük</span>
-              <span class="section-heading-lower">Son yazılar</span>
+              <span class="section-heading-upper">Journal</span>
+              <span class="section-heading-lower">Latest posts</span>
             </h2>
             <div class="text-start blog-list">
               {{#posts}}
@@ -52,13 +52,13 @@
                   <p class="blog-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
                   <h3><a href="{{ url }}">{{ title }}</a></h3>
                   <p class="mb-2">{{ description }}</p>
-                  <a class="fw-semibold" href="{{ url }}">Devamını oku →</a>
+                  <a class="fw-semibold" href="{{ url }}">Read more →</a>
                 </div>
               </article>
               {{/posts}}
-              {{^posts}}<p class="text-center mb-0">Henüz yazı yok.</p>{{/posts}}
+              {{^posts}}<p class="text-center mb-0">No posts yet.</p>{{/posts}}
             </div>
-            <p class="mt-4 mb-0"><a class="btn btn-outline-dark" href="{{ site.posts_url }}">Tüm yazılar</a></p>
+            <p class="mt-4 mb-0"><a class="btn btn-outline-dark" href="{{ site.posts_url }}">All posts</a></p>
           </div>
         </div>
       </div>
@@ -71,14 +71,14 @@
           <div class="bg-faded rounded p-5">
             <h2 class="section-heading mb-4">
               <span class="section-heading-upper">Vitrinimiz</span>
-              <span class="section-heading-lower">Öne çıkan ürünler</span>
+              <span class="section-heading-lower">Featured products</span>
             </h2>
             <div class="row g-4">
               <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-01.webp" alt="Ev yapımı ürün 1" loading="lazy" width="800" height="600"></div>
               <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-02.webp" alt="Ev yapımı ürün 2" loading="lazy" width="800" height="600"></div>
               <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-03.webp" alt="Ev yapımı ürün 3" loading="lazy" width="800" height="600"></div>
             </div>
-            <p class="mt-4 mb-0">Her gün taze hazırlanan ürünlerimizi mağazamızda bulabilirsiniz.</p>
+            <p class="mt-4 mb-0">You can find our products, prepared fresh every day, in our shop.</p>
           </div>
         </div>
       </div>
@@ -90,10 +90,10 @@
         <div class="col-xl-9 mx-auto">
           <div class="cta-inner bg-faded text-center rounded">
             <h2 class="section-heading mb-4">
-              <span class="section-heading-upper">Sözümüz</span>
-              <span class="section-heading-lower">Size karşı</span>
+              <span class="section-heading-upper">Our promise</span>
+              <span class="section-heading-lower">Towards you</span>
             </h2>
-            <p class="mb-0">Kapımızdan içeri adım attığınız andan itibaren samimi hizmet, sıcak bir atmosfer ve en kaliteli ürünler için buradayız. Memnun kalmazsanız bize söyleyin, düzeltmek için elimizden geleni yaparız.</p>
+            <p class="mb-0">From the moment you step through our door, we are here for friendly service, a warm atmosphere and the highest quality products. If you are not satisfied, tell us and we will do our best to make it right.</p>
           </div>
         </div>
       </div>

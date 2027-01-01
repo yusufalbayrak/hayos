@@ -43,16 +43,16 @@
           </a>
           <p class="post-meta">
             {{#category}}<span class="text-uppercase fw-semibold">{{ category }}</span> · {{/category}}
-            <time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk okuma
+            <time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} min read
           </p>
         </article>
         <hr class="my-4">
         {{/posts}}
-        {{^posts}}<p class="text-muted py-5">Henüz yazı yok.</p>{{/posts}}
+        {{^posts}}<p class="text-muted py-5">No posts yet.</p>{{/posts}}
         {{#pagination}}
         <div class="d-flex justify-content-between mb-4">
-          {{#has_prev}}<a class="btn btn-outline-primary text-uppercase" href="{{ prev_url }}">← Yeni Yazılar</a>{{/has_prev}}
-          {{#has_next}}<a class="btn btn-primary text-uppercase" href="{{ next_url }}">Eski Yazılar →</a>{{/has_next}}
+          {{#has_prev}}<a class="btn btn-outline-primary text-uppercase" href="{{ prev_url }}">← Newer Posts</a>{{/has_prev}}
+          {{#has_next}}<a class="btn btn-primary text-uppercase" href="{{ next_url }}">Older Posts →</a>{{/has_next}}
         </div>
         {{/pagination}}
       </div>

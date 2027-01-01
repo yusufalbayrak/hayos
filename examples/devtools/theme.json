@@ -4,7 +4,7 @@
   "slug": "devtools",
   "version": "1.0.0",
   "author": "SaaS Design",
-  "description": "Yeni nesil monokrom SaaS/developer platform teması: kod pencereli hero, özellik ızgarası, dashboard görseli, CTA ve modern blog şablonları.",
+  "description": "Next-gen monochrome SaaS/developer platform theme: hero with code window, feature grid, dashboard image, CTA and modern blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

@@ -4,7 +4,7 @@
   "slug": "atlas-theme",
   "version": "1.0.0",
   "author": "HayOS Core",
-  "description": "Açık, editoryal ve kurumsal başlangıç teması: sıcak kırık beyaz yüzey, koyu mürekkep ve zümrüt marka rengi; bloklu olmayan sade yapı.",
+  "description": "Light, editorial and corporate starter theme: warm off-white surface, dark ink and an emerald brand colour; block-based.",
   "templates": {
     "home": "index.html",
     "posts": "posts.html",

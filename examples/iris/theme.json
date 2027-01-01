@@ -4,7 +4,7 @@
   "slug": "iris",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Editoryal kişisel blog teması: sıcak tipografi, yazı akışı, yazar sayfası ve modern blog şablonları.",
+  "description": "Editorial personal blog theme: warm typography, essay flow, author page and modern blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

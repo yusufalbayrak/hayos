@@ -26,14 +26,14 @@
       {{#page.subtitle}}<p class="page-desc">{{ page.subtitle }}</p>{{/page.subtitle}}
       <p class="page-desc">{{ page.description }}</p>
       {{#categories}}
-      <div class="category-chips" role="group" aria-label="Kategoriler">
+      <div class="category-chips" role="group" aria-label="Categories">
         <span class="chip">{{ . }}</span>
       </div>
       {{/categories}}
     </div>
   </section>
 
-  <section class="section" aria-label="Yazılar">
+  <section class="section" aria-label="Posts">
     <div class="container">
       {{#posts}}
       <div class="posts-grid">
@@ -56,7 +56,7 @@
       </div>
       {{/posts}}
       {{^posts}}
-      <p class="empty">Henüz yazı yok.</p>
+      <p class="empty">No posts yet.</p>
       {{/posts}}
     </div>
   </section>

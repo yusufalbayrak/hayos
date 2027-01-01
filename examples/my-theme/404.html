@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sayfa bulunamadı - {{ site.name }}</title>
-  <meta name="description" content="Aradığınız sayfa bulunamadı.">
+  <title>Page not found - {{ site.name }}</title>
+  <meta name="description" content="The page you are looking for was not found.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="{{ page.canonical }}">
-  <meta property="og:title" content="Sayfa bulunamadı - {{ site.name }}">
+  <meta property="og:title" content="Page not found - {{ site.name }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.canonical }}">
   <meta name="theme-color" content="{{ site.theme_color }}">
@@ -17,7 +17,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Home">
         <span>{{ site.name }}</span>
       </a>
       <nav class="main-nav" aria-label="Ana navigasyon">
@@ -31,11 +31,11 @@
   <main class="site-main">
     <div class="container not-found">
       <p class="not-found-code" aria-hidden="true">404</p>
-      <h1>Aradığınız sayfa bulunamadı</h1>
-      <p>Bağlantı değişmiş veya sayfa kaldırılmış olabilir. Ana sayfaya dönün veya yazılara göz atın.</p>
+      <h1>Page not found</h1>
+      <p>The link may have changed or the page may have been removed. Go back to the home page or browse the posts.</p>
       <p>
-        <a href="{{ site.domain }}/" class="btn btn-primary">Ana Sayfa</a>
-        <a href="{{ site.domain }}/notes.html" class="btn">Tüm Yazılar</a>
+        <a href="{{ site.domain }}/" class="btn btn-primary">Home</a>
+        <a href="{{ site.domain }}/notes.html" class="btn">All Posts</a>
       </p>
     </div>
   </main>
@@ -43,7 +43,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
-      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. All rights reserved.</p>
     </div>
   </footer>
 </body>

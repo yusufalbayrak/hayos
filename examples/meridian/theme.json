@@ -4,7 +4,7 @@
   "slug": "meridian",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Kurumsal danışmanlık teması: hizmetler, istatistikler, vaka çalışmaları, ekip, fiyatlandırma, iletişim ve blog şablonları.",
+  "description": "Corporate consulting theme: services, stats, case studies, team, pricing, contact and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

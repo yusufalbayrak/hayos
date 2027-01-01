@@ -19,14 +19,14 @@
 <main id="main" class="hayos-main hayos-narrow">
   <article>
     <header class="hayos-article-head">
-      <a class="hayos-meta" href="{{ site.posts_url }}">← Tüm yazılar</a>
-      <p class="hayos-meta">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+      <a class="hayos-meta" href="{{ site.posts_url }}">← All posts</a>
+      <p class="hayos-meta">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read</p>
       <h1>{{ post.title }}</h1>
       {{#post.description}}<p class="hayos-lead">{{ post.description }}</p>{{/post.description}}
     </header>
     {{#post.cover_image}}<figure class="hayos-cover"><img src="{{ post.cover_image }}" alt="{{ post.cover_alt }}" width="1200" height="675"></figure>{{/post.cover_image}}
     <div class="hayos-prose">{{{ post.body_html }}}</div>
-    {{#has_related_posts}}<aside class="hayos-related"><h2>İlgili yazılar</h2><div class="hayos-blog-grid">{{#related_posts}}<article class="hayos-card"><p class="hayos-meta">{{ category }}</p><h3><a href="{{ url }}">{{ title }}</a></h3><p class="hayos-muted">{{ description }}</p></article>{{/related_posts}}</div></aside>{{/has_related_posts}}
+    {{#has_related_posts}}<aside class="hayos-related"><h2>Related posts</h2><div class="hayos-blog-grid">{{#related_posts}}<article class="hayos-card"><p class="hayos-meta">{{ category }}</p><h3><a href="{{ url }}">{{ title }}</a></h3><p class="hayos-muted">{{ description }}</p></article>{{/related_posts}}</div></aside>{{/has_related_posts}}
   </article>
 </main>
 {{{ blocks.footer }}}

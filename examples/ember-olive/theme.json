@@ -4,7 +4,7 @@
   "slug": "ember-olive",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Sıcak restoran/kafe teması: menü, diyet filtreleri, rezervasyon formu, çalışma saatleri ve blog şablonları.",
+  "description": "Warm restaurant/cafe theme: menu, dietary filters, reservation form, opening hours and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

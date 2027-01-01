@@ -4,7 +4,7 @@
   "slug": "volt",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Enerjik spor salonu teması: ders programı sekmeleri, eğitmenler, üyelik fiyatları, BMI hesaplayıcı ve blog şablonları.",
+  "description": "Energetic gym theme: class schedule tabs, trainers, membership pricing, BMI calculator and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

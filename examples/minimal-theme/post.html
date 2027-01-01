@@ -28,10 +28,10 @@
 <main id="main" class="site-main">
   <article class="post-detail">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Yol haritası">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ site.domain }}/">{{ site.name }}</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ site.posts_url }}">Yazılar</a>
+        <a href="{{ site.posts_url }}">Posts</a>
         <span aria-hidden="true">/</span>
         <span>{{ post.category }}</span>
       </nav>
@@ -49,7 +49,7 @@
             </div>
           </div>
           <div class="post-stats">
-            <span>{{ post.reading_minutes }} dk okuma</span>
+            <span>{{ post.reading_minutes }} min read</span>
           </div>
         </div>
       </header>
@@ -67,12 +67,12 @@
 
       {{#post.faq_html}}
       <section class="faq-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Sık Sorulan Sorular</h2>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
         {{{ post.faq_html }}}
       </section>
       {{/post.faq_html}}
 
-      <aside class="author-card" aria-label="Yazar">
+      <aside class="author-card" aria-label="Author">
         {{#site.author.avatar}}<img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" class="author-avatar" width="60" height="60" loading="lazy">{{/site.author.avatar}}
         <div>
           <strong>{{ site.author.name }}</strong>
@@ -82,7 +82,7 @@
 
       {{#has_related_posts}}
       <section class="related-posts" aria-labelledby="related-heading">
-        <h2 id="related-heading">İlgili Yazılar</h2>
+        <h2 id="related-heading">Related Posts</h2>
         <div class="related-grid">
           {{#related_posts}}
           <a href="{{ url }}" class="related-card">

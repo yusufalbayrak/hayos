@@ -26,7 +26,7 @@
     <p class="agency-kicker">{{#post.category}}{{ post.category }}{{/post.category}}{{^post.category}}Yazı{{/post.category}}</p>
     <h1>{{ post.title }}</h1>
     {{#post.description}}<p class="agency-lead">{{ post.description }}</p>{{/post.description}}
-    <p class="agency-meta"><time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+    <p class="agency-meta"><time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read</p>
   </div>
 </header>
 <main id="main">
@@ -38,11 +38,11 @@
           <div class="post-body">{{{ post.body_html }}}</div>
           {{#has_related_posts}}
           <aside class="related-posts mt-5 pt-4 border-top">
-            <h2 class="h4 mb-3">İlgili yazılar</h2>
+            <h2 class="h4 mb-3">Related posts</h2>
             <ul class="list-unstyled mb-0">{{#related_posts}}<li class="mb-2"><a class="fw-semibold" href="{{ url }}">{{ title }}</a></li>{{/related_posts}}</ul>
           </aside>
           {{/has_related_posts}}
-          <p class="mt-4"><a class="btn btn-outline-dark text-uppercase" href="{{ site.posts_url }}">← Tüm yazılar</a></p>
+          <p class="mt-4"><a class="btn btn-outline-dark text-uppercase" href="{{ site.posts_url }}">← All posts</a></p>
         </div>
       </div>
     </div>

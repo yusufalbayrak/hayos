@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yazılar - {{ site.name }}</title>
+  <title>Posts - {{ site.name }}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="canonical" href="{{ site.domain }}/notes.html">
-  <meta property="og:title" content="Yazılar - {{ site.name }}">
+  <meta property="og:title" content="Posts - {{ site.name }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.domain }}/notes.html">
@@ -19,7 +19,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Home">
         {{#site.logo}}<img src="{{ site.logo }}" alt="" width="32" height="32">{{/site.logo}}
         <span>{{ site.name }}</span>
       </a>
@@ -35,14 +35,14 @@
     <section class="posts-header">
       <div class="container">
         <header class="section-header">
-          <h1>Yazılar</h1>
+          <h1>Posts</h1>
           <p class="section-desc">{{ site.description }}</p>
         </header>
         
         <!-- Kategori listesi (scriptsiz: baglanti yok, salt liste) -->
         {{#categories}}
         <div class="category-filter" role="group" aria-label="Kategori filtresi">
-          <span class="cat-label">Kategoriler:</span>
+          <span class="cat-label">Categories:</span>
           {{#.}}
           <span class="cat-tag">{{ . }}</span>
           {{/.}}
@@ -81,7 +81,7 @@
 
         {{^posts}}
         <div class="no-posts">
-          <p>Henüz yazı yok.</p>
+          <p>No posts yet.</p>
         </div>
         {{/posts}}
       </div>
@@ -91,8 +91,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
-      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
-      <nav class="footer-nav" aria-label="Alt menü">
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer menu">
         {{#navigation}}
         <a href="{{ url }}">{{ label }}</a>
         {{/navigation}}

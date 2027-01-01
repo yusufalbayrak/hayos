@@ -21,8 +21,8 @@
 <main id="main" class="flex-1">
   <article>
     <header class="aw-page-head">
-      <a class="text-sm font-medium" style="color:var(--aw-color-primary)" href="{{ site.posts_url }}">← Tüm yazılar</a>
-      <p class="mt-6 text-sm font-medium text-muted">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+      <a class="text-sm font-medium" style="color:var(--aw-color-primary)" href="{{ site.posts_url }}">← All posts</a>
+      <p class="mt-6 text-sm font-medium text-muted">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} min read</p>
       <h1 class="mt-3">{{ post.title }}</h1>
       {{#post.description}}<p>{{ post.description }}</p>{{/post.description}}
     </header>
@@ -31,7 +31,7 @@
       <div class="aw-prose">{{{ post.body_html }}}</div>
       {{#has_related_posts}}
       <aside class="mt-12 border-t pt-8" style="border-color:color-mix(in srgb,var(--aw-color-text-default) 12%,transparent)">
-        <h2 class="text-xl font-bold">İlgili yazılar</h2>
+        <h2 class="text-xl font-bold">Related posts</h2>
         <div class="aw-blog-grid mt-5">
           {{#related_posts}}
           <article class="aw-card">

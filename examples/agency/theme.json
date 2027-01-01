@@ -4,7 +4,7 @@
   "slug": "agency",
   "version": "1.0.0",
   "author": "Start Bootstrap",
-  "description": "Kurumsal ajans teması: koyu kapak, hizmetler, portfolyo, süreç, ekip, iletişim formu ve blog şablonları.",
+  "description": "Corporate agency theme: dark cover, services, portfolio, process, team, contact form and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

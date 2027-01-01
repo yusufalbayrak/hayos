@@ -4,7 +4,7 @@
   "slug": "astrowind",
   "version": "1.0.0",
   "author": "onWidget / Arthelokyo",
-  "description": "Yeni nesil kurumsal/SaaS teması: animasyonlu hero, özellik blokları, istatistikler, SSS akordeonu, koyu/açık tema ve modern blog şablonları.",
+  "description": "Next-gen corporate/SaaS theme: animated hero, feature blocks, stats, FAQ accordion, dark/light mode and modern blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

@@ -26,7 +26,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Home">
         {{#site.logo}}<img src="{{ site.logo }}" alt="" width="32" height="32">{{/site.logo}}
         <span>{{ site.name }}</span>
       </a>
@@ -41,10 +41,10 @@
   <main class="site-main">
     <article class="post-detail">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Yol haritası">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="{{ site.domain }}/">{{ site.name }}</a>
           <span aria-hidden="true">/</span>
-          <a href="{{ site.domain }}/notes.html">Yazılar</a>
+          <a href="{{ site.domain }}/notes.html">Posts</a>
           <span aria-hidden="true">/</span>
           <span>{{ post.category }}</span>
         </nav>
@@ -63,7 +63,7 @@
               </div>
             </div>
             <div class="post-stats">
-              <span>{{ post.reading_minutes }} dk okuma</span>
+              <span>{{ post.reading_minutes }} min read</span>
             </div>
           </div>
         </header>
@@ -84,7 +84,7 @@
         <!-- FAQ Section (if exists) -->
         {{#post.faq_html}}
         <section class="faq-section" aria-labelledby="faq-heading">
-          <h2 id="faq-heading">Sık Sorulan Sorular</h2>
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
           {{{ post.faq_html }}}
         </section>
         {{/post.faq_html}}
@@ -101,7 +101,7 @@
         <!-- Related Posts -->
         {{#related_posts}}
         <section class="related-posts" aria-labelledby="related-heading">
-          <h2 id="related-heading">İlgili Yazılar</h2>
+          <h2 id="related-heading">Related Posts</h2>
           <div class="related-grid">
             {{#.}}
             <a href="{{ url }}" class="related-card">
@@ -121,8 +121,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
-      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
-      <nav class="footer-nav" aria-label="Alt menü">
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer menu">
         {{#navigation}}
         <a href="{{ url }}">{{ label }}</a>
         {{/navigation}}

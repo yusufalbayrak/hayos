@@ -4,7 +4,7 @@
   "slug": "celestial",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Yeni nesil SaaS teması: yıldız temalı koyu hero, ürün panosu, özellikler, fiyatlandırma, ekip ve blog şablonları.",
+  "description": "Next-gen SaaS theme: star-themed dark hero, product board, features, pricing, team and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

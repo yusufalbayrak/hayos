@@ -4,7 +4,7 @@
   "slug": "hayos-tema-baslangic",
   "version": "1.0.0",
   "author": "HayOS",
-  "description": "Tema yazarları için sözleşmeye uyumlu, bloklu ve sayfa şablonlu örnek paket.",
+  "description": "Contract-compliant example package with blocks and page templates for theme authors.",
   "engine": "mustache",
   "supports": [
     "home",

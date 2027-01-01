@@ -33,15 +33,15 @@
         <p class="text-sm font-medium text-muted">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
         <h2><a href="{{ url }}">{{ title }}</a></h2>
         <p class="aw-muted">{{ description }}</p>
-        <a class="font-semibold text-sm" style="color:var(--aw-color-primary)" href="{{ url }}">Devamını oku →</a>
+        <a class="font-semibold text-sm" style="color:var(--aw-color-primary)" href="{{ url }}">Read more →</a>
       </article>
       {{/posts}}
-      {{^posts}}<p class="aw-muted py-12 text-center col-span-full">Henüz yazı yok.</p>{{/posts}}
+      {{^posts}}<p class="aw-muted py-12 text-center col-span-full">No posts yet.</p>{{/posts}}
     </div>
     {{#pagination}}
     <div class="aw-pagination">
-      {{#has_prev}}<a class="aw-btn aw-btn-outline" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}
-      {{#has_next}}<a class="aw-btn" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}
+      {{#has_prev}}<a class="aw-btn aw-btn-outline" href="{{ prev_url }}">← Newer posts</a>{{/has_prev}}
+      {{#has_next}}<a class="aw-btn" href="{{ next_url }}">Older posts →</a>{{/has_next}}
     </div>
     {{/pagination}}
   </section>

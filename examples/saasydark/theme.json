@@ -4,7 +4,7 @@
   "slug": "saasydark",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Koyu SaaS teması: güçlü tipografi, ürün panelleri, fiyatlandırma, müşteri yorumları ve blog şablonları.",
+  "description": "Dark SaaS theme: strong typography, product panels, pricing, customer reviews and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

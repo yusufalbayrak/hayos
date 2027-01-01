@@ -4,7 +4,7 @@
   "slug": "brickproperty",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Modern emlak teması: portföy vitrini, bölge kartları, danışman profilleri, değerleme çağrısı ve blog şablonları.",
+  "description": "Modern real estate theme: portfolio showcase, area cards, agent profiles, valuation call and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

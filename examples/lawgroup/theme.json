@@ -4,7 +4,7 @@
   "slug": "lawgroup",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Modern hukuk bürosu teması: koyu lacivert hero, uygulama alanları, vaka çalışmaları, avukat profilleri, yorumlar ve blog şablonları.",
+  "description": "Modern law firm theme: deep navy hero, practice areas, case studies, attorney profiles, reviews and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

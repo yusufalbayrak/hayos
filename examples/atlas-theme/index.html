@@ -30,9 +30,9 @@
         <div class="hero-meta">
           <span class="tag">{{ category }}</span>
           <time datetime="{{ published_at }}">{{ published_at_formatted }}</time>
-          <span>{{ reading_minutes }} dk okuma</span>
+          <span>{{ reading_minutes }} min read</span>
         </div>
-        <a href="{{ url }}" class="btn btn-primary">Devamını oku</a>
+        <a href="{{ url }}" class="btn btn-primary">Read more</a>
         {{/is_first}}
       {{/posts}}
       {{^posts}}
@@ -45,8 +45,8 @@
   <section class="section" aria-labelledby="posts-heading">
     <div class="container">
       <div class="section-head">
-        <h2 id="posts-heading" class="section-title">Son Yazılar</h2>
-        <a href="{{ site.posts_url }}" class="view-all">Tümünü gör</a>
+        <h2 id="posts-heading" class="section-title">Latest Posts</h2>
+        <a href="{{ site.posts_url }}" class="view-all">View all</a>
       </div>
       {{#posts}}
       <div class="posts-grid">
@@ -69,7 +69,7 @@
       </div>
       {{/posts}}
       {{^posts}}
-      <p class="empty">Henüz yazı yok.</p>
+      <p class="empty">No posts yet.</p>
       {{/posts}}
     </div>
   </section>

@@ -4,7 +4,7 @@
   "slug": "shift",
   "version": "1.0.0",
   "author": "Novpix (ZumaTools)",
-  "description": "Konferans teması: konuşmacılar, program, biletler, mekan, SSS ve blog şablonları.",
+  "description": "Conference theme: speakers, schedule, tickets, venue, FAQ and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

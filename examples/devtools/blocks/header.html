@@ -10,8 +10,8 @@
           <a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}} class="text-[13px] transition-colors {{#is_active}}text-foreground font-medium{{/is_active}}{{^is_active}}text-muted-foreground hover:text-foreground{{/is_active}}">{{ label }}</a>
           {{/navigation}}
           {{^navigation}}
-          <a href="{{ site.domain }}/" class="text-[13px] text-foreground font-medium">Ana Sayfa</a>
-          <a href="{{ site.posts_url }}" class="text-[13px] text-muted-foreground hover:text-foreground">Yazılar</a>
+          <a href="{{ site.domain }}/" class="text-[13px] text-foreground font-medium">Home</a>
+          <a href="{{ site.posts_url }}" class="text-[13px] text-muted-foreground hover:text-foreground">Posts</a>
           {{/navigation}}
         </nav>
       </div>
@@ -28,8 +28,8 @@
       <a href="{{ url }}" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">{{ label }}</a>
       {{/navigation}}
       {{^navigation}}
-      <a href="{{ site.domain }}/" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Ana Sayfa</a>
-      <a href="{{ site.posts_url }}" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Yazılar</a>
+      <a href="{{ site.domain }}/" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Home</a>
+      <a href="{{ site.posts_url }}" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Posts</a>
       {{/navigation}}
     </nav>
   </header>

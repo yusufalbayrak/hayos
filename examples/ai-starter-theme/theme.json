@@ -4,7 +4,7 @@
     "slug": "ai-starter-theme",
     "version": "1.0.0",
     "author": "HayOS Core",
-    "description": "AI'ya verilebilir baslangic paketi: header/footer/cta/testimonials/contact ayri ayri blok olarak tasarlanabilir.",
+    "description": "Starter package you can hand to an AI: header/footer/cta/testimonials/contact designed as separate blocks.",
     "engine": "mustache",
     "templates": {
         "home": "templates/index.html",

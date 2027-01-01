@@ -4,7 +4,7 @@
   "slug": "project-africa",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Sivil toplum teması: misyon odaklı hero, proje alanları, bağış çağrısı, etki hikâyeleri ve blog şablonları.",
+  "description": "Non-profit theme: mission-driven hero, project areas, donation call, impact stories and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",

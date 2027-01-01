@@ -28,7 +28,7 @@
           <div class="col-xl-9 col-lg-10 mx-auto">
             <div class="bg-faded rounded p-5">
               <h1 class="section-heading mb-4">
-                <span class="section-heading-upper">Günlük</span>
+                <span class="section-heading-upper">Journal</span>
                 <span class="section-heading-lower">{{ page.h1 }}</span>
               </h1>
               {{#page.subtitle}}<p class="lead">{{ page.subtitle }}</p>{{/page.subtitle}}
@@ -40,16 +40,16 @@
                     <p class="blog-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
                     <h2 class="h4"><a href="{{ url }}">{{ title }}</a></h2>
                     <p class="mb-2">{{ description }}</p>
-                    <a class="fw-semibold" href="{{ url }}">Devamını oku →</a>
+                    <a class="fw-semibold" href="{{ url }}">Read more →</a>
                   </div>
                 </article>
                 {{/posts}}
-                {{^posts}}<p>Henüz yazı yok.</p>{{/posts}}
+                {{^posts}}<p>No posts yet.</p>{{/posts}}
               </div>
               {{#pagination}}
               <div class="d-flex justify-content-between mt-4">
-                {{#has_prev}}<a class="btn btn-outline-dark" href="{{ prev_url }}">← Yeni Yazılar</a>{{/has_prev}}
-                {{#has_next}}<a class="btn btn-dark" href="{{ next_url }}">Eski Yazılar →</a>{{/has_next}}
+                {{#has_prev}}<a class="btn btn-outline-dark" href="{{ prev_url }}">← Newer Posts</a>{{/has_prev}}
+                {{#has_next}}<a class="btn btn-dark" href="{{ next_url }}">Older Posts →</a>{{/has_next}}
               </div>
               {{/pagination}}
             </div>

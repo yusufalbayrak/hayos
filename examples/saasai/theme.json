@@ -4,7 +4,7 @@
   "slug": "saasai",
   "version": "1.0.0",
   "author": "PaulleDemon",
-  "description": "Yeni nesil yapay zekâ SaaS teması: gradyan hero, AI özellik kartları, entegrasyonlar, fiyatlandırma ve blog şablonları.",
+  "description": "Next-gen AI SaaS theme: gradient hero, AI feature cards, integrations, pricing and blog templates.",
   "engine": "mustache",
   "supports": [
     "home",
