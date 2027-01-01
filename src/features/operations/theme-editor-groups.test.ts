@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { pt } from '@/lib/i18n'
 import { blockRefsOf, editorFileGroup, fileKindLabel, findCssRule, findHtmlNode, isDraftLoaded, isUnusedHomeTemplate, liveFrameSrc, livePathForTemplate, livePathFromReady, normalizeInspectCounts, normalizeInspectTrail, previewPageFor, pickCrossFileHit, pickTrailLevel, previewTemplateFor, readEditorState, resolveStoredPreviewPage, showInPages, usedBlocksOf, writeEditorState } from './theme-editor-page'
 
 describe('editorFileGroup', () => {
@@ -155,8 +156,8 @@ describe('findHtmlNode json-ld sapmasi', () => {
 
 describe('fileKindLabel', () => {
   it('sayfa ve blogu dosya turunden ayirir', () => {
-    expect(fileKindLabel('hizmetler.html', null)).toBe('Sayfa')
-    expect(fileKindLabel('blocks/footer.html', null)).toBe('Blok')
+    expect(fileKindLabel('hizmetler.html', null)).toBe(pt('te_kind_page'))
+    expect(fileKindLabel('blocks/footer.html', null)).toBe(pt('te_kind_block'))
   })
 })
 
@@ -232,15 +233,15 @@ describe('isUnusedHomeTemplate', () => {
 
 describe('fileKindLabel', () => {
   it('kullanilmayan home sablonunu kullanilmiyor olarak etiketler', () => {
-    expect(fileKindLabel('index.html', 'home', 'page.html')).toBe('Kullanılmıyor (yedek)')
+    expect(fileKindLabel('index.html', 'home', 'page.html')).toBe(pt('te_unused_backup'))
   })
 
   it('kullanilan sablonlar "kullanilmiyor" etiketi tasimaz', () => {
     // Etiket metinleri ceviri tablosundan gelir; burada yalnizca
     // "kullanilmiyor" isaretinin YALNIZ yedek dosyaya dustugunu dogrulariz.
-    expect(fileKindLabel('page.html', 'page', 'page.html')).not.toBe('Kullanılmıyor (yedek)')
-    expect(fileKindLabel('notlar.html', 'posts', 'page.html')).not.toBe('Kullanılmıyor (yedek)')
-    expect(fileKindLabel('index.html', 'home', 'index.html')).not.toBe('Kullanılmıyor (yedek)')
+    expect(fileKindLabel('page.html', 'page', 'page.html')).not.toBe(pt('te_unused_backup'))
+    expect(fileKindLabel('notlar.html', 'posts', 'page.html')).not.toBe(pt('te_unused_backup'))
+    expect(fileKindLabel('index.html', 'home', 'index.html')).not.toBe(pt('te_unused_backup'))
   })
 })
 

@@ -3,10 +3,11 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 
 // Planla görünümü (WordPress tipi): gün + ay + yıl + saat + dakika.
 // Deger formati korunur ("YYYY-MM-DDTHH:MM"), kayit/dogrulama degismez.
-const SHORT_MONTHS = ['Oca', pt('sub'), 'Mar', 'Nis', 'May', 'Haz', 'Tem', pt('agu'), 'Eyl', 'Eki', 'Kas', 'Ara']
+const shortMonths = (): string[] => [pt('mon_1'), pt('mon_2'), pt('mon_3'), pt('mon_4'), pt('mon_5'), pt('mon_6'), pt('mon_7'), pt('mon_8'), pt('mon_9'), pt('mon_10'), pt('mon_11'), pt('mon_12')]
 
 const pad = (n: number): string => String(n).padStart(2, '0')
 const daysInMonth = (y: number, m: number): number => new Date(y, m + 1, 0).getDate()
@@ -66,7 +67,7 @@ export function SchedulePicker({ value, onChange }: { value: string; onChange: (
   }
   const normalize = (): void => setDraft(safeSel(draft, now.getFullYear()))
 
-  const summary = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(
+  const summary = new Intl.DateTimeFormat(panelLocale(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(
     new Date(show.y, show.m, show.d, show.hh, show.mm),
   )
   const remaining = (() => {
@@ -78,8 +79,8 @@ export function SchedulePicker({ value, onChange }: { value: string; onChange: (
     const mins = Math.floor((diff % 3600000) / 60000)
     const parts: Array<string> = []
     if (days > 0) parts.push(pt('days_gun', { days }))
-    if (hours > 0) parts.push(`${hours} saat`)
-    if (days === 0 && mins > 0) parts.push(`${mins} dakika`)
+    if (hours > 0) parts.push(pt('hours_saat', { sayi: hours }))
+    if (days === 0 && mins > 0) parts.push(pt('mins_dakika', { sayi: mins }))
     return pt('tarih_sonra_yayinlanacak', { tarih: parts.join(' ') })
   })()
 
@@ -95,7 +96,7 @@ export function SchedulePicker({ value, onChange }: { value: string; onChange: (
           <Select value={String(show.m)} onValueChange={(v) => update({ m: Number(v) })}>
             <SelectTrigger className="mt-1 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {SHORT_MONTHS.map((label, i) => <SelectItem key={label} value={String(i)}>{pad(i + 1)}-{label}</SelectItem>)}
+              {shortMonths().map((label, i) => <SelectItem key={label} value={String(i)}>{pad(i + 1)}-{label}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>

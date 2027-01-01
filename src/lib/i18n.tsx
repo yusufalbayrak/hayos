@@ -11,13 +11,13 @@ const STORE_KEY = 'hayos-panel-lang'
 
 function initialLang(): PanelLang {
   try {
-    return window.localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'tr'
+    return window.localStorage.getItem(STORE_KEY) === 'tr' ? 'tr' : 'en'
   } catch {
-    return 'tr'
+    return 'en'
   }
 }
 
-let lang: PanelLang = typeof window === 'undefined' ? 'tr' : initialLang()
+let lang: PanelLang = typeof window === 'undefined' ? 'en' : initialLang()
 const listeners = new Set<() => void>()
 
 export function getPanelLang(): PanelLang {

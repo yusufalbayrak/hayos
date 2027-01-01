@@ -3,6 +3,7 @@ import { describe, test, expect, vi } from "vitest"
 import "@testing-library/jest-dom/vitest"
 import { SchedulePicker } from "../schedule-picker"
 import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 
 // Bileşen "sonra yayınlanacak" ipucunu yalnızca hedef tarih gelecekteyse
 // gösterir. Tarihi "now"dan türetiyoruz: sabit bir tarih, saat geçtiğinde
@@ -23,9 +24,14 @@ const toValue = (d: Date, hh: number, mm: number): string =>
 // Bileşenle aynı biçimlendirici: "25 Mart 2030 14:30" gibi yerelleştirilmiş
 // metin, dile göre değişir.
 const summaryOf = (d: Date): string =>
-  new Intl.DateTimeFormat('tr-TR', {
+  new Intl.DateTimeFormat(panelLocale(), {
     day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
   }).format(d)
+
+const laterHint = (): string => {
+  const [before, after] = pt('tarih_sonra_yayinlanacak').split('{tarih}')
+  return (before.trim().length > after.trim().length ? before : after).trim()
+}
 
 describe("SchedulePicker", () => {
   test(pt("verilen_degeri_gun_ay_yil_saat_dakika_al"), () => {
@@ -38,7 +44,7 @@ describe("SchedulePicker", () => {
     expect(screen.getByText(new RegExp(summaryOf(when)))).toBeInTheDocument()
     expect(screen.getByText(new RegExp(summaryOf(when)))).toHaveAttribute(
       'title',
-      expect.stringContaining(pt('sonra_yayinlanacak')),
+      expect.stringContaining(laterHint()),
     )
   })
 
@@ -63,7 +69,7 @@ describe("SchedulePicker", () => {
     expect(screen.getByText(new RegExp(summaryOf(past)))).toBeInTheDocument()
     expect(screen.getByText(new RegExp(summaryOf(past)))).not.toHaveAttribute(
       'title',
-      expect.stringContaining(pt('sonra_yayinlanacak')),
+      expect.stringContaining(laterHint()),
     )
   })
 
@@ -72,7 +78,7 @@ describe("SchedulePicker", () => {
     render(<SchedulePicker value="" onChange={() => {}} />)
     expect(screen.getByLabelText(pt("gun"))).toHaveValue(String(today.getDate()))
     expect(screen.getByLabelText(pt("saat"))).toHaveValue("09")
-    expect(screen.getByText(/alanı değiştirince kaydedilir/)).toBeInTheDocument()
+    expect(screen.getByText(new RegExp(pt('bir_alani_degistirince_kaydedilir').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))).toBeInTheDocument()
   })
 
   // Regresyon: `draft` bir useState lazy initializer ile kuruluyordu, yani
