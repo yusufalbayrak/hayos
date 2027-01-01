@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Puzzle, RefreshCw, Settings2, Trash2, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -35,10 +36,10 @@ type PluginRow = {
 type PluginsResponse = { ok: true; plugins: PluginRow[]; capabilities: string[] }
 
 const statusLabel = (p: PluginRow): string => {
-  if (p.status === 'error') return 'Hata'
-  if (p.status === 'missing') return 'Dosya yok'
-  if (p.enabled) return 'Etkin'
-  return 'Pasif'
+  if (p.status === 'error') return pt('hata')
+  if (p.status === 'missing') return pt('plg_status_missing')
+  if (p.enabled) return pt('plg_enabled')
+  return pt('plg_passive')
 }
 const statusClass = (p: PluginRow): string => {
   if (p.status === 'error') return 'bg-red-500/15 text-red-600'
@@ -62,13 +63,13 @@ export default function PluginsPage() {
 
   const install = useMutation({
     mutationFn: () => {
-      if (!file) throw new Error('Önce bir .zip paketi seçin.')
+      if (!file) throw new Error(pt('plg_pick_zip'))
       const data = new FormData()
       data.set('plugin_zip', file)
       return api.upload<{ ok: true; plugin: PluginRow }>('plugins.php', data)
     },
     onSuccess: (res) => {
-      toast.success(`Eklenti kuruldu: ${res.plugin?.name ?? ''}`)
+      toast.success(pt('plg_installed', { ad: res.plugin?.name ?? '' }))
       setFile(null)
       if (fileRef.current) fileRef.current.value = ''
       invalidate()
@@ -79,7 +80,7 @@ export default function PluginsPage() {
   const toggle = useMutation({
     mutationFn: (p: PluginRow) => api.post<{ ok: true }>('plugins.php', { action: 'toggle', slug: p.slug, enabled: !p.enabled }),
     onSuccess: (_r, p) => {
-      toast.success(p.enabled ? 'Eklenti kapatıldı.' : 'Eklenti etkinleştirildi.')
+      toast.success(p.enabled ? pt('plg_disabled_toast') : pt('plg_enabled_toast'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -88,7 +89,7 @@ export default function PluginsPage() {
   const remove = useMutation({
     mutationFn: (slug: string) => api.post<{ ok: true }>('plugins.php', { action: 'delete', slug }),
     onSuccess: () => {
-      toast.success('Eklenti kaldırıldı.')
+      toast.success(pt('plg_removed_toast'))
       setSelected('')
       invalidate()
     },
@@ -98,7 +99,7 @@ export default function PluginsPage() {
   const saveSettings = useMutation({
     mutationFn: (slug: string) => api.post<{ ok: true; settings: Record<string, string | number | boolean> }>('plugins.php', { action: 'settings_save', slug, settings: form }),
     onSuccess: () => {
-      toast.success('Eklenti ayarları kaydedildi.')
+      toast.success(pt('plg_settings_saved'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -118,18 +119,18 @@ export default function PluginsPage() {
   return (
     <PageBody>
       <PageHeader
-        title="Eklentiler"
+        title={pt('eklentiler')}
         action={
           <Button variant="outline" size="sm" onClick={() => void list.refetch()}>
-            <RefreshCw className="mr-1 h-4 w-4" /> Yenile
+            <RefreshCw className="mr-1 h-4 w-4" /> {pt('yenile')}
           </Button>
         }
       />
-      <p className="text-sm text-muted-foreground">Eklenti kurmak için ZIP paketini yükleyin; paketin içinde <code>plugin.json</code> ve bir giriş dosyası bulunmalıdır. Ayarlar eklentinin tanımından üretilir.</p>
+      <p className="text-sm text-muted-foreground">{pt('plg_intro_a')}<code>plugin.json</code>{pt('plg_intro_b')}</p>
 
       <Card className="shadow-none">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><Upload className="h-4 w-4" /> Eklenti kur</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base"><Upload className="h-4 w-4" /> {pt('plg_install_title')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap items-center gap-3">
@@ -139,24 +140,24 @@ export default function PluginsPage() {
               accept=".zip"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               className="text-sm file:mr-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-1.5 file:text-sm"
-              aria-label="Eklenti ZIP paketi"
+              aria-label={pt('plg_zip_aria')}
             />
             <Button onClick={() => install.mutate()} disabled={!file || install.isPending}>
-              {install.isPending ? 'Yükleniyor…' : 'Yükle ve kur'}
+              {install.isPending ? pt('plg_uploading') : pt('plg_install')}
             </Button>
-            <span className="text-xs text-muted-foreground">ZIP en fazla 20 MB; içinde <code>plugin.json</code> ve giriş PHP dosyası olmalı.</span>
+            <span className="text-xs text-muted-foreground">{pt('plg_tip_a')}<code>plugin.json</code>{pt('plg_tip_b')}</span>
           </div>
         </CardContent>
       </Card>
 
       <Card className="shadow-none">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base"><Puzzle className="h-4 w-4" /> Kurulu eklentiler ({data.plugins.length})</CardTitle>
+          <CardTitle className="flex items-center gap-2 text-base"><Puzzle className="h-4 w-4" /> {pt('plg_installed_title', { sayi: data.plugins.length })}</CardTitle>
         </CardHeader>
         <CardContent>
           {data.plugins.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Henüz eklenti yok. Yukarıdaki alandan bir ZIP paketi yükleyerek başlayın.
+              {pt('plg_empty')}
             </p>
           ) : (
             <div className="space-y-3">
@@ -186,27 +187,27 @@ export default function PluginsPage() {
                         onClick={() => toggle.mutate(p)}
                         disabled={toggle.isPending || p.status === 'missing' || p.status === 'error'}
                       >
-                        {p.enabled ? 'Kapat' : 'Etkinleştir'}
+                        {p.enabled ? pt('kapat') : pt('sel_activate')}
                       </Button>
                       {(p.manifest.settings ?? []).length > 0 ? (
                         <Button size="sm" variant="outline" onClick={() => openSettings(p)}>
-                          <Settings2 className="mr-1 h-4 w-4" /> Ayarlar
+                          <Settings2 className="mr-1 h-4 w-4" /> {pt('ayarlar')}
                         </Button>
                       ) : null}
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button size="sm" variant="outline" aria-label={`${p.name} eklentisini kaldır`}>
+                          <Button size="sm" variant="outline" aria-label={pt('plg_remove_aria', { ad: p.name })}>
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Eklenti kaldırılsın mı?</AlertDialogTitle>
-                            <AlertDialogDescription>"{p.name}" ve dosyaları silinecek; ayarları da kaybolur.</AlertDialogDescription>
+                            <AlertDialogTitle>{pt('plg_remove_q')}</AlertDialogTitle>
+                            <AlertDialogDescription>{pt('plg_remove_desc', { ad: p.name })}</AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Vazgeç</AlertDialogCancel>
-                            <AlertDialogAction className="bg-destructive text-destructive-foreground" disabled={remove.isPending} onClick={() => remove.mutate(p.slug)}>Kaldır</AlertDialogAction>
+                            <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
+                            <AlertDialogAction className="bg-destructive text-destructive-foreground" disabled={remove.isPending} onClick={() => remove.mutate(p.slug)}>{pt('plg_remove')}</AlertDialogAction>
                           </AlertDialogFooter>
                         </AlertDialogContent>
                       </AlertDialog>
@@ -222,7 +223,7 @@ export default function PluginsPage() {
       {selectedPlugin && (selectedPlugin.manifest.settings ?? []).length > 0 ? (
         <Card className="shadow-none">
           <CardHeader>
-            <CardTitle className="text-base">{selectedPlugin.name} ayarları</CardTitle>
+            <CardTitle className="text-base">{pt('plg_settings_title', { ad: selectedPlugin.name })}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
@@ -236,7 +237,7 @@ export default function PluginsPage() {
                         checked={Boolean(form[f.key])}
                         onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.checked }))}
                       />
-                      <span className="text-sm text-muted-foreground">{Boolean(form[f.key]) ? 'Açık' : 'Kapalı'}</span>
+                      <span className="text-sm text-muted-foreground">{Boolean(form[f.key]) ? pt('plg_on') : pt('plg_off')}</span>
                     </span>
                   ) : f.type === 'textarea' ? (
                     <textarea
@@ -268,7 +269,7 @@ export default function PluginsPage() {
             </div>
             <div className="mt-4 flex justify-end">
               <Button onClick={() => saveSettings.mutate(selectedPlugin.slug)} disabled={saveSettings.isPending}>
-                {saveSettings.isPending ? 'Kaydediliyor…' : 'Ayarları kaydet'}
+                {saveSettings.isPending ? pt('store_saving') : pt('plg_save_settings')}
               </Button>
             </div>
           </CardContent>

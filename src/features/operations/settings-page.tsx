@@ -45,7 +45,7 @@ export default function SettingsPage() {
             <p className="text-sm text-muted-foreground mb-4">{pt('sitenizin_temel_sayfalarini_buradan_atay')}</p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <StaticPageField label={pt("anasayfa")} purpose="home" form={form} allPages={allPages} assignedPages={assignedPages} emptyLabel={pt("anasayfa")} />
-              <StaticPageField label={pt("yazilar")} purpose="posts" form={form} allPages={allPages} assignedPages={assignedPages} emptyLabel="Tema varsayılanı (Notlar)" />
+              <StaticPageField label={pt("yazilar")} purpose="posts" form={form} allPages={allPages} assignedPages={assignedPages} emptyLabel={pt('set_theme_default_notes')} />
               <StaticPageField label={pt("odeme")} purpose="checkout" form={form} allPages={allPages} assignedPages={assignedPages} />
               <StaticPageField label={pt("gizlilik_politikasi")} purpose="privacy" form={form} allPages={allPages} assignedPages={assignedPages} />
               <StaticPageField label={pt("sartlar_ve_kosullar")} purpose="terms" form={form} allPages={allPages} assignedPages={assignedPages} />
@@ -152,22 +152,22 @@ export default function SettingsPage() {
               <Input id="gsc_property" placeholder="sc-domain:ornek.com" {...form.register('gsc_property')} />
               <p className="text-xs text-muted-foreground">{pt('gsc_property_aciklama')}</p>
             </Field>
-            <Field label="SEO skor eşiği (0-100)" id="seo_score_min">
+            <Field label={pt('set_seo_threshold')} id="seo_score_min">
               <Input id="seo_score_min" type="number" min={0} max={100} step={1} {...form.register('seo_score_min')} />
-              <p className="text-xs text-muted-foreground">0 = kapalı. Katı kapı modunda yayın öncesi SEO denetimi puanı bu eşiğin altındaysa yayın iptal edilir; uyarı modunda yalnızca rapora yazılır.</p>
+              <p className="text-xs text-muted-foreground">{pt('set_seo_threshold_desc')}</p>
             </Field>
-            <Field label="Performans kapısı" id="perf_gate_mode">
+            <Field label={pt('set_perf_gate')} id="perf_gate_mode">
               <FormSelect
-                label="Performans kapısı"
+                label={pt('set_perf_gate')}
                 form={form}
                 name="perf_gate_mode"
                 options={[
-                  { value: 'warn', label: 'Uyarı modu (yalnız rapor)' },
-                  { value: 'strict', label: 'Katı mod (bütçe aşımında yayını engelle)' },
-                  { value: 'off', label: 'Kapalı (ölçüm yapma)' },
+                  { value: 'warn', label: pt('set_gate_warn') },
+                                      { value: 'strict', label: pt('set_gate_strict') },
+                                      { value: 'off', label: pt('set_gate_off') },
                 ]}
               />
-              <p className="text-xs text-muted-foreground">Bütçe aşımlarında (render-blocking CSS, CSS/JS boyutu, font sayısı, görsel srcset/CLS, LCP ipucu) uyarı modu yalnız rapor üretir; katı mod yayını durdurur (PerfGate::strictBlock).</p>
+              <p className="text-xs text-muted-foreground">{pt('set_perf_gate_desc')}</p>
             </Field>
             <Field label={pt('seo_kapisi')} id="seo_gate_mode">
               <FormSelect
