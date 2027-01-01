@@ -2,7 +2,7 @@
 
 An open source mini CMS for a single site with a single admin, built to run on shared hosting (PHP 8.1+ and MySQL/MariaDB). It publishes static HTML: visitor pages load without PHP or a database.
 
-Website: https://yusufalbayrak.dev · Languages: English · [Türkçe](README.tr.md)
+Website: https://yusufalbayrak.dev · Languages: [English](README.md) · [Türkçe](README.tr.md)
 
 ![HayOS](docs/social-preview.jpg)
 
