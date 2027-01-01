@@ -33,7 +33,7 @@ return static function (PDO $pdo): void {
     try {
         $check = $pdo->query("SELECT COUNT(*) FROM menus WHERE slug = 'header'")->fetchColumn();
         if ((int)$check === 0) {
-            $pdo->exec("INSERT INTO menus (slug, location, label) VALUES ('header', 'primary', 'Ana Menü')");
+            $pdo->exec("INSERT INTO menus (slug, location, label) VALUES ('header', 'primary', 'Main Menu')");
         }
     } catch (Throwable $e) {
         // Zaten var veya tablo yok

@@ -15,9 +15,9 @@ return static function (PDO $pdo): void {
     }
 
     $defaults = [
-        'header' => ['primary', 'Ana Menü', 4],
-        'footer' => ['footer', 'Alt Menü', 4],
-        'mobile' => ['mobile', 'Mobil Menü', 3],
+        'header' => ['primary', 'Main Menu', 4],
+        'footer' => ['footer', 'Footer Menu', 4],
+        'mobile' => ['mobile', 'Mobile Menu', 3],
     ];
     $menuIds = [];
     foreach ($defaults as $slug => [$location, $label, $columns]) {
