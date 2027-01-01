@@ -37,18 +37,18 @@ if (session_status() === PHP_SESSION_ACTIVE && empty($_SESSION['admin_id'])) {
 $storage = rtrim((string)($config['paths']['storage'] ?? ($__appRoot . '/storage')), '/');
 $provided = (string)($_SERVER['HTTP_X_FLEET_KEY'] ?? '');
 if (FleetManager::siteKey($pdo) === '') {
-    fail('fleet_key_missing', 409, ['message' => 'Fleet anahtarı oluşturulmamış.']);
+    fail('fleet_key_missing', 409, ['message' => 'Fleet key has not been created.']);
 }
 if (FleetManager::siteKey($pdo) !== '' && !RateLimit::hit($pdo, 'fleet_agent', 120, 3600, RateLimit::trustedProxies())) {
-    fail('rate_limit', 429, ['message' => 'Çok fazla istek.']);
+    fail('rate_limit', 429, ['message' => 'Too many requests.']);
 }
-if (!FleetManager::verifyKey($pdo, $provided)) fail('fleet_auth', 401, ['message' => 'Fleet anahtarı geçersiz.']);
+if (!FleetManager::verifyKey($pdo, $provided)) fail('fleet_auth', 401, ['message' => 'Fleet key is invalid.']);
 
 $method = (string)($_SERVER['REQUEST_METHOD'] ?? 'GET');
 $action = 'ping';
 if ($method === 'POST') {
     $raw = (string)file_get_contents('php://input');
-    if (strlen($raw) > 4096) fail('bad_body', 413, ['message' => 'İstek gövdesi çok büyük.']);
+    if (strlen($raw) > 4096) fail('bad_body', 413, ['message' => 'Request body is too large.']);
     $body = json_decode($raw, true);
     if (!is_array($body)) $body = [];
     $action = trim((string)($body['action'] ?? 'ping'));
@@ -58,21 +58,21 @@ if ($action === 'ping') out(['ok' => true, 'data' => FleetManager::agentPayload(
 
 // Toplu/uzaktan aksiyonlar: yalniz izinli liste, ayri hiz siniri.
 if (!RateLimit::hit($pdo, 'fleet_action', 20, 3600, RateLimit::trustedProxies())) {
-    fail('rate_limit', 429, ['message' => 'Çok fazla Fleet aksiyonu. Lütfen sonra tekrar deneyin.']);
+    fail('rate_limit', 429, ['message' => 'Too many Fleet actions. Please try again later.']);
 }
 $actionOut = ['action' => $action, 'ok' => false, 'skipped' => false, 'message' => '', 'result' => []];
 try {
     if ($action === 'rebuild') {
         $res = site_rebuild();
         $ok = !empty($res['ok']);
-        $actionOut = ['action' => 'rebuild', 'ok' => $ok, 'skipped' => false, 'message' => (string)($res['message'] ?? ($ok ? 'Site yeniden yayınlandı.' : 'Yeniden yayınlama başarısız.')), 'result' => $res];
+        $actionOut = ['action' => 'rebuild', 'ok' => $ok, 'skipped' => false, 'message' => (string)($res['message'] ?? ($ok ? 'Site republished.' : 'Republish failed.')), 'result' => $res];
     } elseif ($action === 'cache_purge') {
         require_once $__appRoot . '/admin/lib/CachePurge.php';
         $res = CachePurge::purge($pdo, $storage);
         $ok = !empty($res['ok']);
-        $actionOut = ['action' => 'cache_purge', 'ok' => $ok, 'skipped' => !empty($res['skipped']), 'message' => (string)($res['message'] ?? ($ok ? 'Önbellek temizlendi.' : 'Önbellek temizlenemedi.')), 'result' => $res];
+        $actionOut = ['action' => 'cache_purge', 'ok' => $ok, 'skipped' => !empty($res['skipped']), 'message' => (string)($res['message'] ?? ($ok ? 'Cache cleared.' : 'Cache could not be cleared.')), 'result' => $res];
     }
 } catch (Throwable $e) {
-    $actionOut['message'] = 'Aksiyon hatası: ' . mb_substr($e->getMessage(), 0, 160);
+    $actionOut['message'] = 'Action error: ' . mb_substr($e->getMessage(), 0, 160);
 }
 out(['ok' => true, 'data' => FleetManager::agentPayload($pdo, $storage, $config), 'action' => $actionOut]);

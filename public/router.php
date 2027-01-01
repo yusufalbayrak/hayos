@@ -38,8 +38,8 @@ if (is_file($maintenanceFile)) {
             http_response_code(503);
             header('Retry-After: 300');
             header('Content-Type: text/html; charset=utf-8');
-            $msg = htmlspecialchars($cfg['message'] ?? 'Kısa süreli bakım yapıyoruz. Kısa süre içinde döneceğiz.');
-            echo "<!DOCTYPE html><html lang='tr'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Bakım Modu</title><style>body{font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#333}.box{max-width:400px;text-align:center;padding:40px}h1{font-size:24px;margin:0 0 12px}p{color:#666;line-height:1.5}</style></head><body><div class='box'>&#9881; <h1>Bakım Modu</h1><p>$msg</p></div></body></html>";
+            $msg = htmlspecialchars($cfg['message'] ?? 'We are doing a short maintenance. We will be back shortly.');
+            echo "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Maintenance Mode</title><style>body{font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f5f5f5;color:#333}.box{max-width:400px;text-align:center;padding:40px}h1{font-size:24px;margin:0 0 12px}p{color:#666;line-height:1.5}</style></head><body><div class='box'>&#9881; <h1>Maintenance Mode</h1><p>$msg</p></div></body></html>";
             exit;
         }
     }
@@ -132,12 +132,12 @@ if ($uri === '/theme-example.zip') {
     } catch (Throwable $e) {
         http_response_code(503);
         header('Content-Type: text/plain; charset=utf-8');
-        echo 'Örnek tema paketi şu an hazırlanamıyor.';
+        echo 'The sample theme package cannot be prepared right now.';
         exit;
     }
     $size = (int)filesize($zipPath);
     header('Content-Type: application/zip');
-    header('Content-Disposition: attachment; filename="hayos-ornek-tema.zip"');
+    header('Content-Disposition: attachment; filename="hayos-sample-theme.zip"');
     header('Content-Length: ' . $size);
     header('Cache-Control: public, max-age=300');
     header('Access-Control-Allow-Origin: *');
@@ -217,7 +217,7 @@ if ($adminRequest && !ThemePolicy::requestMatches('admin')) {
     http_response_code(404);
     header('Content-Security-Policy: ' . ThemePolicy::siteCsp(false));
     header('Content-Type: ' . (str_starts_with($uri, '/admin/api/') ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8'));
-    echo str_starts_with($uri, '/admin/api/') ? json_encode(['ok' => false, 'error' => 'resource']) : 'Bulunamadı';
+    echo str_starts_with($uri, '/admin/api/') ? json_encode(['ok' => false, 'error' => 'resource']) : 'Not found';
     exit;
 }
 if (!$adminRequest && ThemePolicy::adminHost() !== '' && ThemePolicy::requestMatches('admin')) {
@@ -228,7 +228,7 @@ if (!$adminRequest && !ThemePolicy::requestMatches('site')) {
     http_response_code(404);
     header('Content-Security-Policy: ' . ThemePolicy::siteCsp(false));
     header('Content-Type: text/plain; charset=utf-8');
-    echo 'Bulunamadı';
+    echo 'Not found';
     exit;
 }
 
@@ -313,7 +313,7 @@ if ($uri === '/admin/inspector.js') {
         exit;
     }
     http_response_code(404);
-    exit('Bulunamadı');
+    exit('Not found');
 }
 
 // --- Canli cerceve yol-tabanli jeton: /admin/api/live/<TOKEN>/<yol> ---
@@ -451,7 +451,7 @@ if (preg_match('#^/uploads/([a-z0-9][a-z0-9.-]{0,180}\.(?:jpe?g|png|webp|gif|pdf
     if ($realUploads === false || $realMedia === false || !str_starts_with($realMedia, $realUploads . DIRECTORY_SEPARATOR) || is_link($media) || !is_file($realMedia)) {
         http_response_code(404);
         header('Content-Type: text/plain; charset=utf-8');
-        echo 'Bulunamadı';
+        echo 'Not found';
         exit;
     }
     $mediaTypes = [
@@ -463,7 +463,7 @@ if (preg_match('#^/uploads/([a-z0-9][a-z0-9.-]{0,180}\.(?:jpe?g|png|webp|gif|pdf
     if (!isset($mediaTypes[$mediaExt])) {
         http_response_code(404);
         header('Content-Type: text/plain; charset=utf-8');
-        echo 'Bulunamadı';
+        echo 'Not found';
         exit;
     }
     $size = (int)filesize($realMedia);
@@ -625,7 +625,7 @@ $notFoundPage = static function (bool $withTheme) use ($siteDir, $serveHtml): vo
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store, must-revalidate');
-    echo '<!doctype html><html lang="tr"><head><meta charset="UTF-8"><title>Bulunamadı</title></head><body><p>Sayfa bulunmadı.</p></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Not found</title></head><body><p>Page not found.</p></body></html>';
     exit;
 };
 $rel = ltrim($uri, '/');
@@ -727,8 +727,8 @@ if ($rel === '' || $rel === 'index.html') {
             exit;
         }
     }
-    echo '<!doctype html><html lang="tr"><head><meta charset="UTF-8"><title>Site hazır değil - HayOS</title></head>'
-        . '<body><p>Site henüz üretilmedi. Yöneticiyseniz <a href="/admin/login.php">panele giriş yapıp</a> tema yayınlayın.</p></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Site not ready - HayOS</title></head>'
+        . '<body><p>The site has not been generated yet. If you are the admin, <a href="/admin/login.php">log in to the panel</a> and publish a theme.</p></body></html>';
     exit;
 }
 // Guvenli statik dosya: traversal yok, uzanti allowlist, gizli dosya yok.
@@ -737,13 +737,13 @@ if ($rel === '' || $rel === 'index.html') {
 if (str_contains($rel, '..') || str_contains($rel, "\0") || str_starts_with(basename($rel), '.')) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
-    echo '<!doctype html><html lang="tr"><head><meta charset="UTF-8"><title>Bulunamadı</title></head><body><p>Sayfa bulunamadı.</p></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Not found</title></head><body><p>Page not found.</p></body></html>';
     exit;
 }
 if (preg_match('/(^|\/)\.ht(access|passwd)$/i', $rel)) {
     http_response_code(404);
     header('Content-Type: text/html; charset=utf-8');
-    echo '<!doctype html><html lang="tr"><head><meta charset="UTF-8"><title>Bulunamadı</title></head><body><p>Sayfa bulunamadı.</p></body></html>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Not found</title></head><body><p>Page not found.</p></body></html>';
     exit;
 }
 $ext = strtolower((string)pathinfo($rel, PATHINFO_EXTENSION));

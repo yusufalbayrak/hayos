@@ -11,7 +11,7 @@ if (is_file($__rootFile)) {
 }
 require_once $__appRoot . '/app/autoload.php';
 require_once $__appRoot . '/admin/lib/config-loader.php';
-if (!panel_config()) { http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); echo 'Kurulum gerekli'; exit; }
+if (!panel_config()) { http_response_code(503); header('Content-Type: text/plain; charset=utf-8'); echo 'Installation required'; exit; }
 require $__appRoot . '/app/bootstrap.php';
 global $pdo, $config;
 $__storage = rtrim((string)($config['paths']['storage'] ?? ($__appRoot . '/storage')), '/');
@@ -22,7 +22,7 @@ $path = StoreSubmissions::downloadPath($pdo, $__storage, $slug);
 if ($path === null) {
     http_response_code(404);
     header('Content-Type: text/plain; charset=utf-8');
-    echo 'Paket bulunamadı.';
+    echo 'Package not found.';
     exit;
 }
 header('Content-Type: application/zip');
