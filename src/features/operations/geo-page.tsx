@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ErrorState, LoadingState, PageBody, PageHeader } from '@/components/shared/page'
 import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 
 type Engine = string
 type GeoPrompt = { id: number; prompt: string; text: string; category: string; active: boolean }
@@ -124,7 +125,7 @@ export default function GeoPage() {
     mutationFn: () =>
       api.post<{ ok: true; asked: number; mentioned: number; errors: number }>('geo.php', { action: 'auto_run', period }),
     onSuccess: (res) => {
-      toast.success(`Otomatik ölçüm: ${res.asked} soru soruldu, ${res.mentioned} yanıtta marka geçti${res.errors ? ` (${res.errors} hata)` : ''}`)
+      toast.success(`${pt('g_auto_measure_toast', { soru: res.asked, yanit: res.mentioned })}${res.errors ? ` ${pt('g_errors_suffix', { sayi: res.errors })}` : ''}`)
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -133,7 +134,7 @@ export default function GeoPage() {
   const sectorSave = useMutation({
     mutationFn: () => api.post<{ ok: true; sector: string }>('geo.php', { action: 'sector', sector: (sector ?? geo.data?.sector ?? '').trim() }),
     onSuccess: () => {
-      toast.success('Sektör kaydedildi')
+      toast.success(pt('g_sector_saved'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -143,7 +144,7 @@ export default function GeoPage() {
     mutationFn: (enabled: boolean) =>
       api.post<{ ok: true; auto: GeoAuto }>('geo.php', { action: 'auto_weekly', enabled }),
     onSuccess: (res) => {
-      toast.success(res.auto.enabled ? 'Haftalık otomatik ölçüm açıldı' : 'Haftalık otomatik ölçüm kapatıldı')
+      toast.success(res.auto.enabled ? pt('g_auto_enabled_toast') : pt('g_auto_disabled_toast'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -153,7 +154,7 @@ export default function GeoPage() {
     mutationFn: (notify: { telegram: boolean; email: boolean }) =>
       api.post<{ ok: true; notify: { telegram: boolean; email: boolean } }>('geo.php', { action: 'auto_notify', ...notify }),
     onSuccess: () => {
-      toast.success('Bildirim tercihi kaydedildi')
+      toast.success(pt('g_notify_saved'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -168,7 +169,7 @@ export default function GeoPage() {
     mutationFn: () =>
       api.post<{ ok: true }>('geo.php', { action: 'provider_save', name: pvName, engine: pvEngine, base_url: pvBase, model: pvModel, api_key: pvKey }),
     onSuccess: () => {
-      toast.success('Sağlayıcı profili eklendi')
+      toast.success(pt('g_provider_added'))
       setPvName('')
       setPvBase('')
       setPvModel('')
@@ -180,7 +181,7 @@ export default function GeoPage() {
   const providerToggle = useMutation({
     mutationFn: (p: { id: number; active: boolean }) => api.post<{ ok: true }>('geo.php', { action: 'provider_toggle', ...p }),
     onSuccess: () => {
-      toast.success('Profil güncellendi')
+      toast.success(pt('g_profile_updated'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -188,7 +189,7 @@ export default function GeoPage() {
   const providerDelete = useMutation({
     mutationFn: (id: number) => api.post<{ ok: true }>('geo.php', { action: 'provider_delete', id }),
     onSuccess: () => {
-      toast.success('Profil silindi')
+      toast.success(pt('g_profile_deleted'))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -197,8 +198,8 @@ export default function GeoPage() {
   const providerTest = useMutation({
     mutationFn: (id: number) => api.post<{ ok: boolean; answer?: string; error?: string; ms?: number }>('geo.php', { action: 'provider_test', id }),
     onSuccess: (res) => {
-      if (res.ok) toast.success(`Bağlantı tamam (${res.ms ?? 0} ms): ${(res.answer ?? '').slice(0, 80)}`)
-      else toast.error(`Test başarısız: ${res.error ?? 'bilinmeyen hata'}`)
+      if (res.ok) toast.success(pt('g_conn_ok', { ms: res.ms ?? 0, cevap: (res.answer ?? '').slice(0, 80) }))
+      else toast.error(pt('g_test_failed', { hata: res.error ?? pt('g_unknown_error') }))
       invalidate()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -233,8 +234,8 @@ export default function GeoPage() {
         action={
           <div className="flex items-center gap-2">
             <Input type="month" value={period} onChange={(e) => setPeriod(e.target.value || currentMonth())} className="w-40" aria-label={pt('geo_donem')} />
-            <Button variant="outline" onClick={() => autoRun.mutate()} disabled={autoRun.isPending} title="Entegrasyonlar → AI Görünürlük (GEO) tanımlıysa aktif sorular otomatik sorulur">
-              {autoRun.isPending ? 'Ölçülüyor…' : 'AI ile otomatik ölç'}
+            <Button variant="outline" onClick={() => autoRun.mutate()} disabled={autoRun.isPending} title={pt('g_auto_title_attr')}>
+              {autoRun.isPending ? pt('g_measuring') : pt('g_auto_measure')}
             </Button>
             <Button variant="outline" onClick={() => void geo.refetch()}><RefreshCw aria-hidden="true" />{pt('yenile')}</Button>
           </div>
@@ -245,15 +246,15 @@ export default function GeoPage() {
       {geo.data?.auto ? (
         <div className="flex flex-wrap items-center gap-3 rounded-md border border-border px-3 py-2 text-xs">
           <span className={`font-medium ${geo.data.auto.enabled ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground'}`}>
-            {geo.data.auto.enabled ? 'Haftalık otomatik ölçüm açık' : 'Haftalık otomatik ölçüm kapalı'}
+            {geo.data.auto.enabled ? pt('g_auto_on_state') : pt('g_auto_off_state')}
           </span>
           <span className="text-muted-foreground">
             {geo.data.auto.enabled
-              ? `Her ${geo.data.auto.interval_days} günde bir cron ile çalışır${geo.data.auto.last_run ? ` · son: ${new Date(geo.data.auto.last_run * 1000).toLocaleString('tr-TR')}` : ' · henüz çalışmadı'}`
-              : 'Açtığınızda cron aynı gün içinde ilk ölçümü yapar (Entegrasyonlar → AI Görünürlük gerekli).'}
+              ? `${pt('g_every_days', { gun: geo.data.auto.interval_days })}${geo.data.auto.last_run ? pt('g_last_run', { tarih: new Date(geo.data.auto.last_run * 1000).toLocaleString(panelLocale()) }) : pt('g_never_ran')}`
+              : pt('g_auto_hint')}
           </span>
           {geo.data.auto.last_result && (geo.data.auto.last_result.asked ?? 0) > 0 ? (
-            <span className="text-muted-foreground">· son sonuç: {geo.data.auto.last_result.asked} soru, {geo.data.auto.last_result.mentioned ?? 0} marka</span>
+            <span className="text-muted-foreground">{pt('g_last_result', { soru: geo.data.auto.last_result.asked ?? 0, marka: geo.data.auto.last_result.mentioned ?? 0 })}</span>
           ) : null}
           <label className="flex items-center gap-1.5">
             <input
@@ -262,7 +263,7 @@ export default function GeoPage() {
               onChange={(e) => autoNotify.mutate({ telegram: e.target.checked, email: !!geo.data?.auto?.notify?.email })}
               disabled={autoNotify.isPending}
             />
-            Telegram özeti
+            {pt('g_telegram_summary')}
           </label>
           <label className="flex items-center gap-1.5">
             <input
@@ -271,7 +272,7 @@ export default function GeoPage() {
               onChange={(e) => autoNotify.mutate({ telegram: !!geo.data?.auto?.notify?.telegram, email: e.target.checked })}
               disabled={autoNotify.isPending}
             />
-            E-posta özeti
+            {pt('g_email_summary')}
           </label>
           <Button
             variant="outline"
@@ -280,27 +281,27 @@ export default function GeoPage() {
             onClick={() => autoWeekly.mutate(!geo.data?.auto?.enabled)}
             disabled={autoWeekly.isPending}
           >
-            {geo.data.auto.enabled ? 'Kapat' : 'Haftalık otomatiği aç'}
+            {geo.data.auto.enabled ? pt('g_turn_off') : pt('g_turn_on')}
           </Button>
         </div>
       ) : null}
 
       {data.dropped && data.dropped.items.length > 0 ? (
         <Card className="shadow-none">
-          <CardHeader><CardTitle className="text-base text-amber-600 dark:text-amber-400">Düşen sorular ({data.dropped.prev} → {data.dropped.latest})</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base text-amber-600 dark:text-amber-400">{pt('g_dropped_title', { once: data.dropped.prev, son: data.dropped.latest })}</CardTitle></CardHeader>
           <CardContent className="space-y-1.5 text-xs">
-            <p className="text-muted-foreground">Önceki dönemde yanıtta marka geçen, bu dönem geçmeyen sorular. Cevabı güçlendirmek için ilgili sayfaya içerik/SSS ekleyin.</p>
+            <p className="text-muted-foreground">{pt('g_dropped_desc')}</p>
             {data.dropped.items.map((d) => (
               <div key={d.id} className="rounded-md border border-border p-2">
                 <div className="flex items-start gap-2">
                   <span className="mt-1 inline-block size-1.5 shrink-0 rounded-full bg-amber-500" />
                   <span className="flex-1">{d.prompt}</span>
                   <span className="text-muted-foreground">{d.category}</span>
-                  <span className="tabular-nums text-muted-foreground">önceki {d.prev_hits} motor</span>
+                  <span className="tabular-nums text-muted-foreground">{pt('g_prev_engines', { sayi: d.prev_hits })}</span>
                 </div>
                 {d.brief ? (
                   <details className="mt-1.5 pl-3.5 text-muted-foreground">
-                    <summary className="cursor-pointer">İçerik brifi</summary>
+                    <summary className="cursor-pointer">{pt('g_content_brief')}</summary>
                     <ul className="mt-1 list-inside list-disc space-y-0.5">
                       <li>{d.brief.title} · hedef ~{d.brief.words} kelime</li>
                       {d.brief.h2.map((h) => <li key={h}>{h}</li>)}
@@ -315,17 +316,17 @@ export default function GeoPage() {
       ) : null}
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="text-base">AI sağlayıcı profilleri</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">{pt('g_providers_title')}</CardTitle></CardHeader>
         <CardContent className="space-y-2 text-sm">
-          <p className="text-xs text-muted-foreground">Her motor (ChatGPT, Gemini, Perplexity, Copilot) için ayrı OpenAI uyumlu uç tanımlayın; otomatik ölçüm hepsini sırayla sorar. Burada profil yoksa Entegrasyonlar → AI Görünürlük (GEO) kaydı kullanılır.</p>
-          {(data.providers ?? []).length === 0 ? <p className="text-xs text-muted-foreground">Henüz profil yok.</p> : null}
+          <p className="text-xs text-muted-foreground">{pt('g_providers_desc')}</p>
+          {(data.providers ?? []).length === 0 ? <p className="text-xs text-muted-foreground">{pt('g_no_profiles')}</p> : null}
           {(data.providers ?? []).map((p) => (
             <div key={p.id} className="flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-xs">
               <span className="font-medium">{p.name}</span>
               <span className="text-muted-foreground">{data.engines[p.engine] ?? p.engine}</span>
               <code className="min-w-0 truncate">{p.base_url}</code>
               <span className="text-muted-foreground">{p.model}</span>
-              {!p.has_key ? <span className="text-amber-600">anahtar yok</span> : null}
+              {!p.has_key ? <span className="text-amber-600">{pt('g_no_key')}</span> : null}
               {p.last_result ? <span className="text-muted-foreground">· son: {p.last_result}</span> : null}
               {p.last_test ? <span className="text-muted-foreground">· {p.last_test}</span> : null}
               <label className="ml-auto flex items-center gap-1">
@@ -337,46 +338,46 @@ export default function GeoPage() {
                 />
                 aktif
               </label>
-              <Button variant="outline" size="sm" onClick={() => providerTest.mutate(p.id)} disabled={providerTest.isPending}>Test</Button>
-              <Button variant="ghost" size="sm" onClick={() => providerDelete.mutate(p.id)} disabled={providerDelete.isPending}>Sil</Button>
+              <Button variant="outline" size="sm" onClick={() => providerTest.mutate(p.id)} disabled={providerTest.isPending}>{pt('test_label')}</Button>
+              <Button variant="ghost" size="sm" onClick={() => providerDelete.mutate(p.id)} disabled={providerDelete.isPending}>{pt('sil')}</Button>
             </div>
           ))}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Input className="h-8 w-36 text-xs" placeholder="Profil adı" value={pvName} onChange={(e) => setPvName(e.target.value)} />
+            <Input className="h-8 w-36 text-xs" placeholder={pt('g_profile_name_ph')} value={pvName} onChange={(e) => setPvName(e.target.value)} />
             <select className="h-8 rounded-md border border-border bg-background px-2 text-xs" value={pvEngine} onChange={(e) => setPvEngine(e.target.value)}>
               {engines.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>
             <Input className="h-8 w-56 text-xs" placeholder="https://api.openai.com/v1" value={pvBase} onChange={(e) => setPvBase(e.target.value)} />
             <Input className="h-8 w-36 text-xs" placeholder="model (gpt-4o-mini)" value={pvModel} onChange={(e) => setPvModel(e.target.value)} />
-            <Input className="h-8 w-40 text-xs" type="password" placeholder="API anahtarı" value={pvKey} onChange={(e) => setPvKey(e.target.value)} />
-            <Button size="sm" onClick={() => providerSave.mutate()} disabled={providerSave.isPending}>Profil ekle</Button>
+            <Input className="h-8 w-40 text-xs" type="password" placeholder={pt('g_api_key_ph')} value={pvKey} onChange={(e) => setPvKey(e.target.value)} />
+            <Button size="sm" onClick={() => providerSave.mutate()} disabled={providerSave.isPending}>{pt('g_add_profile')}</Button>
           </div>
         </CardContent>
       </Card>
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="text-base">Keşif soruları için sektör</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">{pt('g_sector_title')}</CardTitle></CardHeader>
         <CardContent className="flex flex-wrap items-center gap-2">
           <Input
             className="h-8 max-w-md text-xs"
-            placeholder="ör. işitme cihazları"
+            placeholder={pt('g_sector_ph')}
             value={sector ?? data.sector ?? ''}
             onChange={(e) => setSector(e.target.value)}
           />
-          <Button size="sm" variant="outline" onClick={() => sectorSave.mutate()} disabled={sectorSave.isPending}>Sektörü kaydet</Button>
-          <span className="text-xs text-muted-foreground">Marka adı geçmeyen keşif sorularında {'{sektor}'} yerine yazılır.</span>
+          <Button size="sm" variant="outline" onClick={() => sectorSave.mutate()} disabled={sectorSave.isPending}>{pt('g_sector_save')}</Button>
+          <span className="text-xs text-muted-foreground">{pt('g_sector_note_a')}{'{sektor}'}{pt('g_sector_note_b')}</span>
         </CardContent>
       </Card>
 
       {(data.trend ?? []).length > 0 ? (
         <Card className="shadow-none">
-          <CardHeader><CardTitle className="text-base">Dönem trendi (açık uçlu görünürlük ve atıf)</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">{pt('g_trend_title')}</CardTitle></CardHeader>
           <CardContent className="space-y-2">
             {(data.trend ?? []).map((t) => (
               <div key={t.period} className="flex items-center gap-3 text-xs">
                 <span className="w-16 tabular-nums text-muted-foreground">{t.period}</span>
-                <Progress value={t.visibility_score ?? t.rate} className="flex-1" aria-label={`${t.period} görünürlük skoru`} />
-                <span className="w-44 text-right tabular-nums text-muted-foreground">{t.open_mentioned ?? 0}/{t.open_asked ?? 0} açık · {t.cited ?? 0}/{t.asked} atıf · %{t.visibility_score ?? t.rate}</span>
+                <Progress value={t.visibility_score ?? t.rate} className="flex-1" aria-label={pt('g_visibility_aria', { donem: t.period })} />
+                <span className="w-44 text-right tabular-nums text-muted-foreground">{pt('g_period_stats', { acik: t.open_mentioned ?? 0, acik_soru: t.open_asked ?? 0, atif: t.cited ?? 0, soru: t.asked, puan: t.visibility_score ?? t.rate })}</span>
               </div>
             ))}
           </CardContent>
@@ -386,8 +387,8 @@ export default function GeoPage() {
       <div className="grid gap-3 md:grid-cols-5">
         <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_soru')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{data.stats.active} / {data.stats.prompts}</p></CardContent></Card>
         <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_kayit')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{data.stats.runs}</p></CardContent></Card>
-        <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_acik')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{((data.stats.open_rate ?? 0) * 100).toFixed(0)}%</p><p className="text-xs text-muted-foreground">{data.stats.open_mentioned ?? 0}/{data.stats.open_asked ?? 0} açık uçlu soru</p></CardContent></Card>
-        <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_atif')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{((data.stats.cite_rate ?? 0) * 100).toFixed(0)}%</p><p className="text-xs text-muted-foreground">{data.stats.cited_runs ?? 0} kayıtta URL</p></CardContent></Card>
+        <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_acik')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{((data.stats.open_rate ?? 0) * 100).toFixed(0)}%</p><p className="text-xs text-muted-foreground">{pt('g_open_questions', { acik: data.stats.open_mentioned ?? 0, toplam: data.stats.open_asked ?? 0 })}</p></CardContent></Card>
+        <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_atif')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{((data.stats.cite_rate ?? 0) * 100).toFixed(0)}%</p><p className="text-xs text-muted-foreground">{pt('g_cited_urls', { sayi: data.stats.cited_runs ?? 0 })}</p></CardContent></Card>
         <Card className="shadow-none"><CardHeader><CardTitle className="text-base">{pt('geo_ozet_kaynak')}</CardTitle></CardHeader><CardContent><p className="text-2xl font-semibold">{data.stats.sources.length}</p></CardContent></Card>
       </div>
 
@@ -533,7 +534,7 @@ export default function GeoPage() {
                   <TableCell className="whitespace-normal">{p.text}</TableCell>
                   <TableCell className="w-28 text-sm text-muted-foreground">{p.category || '–'}</TableCell>
                   <TableCell className="w-28 text-right">
-                    <Button variant="ghost" size="sm" aria-label={`${p.text}: ${p.active ? 'pasifleştir' : 'aktifleştir'}`} onClick={() => togglePrompt.mutate(p.id)}>
+                    <Button variant="ghost" size="sm" aria-label={`${p.text}: ${p.active ? pt('g_deactivate') : pt('g_activate')}`} onClick={() => togglePrompt.mutate(p.id)}>
                       {p.active ? pt('geo_aktif') : pt('geo_pasif')}
                     </Button>
                   </TableCell>
