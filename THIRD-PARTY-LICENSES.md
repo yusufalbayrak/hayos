@@ -11,7 +11,7 @@
 | TypeScript / Vite / ESLint | Apache-2.0 / MIT | Yalnızca geliştirme ve CI |
 
 Kesin sürümler `package-lock.json` içinde sabitlenir. CDN yoktur; tüm production
-dosyaları `public/admin/assets/` altında self-host edilir. Production hostingde
+dosyaları `public/admin/assets/` altında self host edilir. Production hostingde
 Node.js gerekmez.
 
 ## Resmi açık kaynak temalar

@@ -33,7 +33,7 @@
 
 ### GEO motoru
 - `GeoProbe` otomatik ölçüm: OpenAI uyumlu uçlara soru seti, marka/alan adı ve kaynak URL kaydı.
-- Haftalık cron (`geo-probe-due`, `publish-due` ile), Telegram + e-posta özeti (`GeoNotify`), panel GEO Takibi durum çubuğu.
+- Haftalık cron (`geo-probe-due`, `publish-due` ile), Telegram + eposta özeti (`GeoNotify`), panel GEO Takibi durum çubuğu.
 - Çoklu sağlayıcı profili (`geo_providers`, migration 076/077): motor başına uç, şifreli API anahtarı, bağlantı testi ve sonuç kaydı.
 - Dönem trendi (`GeoStore::trend`), düşen sorular uyarısı (`dropped`), GEO denetimi SSS taslakları (`faq_drafts`).
 
@@ -42,7 +42,7 @@
 
 ### Düzeltmeler
 - **Entegrasyon kasası OpenSSL yedeği**: Üretim PHP'sinde `sodium` uzantısı kapalı olduğundan kimlik bilgileri OpenSSL AES-256-GCM ile `HS2` önekli zarf olarak şifrelenir; eski libsodium secretbox kayıtları sodium varsa geriye uyumlu okunur. Böylece panelde ve CLI cron'da entegrasyon/indeks tazeleme sodium'suz çalışır.
-- **CLI cron host eşiği**: `publish-due.php` / `seo-index-due.php` CLI'de `.env` içindeki `MINICMS_ADMIN_HOST` değerini `HTTP_HOST` olarak kullanır; admin-host koruması CLI cron'u bloklamaz.
+- **CLI cron host eşiği**: `publish-due.php` / `seo-index-due.php` CLI'de `.env` içindeki `MINICMS_ADMIN_HOST` değerini `HTTP_HOST` olarak kullanır; admin host koruması CLI cron'u bloklamaz.
 - **IndexNow anahtar doğrulaması**: `pingIndexNow` ping atmadan önce `<anahtar>.txt` dosyasının canlı adreste 200 döndüğünü ve içeriğin anahtarla aynı olduğunu doğrular (3 denemeli kısa polling); doğrulanamazsa ping ertelenir (`reason=key_not_live`), böylece IndexNow tarafında 403 / negatif önbellek oluşmaz.
 - **İçerik brifi/SSS taslağı gürültüsü**: `ContentBrief::isNonContentPath()` arşiv/sayfalama (`/notlar-2`, `/kategori/...`), yardımcı (`/sepet`, `/shop`, `/my-account`, `/bakim-modu`) ve yasal/iletişim sayfalarını (iletişim, gizlilik, kvkk, çerez, şartlar) brif ve GEO SSS taslağı hedeflerinden çıkarır; böylece sınırlı brif kontenjanı gerçek içerik sayfalarına kalır.
 - **GEO kalibrasyonu**: marka adı geçmeyen 5 keşif sorusu (`{sektor}` yer tutuculu, `GeoStore::defaultOpenPrompts` + `ensureOpenPrompts`) eklendi; `GeoProbe::runDue` önce keşif sorularını sorar, marka geçen soruları haftalık dönüşümle kaydırır, `{sektor}` ayarını (`geo_sector`) kullanır. `GeoStore::stats/trend` artık açık uçlu görünürlük (`open_rate`), atıf oranı (`cite_rate`) ve bileşik `visibility_score` (0.7 açık + 0.3 atıf) döner; panelde "Açık uçlu görünürlük", "Atıf oranı" kartları ve sektör alanı var (`geo.php action=sector`).
@@ -66,23 +66,23 @@
 - Panel assetleri yeniden derlendi (`public/admin`).
 
 ## [Unreleased] - React + shadcn/ui admin + public/site sınırı
-- Tek admin: `src/` React/TypeScript modülleri (Vite build → manifestli `public/admin/assets/`, self-host).
+- Tek admin: `src/` React/TypeScript modülleri (Vite build → manifestli `public/admin/assets/`, self host).
 - Resmî shadcn/ui Radix bileşenleri, Lucide, React Hook Form+Zod ve TanStack Query/Table kullanılır; önceki panel kaynakları tamamen kaldırıldı.
 - Eski Tailwind monolit (`admin/app.js|themes.js|style.css|css|vendor`), `resources/admin` kopyaları, `bin/build-admin.sh`, eski seed kaldırıldı.
 - Yayın sınırı: `public/site/` atomik switch; `public/admin/` + giriş noktaları temadan etkilenmez (E2E kanıtlı).
 - Tek `ThemePublisher` yayın hattı; eski sitegen, paralel admin ve statik portföy çıktıları kaldırıldı.
 - Tema JS'i yalnızca ayrı admin/site alan adlarıyla çalışır; scriptsiz temalarda JS kopyalanmaz, harici kaynaklar reddedilir.
 - Kurulum başlangıç temasını otomatik yayınlar; medya yalnızca yeniden kodlanmış güvenli `/uploads/` dosyaları olarak sunulur.
-- Editöre Önizle butonu (`preview.php` + `preview-view.php`); backup restore transaction + pre-snapshot; bülten token hash/süre/tek-kullanımlık (015).
-- CI: PHP 8.1-8.4 matrisi + `npm ci/typecheck/lint/build:admin`; release temiz-dizin smoke; healthcheck gerçek uca bağlı.
+- Editöre Önizle butonu (`preview.php` + `preview-view.php`); backup restore transaction + pre snapshot; bülten token hash/süre/tek kullanımlık (015).
+- CI: PHP 8.1-8.4 matrisi + `npm ci/typecheck/lint/build:admin`; release temiz dizin smoke; healthcheck gerçek uca bağlı.
 
 ## [0.1.0] - 2026-09-09 - HayOS ilk kararlı iskelet (tema sistemi)
 - Temiz kurulum: tek migration kaynagi (database/migrations), installer notr + zip/gd kontrolu.
-- Guvenli tema hatti: allowlist ZIP validasyon, kotu-paket ret testleri, izole onizleme (sandbox+siki CSP).
-- Sablon motoru: MustacheLite alt kumesi (escape/raw-beyazliste/dongu/kosul), ornek tema + SEO sozlesmesi.
-- Atomik yayin: hedef-tema param, kilit, once-kaydet, public/ canonical, DB-sonrasi, 3-release, tek-tik rollback.
+- Guvenli tema hatti: allowlist ZIP validasyon, kotu paket ret testleri, izole onizleme (sandbox+siki CSP).
+- Sablon motoru: MustacheLite alt kumesi (escape/raw beyazliste/dongu/kosul), ornek tema + SEO sozlesmesi.
+- Atomik yayin: hedef tema param, kilit, once kaydet, public/ canonical, DB sonrası, 3-release, tek tık rollback.
 - Admin tema ekrani: dnd+ilerleme, kartlar, sandbox onizleme, modal, ARIA, audit.
-- Diger: double opt-in mail, track rate/bot, SEO 4 ek kontrol, subs SaaS temizligi, takvim ev_time.
+- Diger: double opt in mail, track rate/bot, SEO 4 ek kontrol, subs SaaS temizligi, takvim ev_time.
 - CI (PHP 8.1/8.2/8.3 matris) + Dockerfile (pdo_mysql/mbstring/dom/curl/fileinfo/gd/zip) + release workflow + checksum.
 
 

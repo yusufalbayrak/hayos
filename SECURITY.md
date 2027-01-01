@@ -8,5 +8,5 @@ subject `SECURITY`, include the affected version/branch, reproduction steps and 
 
 Scope: auth/session/CSRF, SQLi/XSS, upload security, rate limiting, backup/restore, installer lock.
 
-Out of scope: personal demo content, social engineering, vulnerabilities in third-party
+Out of scope: personal demo content, social engineering, vulnerabilities in third party
 translation/analytics services themselves.

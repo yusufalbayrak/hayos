@@ -41,7 +41,7 @@ Kurucu: temel şema (`database/schema-1.0.0.sql`) + tüm migration'lar (`databas
 
 1. AI promptunu kopyala: panel **Temalar → AI Promptları** (kaynak: `docs/AI-THEME-GUIDE.md`; herkese açık uçlar: `/theme-contract.json`, `/llms.txt`, `/theme-example.zip`).
 2. Başka bir yapay zekâ aracında ZIP'lenebilir klasör üret (`theme.json` + `index.html` + `posts.html` + `post.html` + `404.html` + `blocks/` + `assets/`; `preview.png` isteğe bağlıdır). Hazır örnek: `examples/theme-author-starter/`.
-3. Panel **Temalar**: ZIP sürükle-bırak (en fazla 10 MB) → manifest/validasyon raporu → masaüstü/tablet/mobil + şablon önizleme → **Etkinleştir**.
+3. Panel **Temalar**: ZIP sürükle bırak (en fazla 10 MB) → manifest/validasyon raporu → masaüstü/tablet/mobil + şablon önizleme → **Etkinleştir**.
 4. Sorun çıkarsa **Önceki temaya dön** (tek tık rollback).
 5. Kurulumun kullandığı güvenli başlangıç teması `examples/minimal-theme/`; sözleşme `docs/theme-contract.json` ve `docs/THEMES.md` ile birlikte okunmalıdır. Satıcı portalındaki **Tema Yazarı Rehberi** de aynı kaynaklara bağlantı verir.
 
@@ -50,7 +50,7 @@ Güven modeli: tema dosyaları güvenilmeyen girdi; PHP yalnızca `engine=php` +
 ## Komutlar
 
 - `php admin/db/migrate.php`, `php admin/lib/publish-site.php`, `php tests/run.php`, `php admin/lib/publish-due.php`
-- Admin build: `npm ci && npm run typecheck && npm run lint && npm run build:admin` (tek kaynak `src/` React+TypeScript → `public/admin/assets/` hashli manifest, self-host)
+- Admin build: `npm ci && npm run typecheck && npm run lint && npm run build:admin` (tek kaynak `src/` React+TypeScript → `public/admin/assets/` hashli manifest, self host)
 - Zamanlanmış yayın cron (dakikada bir): `php admin/lib/publish-due.php`
 - Yönetici kurtarma: `php app/recover.php --user=KULLANICI --password='...' [--disable-2fa]`
 
@@ -62,7 +62,7 @@ Güven modeli: tema dosyaları güvenilmeyen girdi; PHP yalnızca `engine=php` +
 - `examples/minimal-theme/` kurulumda otomatik kopyalanıp yayınlanan güvenli başlangıç teması
 - `storage/` çıktı ve çalışma alanı (uploads, backups, cache, logs, themes, releases)
 - `public/` tek canonical document root (`public/admin/` değişmez panel, `public/site/` atomik tema yayını)
-- `src/` React+TypeScript panel kaynağı (Vite+Tailwind+shadcn/ui, self-host build → `public/admin/assets/`)
+- `src/` React+TypeScript panel kaynağı (Vite+Tailwind+shadcn/ui, self host build → `public/admin/assets/`)
 - `admin/api/` panel API uçları (oturum+CSRF), `app/` PSR-4 çekirdek
 - `admin/lib/ThemePublisher.php` + `admin/lib/ThemePublisher/*Trait.php` (yayın hattı) ve `admin/lib/ThemeValidator.php` + `admin/lib/ThemeValidator/*Trait.php` (tema güvenlik doğrulaması) ince giriş sınıfları ve trait gruplarıdır.
 
