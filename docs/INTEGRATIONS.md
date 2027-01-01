@@ -42,7 +42,7 @@ ekleyin.
 
 `admin/api/integrations.php` (yalnız admin):
 
-- `GET` → `{ok, providers:[...], statuses}` — her sağlayıcı için alanlar,
+- `GET` → `{ok, providers:[...], statuses}` - her sağlayıcı için alanlar,
   `value` (sir alanlarda boş), `set` (kayıtlı mı), durum ve son hata.
 - `POST {action:"save", provider, credentials:{...}}` → doğrular, şifreler, kaydeder.
 - `POST {action:"test", provider}` → doğrulama testi, durum güncellemesi.

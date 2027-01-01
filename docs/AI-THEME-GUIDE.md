@@ -45,7 +45,7 @@ my-theme/
     (JS yalnızca riskli modda: scripts_enabled=true + assets/js/main.js)
 ```
 
-> **Blok iskelet kuralı**: `index.html`, `posts.html`, `post.html`, `page.html`, `404.html` şablonları **kendileri** tam doküman iskeletini taşır (`<!DOCTYPE html>` ... `</html>` dahil). `blocks/*.html` içine `<!DOCTYPE>`, `<head>`, `<body>`, `<main>`, `</body>/</html>` **koymayın** — çift iskelet üretir ve tema bozuk görünür. Bloklar yalnızca o bölümün içeriğini verir (örn. `<header class="site-header">…</header>`). `<script>` etiketi ve kapanışlar şablonlarda kalır. Bloklar şablon içinde `{{{ blocks.header }}}` gibi raw çağrılır.
+> **Blok iskelet kuralı**: `index.html`, `posts.html`, `post.html`, `page.html`, `404.html` şablonları **kendileri** tam doküman iskeletini taşır (`<!DOCTYPE html>` ... `</html>` dahil). `blocks/*.html` içine `<!DOCTYPE>`, `<head>`, `<body>`, `<main>`, `</body>/</html>` **koymayın** - çift iskelet üretir ve tema bozuk görünür. Bloklar yalnızca o bölümün içeriğini verir (örn. `<header class="site-header">…</header>`). `<script>` etiketi ve kapanışlar şablonlarda kalır. Bloklar şablon içinde `{{{ blocks.header }}}` gibi raw çağrılır.
 
 Bu klasörü bilgisayarınızda ZIP'leyin (`my-theme.zip`) ve panelden yükleyin.
 
@@ -433,10 +433,10 @@ Bu klasörü bilgisayarınızda ZIP'leyin (`my-theme.zip`) ve panelden yükleyin
 
 Yayınlarken **otomatik** üretilen dosyalar şunlardır:
 
-- `index.html` — ana sayfa (home şablonu)
-- `notlar.html` — yazı listesi (posts şablonu; çıktı adı her zaman `notlar.html`'dir, `notes.html`/`posts.html` değil)
-- `article-<slug>.html` — her bir yazı (post şablonu); yazının gerçek adını `{{ url }}` değişkeninden alın
-- `kategori/<slug>.html` — yazısı olan her kategori için otomatik arşiv (posts şablonu, filtreli)
+- `index.html` - ana sayfa (home şablonu)
+- `notlar.html` - yazı listesi (posts şablonu; çıktı adı her zaman `notlar.html`'dir, `notes.html`/`posts.html` değil)
+- `article-<slug>.html` - her bir yazı (post şablonu); yazının gerçek adını `{{ url }}` değişkeninden alın
+- `kategori/<slug>.html` - yazısı olan her kategori için otomatik arşiv (posts şablonu, filtreli)
 - `404.html`, `sitemap.xml`, `robots.txt`
 
 Özel sayfalar (hakkinda.html, hizmetler.html, kvkk.html vb.) **yalnızca** yönetim panelindeki "Sayfalar" modülünde içerikle kayıtlıysa üretilir ve iki tipi vardır:
@@ -453,7 +453,7 @@ Yayınlarken **otomatik** üretilen dosyalar şunlardır:
 
 | Hata | Neden | Çözüm |
 |------|-------|-------|
-| `EXTERNAL_RESOURCE` | Harici CDN/JS/CSS kullanımı (Google Fonts hariç — serbest) | Bağımlılıkları `assets/` altına gömün; font için Google Fonts veya `assets/fonts/` + `@font-face` kullanın |
+| `EXTERNAL_RESOURCE` | Harici CDN/JS/CSS kullanımı (Google Fonts hariç - serbest) | Bağımlılıkları `assets/` altına gömün; font için Google Fonts veya `assets/fonts/` + `@font-face` kullanın |
 | `RAW_VAR_NOT_ALLOWED` | Bilinmeyen `{{{ }}}` kullanımı | Raw çıktıyı yalnızca `post.body`, `post.body_html`, `post.faq`, `post.faq_html`, `post.json_ld`, `page.body`, `page.faq`, `page.faq_html`, `page.intro`, `page.json_ld` ve `blocks.<rol>` için kullanın |
 | `FORBIDDEN_EXTENSION` | `.php` dosyası ekleme | PHP yalnızca `engine=php` + `php_enabled:true` ile kabul edilir; diğer motorlarda sunucu kodu yasaktır |
 | `PATH_TRAVERSAL` | `../` yolu | Tüm yollar paket içinden başlasın |

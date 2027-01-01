@@ -42,11 +42,11 @@ reviewed_at, updated_at. Dosyalar `storage/store/uploads/` altında tutulur.
   katalogdaki yerel ürün adedi.
 - `GET ?download=<id>` → paketi ZIP olarak indirir (admin oturumu şart; inceleme için).
 - `POST approve {id, type?, price_cents?, currency?, license_required?, description?}`
-  — yalnız `pending`; katalog senkronlanır, `reviewed_at` dolar.
-- `POST reject {id, note}` — neden zorunlu (2-500 karakter); onaylı ürün de
+  - yalnız `pending`; katalog senkronlanır, `reviewed_at` dolar.
+- `POST reject {id, note}` - neden zorunlu (2-500 karakter); onaylı ürün de
   reddedilirse katalogdan çıkarılır.
-- `POST delete {id}` — kayıt + dosya silinir; onaylıysa katalog senkronlanır.
-- `POST sync` — yerel katalog senkronu.
+- `POST delete {id}` - kayıt + dosya silinir; onaylıysa katalog senkronlanır.
+- `POST sync` - yerel katalog senkronu.
 
 ## Yerel katalog ve indirme uçları
 

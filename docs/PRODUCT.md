@@ -45,7 +45,7 @@ Mağaza ve Fleet modülleri `admin/api/modules_list.php` tarafından tema `suppo
 
 1. **Sadeleştirme:** admin navigasyonunu rol ve iş akışına göre katmanlamak; ilk kurulum kontrol listesi (dashboards onboarding) ve mobil hızlı eylemler.
 2. **Doküman ve release disiplini:** README/ADR/THEMES/test dokümanlarını kodla senkron tutmak; release smoke'u her üretilen artefaktta zorunlu kılmak.
-3. **Tasarım sistemi:** admin için tek token seti; en az 2–3 resmi başlangıç teması; görsel regresyon ve erişilebilirlik testleri.
+3. **Tasarım sistemi:** admin için tek token seti; en az 2-3 resmi başlangıç teması; görsel regresyon ve erişilebilirlik testleri.
 4. **Kalite kapıları:** kırık link, meta/alt metin, kontrast, schema ve Lighthouse kontrollerini yayın öncesi tek raporda toplamak.
 5. **Operasyon:** tar/exec bağımlılıkları için fallback veya ortam ön kontrolü; yedek/geri yükleme provası; canlıda kırık link ve performans izleme.
 6. **Gerçek kullanıcı kanıtı:** yeni kullanıcının ilk siteyi yayınlama süresini ölçmek ve sürtünmeleri kapatmak.

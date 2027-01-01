@@ -62,9 +62,9 @@ yüzeyi demektir. Aynı kural medya kütüphanesinde de geçerlidir: `MediaServi
 ve PDF/ses kabul eder, GD tabanlı olduğu için SVG'yi zaten okuyamaz.
 
 Sonuç: **tema varlıkları ve medya kütüphanesi yalnızca raster tutulur.** Tasarımdan vektörel
-bir logo geldiğinde PNG'ye dönüştürülmüş olması gerekir — paketleme anında değil.
+bir logo geldiğinde PNG'ye dönüştürülmüş olması gerekir - paketleme anında değil.
 
-Küçük marka logoları için pratik yol 3–4x çözünürlükte PNG'dir. Örnek: 24px yükseklikte
+Küçük marka logoları için pratik yol 3-4x çözünürlükte PNG'dir. Örnek: 24px yükseklikte
 görüntülenen bir logo için 96×96 PNG (HiDPI'da keskin, birkaç KB). Dönüştürme araç dışında
 (ör. headless tarayıcı) yapılabilir; dönüştürülen dosyanın gerçekten çizildiğini (boş saydam
 çıktı almamak için) doğrulamak iyi olur.

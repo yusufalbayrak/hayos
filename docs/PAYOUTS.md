@@ -55,7 +55,7 @@ sonuçlandırır. Panel: **Sistem → Hakedişler** (`/hakedisler`, admin).
   ve `{action:"reject", id, note}`; `audit('payout_paid'|'payout_reject')`.
 - `/hakedisler` (`payouts-page.tsx`): bekleyen/ödenen/reddedilen kartları,
   satıcı bakiyeleri (kullanılabilir/talep/ödenen), talep kartları (ref + not
-  alanları, "Ödendi işaretle", "Reddet" — not zorunlu).
+  alanları, "Ödendi işaretle", "Reddet" - not zorunlu).
 - Modül: `payouts` "Hakedişler", Wallet ikonu, sort 17, admin.
 
 ## Test notları
