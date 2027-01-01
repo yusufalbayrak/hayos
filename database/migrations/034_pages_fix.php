@@ -33,19 +33,19 @@ return static function (PDO $pdo): void {
 
     // 2. Eksik sayfaları pages tablosuna ekle (govde guvenli yer tutucu).
     $missing = [
-        "iletisim" => ["İletişim", 1],
-        "tesekkurler" => ["Teşekkürler", 0],
+        "iletisim" => ["Contact", 1],
+        "tesekkurler" => ["Thank you", 0],
     ];
     foreach ($missing as $slug => [$title, $menu]) {
         $check = $pdo->prepare("SELECT COUNT(*) FROM pages WHERE slug = ?");
         $check->execute([$slug]);
         if ((int)$check->fetchColumn() > 0) continue;
-        $body = '<h2>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h2><p>Bu sayfa içeriği yönetici panelinden düzenlenmelidir.</p>';
+        $body = '<h2>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h2><p>This page content must be edited from the admin panel.</p>';
         $ins = $pdo->prepare("INSERT INTO pages (slug, title, body, status, template, show_in_menu) VALUES (?, ?, ?, ?, ?, ?)");
         $ins->execute([$slug, $title, $body, "published", "document", $menu]);
     }
 
     // 3. Slug düzeltmeleri
-    $pdo->exec("UPDATE pages SET slug = 'gizlilik', title = 'Gizlilik Politikası' WHERE slug = 'gizlilik-politikasi'");
-    $pdo->exec("UPDATE pages SET slug = 'hakkimda', title = 'Hakkımda' WHERE slug = 'hakkinda'");
+    $pdo->exec("UPDATE pages SET slug = 'gizlilik', title = 'Privacy Policy' WHERE slug = 'gizlilik-politikasi'");
+    $pdo->exec("UPDATE pages SET slug = 'hakkimda', title = 'About' WHERE slug = 'hakkinda'");
 };

@@ -49,19 +49,19 @@ return static function (PDO $pdo): void {
             ['Kurslar', '/kurslar'],
             ['E-Kitaplar', '/e-kitaplar'],
             ['Notlar', '/notlar'],
-            ['Girişimler', '/girisimler'],
-            ['Hakkımda', '/hakkimda'],
+            ['Initiatives', '/girisimler'],
+            ['About', '/hakkimda'],
         ],
         'footer' => [
             ['KVKK', '/kvkk'],
-            ['Mesafeli Sözleşme', '/mesafeli-sozlesme'],
-            ['Şartlar ve Koşullar', '/sartlar-kosullar'],
-            ['Gizlilik Politikası', '/gizlilik-politikasi'],
+            ['Distance Selling Agreement', '/mesafeli-sozlesme'],
+            ['Terms and Conditions', '/sartlar-kosullar'],
+            ['Privacy Policy', '/gizlilik-politikasi'],
         ],
         'mobile' => [
             ['Ana Sayfa', '/'],
             ['Hizmetler', '/hizmetler'],
-            ['Ön Görüşme', '/kesif-gorusmesi'],
+            ['Intro Call', '/kesif-gorusmesi'],
         ],
     ];
     foreach ($seed as $slug => $items) {
