@@ -33,7 +33,7 @@ export function MediaTagDialogs({
       </Dialog>
       <AlertDialog open={tagToDelete !== null} onOpenChange={(open) => { if (!open) setTagToDelete(null) }}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>{pt('etiket_silinsin_mi')}</AlertDialogTitle><AlertDialogDescription>"{tagToDelete}" etiketi tüm medya kayıtlarından kaldırılacak. Dosyalar silinmez.</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogHeader><AlertDialogTitle>{pt('etiket_silinsin_mi')}</AlertDialogTitle><AlertDialogDescription>{pt('tag_bulk_delete_desc', { etiket: tagToDelete ?? '' })}</AlertDialogDescription></AlertDialogHeader>
           <AlertDialogFooter><AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel><AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => { if (tagToDelete) deleteTag.mutate(tagToDelete) }}>{pt('sil')}</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

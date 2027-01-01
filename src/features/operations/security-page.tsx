@@ -78,7 +78,7 @@ export default function SecurityPage() {
       <PageHeader title={pt("hesap_ve_guvenlik")} />
       <div className="grid gap-[13px] lg:grid-cols-2">
         <Card className="shadow-none">
-          <CardHeader><CardTitle>{pt('hesap')}</CardTitle><CardDescription>Aktif yönetici: {me.data?.username}</CardDescription></CardHeader>
+          <CardHeader><CardTitle>{pt('hesap')}</CardTitle><CardDescription>{pt('sec_active_admin', { ad: me.data?.username ?? '' })}</CardDescription></CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="old-password">{pt('mevcut_parola')}</Label>

@@ -92,7 +92,7 @@ export function FileMenu({
             {isCssFile(shownPath) ? <Palette className="size-4 shrink-0 text-sky-400" aria-hidden="true" /> : isJsFile(shownPath) ? <Braces className="size-4 shrink-0 text-emerald-400" aria-hidden="true" /> : <FileCode2 className="size-4 shrink-0 text-amber-400" aria-hidden="true" />}
             <span className="min-w-0">
               <span className="block max-w-56 truncate text-sm font-medium">{active?.label}</span>
-              <span className="block text-xs text-muted-foreground">{isTemplate && !isUnusedHomeTemplate(shownPath, active?.role ?? null, homeTemplate) ? (ROLE_LABELS[active?.role ?? ''] ?? pt('sablon')) : isUnusedHomeTemplate(shownPath, active?.role ?? null, homeTemplate) ? 'Kullanılmıyor (yedek)' : isJsFile(shownPath) ? pt('betik_dosyasi') : isCssFile(shownPath) ? pt('stil_dosyasi') : fileKindLabel(shownPath, active?.role ?? null)}</span>
+              <span className="block text-xs text-muted-foreground">{isTemplate && !isUnusedHomeTemplate(shownPath, active?.role ?? null, homeTemplate) ? (ROLE_LABELS[active?.role ?? ''] ?? pt('sablon')) : isUnusedHomeTemplate(shownPath, active?.role ?? null, homeTemplate) ? pt('te_unused_backup') : isJsFile(shownPath) ? pt('betik_dosyasi') : isCssFile(shownPath) ? pt('stil_dosyasi') : fileKindLabel(shownPath, active?.role ?? null)}</span>
             </span>
             <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </button>

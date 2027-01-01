@@ -59,9 +59,9 @@ export function scoreSeo(input: SeoInput): SeoResult {
 
   // 1. Baslik uzunlugu (15)
   if (title.length >= 30 && title.length <= 60) {
-    checks.push({ id: 'title', label: pt('baslik_uzunlugu'), earned: 15, max: 15, hint: `${title.length} karakter, ideal aralıkta.` })
+    checks.push({ id: 'title', label: pt('baslik_uzunlugu'), earned: 15, max: 15, hint: pt('seo_chars_ok', { sayi: title.length }) })
   } else if (title.length >= 10) {
-    checks.push({ id: 'title', label: pt('baslik_uzunlugu'), earned: 8, max: 15, hint: `${title.length} karakter, ideal 30-60.` })
+    checks.push({ id: 'title', label: pt('baslik_uzunlugu'), earned: 8, max: 15, hint: pt('seo_chars_title_range', { sayi: title.length }) })
   } else if (title.length > 0) {
     checks.push({ id: 'title', label: pt('baslik_uzunlugu'), earned: 4, max: 15, hint: pt('baslik_cok_kisa_10_karakter_alti') })
   } else {
@@ -86,9 +86,9 @@ export function scoreSeo(input: SeoInput): SeoResult {
 
   // 3. Meta aciklama (15)
   if (meta.length >= 120 && meta.length <= 160) {
-    checks.push({ id: 'meta', label: pt('meta_aciklama'), earned: 15, max: 15, hint: `${meta.length} karakter, ideal aralıkta.` })
+    checks.push({ id: 'meta', label: pt('meta_aciklama'), earned: 15, max: 15, hint: pt('seo_chars_ok', { sayi: meta.length }) })
   } else if (meta.length >= 50) {
-    checks.push({ id: 'meta', label: pt('meta_aciklama'), earned: 10, max: 15, hint: `${meta.length} karakter, ideal 120-160.` })
+    checks.push({ id: 'meta', label: pt('meta_aciklama'), earned: 10, max: 15, hint: pt('seo_chars_meta_range', { sayi: meta.length }) })
   } else if (meta.length > 0) {
     checks.push({ id: 'meta', label: pt('meta_aciklama'), earned: 5, max: 15, hint: pt('meta_aciklama_cok_kisa_50_karakter_alti') })
   } else {

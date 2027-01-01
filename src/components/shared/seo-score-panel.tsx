@@ -45,7 +45,7 @@ export function SeoScorePanel({ result }: { result: SeoResult }) {
         <div className="min-w-0 space-y-1">
           <p className="text-sm font-medium">{pt('seo_puani')}</p>
           <p className={cn('text-xs font-semibold', t.text)}>{t.label}</p>
-          <p className="text-xs tabular-nums text-muted-foreground">{done}/{result.checks.length} kural tamam</p>
+          <p className="text-xs tabular-nums text-muted-foreground">{pt('seo_rules_done', { done, toplam: result.checks.length })}</p>
         </div>
       </div>
       <button
@@ -54,7 +54,7 @@ export function SeoScorePanel({ result }: { result: SeoResult }) {
         aria-expanded={open}
         className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
       >
-        Kurallar
+        {pt('seo_rules_btn')}
         <ChevronDown className={cn('size-3.5 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
       {open ? (

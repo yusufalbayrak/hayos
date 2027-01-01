@@ -58,7 +58,7 @@ export default function TemplatesPage() {
 
   return (
     <PageBody className="flex min-h-0 flex-1 flex-col">
-      <PageHeader className="shrink-0" title={pt("icerik_sablonlari")} action={<Badge variant="secondary">{templates.data?.length ?? 0} şablon</Badge>} />
+      <PageHeader className="shrink-0" title={pt("icerik_sablonlari")} action={<Badge variant="secondary">{pt('tg_template_count', { sayi: templates.data?.length ?? 0 })}</Badge>} />
       <div className="grid min-h-0 flex-1 gap-[13px] lg:grid-cols-2">
         <aside className="h-[550px] min-h-0 overflow-y-auto">
           <div className="space-y-3 rounded-md border border-border bg-card p-4">
@@ -100,7 +100,7 @@ export default function TemplatesPage() {
                         <AlertDialog>
                           <AlertDialogTrigger asChild><Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">{pt('sil')}</Button></AlertDialogTrigger>
                           <AlertDialogContent>
-                            <AlertDialogHeader><AlertDialogTitle>{pt('sablon_silinsin_mi')}</AlertDialogTitle><AlertDialogDescription>"{t.name}" kalıcı olarak silinecek.</AlertDialogDescription></AlertDialogHeader>
+                            <AlertDialogHeader><AlertDialogTitle>{pt('sablon_silinsin_mi')}</AlertDialogTitle><AlertDialogDescription>{pt('tpl_delete_desc', { ad: t.name })}</AlertDialogDescription></AlertDialogHeader>
                             <AlertDialogFooter><AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel><AlertDialogAction onClick={() => remove.mutate(t.id)} disabled={remove.isPending}>{pt('sil')}</AlertDialogAction></AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
