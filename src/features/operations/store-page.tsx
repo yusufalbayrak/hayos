@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { KeyRound, RefreshCw, ShoppingBag, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -22,10 +24,10 @@ type StoreData = {
 }
 
 const licenseBadge = (status: string): { label: string; cls: string } => {
-  if (status === 'active') return { label: 'Etkin', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' }
-  if (status === 'expired') return { label: 'Süresi dolmuş', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' }
-  if (status === 'invalid') return { label: 'Geçersiz', cls: 'bg-red-500/15 text-red-700 dark:text-red-300' }
-  return { label: 'Lisanssız', cls: 'bg-muted text-muted-foreground' }
+  if (status === 'active') return { label: pt('sel_active'), cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' }
+  if (status === 'expired') return { label: pt('store_status_expired'), cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' }
+  if (status === 'invalid') return { label: pt('store_status_invalid'), cls: 'bg-red-500/15 text-red-700 dark:text-red-300' }
+  return { label: pt('store_status_unlicensed'), cls: 'bg-muted text-muted-foreground' }
 }
 
 export default function StorePage() {
@@ -43,7 +45,7 @@ export default function StorePage() {
   const saveConfig = useMutation({
     mutationFn: () => api.post<{ ok: true; config: { signing_key_set?: boolean } }>('store.php', { action: 'config', ...(configForm ?? {}), ...(signingKey.trim() !== '' ? { signing_key: signingKey.trim() } : {}) }),
     onSuccess: (res) => {
-      toast.success(res.config?.signing_key_set ? 'Mağaza ayarları kaydedildi; imzalama anahtarı tanımlı.' : 'Mağaza ayarları kaydedildi.')
+      toast.success(res.config?.signing_key_set ? pt('store_toast_saved_signing') : pt('store_toast_saved'))
       setSigningKey('')
       invalidate()
     },
@@ -51,14 +53,14 @@ export default function StorePage() {
   })
   const refreshCatalog = useMutation({
     mutationFn: () => api.post<{ ok: true; catalog: Catalog }>('store.php', { action: 'catalog_refresh' }),
-    onSuccess: (res) => { toast.success(`Katalog yenilendi: ${res.catalog.items.length} paket.`); invalidate() },
+    onSuccess: (res) => { toast.success(pt('store_toast_catalog', { sayi: res.catalog.items.length })); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
   const saveLicense = useMutation({
     mutationFn: () => api.post<{ ok: true; license: License }>('store.php', { action: 'license_save', slug: licenseSlug.trim(), license_key: licenseKey.trim() }),
     onSuccess: (res) => {
       const b = licenseBadge(res.license.status)
-      if (res.license.status === 'active') toast.success('Lisans etkinleştirildi.')
+      if (res.license.status === 'active') toast.success(pt('store_toast_license_active'))
       else toast.error(`${b.label}${res.license.error ? ': ' + res.license.error : ''}`)
       setLicenseKey('')
       invalidate()
@@ -67,17 +69,17 @@ export default function StorePage() {
   })
   const revalidate = useMutation({
     mutationFn: (slug: string) => api.post<{ ok: true; license: License }>('store.php', { action: 'license_revalidate', slug }),
-    onSuccess: (res) => { toast.success(`Lisans durumu: ${licenseBadge(res.license.status).label}`); invalidate() },
+    onSuccess: (res) => { toast.success(pt('store_toast_license_status', { durum: licenseBadge(res.license.status).label })); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
   const deleteLicense = useMutation({
     mutationFn: (slug: string) => api.post<{ ok: true }>('store.php', { action: 'license_delete', slug }),
-    onSuccess: () => { toast.success('Lisans kaydı silindi.'); invalidate() },
+    onSuccess: () => { toast.success(pt('store_toast_license_deleted')); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
   const install = useMutation({
     mutationFn: (slug: string) => api.post<{ ok: true; plugin: { slug: string; name: string }; item: { version: string } }>('store.php', { action: 'install', slug }),
-    onSuccess: (res) => { toast.success(`Kuruldu: ${res.plugin?.name ?? ''} v${res.item?.version ?? ''} (pasif). Eklentiler ekranından etkinleştirin.`); invalidate() },
+    onSuccess: (res) => { toast.success(pt('store_toast_installed', { ad: res.plugin?.name ?? '', surum: res.item?.version ?? '' })); invalidate() },
     onError: (error: Error) => toast.error(error.message),
   })
 
@@ -91,49 +93,49 @@ export default function StorePage() {
   return (
     <PageBody>
       <PageHeader
-        title="Mağaza"
+        title={pt('magaza')}
         action={
           <Button variant="outline" size="sm" onClick={() => refreshCatalog.mutate()} disabled={refreshCatalog.isPending || configForm.catalog_url.trim() === ''}>
-            <RefreshCw className="mr-1 h-4 w-4" /> {refreshCatalog.isPending ? 'Yenileniyor…' : 'Kataloğu yenile'}
+            <RefreshCw className="mr-1 h-4 w-4" /> {refreshCatalog.isPending ? pt('store_refreshing') : pt('store_refresh_catalog')}
           </Button>
         }
       />
-      <p className="text-sm text-muted-foreground">Mağaza kataloğu uzak adresten alınır ve önbellekte tutulur. Lisanslı paketler mağaza açık anahtarıyla doğrulanır; kurulumda dosya özeti katalogla karşılaştırılır.</p>
+      <p className="text-sm text-muted-foreground">{pt('store_intro')}</p>
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="text-base">Mağaza ayarları</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="text-base">{pt('store_settings')}</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           <div className="grid gap-2">
-            <label htmlFor="store-url" className="text-sm font-medium">Katalog adresi (https)</label>
-            <Input id="store-url" value={configForm.catalog_url} placeholder="https://store.ornek.com/catalog.json" onChange={(e) => setConfigForm((f) => f ? { ...f, catalog_url: e.target.value } : f)} />
+            <label htmlFor="store-url" className="text-sm font-medium">{pt('store_catalog_url')}</label>
+            <Input id="store-url" value={configForm.catalog_url} placeholder="https://store.example.com/catalog.json" onChange={(e) => setConfigForm((f) => f ? { ...f, catalog_url: e.target.value } : f)} />
           </div>
           <div className="grid gap-2">
-            <label htmlFor="store-key" className="text-sm font-medium">Mağaza açık anahtarı (base64 Ed25519)</label>
+            <label htmlFor="store-key" className="text-sm font-medium">{pt('store_public_key')}</label>
             <textarea id="store-key" rows={2} value={configForm.public_key} placeholder="base64..." onChange={(e) => setConfigForm((f) => f ? { ...f, public_key: e.target.value } : f)} className="w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs" />
-            <p className="text-xs text-muted-foreground">Anahtar üretme: <code>php scripts/store-license-sign.php --gen</code>. Boşsa lisans doğrulaması çalışmaz.</p>
+            <p className="text-xs text-muted-foreground">{pt('store_keygen')} <code>php scripts/store-license-sign.php --gen</code>{pt('store_keygen_note')}</p>
           </div>
           <div className="grid gap-2">
             <label htmlFor="store-signing-key" className="flex items-center gap-2 text-sm font-medium">
-              Lisans imzalama gizli anahtarı
-              <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${data.config.signing_key_set ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}`}>{data.config.signing_key_set ? 'Tanımlı' : 'Tanımlı değil'}</span>
+              {pt('store_signing_key_title')}
+              <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${data.config.signing_key_set ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}`}>{data.config.signing_key_set ? pt('store_defined') : pt('store_not_defined')}</span>
             </label>
-            <Input id="store-signing-key" type="password" autoComplete="off" value={signingKey} placeholder={data.config.signing_key_set ? 'Tanımlı; değiştirmek için yeni base64 anahtar girin' : 'base64 Ed25519 gizli anahtar (secret_key)'} onChange={(e) => setSigningKey(e.target.value)} />
-            <p className="text-xs text-muted-foreground">Ödeme onaylandığında lisansı otomatik üretmek için gerekir. <code>--gen</code> çıktısındaki <code>secret_key</code> değerini bir kez girin; şifreli saklanır, panele geri dönmez. Boş bırakırsanız mevcut anahtar korunur.</p>
+            <Input id="store-signing-key" type="password" autoComplete="off" value={signingKey} placeholder={data.config.signing_key_set ? pt('store_signing_ph_set') : pt('store_signing_ph_empty')} onChange={(e) => setSigningKey(e.target.value)} />
+            <p className="text-xs text-muted-foreground">{pt('store_signing_a')} <code>--gen</code>{pt('store_signing_b')}<code>secret_key</code>{pt('store_signing_c')}</p>
           </div>
-          <Button size="sm" variant="outline" onClick={() => saveConfig.mutate()} disabled={saveConfig.isPending}>{saveConfig.isPending ? 'Kaydediliyor…' : 'Ayarları kaydet'}</Button>
+          <Button size="sm" variant="outline" onClick={() => saveConfig.mutate()} disabled={saveConfig.isPending}>{saveConfig.isPending ? pt('store_saving') : pt('store_save_settings')}</Button>
         </CardContent>
       </Card>
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><ShoppingBag className="h-4 w-4" /> Katalog {data.catalog ? `(${data.catalog.items.length})` : ''}</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><ShoppingBag className="h-4 w-4" /> {pt('store_catalog_title')} {data.catalog ? `(${data.catalog.items.length})` : ''}</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {!data.catalog ? (
-            <p className="text-sm text-muted-foreground">Katalog önbelleği boş. Yukarıdan katalog adresini kaydedip "Kataloğu yenile" düğmesine basın.</p>
+            <p className="text-sm text-muted-foreground">{pt('store_catalog_empty')}</p>
           ) : data.catalog.items.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Katalogda paket yok.</p>
+            <p className="text-sm text-muted-foreground">{pt('store_catalog_no_pkg')}</p>
           ) : (
             <>
-              <p className="text-xs text-muted-foreground">Son yenileme: {new Date(data.catalog.fetched_at).toLocaleString('tr-TR')} · {data.catalog.url}</p>
+              <p className="text-xs text-muted-foreground">{pt('store_last_refresh', { tarih: new Date(data.catalog.fetched_at).toLocaleString(panelLocale()) })} · {data.catalog.url}</p>
               <div className="grid gap-3 xl:grid-cols-2">
                 {data.catalog.items.map((it) => {
                   const inst = data.installed[it.slug]
@@ -145,33 +147,33 @@ export default function StorePage() {
                         <span className="font-semibold">{it.name}</span>
                         <span className="text-xs text-muted-foreground">v{it.version} · {it.slug}{it.author ? ` · ${it.author}` : ''}</span>
                         <span className={`rounded px-1.5 py-0.5 text-[11px] ${it.type === 'paid' ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'}`}>{it.price}</span>
-                        {needsLic ? <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] text-amber-700">Lisans gerekli</span> : null}
-                        {inst ? <span className="rounded bg-blue-500/15 px-1.5 py-0.5 text-[11px] text-blue-700 dark:text-blue-300">Kurulu v{inst.version}</span> : null}
+                        {needsLic ? <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] text-amber-700">{pt('mod_license_required')}</span> : null}
+                        {inst ? <span className="rounded bg-blue-500/15 px-1.5 py-0.5 text-[11px] text-blue-700 dark:text-blue-300">{pt('store_installed_version', { surum: inst.version })}</span> : null}
                       </div>
                       {it.description ? <p className="mt-1 text-sm text-muted-foreground">{it.description}</p> : null}
                       <div className="mt-2 flex flex-wrap items-center gap-2">
                         {inst ? (
-                          <Button size="sm" variant="outline" disabled>Kurulu</Button>
+                          <Button size="sm" variant="outline" disabled>{pt('store_installed_btn')}</Button>
                         ) : needsLic && !hasLic ? (
-                          <Button size="sm" variant="outline" disabled title="Önce bu paket için etkin bir lisans anahtarı ekleyin">Lisans gerekli</Button>
+                          <Button size="sm" variant="outline" disabled title={pt('store_license_needed_title')}>{pt('mod_license_required')}</Button>
                         ) : (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button size="sm" disabled={install.isPending}>Kur</Button>
+                              <Button size="sm" disabled={install.isPending}>{pt('store_install')}</Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Paket kurulsun mu?</AlertDialogTitle>
-                                <AlertDialogDescription>{it.name} v{it.version} indirilecek, sha256 doğrulanacak ve pasif olarak kurulacak. Etkinleştirmeyi Eklentiler ekranından yapabilirsiniz.</AlertDialogDescription>
+                                <AlertDialogTitle>{pt('store_install_q')}</AlertDialogTitle>
+                                <AlertDialogDescription>{pt('store_install_desc', { ad: it.name, surum: it.version })}</AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>Vazgeç</AlertDialogCancel>
-                                <AlertDialogAction onClick={() => install.mutate(it.slug)} disabled={install.isPending}>{install.isPending ? 'Kuruluyor…' : 'Kur'}</AlertDialogAction>
+                                <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => install.mutate(it.slug)} disabled={install.isPending}>{install.isPending ? pt('store_installing') : pt('store_install')}</AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
                           </AlertDialog>
                         )}
-                        {it.homepage ? <a href={it.homepage} target="_blank" rel="noreferrer" className="text-xs text-muted-foreground underline">Tanıtım</a> : null}
+                        {it.homepage ? <a href={it.homepage} target="_blank" rel="noreferrer" className="text-xs text-muted-foreground underline">{pt('store_homepage')}</a> : null}
                       </div>
                     </div>
                   )
@@ -183,21 +185,21 @@ export default function StorePage() {
       </Card>
 
       <Card className="shadow-none">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" /> Lisanslar</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" /> {pt('store_licenses')}</CardTitle></CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2 rounded-lg border border-border p-3">
-            <p className="text-sm font-medium">Lisans ekle / güncelle</p>
+            <p className="text-sm font-medium">{pt('store_license_add')}</p>
             <div className="grid gap-3 md:grid-cols-2">
-              <label className="text-xs text-muted-foreground" htmlFor="license-slug">Eklenti
-                <Input id="license-slug" className="mt-1" value={licenseSlug} placeholder="örn. envanter-raporu" list="store-slugs" onChange={(e) => setLicenseSlug(e.target.value)} />
+              <label className="text-xs text-muted-foreground" htmlFor="license-slug">{pt('eklenti')}
+                <Input id="license-slug" className="mt-1" value={licenseSlug} placeholder={pt('store_license_slug_ph')} list="store-slugs" onChange={(e) => setLicenseSlug(e.target.value)} />
               </label>
               <datalist id="store-slugs">{(data.catalog?.items ?? []).map((it) => <option key={it.slug} value={it.slug} />)}</datalist>
-              <label className="text-xs text-muted-foreground md:col-span-2" htmlFor="license-key">Lisans anahtarı
+              <label className="text-xs text-muted-foreground md:col-span-2" htmlFor="license-key">{pt('store_license_key_label')}
                 <textarea id="license-key" rows={2} value={licenseKey} placeholder="HAYOS-LIC-v1…" onChange={(e) => setLicenseKey(e.target.value)} className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 font-mono text-xs" />
               </label>
             </div>
             <div className="flex justify-end">
-              <Button size="sm" onClick={() => saveLicense.mutate()} disabled={saveLicense.isPending || licenseSlug.trim() === '' || licenseKey.trim() === ''}>{saveLicense.isPending ? 'Doğrulanıyor…' : 'Lisansı kaydet'}</Button>
+              <Button size="sm" onClick={() => saveLicense.mutate()} disabled={saveLicense.isPending || licenseSlug.trim() === '' || licenseKey.trim() === ''}>{saveLicense.isPending ? pt('store_validating') : pt('store_save_license')}</Button>
             </div>
           </div>
 
@@ -217,19 +219,19 @@ export default function StorePage() {
                       {l.domain ? <span className="text-xs text-muted-foreground">alan: {l.domain}</span> : null}
                       {l.key_tail ? <span className="font-mono text-xs text-muted-foreground">{l.key_tail}</span> : null}
                       <div className="ml-auto flex gap-1.5">
-                        <Button size="sm" variant="outline" onClick={() => revalidate.mutate(l.plugin_slug)} disabled={revalidate.isPending}>Yenile</Button>
+                        <Button size="sm" variant="outline" onClick={() => revalidate.mutate(l.plugin_slug)} disabled={revalidate.isPending}>{pt('yenile')}</Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
                             <Button size="sm" variant="outline" aria-label={`${l.plugin_slug} lisansını sil`}><Trash2 className="h-4 w-4" /></Button>
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Lisans silinsin mi?</AlertDialogTitle>
+                              <AlertDialogTitle>{pt('store_license_delete_q')}</AlertDialogTitle>
                               <AlertDialogDescription>{l.plugin_slug} için kayıtlı lisans anahtarı silinecek.</AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>Vazgeç</AlertDialogCancel>
-                              <AlertDialogAction className="bg-destructive text-destructive-foreground" onClick={() => deleteLicense.mutate(l.plugin_slug)}>Sil</AlertDialogAction>
+                              <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
+                              <AlertDialogAction className="bg-destructive text-destructive-foreground" onClick={() => deleteLicense.mutate(l.plugin_slug)}>{pt('sil')}</AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
