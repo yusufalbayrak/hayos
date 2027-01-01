@@ -57,7 +57,7 @@ final class DbConnection
             'ok' => false,
             'error' => 'db',
             'retryable' => $retryable,
-            'message' => 'Veritabanı şu anda yoğun. Lütfen birkaç saniye sonra tekrar deneyin.',
+            'message' => 'The database is busy right now. Please try again in a few seconds.',
         ]);
         exit;
     }

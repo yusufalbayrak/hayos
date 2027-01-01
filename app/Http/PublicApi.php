@@ -57,9 +57,12 @@ final class PublicApi
             $company = mb_substr(trim((string)($input['company'] ?? '')), 0, 120);
             $datePref = mb_substr(trim((string)($input['date'] ?? '')), 0, 20);
             $slotPref = mb_substr(trim((string)($input['slot'] ?? '')), 0, 20);
-            $text = "Telefon: {$phone}\nİhtiyaç: {$need}\n";
-            if ($company !== '') $text .= "Şirket: {$company}\n";
-            if ($datePref !== '' || $slotPref !== '') $text .= 'İstenen görüşme: ' . trim($datePref . ' ' . $slotPref) . "\n";
+            $text = "Phone: {$phone}
+Need: {$need}
+";
+            if ($company !== '') $text .= "Company: {$company}
+";
+            if ($datePref !== '' || $slotPref !== '') $text .= 'Requested call: ' . trim($datePref . ' ' . $slotPref) . "\n";
             $text .= "\n{$message}";
             $pdo->prepare("INSERT INTO mails (sender_name,sender_email,subject,body,folder,status,unread) VALUES (?,?,?,?,'Gelen Kutusu','yeni',1)")
                 ->execute([$name, $email, $subject, $text]);
@@ -132,7 +135,8 @@ final class PublicApi
             }
             $subject = mb_substr('Randevu Talebi - ' . $name, 0, 200);
             $text = 'Telefon: ' . $phone;
-            if ($branch !== '') $text .= "\nŞube: " . $branch;
+            if ($branch !== '') $text .= "
+Branch: " . $branch;
             if ($date !== '') $text .= "\nTarih tercihi: " . $date;
             if ($time !== '') $text .= "\nSaat tercihi: " . $time;
             if ($note !== '') $text .= "\n\n" . $note;

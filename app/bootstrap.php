@@ -305,6 +305,6 @@ if (function_exists('apply_timezone') && isset($pdo) && $pdo instanceof PDO) {
     // basarisiz olursa zamanlanmis yayin YANLIS saatte tetiklenir ve
     // tarih serileri kayar; hicbir iz kalmaz. Artik loglanir.
     try { apply_timezone($pdo); } catch (Throwable $e) {
-        error_log('apply_timezone basarisiz: ' . $e->getMessage());
+        error_log('apply_timezone failed: ' . $e->getMessage());
     }
 }

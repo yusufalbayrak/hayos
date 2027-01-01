@@ -35,7 +35,7 @@ final class Hooks
     {
         if (self::$context === null) return true; // site sahibinin kendi kodu / site eklentisi
         if (in_array('hooks', self::$context['caps'], true)) return true;
-        error_log('plugin ' . self::$context['slug'] . ': ' . $kind . ' yetkisi yok (manifest capabilities: hooks)');
+        error_log('plugin ' . self::$context['slug'] . ': ' . $kind . ' not permitted (manifest capabilities: hooks)');
         return false;
     }
 

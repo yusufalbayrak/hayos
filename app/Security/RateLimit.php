@@ -80,7 +80,7 @@ final class RateLimit
             // yoksa jenerik metin gostermek zorunda kalir.
             $message = class_exists('MiniCms\\Http\\Response')
                 ? (\MiniCms\Http\Response::messageFor('rate_limit')['message'] ?? '')
-                : 'Çok fazla deneme oldu.';
+                : 'Too many attempts.';
             echo json_encode(['ok' => false, 'error' => 'rate_limit', 'message' => $message, 'message_key' => 'rate_limit'], JSON_UNESCAPED_UNICODE);
             exit;
         }

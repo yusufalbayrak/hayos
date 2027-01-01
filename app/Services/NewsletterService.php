@@ -24,7 +24,7 @@ final class NewsletterService
         }
     }
 
-    public function subscribe(string $email, string $source = 'site', string $name = 'Bülten'): string
+    public function subscribe(string $email, string $source = 'site', string $name = 'Newsletter'): string
     {
         if (!Validator::email($email)) throw new \RuntimeException('email');
         $chk = $this->pdo->prepare('SELECT id, status FROM subscribers WHERE email = ? LIMIT 1');
@@ -39,7 +39,7 @@ final class NewsletterService
         $token = bin2hex(random_bytes(16));
         $hash = hash('sha256', $token);
         $name = mb_substr(trim((string)$name), 0, 120);
-        if ($name === '') $name = 'Bülten';
+        if ($name === '') $name = 'Newsletter';
         try {
             $this->pdo->prepare("INSERT INTO subscribers (name, email, status, consent_source, consent_at, unsubscribe_token, unsubscribe_token_hash, token_expires_at) VALUES (?, ?, 'Bekliyor', ?, NOW(), NULL, ?, DATE_ADD(NOW(), INTERVAL 7 DAY))")
                 ->execute([$name, $email, mb_substr($source, 0, 64), $hash]);
@@ -181,8 +181,11 @@ final class NewsletterService
         if ($domain === '') $domain = 'siteniz';
         if (!preg_match('#^https?://#i', $domain)) $domain = 'https://' . $domain;
         $link = rtrim($domain, '/') . '/admin/api/newsletter.php?action=confirm&token=' . $token;
-        $subject = 'Bülten kaydı onayı';
-        $body = "Kaydınızı tamamlamak için bağlantıya tıklayın:\n$link\n\nBu e-postayı siz istemediyseniz dikkate almayın.";
+        $subject = 'Newsletter signup confirmation';
+        $body = "Click the link to complete your signup:
+$link
+
+If you did not request this e-mail, ignore it.";
         // Giden e-posta tek kapidan: SMTP ayarlari varsa SMTP, yoksa mail().
         // Basarisizlikta RuntimeException('mail_failed') yukselir; cagiran durumu
         // "Bekliyor" birakir (yanlis "Kaydoldun" yok).

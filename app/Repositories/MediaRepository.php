@@ -120,11 +120,11 @@ final class MediaRepository
         }
         // Site ayarlari: logo her sayfada, favicon sekmede, yazar
         // gorseli yazar kartinda yayinlanir.
-        $labels = ['logo' => 'Logo', 'favicon' => 'Favicon', 'author_avatar' => 'Yazar görseli'];
+        $labels = ['logo' => 'Logo', 'favicon' => 'Favicon', 'author_avatar' => 'Author image'];
         foreach ($settings as $row) {
             $k = (string)($row['k'] ?? '');
             if ($this->base((string)($row['v'] ?? '')) !== '' && in_array($this->base((string)($row['v'] ?? '')), $names, true)) {
-                $used[] = ['id' => 0, 'title' => 'Site ayarları (' . ($labels[$k] ?? $k) . ')', 'scope' => 'setting'];
+                $used[] = ['id' => 0, 'title' => 'Site settings (' . ($labels[$k] ?? $k) . ')', 'scope' => 'setting'];
             }
         }
         return $used;

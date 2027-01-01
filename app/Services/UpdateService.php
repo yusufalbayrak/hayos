@@ -220,18 +220,18 @@ final class UpdateService
     public static function validateRelease(array $r): ?string
     {
         $v = trim((string)($r['version'] ?? ''));
-        if (!preg_match('/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/', $v)) return 'version gecersiz';
+        if (!preg_match('/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/', $v)) return 'version is invalid';
         $ch = (string)($r['channel'] ?? '');
-        if (!in_array($ch, self::CHANNELS, true)) return 'channel gecersiz (stable|beta)';
+        if (!in_array($ch, self::CHANNELS, true)) return 'channel is invalid (stable|beta)';
         $url = trim((string)($r['zip_url'] ?? ''));
-        if (!self::urlAllowed($url)) return 'zip_url guvenli https adres olmali';
+        if (!self::urlAllowed($url)) return 'zip_url must be a secure https address';
         $fileVer = self::parseVersion(rawurldecode((string)(parse_url($url, PHP_URL_PATH) ?: '')));
-        if ($fileVer === null || $fileVer !== $v) return 'zip_url dosya adi surumle uyusmuyor (hayos-vX.Y.Z.zip)';
-        if (!preg_match('/^[a-f0-9]{64}$/i', (string)($r['sha256'] ?? ''))) return 'sha256 64 haneli hex olmali';
-        if (isset($r['notes']) && !is_string($r['notes'])) return 'notes metin olmali';
+        if ($fileVer === null || $fileVer !== $v) return 'zip_url file name does not match the version (hayos-vX.Y.Z.zip)';
+        if (!preg_match('/^[a-f0-9]{64}$/i', (string)($r['sha256'] ?? ''))) return 'sha256 must be 64 hex characters';
+        if (isset($r['notes']) && !is_string($r['notes'])) return 'notes must be text';
         if (is_string($r['notes'] ?? null) && mb_strlen($r['notes']) > 4000) return 'notes en fazla 4000 karakter';
-        if (isset($r['size']) && (!is_int($r['size']) || $r['size'] < 0)) return 'size negatif olmayan tamsayi olmali';
-        if (isset($r['released_at']) && !is_string($r['released_at'])) return 'released_at metin olmali';
+        if (isset($r['size']) && (!is_int($r['size']) || $r['size'] < 0)) return 'size must be a non-negative integer';
+        if (isset($r['released_at']) && !is_string($r['released_at'])) return 'released_at must be text';
         return null;
     }
 

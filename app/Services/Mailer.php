@@ -121,7 +121,7 @@ final class Mailer
             }
             $wr('EHLO ' . gethostname());
         } else {
-            error_log('mailer STARTTLS yok host=' . $host . ' (duz devam)');
+            error_log('mailer STARTTLS missing host=' . $host . ' (duz devam)');
         }
         if ($user !== '') { $wr('AUTH LOGIN'); $wr(base64_encode($user)); $wr(base64_encode($pass)); }
         $wr('MAIL FROM:<' . $from . '>');

@@ -16,11 +16,11 @@ final class ThemeVisualDiff
     public function compareFiles(string $livePath, string $candidatePath, array $opts = []): array
     {
         if (!is_file($livePath) || !is_file($candidatePath)) {
-            throw new \RuntimeException('Karsilastirilacak ekran goruntusu bulunamadi.');
+            throw new \RuntimeException('No screenshot to compare with found.');
         }
         $live = @imagecreatefromstring((string)file_get_contents($livePath));
         $cand = @imagecreatefromstring((string)file_get_contents($candidatePath));
-        if (!$live || !$cand) throw new \RuntimeException('Ekran goruntusu okunamadi (PNG/JPEG bekleniyor).');
+        if (!$live || !$cand) throw new \RuntimeException('Screenshot could not be read (PNG/JPEG expected).');
         return $this->compareImages($live, $cand, $opts);
     }
 

@@ -21,7 +21,7 @@ final class ThemeProvisioner
         $releasesDir = rtrim((string)($this->paths['releases_dir'] ?? ''), '/');
         $publicDir = rtrim((string)($this->paths['public'] ?? ''), '/');
         if ($themesDir === '' || $releasesDir === '' || $publicDir === '') {
-            return ['ok' => false, 'error' => 'INVALID_PATHS', 'message' => 'Tema dizinleri yapılandırılmamış.'];
+            return ['ok' => false, 'error' => 'INVALID_PATHS', 'message' => 'Theme directories are not configured.'];
         }
 
         $repo = new \ThemeRepository($this->pdo, $themesDir);
@@ -35,18 +35,18 @@ final class ThemeProvisioner
             && version_compare((string)($active['version'] ?? '0'), $version, '<');
         if ($this->isUsable($active) && !$bundledUpgrade) {
             $this->cleanupObsoleteStarters($repo, $themesDir, $version);
-            return ['ok' => true, 'message' => 'Etkin tema hazır.'];
+            return ['ok' => true, 'message' => 'Active theme is ready.'];
         }
         $destination = $themesDir . '/' . $slug . '_' . $version;
 
         if (!is_dir($themesDir) && !mkdir($themesDir, 0755, true) && !is_dir($themesDir)) {
-            return ['ok' => false, 'error' => 'THEME_DIR_FAILED', 'message' => 'Tema dizini oluşturulamadı.'];
+            return ['ok' => false, 'error' => 'THEME_DIR_FAILED', 'message' => 'Theme directory could not be created.'];
         }
         $staging = $themesDir . '/.starter_' . bin2hex(random_bytes(6));
         try {
             $this->copyTree($source, $staging);
             if (is_dir($destination)) $this->removeTree($destination);
-            if (!rename($staging, $destination)) throw new \RuntimeException('Başlangıç teması taşınamadı.');
+            if (!rename($staging, $destination)) throw new \RuntimeException('The starter theme could not be moved.');
 
             $checksum = $this->checksum($destination);
             $json = json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
@@ -116,25 +116,25 @@ final class ThemeProvisioner
     private function manifest(string $path): array
     {
         $raw = file_get_contents($path);
-        if ($raw === false) throw new \RuntimeException('Paketli başlangıç teması bulunamadı.');
+        if ($raw === false) throw new \RuntimeException('Packaged starter theme not found.');
         $manifest = json_decode($raw, true, 32, JSON_THROW_ON_ERROR);
         if (!is_array($manifest) || !empty($manifest['scripts_enabled'])) {
-            throw new \RuntimeException('Paketli başlangıç teması güvenli değil.');
+            throw new \RuntimeException('Packaged starter theme is not safe.');
         }
         return $manifest;
     }
 
     private function copyTree(string $source, string $destination): void
     {
-        if (!is_dir($source)) throw new \RuntimeException('Paketli başlangıç teması bulunamadı.');
-        if (!mkdir($destination, 0755, true) && !is_dir($destination)) throw new \RuntimeException('Geçici tema dizini oluşturulamadı.');
+        if (!is_dir($source)) throw new \RuntimeException('Packaged starter theme not found.');
+        if (!mkdir($destination, 0755, true) && !is_dir($destination)) throw new \RuntimeException('Temporary theme directory could not be created.');
         foreach ((array)scandir($source) as $item) {
             if ($item === '.' || $item === '..') continue;
             $from = $source . '/' . $item;
             $to = $destination . '/' . $item;
-            if (is_link($from)) throw new \RuntimeException('Paketli tema bağlantı içeremez.');
+            if (is_link($from)) throw new \RuntimeException('Packaged theme cannot contain links.');
             if (is_dir($from)) $this->copyTree($from, $to);
-            elseif (!copy($from, $to)) throw new \RuntimeException('Tema dosyası kopyalanamadı: ' . $item);
+            elseif (!copy($from, $to)) throw new \RuntimeException('Theme file could not be copied: ' . $item);
         }
     }
 

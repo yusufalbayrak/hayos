@@ -128,7 +128,7 @@ final class BackupService
             exec('tar -tzf ' . escapeshellarg($tgz) . ' 2>/dev/null', $entries, $listCode);
             if ($listCode !== 0) {
                 error_log('backup restore: arsiv listelenemedi (' . $tgz . ')');
-                throw new \RuntimeException('Yedek arsivi okunamadi, restore durduruldu');
+                throw new \RuntimeException('Backup archive could not be read, restore stopped');
             }
             foreach ($entries as $entry) {
                 $e = trim((string)$entry);
@@ -187,7 +187,7 @@ final class BackupService
         $zip = new \ZipArchive();
         if ($zip->open($zipPath) !== true) {
             error_log('backup restore: ZIP arsivi acilamadi (' . $zipPath . ')');
-            throw new \RuntimeException('Yedek arsivi okunamadi, restore durduruldu');
+            throw new \RuntimeException('Backup archive could not be read, restore stopped');
         }
         try {
             for ($i = 0; $i < $zip->numFiles; $i++) {
@@ -264,7 +264,7 @@ final class BackupService
                 }
                 $uploads = ['ok' => $code === 0 && !$unsafe, 'mode' => 'tgz'];
             } else {
-                $uploads = ['ok' => false, 'mode' => 'tgz · tar yok'];
+                $uploads = ['ok' => false, 'mode' => 'tgz · no tar'];
             }
         }
 

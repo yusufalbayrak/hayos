@@ -116,7 +116,7 @@ abstract class ThemeAdapter
     public function notFoundTemplate(string $bodyClass, string $headLinks): string
     {
         $cls = htmlspecialchars($bodyClass, ENT_QUOTES, 'UTF-8');
-        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sayfa bulunamadi</title>' . $headLinks . '<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/capture-fix.css">
+        return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title>' . $headLinks . '<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/capture-fix.css">
 <link rel="stylesheet" href="assets/css/snapshot.css"></head><body' . $this->bodyAttributes() . ' class="' . $cls . '">{{{ blocks.header }}}<main class="site-main"><h1>Sayfa bulunamadi</h1></main>{{{ blocks.footer }}}</body></html>';
     }
 }

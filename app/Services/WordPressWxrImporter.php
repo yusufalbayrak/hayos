@@ -63,7 +63,7 @@ final class WordPressWxrImporter
             $login = strtolower(trim((string)$a->author_login));
             $email = trim((string)$a->author_email);
             if ($login === '' || !preg_match('/^[a-z0-9][a-z0-9._-]{1,63}$/', $login)) {
-                $warnings[] = 'Geçersiz WordPress kullanıcı adı atlandı: ' . $login;
+                $warnings[] = 'Invalid WordPress username skipped: ' . $login;
                 continue;
             }
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) continue;
@@ -188,7 +188,7 @@ final class WordPressWxrImporter
         foreach ($items as &$it) {
             $postId = (int)$it['id'];
             $title = self::text((string)$it['title']);
-            if ($title === '') $title = $it['type'] === 'page' ? 'Sayfa' : 'Yazı';
+            if ($title === '') $title = $it['type'] === 'page' ? 'Page' : 'Post';
             $rawSlug = (string)$it['post_name'];
             $slug = self::slug($rawSlug !== '' ? $rawSlug : $title, $postId, $usedSlugs);
             $it['slug'] = $slug;
@@ -250,7 +250,7 @@ final class WordPressWxrImporter
             elseif (isset($idToUrl[$objectId])) $url = $idToUrl[$objectId];
             $label = (string)($mi['title'] ?? '');
             if ($label === '' && isset($idToTitle[$objectId])) $label = $idToTitle[$objectId];
-            if ($label === '') $label = 'Menü Öğesi';
+            if ($label === '') $label = 'Menu Item';
             if ($url === '') { $unresolvedMenuItems++; continue; }
             $target = (string)($meta['_menu_item_target'] ?? '_self');
             if (!in_array($target, ['_self', '_blank'], true)) $target = '_self';
@@ -287,7 +287,7 @@ final class WordPressWxrImporter
                 if (is_string($res) && $res !== '') return $resolved[$url] = $res;
                 throw new \RuntimeException('media_fail');
             } catch (\Throwable $e) {
-                $warnings[] = 'Görsel indirilemedi: ' . $url;
+                $warnings[] = 'Image could not be downloaded: ' . $url;
                 return $resolved[$url] = null;
             }
         };
@@ -359,23 +359,23 @@ final class WordPressWxrImporter
             }
         }
 
-        if ($shortcodes > 0) $warnings[] = $shortcodes . ' WordPress kısa kodu temizlendi.';
+        if ($shortcodes > 0) $warnings[] = $shortcodes . ' WordPress shortcode stripped.';
         if ($skippedTypes !== []) {
             $parts = [];
             foreach ($skippedTypes as $k => $n) $parts[] = $k . ':' . $n;
-            $warnings[] = 'Desteklenmeyen post tipleri atlandı: ' . implode(', ', $parts);
+            $warnings[] = 'Unsupported post types skipped: ' . implode(', ', $parts);
         }
         if ($mediaUrls !== [] && $mediaResolver === null) {
-            $warnings[] = count($mediaUrls) . ' medya bağlantısı içe aktarımda indirilecek.';
+            $warnings[] = count($mediaUrls) . 'media link will be downloaded during import.';
         }
         if ($authors !== []) {
-            $warnings[] = count($authors) . ' WordPress kullanıcısı author rolüyle oluşturulacak; WXR şifre taşımaz, şifre sıfırlama gerekir.';
+            $warnings[] = count($authors) . ' WordPress user will be created with the author role; WXR carries no password, a password reset is required.';
         }
         if ($pageCommentsSkipped > 0) {
-            $warnings[] = $pageCommentsSkipped . ' sayfa yorumu atlandı (HayOS yorumları yalnız yazılara bağlıdır).';
+            $warnings[] = $pageCommentsSkipped . ' page comment skipped (HayOS comments attach to posts only).';
         }
         if ($unresolvedMenuItems > 0) {
-            $warnings[] = $unresolvedMenuItems . ' menü öğesi hedefi bulunamadığı için atlandı.';
+            $warnings[] = $unresolvedMenuItems . 'menu item skipped because its target was not found.';
         }
         if ($siteTitle !== '' && $siteTitle !== '') {
             // Baslik sadece rapor/not olarak tasinir; hedef site adini ezmez.

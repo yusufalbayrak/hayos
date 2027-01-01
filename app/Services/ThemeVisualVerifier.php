@@ -21,13 +21,13 @@ final class ThemeVisualVerifier
         }
         $root = dirname(__DIR__, 2);
         $script = $root . '/scripts/theme-screenshot.mjs';
-        if (!is_file($script)) return ['ok' => false, 'skipped' => true, 'error' => 'theme-screenshot.mjs bulunamadi'];
+        if (!is_file($script)) return ['ok' => false, 'skipped' => true, 'error' => 'theme-screenshot.mjs not found'];
         $node = trim((string)(getenv('HAYOS_NODE_BIN') ?: 'node'));
         $width = (int)($opts['width'] ?? 1440);
         $height = (int)($opts['height'] ?? 900);
         $dir = (string)($opts['report_dir'] ?? ($root . '/storage/cache/visual-diff'));
         if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
-            return ['ok' => false, 'skipped' => true, 'error' => 'Rapor dizini olusturulamadi'];
+            return ['ok' => false, 'skipped' => true, 'error' => 'Report directory could not be created'];
         }
         $stamp = date('Ymd-His') . '-' . bin2hex(random_bytes(3));
         $livePng = $dir . '/' . $stamp . '-live.png';

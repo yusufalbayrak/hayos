@@ -15,7 +15,8 @@ if ($user === '') {
 require_once __DIR__ . '/../admin/lib/config-loader.php';
 $cfg = panel_config();
 if (!$cfg) {
-    fwrite(STDERR, "yapilandirma yok\n");
+    fwrite(STDERR, "no configuration
+");
     exit(1);
 }
 $pdo = new PDO(
@@ -28,7 +29,8 @@ $chk = $pdo->prepare('SELECT id FROM admins WHERE username = ? LIMIT 1');
 $chk->execute([$user]);
 $row = $chk->fetch();
 if (!$row) {
-    fwrite(STDERR, "kullanici yok\n");
+    fwrite(STDERR, "no users
+");
     exit(1);
 }
 if (isset($opts['disable-2fa'])) {
@@ -39,13 +41,15 @@ if (isset($opts['disable-2fa'])) {
 if (!empty($opts['password'])) {
     $p = (string)$opts['password'];
     if (strlen($p) < 12) {
-        fwrite(STDERR, "parola en az 12 karakter\n");
+        fwrite(STDERR, "password at least 12 characters
+");
         exit(1);
     }
     $pdo->prepare('UPDATE admins SET pass_hash = ? WHERE id = ?')->execute([password_hash($p, PASSWORD_DEFAULT), (int)$row['id']]);
     // NOT: parolanin kendisi loglanmaz; ps gorunurlugune dikkat:
     // kabuk gecmisine dusmemesi icin --password yerine ortam degiskeni tercih edin.
     error_log('recover: password reset for user=' . $user);
-    echo "parola sifirlandi\n";
+    echo "password reset
+";
 }
 echo "ok\n";

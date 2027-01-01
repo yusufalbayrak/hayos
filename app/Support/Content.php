@@ -280,7 +280,7 @@ if (!function_exists('cms_form_html')) {
             $out .= '</div>';
         }
         $out .= '<input type="hidden" name="website" value="">';
-        $out .= '<div class="kg-form-submit"><button class="btn btn--dark" type="submit">Gönder</button></div>';
+        $out .= '<div class="kg-form-submit"><button class="btn btn--dark" type="submit">Send</button></div>';
         $out .= '<div class="kg-form-note" data-cms-form-note hidden></div>';
         $out .= '</form>';
         return $out;
@@ -392,15 +392,15 @@ if (!function_exists('publish_rules')) {
     function publish_rules_labels(?array $codes = null): array
     {
         $all = [
-            'title' => 'Başlık 30-60 karakter olmalı',
-            'slug' => 'Slug küçük harf/rakam ve tire içermeli',
-            'descr' => 'Meta açıklama 120-160 karakter olmalı',
-            'ozet' => 'Özet en az 15 kelime olmalı',
-            'body' => 'Yazı (özetle birlikte) en az 200 kelime olmalı',
-            'h2' => 'En az 3 bölüm başlığı (## veya H2) olmalı',
-            'faq' => 'En az 3 soru-cevap içeren SSS olmalı',
-            'category' => 'Kategori doldurulmalı',
-            'cover_alt' => 'Kapak alt metni en az 10 karakter olmalı',
+            'title' => 'Title must be 30-60 characters',
+            'slug' => 'Slug must use lowercase letters/digits and hyphens',
+            'descr' => 'Meta description must be 120-160 characters',
+            'ozet' => 'Summary must be at least 15 words',
+            'body' => 'The post (with summary) must be at least 200 words',
+            'h2' => 'At least 3 section headings (## or H2) required',
+            'faq' => 'An FAQ with at least 3 question-answer pairs is required',
+            'category' => 'Category must be filled in',
+            'cover_alt' => 'Cover alt text must be at least 10 characters',
         ];
         if ($codes === null) return $all;
         $out = [];

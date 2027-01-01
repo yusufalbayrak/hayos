@@ -46,7 +46,7 @@ final class Settings
     public function missingRequired(): array
     {
         $this->load();
-        $labels = ['site_name' => 'Site adı', 'author_name' => 'Yazar adı', 'domain' => 'Alan adı'];
+        $labels = ['site_name' => 'Site name', 'author_name' => 'Author name', 'domain' => 'Domain'];
         $miss = [];
         foreach ($labels as $k => $lbl) {
             if (trim($this->cache[$k] ?? '') === '') $miss[] = $lbl;

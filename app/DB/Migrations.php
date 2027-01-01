@@ -106,7 +106,7 @@ final class Migrations
             try {
                 if (str_ends_with($name, '.php')) {
                     $run = require $f;
-                    if (!is_callable($run)) throw new \RuntimeException($name . ' callable döndürmedi');
+                    if (!is_callable($run)) throw new \RuntimeException($name . ' callable returned nothing');
                     // Migration'lar yan etki uretir, web yanitina yazmaz; olasi
                     // echo/print ciktisini yut ki kurulum ekrani temiz kalsin.
                     ob_start();
@@ -132,7 +132,7 @@ final class Migrations
                     if ($this->pdo->inTransaction()) $this->pdo->rollBack();
                 } catch (\Throwable $ignored) {
                 }
-                throw new \RuntimeException($name . ' başarısız: ' . $e->getMessage(), 0, $e);
+                throw new \RuntimeException($name . ' failed: ' . $e->getMessage(), 0, $e);
             }
         }
         return $done;

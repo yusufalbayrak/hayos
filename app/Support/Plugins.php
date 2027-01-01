@@ -65,14 +65,14 @@ final class Plugins
                 }
             };
             $mf = $p . '/plugin.json';
-            if (!is_file($mf)) { $markError('plugin.json bulunamadi'); continue; }
+            if (!is_file($mf)) { $markError('plugin.json not found'); continue; }
             $raw = json_decode((string)@file_get_contents($mf), true);
-            if (!is_array($raw)) { $markError('plugin.json gecersiz JSON'); continue; }
+            if (!is_array($raw)) { $markError('plugin.json is not valid JSON'); continue; }
             // Manifest dogrulamasi PluginManager ile ayni kuralda; burada hafif
             // kontrol (admin/lib sinifina bagimli olmamak icin) yapilir.
             $entry = (string)($raw['entry'] ?? 'plugin.php');
             if (!preg_match('/^[a-z0-9][a-z0-9_.-]{0,64}\.php$/', $entry) || !is_file($p . '/' . $entry)) {
-                $markError('giris dosyasi yok: ' . $entry);
+                $markError('entry file missing: ' . $entry);
                 continue;
             }
             $caps = [];

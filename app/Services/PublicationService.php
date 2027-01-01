@@ -19,7 +19,7 @@ final class PublicationService
         $repo = new \ThemeRepository($this->pdo, (string)$paths['themes_dir']);
         $active = $repo->getActive();
         if (!$active) {
-            return ['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Etkin tema yok; içerik kaydedildi fakat site üretilmedi.'];
+            return ['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme; content saved but the site was not built.'];
         }
         $renderer = new \ThemeRenderer((string)$active['storage_path']);
         $publisher = new \ThemePublisher(
@@ -33,7 +33,7 @@ final class PublicationService
         try {
             return $publisher->publish((string)$active['slug'], (string)$active['version']);
         } catch (\Throwable $e) {
-            return ['ok' => false, 'error' => 'PUBLISH_FAILED', 'message' => 'Yayın hatası: ' . $e->getMessage()];
+            return ['ok' => false, 'error' => 'PUBLISH_FAILED', 'message' => 'Publish error: ' . $e->getMessage()];
         }
     }
 }
