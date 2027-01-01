@@ -1628,6 +1628,10 @@ export const TR: Record<string, string> = {
   "store_toast_installed": "Kuruldu: {ad} v{surum} (pasif). Eklentiler ekranından etkinleştirin.",
   "store_license_slug_ph": "örn. envanter-raporu",
   "store_last_refresh": "Son yenileme: {tarih}",
+  "store_no_licenses": "Kayıtlı lisans yok. Anahtarlar şifreli saklanır; panele geri dönmez.",
+  "store_expires": "bitiş: {tarih}",
+  "store_delete_license_aria": "{slug} lisansını sil",
+  "store_delete_license_desc": "{slug} için kayıtlı lisans anahtarı silinecek.",
 }
 
 export const EN: Record<string, string> = {
@@ -3258,4 +3262,8 @@ export const EN: Record<string, string> = {
   "store_toast_installed": "Installed: {ad} v{surum} (inactive). Activate it from the Plugins screen.",
   "store_license_slug_ph": "e.g. inventory-report",
   "store_last_refresh": "Last refresh: {tarih}",
+  "store_no_licenses": "No saved licenses. Keys are stored encrypted and never returned to the panel.",
+  "store_expires": "expires: {tarih}",
+  "store_delete_license_aria": "Delete {slug} license",
+  "store_delete_license_desc": "The saved license key for {slug} will be deleted.",
 }

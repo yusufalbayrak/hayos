@@ -204,7 +204,7 @@ export default function StorePage() {
           </div>
 
           {data.licenses.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Kayıtlı lisans yok. Anahtarlar şifreli saklanır; panele geri dönmez.</p>
+            <p className="text-sm text-muted-foreground">{pt('store_no_licenses')}</p>
           ) : (
             <div className="space-y-2">
               {data.licenses.map((l) => {
@@ -215,19 +215,19 @@ export default function StorePage() {
                       <span className="text-sm font-medium">{l.plugin_slug}</span>
                       <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${b.cls}`}>{b.label}</span>
                       {l.plan ? <span className="text-xs text-muted-foreground">plan: {l.plan}</span> : null}
-                      {l.expires_at ? <span className="text-xs text-muted-foreground">bitiş: {l.expires_at}</span> : null}
+                      {l.expires_at ? <span className="text-xs text-muted-foreground">{pt('store_expires', { tarih: l.expires_at })}</span> : null}
                       {l.domain ? <span className="text-xs text-muted-foreground">alan: {l.domain}</span> : null}
                       {l.key_tail ? <span className="font-mono text-xs text-muted-foreground">{l.key_tail}</span> : null}
                       <div className="ml-auto flex gap-1.5">
                         <Button size="sm" variant="outline" onClick={() => revalidate.mutate(l.plugin_slug)} disabled={revalidate.isPending}>{pt('yenile')}</Button>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button size="sm" variant="outline" aria-label={`${l.plugin_slug} lisansını sil`}><Trash2 className="h-4 w-4" /></Button>
+                            <Button size="sm" variant="outline" aria-label={pt('store_delete_license_aria', { slug: l.plugin_slug })}><Trash2 className="h-4 w-4" /></Button>
                           </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
                               <AlertDialogTitle>{pt('store_license_delete_q')}</AlertDialogTitle>
-                              <AlertDialogDescription>{l.plugin_slug} için kayıtlı lisans anahtarı silinecek.</AlertDialogDescription>
+                              <AlertDialogDescription>{pt('store_delete_license_desc', { slug: l.plugin_slug })}</AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>
