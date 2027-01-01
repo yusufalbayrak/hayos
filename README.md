@@ -23,7 +23,7 @@ The detailed scope matrix lives in `docs/PRODUCT.md`. Multi-tenant SaaS, enterpr
 
 ## Highlights
 
-![HayOS admin dashboard](docs/screenshots/02-dashboard.png)
+![HayOS admin dashboard](docs/screenshots/01-dashboard.png)
 
 - **Static HTML output** — pages, posts and the home page are published as static files by `ThemePublisher`; visitors never hit PHP or the database.
 - **Themes from any AI tool** — copy the AI prompt, drop the ZIP in the panel → `theme.json` contract validation → desktop/tablet/mobile preview → activate. 23 MIT-licensed starter themes included.
@@ -37,11 +37,12 @@ The detailed scope matrix lives in `docs/PRODUCT.md`. Multi-tenant SaaS, enterpr
 
 ## Screenshots
 
-![Post editor](docs/screenshots/06-panel-editor.png)
-![Theme gallery](docs/screenshots/07-panel-themes.png)
-![System status](docs/screenshots/10-panel-system.png)
+![Post editor](docs/screenshots/02-post-editor.png)
+![Posts list](docs/screenshots/03-posts.png)
+![Site setup](docs/screenshots/04-settings.png)
+![SEO dashboard](docs/screenshots/06-seo-dashboard.png)
 
-More in `docs/screenshots/`: login, dashboard, posts list, settings and the published site pages.
+More in `docs/screenshots/`: dashboard, post editor, posts list, site setup, media library and the SEO dashboard.
 
 ## Fresh install
 
