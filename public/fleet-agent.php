@@ -1,5 +1,5 @@
 <?php
-// Fleet agent ucu: /api/fleet/agent — X-Fleet-Key basligiyla korunur,
+// Fleet agent ucu: /api/fleet/agent - X-Fleet-Key basligiyla korunur,
 // sitenin surum/yayin/tema/eklenti/magaza/SEO/GEO ozetini JSON dondurur.
 // Sema yoksa JSON yerine 404 uretebilir; hub her durumda offline isaretler.
 declare(strict_types=1);
