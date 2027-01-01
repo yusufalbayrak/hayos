@@ -2,21 +2,13 @@ import { useCallback, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Check, ChevronRight, Code2, LoaderCircle, Pencil, RotateCcw } from 'lucide-react'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
 import { BlockInfo, BlockRole } from '@/lib/api/types'
 import { Button } from '@/components/ui/button'
 import { CodeEditor } from '@/components/shared/code-editor'
 import { toast } from 'sonner'
 
-const BLOCK_LABELS: Record<BlockRole, string> = {
-  header: 'Üst bant (Header)',
-  hero: 'Karşılama (Hero)',
-  features: 'Özellikler',
-  content: 'İçerik',
-  cta: 'Eylem çağrısı',
-  testimonials: 'Müşteri yorumları',
-  contact: 'İletişim',
-  footer: 'Alt bilgi (Footer)',
-}
+const blockLabel = (role: BlockRole): string => ({ header: pt('blk_header'), hero: pt('blk_hero'), features: pt('blk_features'), content: pt('blk_content'), cta: pt('blk_cta'), testimonials: pt('blk_testimonials'), contact: pt('blk_contact'), footer: pt('blk_footer') }[role])
 
 const BLOCK_DEFAULTS: Record<BlockRole, string> = {
   header: '<header class="site-header">\n  <div class="container">\n    <a href="/" class="logo">{{ site.name }}</a>\n  </div>\n</header>',
@@ -61,12 +53,12 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
     onSuccess: (result) => {
       setSaving(null)
       if (result.saved) {
-        toast.success(`"${BLOCK_LABELS[saving!]}" kaydedildi${result.publication?.ok ? ' ve site güncellendi' : ''}.`)
+        toast.success(`${pt('blk_saved', { blok: blockLabel(saving!) })}${result.publication?.ok ? pt('blk_site_updated') : ''}.`)
         void client.invalidateQueries({ queryKey: ['theme-blocks'] })
         void client.invalidateQueries({ queryKey: ['theme-files'] })
         onSaved()
       } else {
-        toast.error('Kaydedilemedi.')
+        toast.error(pt('blk_save_failed'))
       }
     },
     onError: (error: Error) => {
@@ -78,7 +70,7 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
   if (!theme) {
     return (
       <div className="rounded-md border border-border bg-card/40 p-4 text-sm text-muted-foreground">
-        Blokları düzenlemek için etkin bir tema gerekli.
+        {pt('blk_need_theme')}
       </div>
     )
   }
@@ -86,7 +78,7 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
   if (blocksQuery.isLoading) {
     return (
       <div className="flex items-center gap-2 p-4 text-sm text-muted-foreground">
-        <LoaderCircle className="size-4 animate-spin" /> Bloklar yükleniyor…
+        <LoaderCircle className="size-4 animate-spin" /> {pt('blk_loading')}
       </div>
     )
   }
@@ -94,8 +86,8 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
   if (blocks.length === 0) {
     return (
       <div className="space-y-2 rounded-md border border-border bg-card/40 p-4 text-sm text-muted-foreground">
-        <p>Bu tema blok tabanlı değil.</p>
-        <p className="text-xs">Blok düzenleme için temanızda <code className="rounded bg-muted px-1 font-mono text-xs">blocks/header.html</code> gibi dosyalar olmalı.</p>
+        <p>{pt('blk_not_block')}</p>
+        <p className="text-xs">{pt('blk_hint_a')}<code className="rounded bg-muted px-1 font-mono text-xs">blocks/header.html</code>{pt('blk_hint_b')}</p>
       </div>
     )
   }
@@ -103,7 +95,7 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-2 px-2 py-1 text-xs font-medium text-muted-foreground">
-        <Code2 className="size-3.5" /> Bloklar ({blocks.length})
+        <Code2 className="size-3.5" /> {pt('blk_blocks_count', { sayi: blocks.length })}
       </div>
       {blocks.map((block) => {
         const initial = initialFor(block)
@@ -118,14 +110,14 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
               onClick={() => setExpanded(isExpanded ? null : block.role)}
             >
               <ChevronRight className={`size-3.5 shrink-0 text-muted-foreground transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
-              <span className="min-w-0 flex-1 truncate">{BLOCK_LABELS[block.role]}</span>
+              <span className="min-w-0 flex-1 truncate">{blockLabel(block.role)}</span>
               <span className="shrink-0 rounded bg-muted px-1 text-[10px] font-mono text-muted-foreground">{block.role}</span>
             </button>
             {isExpanded && (
               <div className="border-t border-border p-2">
                 <div className="mb-2 flex flex-wrap items-center gap-1">
                   <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => onEditBlock(block.role)}>
-                    <Pencil className="size-3" /> Şablonu aç
+                    <Pencil className="size-3" /> {pt('blk_open_template')}
                   </Button>
                   <Button
                     size="sm"
@@ -135,11 +127,11 @@ export function BlocksPanel({ theme, onEditBlock, onSaved }: Props) {
                     onClick={() => saveBlock.mutate({ role: block.role, content: draft ?? initial })}
                   >
                     {saving === block.role ? <LoaderCircle className="size-3 animate-spin" /> : <Check className="size-3" />}
-                    Kaydet
+                    {pt('kaydet')}
                   </Button>
                   {draft !== undefined && (
                     <Button size="sm" variant="ghost" className="h-7 gap-1 text-xs" onClick={() => setDrafts((d) => { const n = { ...d }; delete n[block.role]; return n })}>
-                      <RotateCcw className="size-3" /> Sıfırla
+                      <RotateCcw className="size-3" /> {pt('blk_reset')}
                     </Button>
                   )}
                 </div>
