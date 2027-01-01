@@ -1,5 +1,5 @@
 <?php
-// 055: Yazı etiketleri (post_tags) tamamen kaldırıldı — etiket girişi hiçbir
+// 055: Yazı etiketleri (post_tags) tamamen kaldırıldı - etiket girişi hiçbir
 // panel yüzeyinde sunulmadığı için yetim bir özellikti; şema, API ve modül
 // silindi. Veritabanındaki kalıntı yazı etiketi satırları da bırakılmaz.
 declare(strict_types=1);

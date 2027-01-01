@@ -1,5 +1,5 @@
 <?php
-// 066: web_vitals — gercek kullanici Core Web Vitals olcumleri (LCP/CLS/INP).
+// 066: web_vitals - gercek kullanici Core Web Vitals olcumleri (LCP/CLS/INP).
 declare(strict_types=1);
 
 return static function (PDO $pdo): void {

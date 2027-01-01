@@ -1,5 +1,5 @@
 <?php
-// 062: GEO takibi — sabit soru seti (geo_prompts) + aylik kayit tablosu
+// 062: GEO takibi - sabit soru seti (geo_prompts) + aylik kayit tablosu
 // (geo_runs: motor, marka gecti mi, kaynak URL, not). Varsayilan 20 soruluk
 // Turkce set tablo bosken eklenir. Idempotent.
 declare(strict_types=1);

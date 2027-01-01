@@ -1,5 +1,5 @@
 <?php
-// 063: plugins — eklenti kaydi (manifest, durum, ayarlar). Idempotent.
+// 063: plugins - eklenti kaydi (manifest, durum, ayarlar). Idempotent.
 // Yerel tek dosya eklentiler (storage/plugins/*.php) ayri ve eski yol olarak kalir.
 declare(strict_types=1);
 

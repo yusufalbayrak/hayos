@@ -1,5 +1,5 @@
 <?php
-// 067: licenses — eklenti lisans kayitlari (anahtar sifreli saklanir).
+// 067: licenses - eklenti lisans kayitlari (anahtar sifreli saklanir).
 declare(strict_types=1);
 
 return static function (PDO $pdo): void {

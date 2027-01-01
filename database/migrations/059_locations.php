@@ -1,5 +1,5 @@
 <?php
-// 059: locations (sube) tablosu — şubeler birinci sınıf varlık.
+// 059: locations (sube) tablosu - şubeler birinci sınıf varlık.
 // Her satır bir şube: ad, yapılandırılmış adres, koordinat, telefon,
 // çalışma saatleri. SchemaService bu satırları LocalBusiness düğümlerine
 // (parentOrganization/department) çevirir. Idempotent: tablo varsa dokunulmaz.

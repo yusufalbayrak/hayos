@@ -1,5 +1,5 @@
 <?php
-// 064: integrations — entegrasyon kayitlari (saglayici basina tek kayit,
+// 064: integrations - entegrasyon kayitlari (saglayici basina tek kayit,
 // kimlik bilgileri IntegrationVault tarafindan sifreli saklanir). Idempotent.
 declare(strict_types=1);
 

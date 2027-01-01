@@ -1,5 +1,5 @@
 <?php
-// 061: media.variants — responsive WebP varyantlari (600/900/1200) JSON listesi.
+// 061: media.variants - responsive WebP varyantlari (600/900/1200) JSON listesi.
 // Yukleme/degistirme sirasinda MediaService uretir; medialist/editor srcset
 // kurmak icin kullanir. Idempotent.
 declare(strict_types=1);

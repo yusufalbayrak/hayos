@@ -1,5 +1,5 @@
 <?php
-// 065: pageviews — AI yonlendirme kaynagi (referrer host + siniflandirilmis kaynak).
+// 065: pageviews - AI yonlendirme kaynagi (referrer host + siniflandirilmis kaynak).
 // Mevcut kurulumlarda kolonlar yoksa eklenir; taze kurulumda da guvenli.
 declare(strict_types=1);
 

@@ -1,5 +1,5 @@
 <?php
-// Migration: sayfa WP paritesi (Faz A) — kapak, aciklama, hiyerarsi, sira + sayfa revizyonlari.
+// Migration: sayfa WP paritesi (Faz A) - kapak, aciklama, hiyerarsi, sira + sayfa revizyonlari.
 // - pages.cover_image/cover_alt: one cikan gorsel (medya kutuphanesinden).
 // - pages.descr: meta aciklama (bossa govdeden/metadan turetilir).
 // - pages.parent_id: ust sayfa (hiyerarsik URL); pages.sort_order: manuel sira.

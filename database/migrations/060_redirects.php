@@ -1,5 +1,5 @@
 <?php
-// 060: redirects tablosu — slug değişikliğinde otomatik 301 kaydı.
+// 060: redirects tablosu - slug değişikliğinde otomatik 301 kaydı.
 // from_path normalize edilmiş (küçük harf, başta /, sonda / yok, .html yok)
 // kaynak; to_path hedef yol veya https URL. Elle girilen kurallar
 // settings.redirects_json'da kalır; RedirectService ikisini birleştirir

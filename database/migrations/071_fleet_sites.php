@@ -1,5 +1,5 @@
 <?php
-// 071: Fleet (çok site konsolu) — bağlı siteler ve şifreli Fleet anahtarları.
+// 071: Fleet (çok site konsolu) - bağlı siteler ve şifreli Fleet anahtarları.
 declare(strict_types=1);
 
 return static function (PDO $pdo): void {
