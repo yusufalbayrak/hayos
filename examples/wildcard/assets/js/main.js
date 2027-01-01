@@ -1,4 +1,4 @@
-/* Wildcard — creative studio template. Small, dependency-free enhancements. */
+/* Wildcard - creative studio template. Small, dependency-free enhancements. */
 (function () {
   "use strict";
   document.documentElement.classList.remove("no-js");

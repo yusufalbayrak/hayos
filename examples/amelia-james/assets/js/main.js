@@ -1,4 +1,4 @@
-/* Evermore wedding template — progressive enhancements (site works without JS). */
+/* Evermore wedding template - progressive enhancements (site works without JS). */
 (function () {
   'use strict';
 
@@ -24,7 +24,7 @@
     window.addEventListener('scroll', handleScroll, { passive: true }); handleScroll();
   }
 
-  // Countdown — change data-date on #countdown to your ceremony time
+  // Countdown - change data-date on #countdown to your ceremony time
   var cd = document.getElementById('countdown');
   if (cd) {
     var target = new Date(cd.dataset.date).getTime();
@@ -81,14 +81,14 @@
     });
     syncAttending(); syncMeals();
 
-    // Demo submit — wire to Formspree / Netlify Forms (see HTML comment)
+    // Demo submit - wire to Formspree / Netlify Forms (see HTML comment)
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
       var name = (form.elements.name.value || '').split(' ')[0] || 'friend';
       msg.textContent = form.elements.attending.value === 'yes'
-        ? 'Thank you, ' + name + '! We can’t wait to celebrate with you. (Demo form — connect it to receive RSVPs.)'
-        : 'Thank you for letting us know, ' + name + '. You’ll be missed! (Demo form — connect it to receive RSVPs.)';
+        ? 'Thank you, ' + name + '! We can’t wait to celebrate with you. (Demo form - connect it to receive RSVPs.)'
+        : 'Thank you for letting us know, ' + name + '. You’ll be missed! (Demo form - connect it to receive RSVPs.)';
       msg.hidden = false;
       form.reset(); syncAttending(); syncMeals();
     });

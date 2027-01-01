@@ -1,4 +1,4 @@
-/* Pulse — SaaS landing page. Small, dependency-free enhancements. */
+/* Pulse - SaaS landing page. Small, dependency-free enhancements. */
 (function () {
   "use strict";
   var doc = document.documentElement;
@@ -75,7 +75,7 @@
       });
     });
 
-    // Demo forms — replace with a real endpoint (see comment in index.html)
+    // Demo forms - replace with a real endpoint (see comment in index.html)
     document.querySelectorAll("form[data-demo-form]").forEach(function (form) {
       form.addEventListener("submit", function (e) {
         e.preventDefault();

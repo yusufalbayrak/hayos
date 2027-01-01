@@ -1,4 +1,4 @@
-/* Meridian business template — small vanilla JS enhancements (site works without JS). */
+/* Meridian business template - small vanilla JS enhancements (site works without JS). */
 (function () {
   'use strict';
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -61,14 +61,14 @@
     if (box) box.checked = true;
   }
 
-  // Demo forms — replace with Formspree / Netlify Forms (see HTML comments)
+  // Demo forms - replace with Formspree / Netlify Forms (see HTML comments)
   $$('form[data-demo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = f.querySelector('.form-msg') || (f.nextElementSibling && f.nextElementSibling.classList.contains('form-msg') ? f.nextElementSibling : null);
       var first = f.elements.first_name ? f.elements.first_name.value.trim() : '';
       if (msg) {
-        msg.textContent = (first ? 'Thanks, ' + first + '! ' : 'Thanks! ') + 'This is a demo form — connect it to Formspree or Netlify Forms to receive messages.';
+        msg.textContent = (first ? 'Thanks, ' + first + '! ' : 'Thanks! ') + 'This is a demo form - connect it to Formspree or Netlify Forms to receive messages.';
         msg.hidden = false;
       }
       f.reset();

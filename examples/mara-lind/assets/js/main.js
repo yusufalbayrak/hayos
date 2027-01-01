@@ -1,4 +1,4 @@
-/* Mara Lind template — small progressive enhancements. Everything works without JS. */
+/* Mara Lind template - small progressive enhancements. Everything works without JS. */
 (function () {
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav-toggle');
@@ -37,12 +37,12 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Demo form handling — replace with your real endpoint (see comment in the HTML)
+  // Demo form handling - replace with your real endpoint (see comment in the HTML)
   document.querySelectorAll('[data-demo-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var status = form.querySelector('.form-status');
-      if (status) status.textContent = 'Thanks! This is a demo form — connect it to Formspree or Netlify Forms to receive messages.';
+      if (status) status.textContent = 'Thanks! This is a demo form - connect it to Formspree or Netlify Forms to receive messages.';
       form.reset();
     });
   });

@@ -1,4 +1,4 @@
-/* Iris Moreau blog template — progressive enhancements (the site reads fine without JS). */
+/* Iris Moreau blog template - progressive enhancements (the site reads fine without JS). */
 (function () {
   var root = document.documentElement;
 
@@ -133,7 +133,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var st = form.querySelector('.form-status');
-      if (st) st.textContent = 'Thanks for subscribing! (Demo form — connect it to your newsletter provider.)';
+      if (st) st.textContent = 'Thanks for subscribing! (Demo form - connect it to your newsletter provider.)';
       form.reset();
     });
   });

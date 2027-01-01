@@ -1,4 +1,4 @@
-// Volt Athletic Club — progressive enhancement. The page is fully usable without JS.
+// Volt Athletic Club - progressive enhancement. The page is fully usable without JS.
 (function () {
   var d = document, root = d.documentElement;
   root.classList.add('js');
@@ -65,7 +65,7 @@
     var unit = function () { return bmi.querySelector('input[name="unit"]:checked').value; };
     var calc = function () {
       var hv = parseFloat(h.value), wv = parseFloat(w.value);
-      if (!(hv > 0 && wv > 0)) { val.textContent = '—'; cat.textContent = 'Enter height & weight'; return; }
+      if (!(hv > 0 && wv > 0)) { val.textContent = '-'; cat.textContent = 'Enter height & weight'; return; }
       var v = unit() === 'metric' ? wv / Math.pow(hv / 100, 2) : 703 * wv / (hv * hv);
       var c = v < 18.5 ? 'Below range' : v < 25 ? 'Healthy range' : v < 30 ? 'Above range' : 'Well above range';
       val.textContent = v.toFixed(1); cat.textContent = c;
@@ -86,11 +86,11 @@
     calc();
   }
 
-  // Demo form handler — remove data-demo when you connect Formspree / Netlify Forms.
+  // Demo form handler - remove data-demo when you connect Formspree / Netlify Forms.
   d.querySelectorAll('form[data-demo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      f.querySelector('.msg').textContent = "You're in! (Demo form — connect Formspree or Netlify Forms to receive sign-ups.)";
+      f.querySelector('.msg').textContent = "You're in! (Demo form - connect Formspree or Netlify Forms to receive sign-ups.)";
       f.reset();
     });
   });

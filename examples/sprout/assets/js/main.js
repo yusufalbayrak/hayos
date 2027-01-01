@@ -1,4 +1,4 @@
-/* Sprout — app landing page. Small, dependency-free enhancements. */
+/* Sprout - app landing page. Small, dependency-free enhancements. */
 (function () {
   "use strict";
   document.documentElement.classList.remove("no-js");

@@ -1,4 +1,4 @@
-// SHIFT/26 — progressive enhancement. All content is readable without JS.
+// SHIFT/26 - progressive enhancement. All content is readable without JS.
 (function () {
   var d = document;
   d.documentElement.classList.add('js');
@@ -15,7 +15,7 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
 
-  // Countdown — edit data-countdown on the element (ISO date, UTC).
+  // Countdown - edit data-countdown on the element (ISO date, UTC).
   var cd = d.querySelector('[data-countdown]');
   if (cd) {
     var target = new Date(cd.dataset.countdown).getTime();
@@ -62,11 +62,11 @@
     select(0);
   }
 
-  // Demo form — remove data-demo once connected to Formspree / Netlify Forms.
+  // Demo form - remove data-demo once connected to Formspree / Netlify Forms.
   d.querySelectorAll('form[data-demo]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      f.querySelector('.msg').textContent = "You're on the list! (Demo form — connect Formspree or Netlify Forms to collect emails.)";
+      f.querySelector('.msg').textContent = "You're on the list! (Demo form - connect Formspree or Netlify Forms to collect emails.)";
       f.reset();
     });
   });

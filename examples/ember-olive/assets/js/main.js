@@ -1,4 +1,4 @@
-/* Ember & Olive — small progressive enhancements. The site works without JS. */
+/* Ember & Olive - small progressive enhancements. The site works without JS. */
 (function () {
   'use strict';
 
@@ -43,15 +43,15 @@
     if (!date.value) date.value = iso;
   }
 
-  // Demo form handling — replace with your form service (see comments in HTML)
+  // Demo form handling - replace with your form service (see comments in HTML)
   document.querySelectorAll('form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg') || (form.nextElementSibling && form.nextElementSibling.classList.contains('form-msg') ? form.nextElementSibling : null);
-      var text = 'Thanks! This is a demo form — connect it to Formspree or Netlify Forms to receive submissions.';
+      var text = 'Thanks! This is a demo form - connect it to Formspree or Netlify Forms to receive submissions.';
       if (form.id === 'reserve-form') {
         var name = (form.elements.name.value || 'friend').split(' ')[0];
-        text = 'Thanks, ' + name + '! Your request for ' + form.elements.party.value + ' on ' + form.elements.date.value + ' at ' + form.elements.time.value + ' is noted. (Demo form — wire it up to receive bookings.)';
+        text = 'Thanks, ' + name + '! Your request for ' + form.elements.party.value + ' on ' + form.elements.date.value + ' at ' + form.elements.time.value + ' is noted. (Demo form - wire it up to receive bookings.)';
       }
       if (msg) { msg.textContent = text; msg.hidden = false; }
       form.reset();
