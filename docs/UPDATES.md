@@ -43,7 +43,7 @@ Kurallar:
   ```
   (Her satır `\n` ile ayrılır, sonunda yeni satır yoktur.)
 - Açık anahtar panel ayarında boşsa veya imza geçersizse kontrol **reddedilir**
-  (fail-closed). İmzasız paket kabul edilmez.
+  (fail closed). İmzasız paket kabul edilmez.
 
 ## Anahtar üretme ve imzalama
 

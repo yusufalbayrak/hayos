@@ -61,7 +61,7 @@ reviewed_at, updated_at. Dosyalar `storage/store/uploads/` altında tutulur.
 - Router rotaları: `GET /store/catalog.json` (`public/store-catalog.php`, her
   istekte syncLocal + JSON) ve `GET /store/download/<slug>`
   (`public/store-download.php`, yalnız `approved` paket; aksi 404).
-  `app/Http/Middleware.php` bu iki site-hostu ucunu admin-host kuralından muaf tutar
+  `app/Http/Middleware.php` bu iki site hostu ucunu admin host kuralından muaf tutar
   (aksi halde `require app/bootstrap.php` 404 `resource` döner).
 - Onaylı ücretli ürünler `StoreOrders::createOrder` ile satın alınabilir; test
   sağlayıcısıyla anında lisans üretimi çalışır.

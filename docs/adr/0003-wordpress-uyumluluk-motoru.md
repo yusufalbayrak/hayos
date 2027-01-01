@@ -45,7 +45,7 @@ Her legacy site için:
 
 - `example.com` için WordPress çekirdeği + `wp-content` + veritabanı dump'ı yerel staging'e alınır
 - Site değiştirilmiş tema/eklenti olmadan çalıştırılır
-- Canlı ve staging ekran görüntüleri desktop/mobilde pixel-diff ile karşılaştırılır
+- Canlı ve staging ekran görüntüleri desktop/mobilde pixel diff ile karşılaştırılır
 - Çıktı: tasarım farkı raporu
 
 ### W1: HayOS entegrasyonu
@@ -58,7 +58,7 @@ Her legacy site için:
 ### W2: Otomatik göç
 
 - SQL dump, `.wpress` veya zip arşivinden otomatik kurulum
-- `siteurl`/`home` değişimi, arama-değiştirme, medya yolları
+- `siteurl`/`home` değişimi, arama değiştirme, medya yolları
 - Yedekleme ve geri alma
 - SSRF ve arşiv güvenliği (zip traversal, boyut sınırı)
 
@@ -72,7 +72,7 @@ Her legacy site için:
 ## Kabul kriterleri
 
 - Tema ve eklenti dosyaları kaynakla byte düzeyinde aynı
-- Test edilen sayfalarda desktop ve mobil pixel-diff farkı yok veya yalnız yazı tipi yumuşatması seviyesinde
+- Test edilen sayfalarda desktop ve mobil pixel diff farkı yok veya yalnız yazı tipi yumuşatması seviyesinde
 - Formlar, menüler, WooCommerce sayfaları, sayfa yapıcı blokları çalışıyor
 - HayOS paneli ve WordPress admin birbirinin oturumunu ezmiyor
 - Yedekten geri dönüş çalışıyor

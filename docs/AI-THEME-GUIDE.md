@@ -21,7 +21,7 @@ Bu dokümanla birlikte **`docs/theme-contract.json` ve `docs/llms.txt` tek sözl
 - Örnek `theme.json`
 - Şablon sözdizimi (`{{ }}`, `{{{ }}}`, `{{# }}`)
 - Blok iskelet kuralı (şablon iskeleti taşır, blok yalnızca bölüm içeriği üretir)
-- Yayın çıktısı ve document-sayfa üretim kuralı
+- Yayın çıktısı ve document sayfa üretim kuralı
 
 ### Çıktı Beklentisi
 
@@ -67,7 +67,7 @@ Bu klasörü bilgisayarınızda ZIP'leyin (`my-theme.zip`) ve panelden yükleyin
 | `{{ site.author.name }}` | Yazar adı | "Yusuf Albayrak" |
 | `{{ site.author.bio }}` | Yazar biyografisi | "13 yıl deneyimli..." |
 | `{{ site.author.avatar }}` | Yazar fotoğrafı | "assets/avatar.jpg" |
-| `{{ site.email }}` | E-posta | "iletisim@..." |
+| `{{ site.email }}` | Eposta | "iletisim@..." |
 | `{{ site.phone }}` | Telefon | "+90 555 123 4567" |
 | `{{ site.location }}` | Konum | "İstanbul, Türkiye" |
 | `{{ site.social.x }}` | X/Twitter | "https://x.com/..." |

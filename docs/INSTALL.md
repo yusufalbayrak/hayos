@@ -14,9 +14,9 @@ Geri yükleme: `storage/backups/*.sql` dosyasını içe aktar, `storage/uploads/
 ## Roller ve kullanıcılar
 
 - Roller: **Yönetici** (her şey), **Editör** (içerik + abone/ileti), **Yazar** (yalnız kendi yazıları; yayınlayamaz, silemez, başkasının yazısını açamaz). Sahipsiz eski yazılar en eski yöneticiye geçer. Kurulumda açılan ilk hesap yöneticidir.
-- Davet: Kullanıcılar sayfasından kullanıcı adı + isteğe bağlı e-posta (benzersiz) + en az 12 karakter parola + rol ver. Kendi rolünü düşürmen veya hesabını pasifleştirmen engellenir (`self_lock`).
+- Davet: Kullanıcılar sayfasından kullanıcı adı + isteğe bağlı eposta (benzersiz) + en az 12 karakter parola + rol ver. Kendi rolünü düşürmen veya hesabını pasifleştirmen engellenir (`self_lock`).
 - Yeni davetlerde TOTP kurulumu zorunludur: kurulum bitmeden panel uçları `totp_setup` ile kapalıdır (kurulum + kendi bilgisi + çıkış açık). Mevcut hesaplar muaftır; isteyen Hesap ve Güvenlik'ten açar.
-- Parola sıfırlama giriş ekranındaki "Şifremi Unuttum" adımından yapılır: kullanıcı adı veya e-posta → jeton isteği (1 saat geçerli, tek kullanımlık) → jeton + yeni parola. Jeton önce kişinin kendi e-postasına gider (yoksa yönetici bildirim adresine, o da yoksa sessiz).
+- Parola sıfırlama giriş ekranındaki "Şifremi Unuttum" adımından yapılır: kullanıcı adı veya eposta → jeton isteği (1 saat geçerli, tek kullanımlık) → jeton + yeni parola. Jeton önce kişinin kendi epostasına gider (yoksa yönetici bildirim adresine, o da yoksa sessiz).
 - SMTP: Hesap ve Güvenlik sayfasından sunucu/port/kullanıcı/parola/gönderen adresi girilir; boşsa PHP `mail()` kullanılır. Parola DB'ye yazılmaz: `HAYOS_SMTP_PASS` ortam değişkeni > `~/.panel-secrets/smtp_pass` (0600) > eski DB değeri (tek seferlik taşınır). Ayarlar API'si parolayı değil `smtp_pass_set` bayrağını döner; Ayarlar yalnız yöneticilere açıktır.
 
 ## İçerik aktarımı
@@ -32,7 +32,7 @@ Geri yükleme: `storage/backups/*.sql` dosyasını içe aktar, `storage/uploads/
 
 ## API ve webhook
 
-- API ve Webhook sayfasından salt-okunur anahtar üretilir (`hayos_…`, ham değer bir kez gösterilir): `GET /api/v1/posts`, `/api/v1/pages` (yalnız yayındakiler, dakikada 60 istek).
+- API ve Webhook sayfasından salt okunur anahtar üretilir (`hayos_…`, ham değer bir kez gösterilir): `GET /api/v1/posts`, `/api/v1/pages` (yalnız yayındakiler, dakikada 60 istek).
 - `post.published` ve `contact.received` olaylarında HTTPS uçlara HMAC imzalı POST gider (`X-Hayos-Signature`). İç ağ/özel adresler reddedilir.
 
 ## Yorumlar
@@ -42,7 +42,7 @@ Geri yükleme: `storage/backups/*.sql` dosyasını içe aktar, `storage/uploads/
 
 ## Formlar
 
-- Formlar sayfasından alan kurucusu (metin/e-posta/uzun metin/seçim, zorunluluk): `GET /api/forms?slug=` tanımı, `POST /api/forms` gönderimi alır (honeypot + saatte 5 istek).
+- Formlar sayfasından alan kurucusu (metin/eposta/uzun metin/seçim, zorunluluk): `GET /api/forms?slug=` tanımı, `POST /api/forms` gönderimi alır (honeypot + saatte 5 istek).
 - Gönderimler panelden okunur/silinir; `form.submitted` webhook olayını tetikler.
 
 ## Site profili ve klonlama

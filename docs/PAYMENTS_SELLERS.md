@@ -57,11 +57,11 @@ da doğrular/normalize eder. Ücretli paketlerde sipariş açmak için `price_ce
 - Bağımsız, sunucu taraflı hafif sayfa (`public/admin/seller.php` +
   `public/admin/seller.css` (`/admin/seller.css` rotası)); router `/admin/seller.php` yolunu login gibi
   host kontrolünden muaf sunar.
-- E-posta + şifre girişi (IP başına 15 dk'da 10 deneme); oturumda `seller_id`.
+- Eposta + şifre girişi (IP başına 15 dk'da 10 deneme); oturumda `seller_id`.
   Kendi CSRF anahtarı formlarda `csrf` alanı olarak taşınır.
 - Panel: özet kartları (ödenen sipariş, toplam satış, komisyon, hak ediş),
   katalogda `seller_slug` eşleşen **Ürünlerim**, `listForSeller()` ile **Satışlarım**
-  (alıcı e-postaları maskeli: `a***@ornek.test`).
+  (alıcı epostaları maskeli: `a***@ornek.test`).
 
 ## Admin API'leri (admin yetkisi)
 

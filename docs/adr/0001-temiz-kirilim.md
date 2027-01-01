@@ -10,5 +10,5 @@
 # Neden bülten entegrasyon, kendi SMTP değil?
 
 - Teslimat/itibar/bounce yönetimi ilk sürümü batırır.
-- Çekirdek: yerel izin kaydı + double opt-in token + sağlayıcı webhook.
+- Çekirdek: yerel izin kaydı + double opt in token + sağlayıcı webhook.
 - Gönderim: Mailchimp/Brevo/custom.

@@ -43,6 +43,6 @@ Filtreler: `Hooks::addFilter('ad', fn($v) => ...)` + `Hooks::applyFilters('ad', 
 
 ## Güvenlik modeli
 
-Yalnız site sahibinin dosyası çalışır (tema-PHP ile aynı güven seviyesi).
+Yalnız site sahibinin dosyası çalışır (tema PHP ile aynı güven seviyesi).
 Pazaryeri, uzak kod, otomatik kurulum bilerek YOKTUR. Sistem Durumu
 ekranındaki `plugins` satırı bayrak + dosya sayısını gösterir.

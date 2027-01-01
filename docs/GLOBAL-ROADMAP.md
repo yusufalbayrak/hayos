@@ -61,7 +61,7 @@ Sıra numarası çalışma sırasıdır; üstteki madde bitmeden alttakine geçi
 
 - Shopify'ın checkout/ödeme/vergi/kargo motoruyla doğrudan yarışmak.
 - Tam fiziksel ürün ticaret platformu kurmak.
-- No-code sayfa oluşturucu (Webflow/Framer) yarışına girmek.
+- No code sayfa oluşturucu (Webflow/Framer) yarışına girmek.
 - Eklenti ekosistemini güvenlik doğrulaması olmadan açmak.
 
 ## Başarı ölçütleri

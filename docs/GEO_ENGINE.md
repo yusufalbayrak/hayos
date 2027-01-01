@@ -90,11 +90,11 @@ sonuçlar gösterilir.
 
 ## Haftalık özet bildirimi (`GeoNotify`)
 
-- Panel: GEO Takibi çubuğundaki "Telegram özeti" / "E-posta özeti" kutuları
+- Panel: GEO Takibi çubuğundaki "Telegram özeti" / "Eposta özeti" kutuları
   (`settings.geo_auto_notify = "telegram,email"`, POST `geo.php {action:"auto_notify"}`).
 - Haftalık otomatik ölçüm sonrası `GeoNotify::send()` özet gönderir:
   Telegram → entegrasyon kasasındaki `telegram` (bot_token + chat_id) Bot API
-  `sendMessage`; e-posta → `settings.email` (yoksa admin e-postası) + `Mailer::send`.
+  `sendMessage`; eposta → `settings.email` (yoksa admin epostası) + `Mailer::send`.
 - Teslim sonucu (`ok` / kısa hata) `geo_auto_last_result.notify` alanına yazılır;
   bildirim hatası ölçümü bozmaz.
 
@@ -104,7 +104,7 @@ sonuçlar gösterilir.
   `geo.php` GET çıktısında `trend` alanı olarak döner. Panelde GEO Takibi
   sayfasında oran çubukları görünür (harici grafik kütüphanesi yok).
 - Haftalık otomasyon ilk açıldığında bildirim kanalı seçilmemişse ikisi birden
-  (Telegram + e-posta) varsayılan olur; kullanıcı sonra tek tek kapatabilir.
+  (Telegram + eposta) varsayılan olur; kullanıcı sonra tek tek kapatabilir.
 
 ## Çoklu AI sağlayıcı profilleri
 
@@ -128,7 +128,7 @@ sonuçlar gösterilir.
   motorda marka geçen, güncel dönemde sorulduğu halde hiçbir motorda geçmeyen
   soruları döndürür (`prev`, `latest`, `items[{id,prompt,category,prev_hits,asked}]`).
 - `geo.php` GET `dropped`; panel GEO Takibi'nde sarı "Düşen sorular
-  (önceki → güncel)" kartı listeler. Haftalık Telegram/e-posta özetine de
+  (önceki → güncel)" kartı listeler. Haftalık Telegram/eposta özetine de
   "Düşen sorular: N" + ilk 3 soru eklenir.
 
 ## Profil bağlantı testi

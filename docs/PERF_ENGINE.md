@@ -54,7 +54,7 @@ kabul eder.
 - `PerfGate::strictBlock(?array $report, string $mode)` karar verir: `strict`
   değilse ya da rapor temizse `null`; aksi halde
   `Performans kapısı (katı mod): <N> sayfada <M> performans bütçesi uyarısı: dosya [kod] mesaj; ...`
-  metnini döndürür. Rapor `null` (ölçülemedi) ise fail-closed durdurur.
+  metnini döndürür. Rapor `null` (ölçülemedi) ise fail closed durdurur.
 - `PerfGate::warningSummary($report)` ilk 3 uyarıyı dosya + kod + mesajla
   özetler (SEO kapısı özetiyle aynı üslup).
 - Katı modda durdurma `ThemePublisher` içinde RuntimeException ile yayını

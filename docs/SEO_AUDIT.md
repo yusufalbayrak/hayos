@@ -116,7 +116,7 @@ tema parçaları taranmaz. Eşikler `SeoGate` ile aynıdır.
   Türkçe sadeleştirmeli ve çakışmada `-2`, `-3`… eki. Panel düzenleyiciye
   yönlendirir (`/pages/<id>`).
 - Yarım SSS (soru var, cevap boş) taslakta saklanır: `pages_save` /
-  `pages_autosave` soru dolu satırları kabul eder; yayın için min-3 kuralı
+  `pages_autosave` soru dolu satırları kabul eder; yayın için en az 3 kuralı
   yalnız **tam çiftleri** sayar. Sitede `faqHtml` ve FAQPage şeması zaten tam
   cift ister, boş cevaplar yayına sızmaz. Düzenleyicide `toFaqItems` cevapsız
   satırları gösterir, `toFaqTuple` korur; SEO puanındaki `faqCount` tam çift sayar.

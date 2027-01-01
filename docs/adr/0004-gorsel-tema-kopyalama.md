@@ -25,7 +25,7 @@ Göç hattına `ThemeCapture` adımı eklenir:
 3. Kullanılan CSS dosyaları, satır içi stiller, fontlar, logolar ve arka plan görselleri indirilir; asset yolları HayOS `/assets/` yapısına çevrilir.
 4. Header/footer HayOS bloklarına; ana içerik `page.html` / `post.html` içindeki içerik yuvasına yerleştirilir. Renk, tipografi ve boşluklar canlı hesaplanmış stillerden alınır.
 5. Üretilen tema `storage/themes/<slug>_<version>/` altına yazılır, `themes` tablosuna kurulur ve aktif edilir.
-6. Yayınlanan HayOS sayfası ile kaynak sayfa aynı viewport'larda ekran görüntüsü alınarak pixel-diff karşılaştırılır. Fark eşiğin üzerindeyse tema yayına alınmaz; otomatik düzeltme veya rapor üretilir.
+6. Yayınlanan HayOS sayfası ile kaynak sayfa aynı viewport'larda ekran görüntüsü alınarak pixel diff karşılaştırılır. Fark eşiğin üzerindeyse tema yayına alınmaz; otomatik düzeltme veya rapor üretilir.
 
 ## Kapsam ve sınır
 
@@ -37,12 +37,12 @@ Göç hattına `ThemeCapture` adımı eklenir:
 ## Kabul kriterleri
 
 - Üretilen HayOS teması kaynak sayfayı ek bir WordPress bağımlılığı olmadan, aynı font ve görsellerle gösterir.
-- Desktop ve mobil pixel-diff sonuçları raporda görünür; eşik altındaki sayfalar yayına alınır.
+- Desktop ve mobil pixel diff sonuçları raporda görünür; eşik altındaki sayfalar yayına alınır.
 - Kullanıcı panelden yazı/sayfa içeriğini düzenleyebilir; tema kaynağı bir Mustache temasıdır.
 - Ek modül veya WordPress kurulumu gerekmez.
 
 ## Sonuçlar
 
 - Herhangi bir WordPress teması için görsel süreklilik sağlanabilir; ancak eklenti davranışları taşınmaz.
-- "Sıfır tasarım kaybı" iddiası pixel-diff ölçümüyle sayfa bazında kanıtlanır; ölçülmeyen sayfa için iddia edilmez.
+- "Sıfır tasarım kaybı" iddiası pixel diff ölçümüyle sayfa bazında kanıtlanır; ölçülmeyen sayfa için iddia edilmez.
 - ThemeCapture göç akışının parçasıdır; ayrı bir ürün modülü çıkarmaz.

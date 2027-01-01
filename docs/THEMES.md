@@ -35,17 +35,17 @@ AI araçlarından (Lovable, ChatGPT, Claude...) çıkan zip doğrudan yüklenir:
 - `theme.json` yoksa paketten üretilir (slug zip adından, roller dosya adından).
 - `scripts_enabled` / `php_enabled` içerikten otomatik algılanır.
 - Eksik roller (`posts`/`post`/`not_found`) güvenli iskeletle tamamlanır (uyarıyla).
-- Uzak `<script>`/stylesheet indirip taranarak `assets/vendor/` altına gömülür (auto-vendor; indirilemeyen reddedilir).
+- Uzak `<script>`/stylesheet indirip taranarak `assets/vendor/` altına gömülür (auto vendor; indirilemeyen reddedilir).
 - Uzak görseller uyarıyla kabul edilir (yayında çalışır; kaynak kapanırsa kırılır).
 - Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) serbesttir.
 - `method=post action="*.php"` formu çekirdek `/api/contact` ucuna bağlanır.
 
-### Tek-Dosya HTML Modu (AIThemeAdaptor)
+### Tek dosya HTML Modu (AIThemeAdaptor)
 Tek bir `.html` dosyası (AI tarafından üretilmiş tek sayfa oturum) doğrudan ZIP yerine yüklenebilir. `themes_upload.php` `text/html` MIME veya `.html` uzantısı gördüğünde `AIThemeAdaptor` çalışır:
 - DOM tabanlı bölümleme: `<header>`/`<footer>` doğrudan blok; `<main>` içindeki `hero`, `features`, `cta`, `testimonials`, `form`/`contact` içeriklere göre role atanır; kalan içerik `content` olur (bkz. rol kalıpları: `^cta(\.|_|-)`, `^contact(\.|_|-)`...).
 - `<head><style>` → `assets/css/style.css`; body/kapanış `<script>` → `assets/js/main.js` (+ `scripts_enabled: true`).
 - Tüm `<form>` öğeleri `method=post action=/api/contact` olarak yeniden yazılır (şablon form kuralı; `.html` action'ları validator'den `XSS_RISK` ile döner).
-- Tam-doküman iskeletli `index.html`, `posts.html`, `post.html`, `page.html`, `404.html` (`{{{ blocks.* }}}`) + role başına `blocks/<role>.html` + `theme.json` üretilir.
+- Tam doküman iskeletli `index.html`, `posts.html`, `post.html`, `page.html`, `404.html` (`{{{ blocks.* }}}`) + role başına `blocks/<role>.html` + `theme.json` üretilir.
 - Adaptör çıktısı geçici dizinde `theme_package_*.zip` olarak paketlenir ve **her zaman yeniden normal validator akışından geçer** (adaptör çıktısı da güvenilmez girdidir). Hatalar görüntülü mesajla, `script_warning` da dahil olmak üzere bildirilir.
 
 ### İzin Verilen Dosya Uzantıları
@@ -150,7 +150,7 @@ Tema şablonlarında **Mustache benzeri** sözdizimi kullanılır:
 | `{{ site.author.name }}` | Yazar adı | string |
 | `{{ site.author.bio }}` | Yazar biyografisi | string |
 | `{{ site.author.avatar }}` | Yazar avatar URL | string |
-| `{{ site.email }}` | İletişim e-postası | string |
+| `{{ site.email }}` | İletişim epostası | string |
 | `{{ site.phone }}` | Telefon | string |
 | `{{ site.location }}` | Konum | string |
 | `{{ site.social.x }}` | X/Twitter URL | string |
@@ -290,10 +290,10 @@ Alanlar: `name` + `phone` zorunlu; `branch`, `preferred_date` (YYYY-MM-DD),
 
 ### Tehdit modeli
 - Saldırgan, yöneticiyi kandırıp zararlı tema ZIP'i yükletebilir (phishing / üçüncü taraf tema pazarı).
-- Tema dosyaları **güvenilmeyen girdi** kabul edilir: yükleme anında allowlist + zip-slip/bomb/symlink/case-collision + yasaklı-uzantı + XSS/UNSAFE_JS taramasından geçer; geçemeyen paket reddedilir, aktif yayın değişmez.
-- **Tema yükleyen admin'e güvenilir (WordPress sınırı).** Tema PHP'si (`php_enabled`) sunucuda yayın/önizleme sırasında yürütülür; kod-çalıştırma ailesi (`exec`, `system`, `eval`...) hem yüklemede hem editörde reddedilir, şüpheli işlevler uyarılır. PHP temalar panelde rozet + audit izi taşır; global kill-switch: `features.theme_php`.
-- Aynı-origin'de çalışan keyfi tema JS'i admin bağlamına erişebileceği için yayın korumalıdır: **çift hostta** `script-src 'self'` ile tam yetkili; **tek hostta** `Content-Security-Policy: sandbox allow-scripts allow-forms` ile opaque origin'de çalışır (cookie/depolama yok, kimlikli admin API'lerine erişemez, iletişim formu çalışır). Ayrı-origin JS (`<script src=https>`) asla doğrudan çalışmaz; yüklemede indirilip taranarak pakete gömülür (auto-vendor).
-- Regex/kelime taraması tek başına sandbox DEĞİLDİR: asıl sınırlar (a) kayıt-sırası DOM allowlist (`clean_body`), (b) render-escape (MustacheLite), (c) önizlemede sandbox-iframe + sıkı CSP, (d) yayında gerçek HTTP CSP'dir.
+- Tema dosyaları **güvenilmeyen girdi** kabul edilir: yükleme anında allowlist + zip-slip/bomb/symlink/case-collision + yasaklı uzantı + XSS/UNSAFE_JS taramasından geçer; geçemeyen paket reddedilir, aktif yayın değişmez.
+- **Tema yükleyen admin'e güvenilir (WordPress sınırı).** Tema PHP'si (`php_enabled`) sunucuda yayın/önizleme sırasında yürütülür; kod çalıştırma ailesi (`exec`, `system`, `eval`...) hem yüklemede hem editörde reddedilir, şüpheli işlevler uyarılır. PHP temalar panelde rozet + audit izi taşır; global kill switch: `features.theme_php`.
+- Aynı origin'de çalışan keyfi tema JS'i admin bağlamına erişebileceği için yayın korumalıdır: **çift hostta** `script-src 'self'` ile tam yetkili; **tek hostta** `Content-Security-Policy: sandbox allow-scripts allow-forms` ile opaque origin'de çalışır (cookie/depolama yok, kimlikli admin API'lerine erişemez, iletişim formu çalışır). Ayrı origin JS (`<script src=https>`) asla doğrudan çalışmaz; yüklemede indirilip taranarak pakete gömülür (auto vendor).
+- Regex/kelime taraması tek başına sandbox DEĞİLDİR: asıl sınırlar (a) kayıt sırası DOM allowlist (`clean_body`), (b) render escape (MustacheLite), (c) önizlemede sandbox iframe + sıkı CSP, (d) yayında gerçek HTTP CSP'dir.
 
 ### Temel Prensipler
 1. **Tema dosyaları = Güvensiz Girdi**: allowlist dışı her şey reddedilir (PHP koşullu: `php_enabled` + tarama).
@@ -352,7 +352,7 @@ Alanlar: `name` + `phone` zorunlu; `branch`, `preferred_date` (YYYY-MM-DD),
 | `XSS_RISK` | Inline handler / `javascript:` / iframe-object-embed-base-meta-refresh / izin verilmeyen form |
 | `SCRIPTS_DISABLED` | `scripts_enabled:false` iken `.js` dosyası veya şablon `<script>` (JSON-LD hariç) |
 | `MIME_MISMATCH` | Görsel uzantılı dosyada kod içeriği/MIME uyumsuzluğu |
-| `INVALID_FILENAME` | Aşırı uzun / rezerve / bidi-karakterli dosya adı |
+| `INVALID_FILENAME` | Aşırı uzun / rezerve / bidi karakterli dosya adı |
 | `SYMLINK_DETECTED` | Symlink/hardlink |
 | `ACTIVE_THEME_DELETE` | Aktif tema silinemez |
 
@@ -383,7 +383,7 @@ Alanlar: `name` + `phone` zorunlu; `branch`, `preferred_date` (YYYY-MM-DD),
 - **Etkinleştir** butonu (onay modalı ile)
 - **Geri Dön** butonu (önceki aktif tema varsa)
 - **Sil** butonu (aktif olmayan temalar için, onay modalı ile)
-- Aria-live ile başarı/hata duyuruları
+- Aria live ile başarı/hata duyuruları
 
 ## 9. Veritabanı Şeması (Yeni Tablo)
 
@@ -417,7 +417,7 @@ CREATE TABLE IF NOT EXISTS themes (
 |--------|----------|----------|
 | GET | `/admin/api/themes_list.php` | Yüklü temaları listele |
 | `/admin/api/themes_preview.php` | Önizleme iframe içeriği |
-| POST | `/admin/api/themes_upload.php` | ZIP **veya tek-dosya HTML** yükle, doğrula |
+| POST | `/admin/api/themes_upload.php` | ZIP **veya tek dosya HTML** yükle, doğrula |
 | GET | `/admin/api/themes_preview.php` | Önizleme iframe içeriği |
 | POST | `/admin/api/themes_activate.php` | Tema etkinleştir |
 | POST | `/admin/api/themes_delete.php` | Tema sil (aktif değilse) |
@@ -434,7 +434,7 @@ CREATE TABLE IF NOT EXISTS themes (
 ### Sınıflar
 - `ThemeRepository` - Tema CRUD, aktif tema getirme
 - `ThemeValidator` - ZIP + Manifest + Şablon doğrulama
-- `AIThemeAdaptor` - Tek-dosya HTML'i geçerli HayOS paketine çevirme (upload entegrasyonu)
+- `AIThemeAdaptor` - Tek dosya HTML'i geçerli HayOS paketine çevirme (upload entegrasyonu)
 - `ThemeArchiveExtractor` - Güvenli ZIP açma
 - `ThemeRenderer` - Şablon render (Mustache motoru)
 - `ThemePublisher` - Atomik release üretimi
@@ -442,7 +442,7 @@ CREATE TABLE IF NOT EXISTS themes (
 
 ### Yayın CSP'si (gerçek HTTP başlığı)
 - Front controller (`public/router.php`) yayınlanan TÜM site cevaplarına gerçek HTTP CSP ekler: scriptsiz temada `script-src 'none'`; scriptli temada çift hostta `script-src 'self'`, tek hostta `sandbox allow-scripts allow-forms` + açık host kaynaklı `script-src` (opaque origin; admin bağlamına erişilemez). Google Fonts her modda izinlidir.
-- Yayın ayrıca `public/site/.htaccess` üretir (doğrudan-statik sunum yapan kurulumlar için ikinci katman; `Require all denied` PHP-engeli tekrarlanır çünkü alt `.htaccess` kökü ezer).
+- Yayın ayrıca `public/site/.htaccess` üretir (doğrudan statik sunum yapan kurulumlar için ikinci katman; `Require all denied` PHP engeli tekrarlanır çünkü alt `.htaccess` kökü ezer).
 - Admin/API cevapları kendi CSP'lerini korur; site CSP'sinden etkilenmez.
 
 ### Yayın Akışı
@@ -474,7 +474,7 @@ CREATE TABLE IF NOT EXISTS themes (
 3. ✅ Etkinleştirme → yazılar yeni tasarımla statik üretiliyor
 4. ✅ Tema JS'i yayın sayfalarında çalışıyor (çift hostta tam yetkili, tek hostta sandbox içinde)
 5. ✅ Editör XSS'i tema üzerinden oluşmuyor (escape)
-6. ✅ `php_enabled` olmayan pakette PHP reddediliyor; açık temada kod-çalıştırma işlevleri (`exec`/`eval`...) reddediliyor
+6. ✅ `php_enabled` olmayan pakette PHP reddediliyor; açık temada kod çalıştırma işlevleri (`exec`/`eval`...) reddediliyor
 7. ✅ Path traversal reddediliyor
 8. ✅ Symlink reddediliyor
 9. ✅ ZIP bomb/boyut limiti testleri geçiyor

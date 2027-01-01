@@ -12,7 +12,7 @@ kimliksizdir: yalnızca referrer **alan adı host'u** ve kaynak kodu saklanır.
 2. Betik sayfa açılışında `navigator.sendBeacon` ile
    `{path, referrer, utm_source}` gönderir (`text/plain`, CORS preflight yok).
    Endpoint: `MINICMS_ADMIN_HOST` tanımlıysa `https://<panel-host>/admin/api/track.php`,
-   değilse göreli `/admin/api/track.php` (iki-host kurulumunda panel host'una gider).
+   değilse göreli `/admin/api/track.php` (iki host kurulumunda panel host'una gider).
 3. `admin/api/track.php`:
    - Path doğrulaması artık temiz URL'leri de kabul eder
      (`^/(?:[a-z0-9][a-z0-9/_-]{0,180}(?:\.html)?)?$`), eski `.html` yolları da geçerli.
