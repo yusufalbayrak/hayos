@@ -1,6 +1,6 @@
 # HayOS
 
-Languages: [English](README.md) · Türkçe
+Languages: [English](README.md) · [Türkçe](README.tr.md)
 
 Tek site / tek yönetici odaklı, paylaşımlı hostingde kurulabilen açık kaynak mini CMS (PHP 8.1+ + MySQL/MariaDB). Statik HTML üretir; ziyaretçi sayfaları PHP/DB olmadan açılır.
 
