@@ -27,7 +27,7 @@ return static function (PDO $pdo): void {
     if (!$chk) {
         $pdo->exec('ALTER TABLE mails ADD COLUMN archived TINYINT(1) NOT NULL DEFAULT 0 AFTER status');
     }
-    // Bülten izin geçmişi + çıkış tokeni (double opt-in)
+    // Bülten izin geçmişi + çıkış tokeni (double opt in)
     foreach (['consent_source' => "ADD COLUMN consent_source VARCHAR(64) NOT NULL DEFAULT ''",
               'consent_at' => 'ADD COLUMN consent_at DATETIME NULL DEFAULT NULL',
               'unsubscribe_token' => 'ADD COLUMN unsubscribe_token VARCHAR(64) NULL DEFAULT NULL'] as $col => $ddl) {

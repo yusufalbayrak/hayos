@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 return static function (PDO $pdo): void {
-    // Yonetici e-postasi: davet/bildirim/sifirlama icin. Bos birakilabilir;
+    // Yonetici epostasi: davet/bildirim/sifirlama icin. Bos birakilabilir;
     // doluysa benzersiz olmalidir (NULL'lar cakismaz).
     $c = $pdo->query("SHOW COLUMNS FROM admins LIKE 'email'")->fetch();
     if (!$c) {
