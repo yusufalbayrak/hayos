@@ -34,12 +34,12 @@ if ($authed) {
 }
 ?>
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none';">
-<title>Giriş - HayOS</title>
+<title>Log in - HayOS</title>
 <?= admin_asset_tags('src/login.tsx') ?>
 </head>
 <body>
@@ -50,8 +50,8 @@ if ($authed) {
   formu kaldirildigi icin bu mesaj ZORUNLUDUR: aksi halde sayfa sessizce
   bos kalir ve kimse neden giris yapamadigini anlamaz. -->
   <div style="max-width:32rem;margin:4rem auto;padding:1.5rem;font:16px/1.5 system-ui,sans-serif;border:1px solid #ccc;border-radius:8px">
-    <h1 style="margin:0 0 .5rem;font-size:1.25rem">Giriş yapılamıyor</h1>
-    <p style="margin:0">Bu sayfa giriş formunu çalıştırmak için JavaScript kullanır. Lütfen tarayıcınızda JavaScript'i etkinleştirin veya <a href="/admin/">paneli</a> tekrar açın.</p>
+    <h1 style="margin:0 0 .5rem;font-size:1.25rem">Unable to sign in</h1>
+    <p style="margin:0">This page needs JavaScript to run the login form. Please enable JavaScript in your browser or open the <a href="/admin/">panel</a> again.</p>
   </div>
 </noscript>
 </body>

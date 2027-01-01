@@ -33,14 +33,14 @@ $__siteOrigin = \MiniCms\Security\ThemePolicy::siteOrigin();
 $__imgSrc = "'self' data: https:" . ($__siteOrigin !== '' ? ' ' . $__siteOrigin : '');
 ?>
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="hayos-site-url" content="<?= htmlspecialchars($__siteOrigin, ENT_QUOTES) ?>">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src <?= htmlspecialchars($__imgSrc, ENT_QUOTES) ?>; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self';">
-<title>HayOS Yönetim</title>
+<title>HayOS Admin</title>
 <?= admin_asset_tags('src/main.tsx') ?>
 </head>
 <body>
