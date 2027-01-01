@@ -53,7 +53,7 @@ export function BuilderDialog({ item, onClose, onSaved }: { item: FormRow | 'new
       <DialogContent className="flex h-[600px] max-h-[calc(100svh-2rem)] flex-col p-0 sm:max-w-[900px]">
         <DialogHeader className="px-6 pt-6 pb-2">
           <DialogTitle>{isNew ? pt('form_olustur') : pt('formu_duzenle')}</DialogTitle>
-          <DialogDescription>{fields.length} alan · taşı butonlarıyla sıralayın.</DialogDescription>
+          <DialogDescription>{pt('fb_fields_hint', { sayi: fields.length })}</DialogDescription>
         </DialogHeader>
         <div className="flex-1 overflow-y-auto px-6 pb-2">
           <div className="space-y-4">

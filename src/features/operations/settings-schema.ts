@@ -57,7 +57,7 @@ export const schema = z.object({
   seo_default_image: z.string().max(500).refine((value) => value === '' || /^https:\/\//i.test(value) || (!value.startsWith('/') && !value.includes('..')), pt('gecerli_bir_gorsel_girin')),
   // SEO kapısı: sunucu allowlist'i ile birebir (off | warn | strict).
   seo_gate_mode: z.enum(['off', 'warn', 'strict']),
-  seo_score_min: z.string().regex(/^(?:100|[0-9]{1,2})$/, 'SEO skor eşiği 0-100 arası sayı olmalı.'),
+  seo_score_min: z.string().regex(/^(?:100|[0-9]{1,2})$/, pt('set_seo_threshold_err')),
   perf_gate_mode: z.enum(['off', 'warn', 'strict']),
   // AI tarayıcı politikası: robots.txt'te engellenecek bot anahtarları (CSV).
   seo_ai_disallow: z.string().max(200),

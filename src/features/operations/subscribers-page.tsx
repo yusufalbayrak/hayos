@@ -126,7 +126,7 @@ export default function SubscribersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>{rows.map((subscriber) => <TableRow key={subscriber.id}>
-            <TableCell><Checkbox aria-label={`${subscriber.name} seç`} checked={selectedSet.has(subscriber.id)} onCheckedChange={(checked) => setSelected((current) => checked ? [...new Set([...current, subscriber.id])] : current.filter((id) => id !== subscriber.id))} /></TableCell>
+            <TableCell><Checkbox aria-label={pt('fl_select_site_aria', { ad: subscriber.name })} checked={selectedSet.has(subscriber.id)} onCheckedChange={(checked) => setSelected((current) => checked ? [...new Set([...current, subscriber.id])] : current.filter((id) => id !== subscriber.id))} /></TableCell>
             <TableCell><button type="button" className="text-left hover:underline" onClick={() => setEditing(subscriber)}><span className="block font-medium">{subscriber.name}</span><span className="block text-sm text-muted-foreground">{subscriber.email}</span></button></TableCell>
             <TableCell><StatusBadge value={subscriber.status} /></TableCell>
             <TableCell className="text-muted-foreground">{subscriber.confirmed_at ?? '·'}</TableCell>

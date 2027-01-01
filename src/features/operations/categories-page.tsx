@@ -108,7 +108,7 @@ export default function CategoriesPage() {
           <TableBody>{table.getRowModel().rows.map((row) => <TableRow key={row.id}>{row.getVisibleCells().map((cell) => <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>)}</TableRow>)}</TableBody>
         </Table>
       </div>}
-      <div className="text-sm text-muted-foreground">{rows.length} kategori gösteriliyor.</div>
+      <div className="text-sm text-muted-foreground">{pt('cat_showing', { sayi: rows.length })}</div>
 
       <CreateDialog open={createOpen} setOpen={setCreateOpen} onSubmit={(data) => create.mutate(data)} loading={create.isPending} />
     </PageBody>

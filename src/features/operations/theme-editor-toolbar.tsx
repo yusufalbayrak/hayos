@@ -79,16 +79,16 @@ export function EditorToolbar({
         </Tooltip>
       ) : null}
       <Button variant="outline" size="sm" disabled={reloadPending || !shownPath} title={pt("dosyayi_diskten_yeniden_yukle")} onClick={onReloadClick}>
-        {reloadPending ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <RotateCcw aria-hidden="true" />}Yeniden yükle
+        {reloadPending ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <RotateCcw aria-hidden="true" />}{pt('te_reload')}
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="outline" size="sm" disabled={busy || historyLoading} title={pt("kayit_gecmisi")}>
-            <History aria-hidden="true" />Geçmiş{history.length > 0 ? ` (${history.length})` : ''}
+            <History aria-hidden="true" />{pt('te_history')}{history.length > 0 ? ` (${history.length})` : ''}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-72">
-          <DropdownMenuLabel>Kayıt geçmişi · {activeLabel}</DropdownMenuLabel>
+          <DropdownMenuLabel>{pt('te_history_label', { etiket: activeLabel })}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {historyLoading ? (
             <div className="flex items-center gap-2 px-2 py-2 text-xs text-muted-foreground"><LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" />{pt('yukleniyor')}</div>
@@ -107,7 +107,7 @@ export function EditorToolbar({
       {dirtyCount > 1 ? (
         <Button variant="outline" size="sm" onClick={onSaveAll} disabled={saveAllPending} title={pt('dirtycount_dosyada_kaybedilmemis_degisik', { dirtyCount })}>
           {saveAllPending ? <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" /> : <Save aria-hidden="true" />}
-          Tümünü kaydet ({dirtyCount})
+          {pt('te_save_all', { sayi: dirtyCount })}
         </Button>
       ) : null}
       <Tooltip>

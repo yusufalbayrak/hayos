@@ -65,8 +65,8 @@ export function MediaToolbar({
               <Select value={folder} onValueChange={setFolder}>
                 <SelectTrigger className="w-44 shrink-0 md:hidden"><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={ALL}>Tümü ({allMedia.length})</SelectItem>
-                  <SelectItem value={NONE}>Klasörsüz ({unsorted})</SelectItem>
+                  <SelectItem value={ALL}>{pt('mt_all', { sayi: allMedia.length })}</SelectItem>
+                            <SelectItem value={NONE}>{pt('mt_unsorted', { sayi: unsorted })}</SelectItem>
                   {folders.map((item) => <SelectItem key={item.name} value={item.name}>{item.name} ({item.total})</SelectItem>)}
                 </SelectContent>
               </Select>

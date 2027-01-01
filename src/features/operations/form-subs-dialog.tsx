@@ -23,7 +23,7 @@ export function SubsDialog({ form, onClose }: { form: FormRow; onClose: () => vo
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose() }}>
       <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-5xl">
-        <DialogHeader><DialogTitle>{form.name} gönderimleri</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{pt('fs_title', { ad: form.name })}</DialogTitle></DialogHeader>
         {subs.isLoading ? <LoadingState /> : (subs.data ?? []).length ? (
           <div className="overflow-x-auto rounded-md border border-border">
             <Table>

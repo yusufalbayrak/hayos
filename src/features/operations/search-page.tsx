@@ -37,12 +37,12 @@ export default function SearchPage() {
         ) : search.error ? (
           <ErrorState error={search.error} retry={() => void search.refetch()} />
         ) : search.data?.length === 0 ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">"{query}" ile eşleşen sonuç yok.</p>
+          <p className="py-8 text-center text-sm text-muted-foreground">{pt('sp_no_results', { q: query })}</p>
         ) : (
           <div className="space-y-[13px]">
             <div className="flex gap-2">
-              <Badge variant="secondary">{search.data?.length ?? 0} sonuç</Badge>
-              {postCount > 0 && <Badge variant="outline">{postCount} yazı</Badge>}
+              <Badge variant="secondary">{pt('sp_results', { sayi: search.data?.length ?? 0 })}</Badge>
+              {postCount > 0 && <Badge variant="outline">{pt('sp_posts', { sayi: postCount })}</Badge>}
               {pageCount > 0 && <Badge variant="outline">{pageCount} sayfa</Badge>}
             </div>
             <div className="rounded-md border border-border">

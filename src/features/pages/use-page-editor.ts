@@ -3,6 +3,7 @@ import { useBlocker, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { api, ApiError } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
 import { validateFirst, type FieldCheck } from '@/lib/form-guard'
 import { scoreSeo } from '@/lib/seo-score'
 import { checkGuardrails } from '@/lib/seo-guardrails'
@@ -96,9 +97,9 @@ export function usePageEditor() {
   // ilk geçersiz alan mesajı toast ile gelir ve o alana odaklanır.
   // Önceki hali (!formOk ile disabled) tıklamayı yutuyordu.
   const formChecks: FieldCheck[] = [
-    { bad: title.trim() === '', message: 'Kaydetmek için başlık gerekli.', id: 'title' },
-    { bad: !slugOk, message: 'Adres (slug) yalnızca küçük harf, sayı ve tire içerebilir.', id: 'slug' },
-    { bad: !schedOk, message: 'Zamanlanmış yayın için gelecekte bir tarih ve saat seçin.', id: 'sched-day' },
+    { bad: title.trim() === '', message: pt('pe_title_required'), id: 'title' },
+    { bad: !slugOk, message: pt('pe_slug_invalid'), id: 'slug' },
+    { bad: !schedOk, message: pt('pe_sched_invalid'), id: 'sched-day' },
   ]
   const submitSave = () => {
     const guard = validateFirst(formChecks)
@@ -172,13 +173,13 @@ export function usePageEditor() {
     onSuccess: (response) => {
       baseline.current = snapshot()
       if (response.publication && response.publication.ok === false) {
-        toast.warning('Sayfa kaydedildi, fakat site üretilemedi.' + (response.publication.message ? ' ' + response.publication.message : ''))
+        toast.warning(pt('pe_saved_not_built') + (response.publication.message ? ' ' + response.publication.message : ''))
       } else if (status === 'published') {
-        toast.success('Sayfa yayınlandı.')
+        toast.success(pt('pe_published'))
       } else if (status === 'scheduled') {
-        toast.success('Yayın planlandı.')
+        toast.success(pt('pe_scheduled'))
       } else {
-        toast.success('Sayfa kaydedildi.')
+        toast.success(pt('pe_saved'))
       }
       void client.invalidateQueries({ queryKey: ['pages'] })
       if (!pageId) navigate(`/pages/${response.id}`, { replace: true })
@@ -189,7 +190,7 @@ export function usePageEditor() {
       if (error instanceof ApiError && error.code === 'publish_failed') {
         baseline.current = snapshot()
         void client.invalidateQueries({ queryKey: ['pages'] })
-        toast.warning('Sayfa kaydedildi, fakat site üretilemedi. ' + error.message)
+        toast.warning(pt('pe_saved_not_built') + ' ' + error.message)
         return
       }
       toast.error(error.message)
@@ -202,7 +203,7 @@ export function usePageEditor() {
       void client.invalidateQueries({ queryKey: ['pages'] })
       if (!pageId && response.id) navigate(`/pages/${response.id}`, { replace: true })
     },
-    onError: (error: Error) => toast.error('Otomatik kayıt başarısız: ' + error.message),
+    onError: (error: Error) => toast.error(pt('pe_autosave_failed') + error.message),
   })
   const preview = useMutation({
     mutationFn: () => api.post<{ preview: string }>('preview.php', { kind: 'page', template, title, slug, body, descr, ozet, faq: toFaqTuple(faqItems), cover_image: coverImage, cover_alt: coverAlt }),

@@ -223,7 +223,7 @@ export function MediaDialog({ item, folders, onClose, onSave, onDelete }: { item
           <div className="flex flex-wrap gap-2">
             {changed() ? <Button type="button" disabled={save.isPending} onClick={() => commit()}>{save.isPending ? 'Kaydediliyor…' : pt('kaydet')}</Button> : null}
             <input ref={replaceInputRef} type="file" accept={REPLACE_ACCEPT[kind]} className="sr-only" onChange={(event) => void replaceFile(event)} />
-            <Button variant="outline" type="button" disabled={busy} onClick={() => replaceInputRef.current?.click()}>{replacing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}Değiştir</Button>
+            <Button variant="outline" type="button" disabled={busy} onClick={() => replaceInputRef.current?.click()}>{replacing ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}{pt('md_replace')}</Button>
             {item ? <Button variant="outline" asChild><a href={src} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" />{pt('ac')}</a></Button> : null}
           </div>
         </DialogFooter>

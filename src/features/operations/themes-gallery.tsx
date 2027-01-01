@@ -394,7 +394,7 @@ export function ThemesGallery({
               </div>
               <div className="relative border-b border-border bg-muted/20 p-2">
                 {theme.preview_url ? (
-                  <ThemePreviewFrame title={`${theme.name} tasarım önizlemesi`} src={theme.preview_url} />
+                  <ThemePreviewFrame title={pt('tg_preview_title', { ad: theme.name })} src={theme.preview_url} />
                 ) : (
                   <div className="flex h-48 w-full items-center justify-center rounded-md border border-border bg-background text-xs text-muted-foreground">{pt('onizleme_hazirlaniyor')}</div>
                 )}
@@ -423,7 +423,7 @@ export function ThemesGallery({
               </CardContent>
               <CardFooter className="mt-auto flex items-center justify-between gap-2">
                 <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-                  {theme.engine} · {theme.supports.length} şablon · {theme.blocks > 0 ? `${theme.blocks} blok` : 'bloksuz'}
+                  {theme.engine} · {pt('tg_template_count', { sayi: theme.supports.length })} · {theme.blocks > 0 ? pt('tg_block_count', { sayi: theme.blocks }) : pt('tg_no_blocks')}
                 </p>
                 <div className="flex shrink-0 items-center gap-1.5">
                   {!theme.installed ? (
@@ -442,7 +442,7 @@ export function ThemesGallery({
                           {installedRef && onDelete ? (
                             <AlertDialog>
                               <AlertDialogTrigger asChild>
-                                <Button variant="ghost" size="icon" className="size-8" aria-label={`${theme.name} temasını sil`} disabled={deletePendingId === installedRef.id}>
+                                <Button variant="ghost" size="icon" className="size-8" aria-label={pt('tg_delete_aria', { ad: theme.name })} disabled={deletePendingId === installedRef.id}>
                                   <Trash2 className="size-4 text-destructive" />
                                 </Button>
                               </AlertDialogTrigger>
@@ -480,9 +480,9 @@ export function ThemesGallery({
       </div>
       <Dialog open={Boolean(galleryPreview)} onOpenChange={(open) => { if (!open) setGalleryPreview(null) }}>
         <DialogContent className="h-[750px] w-[1000px] max-h-[calc(100dvh_-_2rem)] max-w-[calc(100%_-_2rem)] overflow-hidden flex flex-col sm:max-w-[calc(100%_-_2rem)]">
-          <DialogHeader className="shrink-0"><DialogTitle>{galleryPreview?.name} önizlemesi</DialogTitle></DialogHeader>
+          <DialogHeader className="shrink-0"><DialogTitle>{pt('tg_gallery_preview_title', { ad: galleryPreview?.name ?? '' })}</DialogTitle></DialogHeader>
           {galleryPreview ? (
-            <iframe title={`${galleryPreview.name} tasarım önizlemesi`} src={galleryPreview.preview_url} sandbox="allow-same-origin" className="min-h-0 w-full flex-1 rounded-lg border border-border bg-background" />
+            <iframe title={pt('tg_preview_title', { ad: galleryPreview.name })} src={galleryPreview.preview_url} sandbox="allow-same-origin" className="min-h-0 w-full flex-1 rounded-lg border border-border bg-background" />
           ) : null}
         </DialogContent>
       </Dialog>

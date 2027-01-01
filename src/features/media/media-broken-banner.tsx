@@ -13,7 +13,7 @@ export function MediaBrokenBanner({ brokenList, allMedia, restoreBroken, removeM
   if (brokenList.length === 0) return null
   return (
               <div className="mt-5 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3" role="alert">
-                <p className="text-sm font-medium">Dosyası bulunamayan {brokenList.length} kayıt var.</p>
+                <p className="text-sm font-medium">{pt('mb_broken', { sayi: brokenList.length })}</p>
                 <ul className="mt-2 space-y-1.5">
                   {brokenList.map((name) => {
                     const row = allMedia.find((m) => m.filename === name)

@@ -272,8 +272,8 @@ function MenuItemRow({ item, path, collapsed, onToggleCollapse, onUpdate, onRemo
         <button
           type="button"
           className="flex size-9 shrink-0 cursor-grab items-center justify-center rounded text-muted-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
-          aria-label={`${item.label || 'Menü öğesi'} sırasını değiştir: yukarı veya aşağı ok tuşları`}
-          title="Sırayı değiştir (↑/↓)"
+          aria-label={pt('mn_move_aria', { ad: item.label || pt('mn_item_default') })}
+          title={pt('mn_move_title')}
           onKeyDown={(event) => {
             if (event.key === 'ArrowUp') { event.preventDefault(); onMove(path, -1) }
             else if (event.key === 'ArrowDown') { event.preventDefault(); onMove(path, 1) }
@@ -286,22 +286,22 @@ function MenuItemRow({ item, path, collapsed, onToggleCollapse, onUpdate, onRemo
             type="button"
             onClick={() => onToggleCollapse(id)}
             className="flex size-9 shrink-0 items-center justify-center rounded hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50"
-            aria-label={`${item.label || 'Menü öğesi'} alt öğelerini ${isCollapsed ? 'göster' : 'gizle'}`}
+            aria-label={pt('mn_children_aria', { ad: item.label || pt('mn_item_default'), islem: isCollapsed ? pt('mn_show') : pt('mn_hide') })}
             aria-expanded={!isCollapsed}
-            title={isCollapsed ? 'Alt öğeleri göster' : 'Alt öğeleri gizle'}
+            title={isCollapsed ? pt('mn_show_children') : pt('mn_hide_children')}
           >
             {isCollapsed ? <ChevronRight className="size-4" aria-hidden="true" /> : <ChevronDown className="size-4" aria-hidden="true" />}
           </button>
         ) : <span className="size-9 shrink-0" aria-hidden="true" />}
         <Input
-          aria-label={`${item.label || 'Menü öğesi'} etiketi`}
+          aria-label={pt('mn_label_aria', { ad: item.label || pt('mn_item_default') })}
           value={item.label}
           onChange={(e) => onUpdate(path, { label: e.target.value })}
           className="h-8 min-w-0 flex-1 basis-full sm:basis-40"
           placeholder={pt("etiket")}
         />
         <Input
-          aria-label={`${item.label || 'Menü öğesi'} bağlantı adresi`}
+          aria-label={pt('mn_url_aria', { ad: item.label || pt('mn_item_default') })}
           value={item.url}
           onChange={(e) => onUpdate(path, { url: e.target.value })}
           className="h-8 min-w-0 flex-[2] basis-full font-mono text-xs sm:basis-56"
@@ -309,8 +309,8 @@ function MenuItemRow({ item, path, collapsed, onToggleCollapse, onUpdate, onRemo
           list="hayos-page-urls"
         />
         <Button variant="ghost" size="icon" className="shrink-0" aria-label={pt('yeni_sekmede_ac')} title={pt('yeni_sekmede_ac')} onClick={() => onUpdate(path, { target: item.target === '_blank' ? '_self' : '_blank' })}><ExternalLink className={item.target === '_blank' ? 'size-4 text-primary' : 'size-4 text-muted-foreground'} aria-hidden="true" /></Button>
-        <Button variant="ghost" size="icon" className="shrink-0" aria-label={`${item.label || 'Menü öğesi'} altına yeni öğe ekle`} title="Alt öğe ekle" onClick={() => onAddChild(path)}><Plus className="size-4" aria-hidden="true" /></Button>
-        <Button variant="ghost" size="icon" className="shrink-0 text-destructive" aria-label={`${item.label || 'Menü öğesi'} öğesini sil`} title="Öğeyi sil" onClick={() => onRemove(path)}><Trash2 className="size-4" aria-hidden="true" /></Button>
+        <Button variant="ghost" size="icon" className="shrink-0" aria-label={pt('mn_add_child_aria', { ad: item.label || pt('mn_item_default') })} title={pt('mn_add_child')} onClick={() => onAddChild(path)}><Plus className="size-4" aria-hidden="true" /></Button>
+        <Button variant="ghost" size="icon" className="shrink-0 text-destructive" aria-label={pt('mn_remove_aria', { ad: item.label || pt('mn_item_default') })} title={pt('mn_remove')} onClick={() => onRemove(path)}><Trash2 className="size-4" aria-hidden="true" /></Button>
       </div>
       {hasChildren && !isCollapsed && (
         <div className="ml-6 mt-1 space-y-1 border-l-2 border-border pl-2">

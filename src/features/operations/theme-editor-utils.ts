@@ -45,11 +45,11 @@ export function editorFileGroup(path: string, role: string | null): EditorFileGr
 // Yayinda kullanilmayan anasayfa sablonu "Anasayfa" degil "kullanilmiyor"
 // etiketi tasir; aksi halde panel canli siteyi gosterdigini dusun.
 export function fileKindLabel(path: string, role: string | null, homeTemplate = ''): string {
-  if (isUnusedHomeTemplate(path, role, homeTemplate)) return 'Kullanılmıyor (yedek)'
+  if (isUnusedHomeTemplate(path, role, homeTemplate)) return pt('te_unused_backup')
   switch (editorFileGroup(path, role)) {
     case 'template': return ROLE_LABELS[role ?? ''] ?? pt('sablon')
-    case 'page': return 'Sayfa'
-    case 'block': return 'Blok'
+    case 'page': return pt('te_kind_page')
+    case 'block': return pt('te_kind_block')
     case 'asset': return pt('sablon')
   }
 }

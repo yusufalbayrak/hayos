@@ -105,7 +105,7 @@ export function FileMenu({
           <div className="scroll-slim max-h-[50svh] overflow-y-auto">
             {groups.templates.length > 0 ? (
               <>
-                <DropdownMenuLabel>Şablonlar ({groups.templates.length})</DropdownMenuLabel>
+                <DropdownMenuLabel>{pt('tef_files', { sayi: groups.templates.length })}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {groups.templates.map(menuItem)}
               </>

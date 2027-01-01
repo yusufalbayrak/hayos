@@ -142,7 +142,7 @@ export default function ThemeEditorPage() {
     <PageBody className="space-y-[13px]">
       <PageHeader
         className="pb-3"
-        title={<>Temayı Düzenle{theme ? <span className="align-middle text-sm font-normal text-muted-foreground"> · {theme.name} v{theme.version}</span> : null}</>}
+        title={<>{pt('te_edit_theme')}{theme ? <span className="align-middle text-sm font-normal text-muted-foreground"> · {theme.name} v{theme.version}</span> : null}</>}
         action={<Button variant="outline" asChild><Link to="/themes"><ArrowLeft aria-hidden="true" />{pt('temalara_don')}</Link></Button>}
       />
 

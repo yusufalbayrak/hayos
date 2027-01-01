@@ -15,8 +15,8 @@ export function MediaBulkBar({ selectedIds, setSelectedIds, rows, bulkDelete }: 
   if (selectedIds.length === 0) return null
   return (
               <div className="mt-5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/40 p-3">
-                <span className="text-sm font-medium">{selectedIds.length} öğe seçildi</span>
-                <Button variant="outline" size="sm" onClick={() => setSelectedIds(rows.map((item) => item.id))}>Tümünü seç ({rows.length})</Button>
+                <span className="text-sm font-medium">{pt('mb_selected', { sayi: selectedIds.length })}</span>
+                <Button variant="outline" size="sm" onClick={() => setSelectedIds(rows.map((item) => item.id))}>{pt('mb_select_all', { sayi: rows.length })}</Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild><Button variant="destructive" size="sm"><Trash2 className="size-4" />{pt('secilenleri_sil')}</Button></AlertDialogTrigger>
                   <AlertDialogContent>

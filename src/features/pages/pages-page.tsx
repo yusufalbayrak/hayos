@@ -138,7 +138,7 @@ export default function PagesPage() {
       </div>
     </>}
     <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-      <span>{pagination?.total ?? 0} sayfadan {rows.length} tanesi gösteriliyor.</span>
+      <span>{pt('pg_showing', { toplam: pagination?.total ?? 0, gorunen: rows.length })}</span>
       {pagination ? <div className="flex items-center gap-2">
         <Button variant="outline" size="icon" aria-label={pt("onceki_sayfa")} disabled={pagination.page <= 1} onClick={() => setPage((current) => current - 1)}><ChevronLeft className="size-4" /></Button>
         <span>{pagination.page} / {pagination.pages}</span>

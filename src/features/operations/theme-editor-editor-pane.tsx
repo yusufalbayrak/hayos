@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { CodeEditor, type RevealRequest } from '@/components/shared/code-editor'
+import { pt } from '@/lib/i18n'
 import type { ThemeFile } from './theme-editor-utils'
 
 type EditorPaneProps = {
@@ -42,9 +43,9 @@ export function EditorPane({
     <>
       {active && drafts && !loaded && !contentsLoading ? (
         <div role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-md border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
-          <span>Dosya içeriği yüklenemedi ({shownPath}); kaydet kapalı.</span>
+          <span>{pt('te_file_load_failed', { yol: shownPath })}</span>
           <button type="button" onClick={() => onReload(shownPath)} disabled={reloadPending} className="rounded-md border border-amber-400/40 px-2 py-0.5 font-medium transition-colors hover:bg-amber-400/20 disabled:opacity-50">
-            {reloadPending ? 'Yükleniyor…' : 'Yeniden yükle'}
+            {reloadPending ? pt('yukleniyor') : pt('te_reload')}
           </button>
         </div>
       ) : null}

@@ -61,7 +61,7 @@ export default function FormsPage() {
                         <AlertDialogContent>
                           <AlertDialogHeader>
                             <AlertDialogTitle>Bu form silinsin mi?</AlertDialogTitle>
-                            <AlertDialogDescription>"{f.name}" kalıcı olarak silinecek, gönderimler de kaybolacak.</AlertDialogDescription>
+                            <AlertDialogDescription>{pt('frm_delete_desc', { ad: f.name })}</AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
                             <AlertDialogCancel>{pt('vazgec')}</AlertDialogCancel>

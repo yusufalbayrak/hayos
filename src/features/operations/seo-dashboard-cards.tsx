@@ -43,7 +43,7 @@ export function SeoDashboardCards({ c }: { c: Dashboard['cards'] }) {
             <CardTitle className="text-base">{pt('panosu_kart_indexnow')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-1">
-            <p className={`text-2xl font-semibold ${c.indexnow.status === 'success' || c.indexnow.status === 'ok' ? 'text-emerald-600' : c.indexnow.status === 'error' ? 'text-destructive' : ''}`}>{c.indexnow.status === 'none' ? '-' : c.indexnow.status === 'success' || c.indexnow.status === 'ok' ? 'Başarılı' : c.indexnow.status === 'error' ? 'Hata' : c.indexnow.status}</p>
+            <p className={`text-2xl font-semibold ${c.indexnow.status === 'success' || c.indexnow.status === 'ok' ? 'text-emerald-600' : c.indexnow.status === 'error' ? 'text-destructive' : ''}`}>{c.indexnow.status === 'none' ? '-' : c.indexnow.status === 'success' || c.indexnow.status === 'ok' ? pt('fl_success_word') : c.indexnow.status === 'error' ? pt('hata') : c.indexnow.status}</p>
             <p className="text-sm text-muted-foreground">
               {c.indexnow.enabled ? `${c.indexnow.urls} URL · HTTP ${c.indexnow.http}` : pt('panosu_kapali')}
             </p>
