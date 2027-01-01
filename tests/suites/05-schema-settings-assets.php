@@ -17,13 +17,13 @@ $__lbM = $__lbRef->getMethod('localBusinessNode');
 
 $__lbSite = [
     'name' => 'İbay Boya',
-    'domain' => 'https://ibayboya.com/',
+    'domain' => 'https://example.com/',
     'description' => 'Elektrostatik toz boya',
     'logo' => 'uploads/logo.png',
     'phone' => '0212 485 05 58',
-    'email' => 'info@ibayboya.com',
+    'email' => 'info@example.com',
     'location' => 'Pik Dökümcüler Sanayi Sitesi, B1 Blok No:4, 34490 Başakşehir / İstanbul',
-    'social' => ['x' => 'https://x.com/ibayboya', 'linkedin' => '', 'instagram' => 'https://instagram.com/ibayboya'],
+    'social' => ['x' => 'https://x.com/example', 'linkedin' => '', 'instagram' => 'https://instagram.com/example'],
     'local' => [
         'street' => 'Pik Dökümcüler Sanayi Sitesi B1 Blok No:4',
         'locality' => 'Başakşehir',
@@ -41,14 +41,14 @@ $__lbNode = $__lbM->invoke($__lb, $__lbSite);
 
 t('lb: dugum uretilir', is_array($__lbNode));
 t('lb: tip LocalBusiness', ($__lbNode['@type'] ?? '') === 'LocalBusiness');
-t('lb: @id kararli ve tek', ($__lbNode['@id'] ?? '') === 'https://ibayboya.com/#organization');
-t('lb: url kok', ($__lbNode['url'] ?? '') === 'https://ibayboya.com/');
+t('lb: @id kararli ve tek', ($__lbNode['@id'] ?? '') === 'https://example.com/#organization');
+t('lb: url kok', ($__lbNode['url'] ?? '') === 'https://example.com/');
 t('lb: isim', ($__lbNode['name'] ?? '') === 'İbay Boya');
 t('lb: description', ($__lbNode['description'] ?? '') === 'Elektrostatik toz boya');
-t('lb: logo mutlak', ($__lbNode['logo'] ?? '') === 'https://ibayboya.com/uploads/logo.png');
+t('lb: logo mutlak', ($__lbNode['logo'] ?? '') === 'https://example.com/uploads/logo.png');
 t('lb: image logo ile ayni', isset($__lbNode['image']) && $__lbNode['image'] === $__lbNode['logo']);
 t('lb: telefon', ($__lbNode['telephone'] ?? '') === '0212 485 05 58');
-t('lb: eposta', ($__lbNode['email'] ?? '') === 'info@ibayboya.com');
+t('lb: eposta', ($__lbNode['email'] ?? '') === 'info@example.com');
 t('lb: ulke iki harf buyuk', ($__lbNode['address']['addressCountry'] ?? '') === 'TR');
 t('lb: adres parcalari', ($__lbNode['address']['@type'] ?? '') === 'PostalAddress'
     && ($__lbNode['address']['streetAddress'] ?? '') === 'Pik Dökümcüler Sanayi Sitesi B1 Blok No:4'
@@ -61,7 +61,7 @@ t('lb: geo koordinatlar', isset($__lbNode['geo'])
 t('lb: geo tip', ($__lbNode['geo']['@type'] ?? '') === 'GeoCoordinates');
 t('lb: fiyat araligi', ($__lbNode['priceRange'] ?? '') === '$$');
 t('lb: ulasilan alan listesi', ($__lbNode['areaServed'] ?? []) === ['İstanbul', 'Ankara']);
-t('lb: sameAs bos olmayan', ($__lbNode['sameAs'] ?? []) === ['https://x.com/ibayboya', 'https://instagram.com/ibayboya']);
+t('lb: sameAs bos olmayan', ($__lbNode['sameAs'] ?? []) === ['https://x.com/example', 'https://instagram.com/example']);
 
 // Calisma saatleri: "Pzt-Cum 08:00-18:00; Cmt 09:00-13:00"
 $__hrs = $__lbNode['openingHoursSpecification'] ?? [];
@@ -122,10 +122,10 @@ t('saat: gun yok atlanir', $__oh->invoke($__lb, '08:00-18:00') === []);
 
 // Grafik: LocalBusiness ilk dugum, WebSite publisher uzerinden bagli.
 $__pgM = $__lbRef->getMethod('pageJsonLd');
-$__lbJd = json_decode($__pgM->invoke($__lb, ['title' => 'Ana Sayfa', 'description' => 'd'], ['site' => $__lbSite], 'https://ibayboya.com/'), true);
+$__lbJd = json_decode($__pgM->invoke($__lb, ['title' => 'Ana Sayfa', 'description' => 'd'], ['site' => $__lbSite], 'https://example.com/'), true);
 $__lbTypes = array_map(static fn($n) => is_array($n) ? ($n['@type'] ?? '') : '', $__lbJd['@graph'] ?? []);
 t('jsonld: graph ilk dugum LocalBusiness', ($__lbTypes[0] ?? '') === 'LocalBusiness');
-t('jsonld: WebPage publisher baglanir', ($__lbJd['@graph'][1]['isPartOf']['publisher']['@id'] ?? '') === 'https://ibayboya.com/#organization');
+t('jsonld: WebPage publisher baglanir', ($__lbJd['@graph'][1]['isPartOf']['publisher']['@id'] ?? '') === 'https://example.com/#organization');
 t('jsonld: WebSite isPartOf korunur', ($__lbJd['@graph'][1]['isPartOf']['@type'] ?? '') === 'WebSite');
 t('jsonld: context schema.org', ($__lbJd['@context'] ?? '') === 'https://schema.org');
 t('jsonld: gecerli JSON', is_array($__lbJd));

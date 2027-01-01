@@ -538,11 +538,11 @@ t('seo aciklama: meta description uretilir ve eksik og:description eklenir', iss
 // --- SEO kapisi: noindex sayfalarda uzunluk uyarlari + markali kisa baslik ---
 require_once dirname(__DIR__, 2) . '/admin/lib/SeoGate.php';
 $__sgNoIdx = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Cart</title><meta name="description" content="Cart"><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://ornek.test/cart"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script></head><body><main><h1>Cart</h1></main></body></html>';
-$__sgRep = SeoGate::checkHtml('cart.html', $__sgNoIdx, 'https://ornek.test', ['noindex_allowed' => true, 'site_name' => 'LEDAXIS Auto']);
+$__sgRep = SeoGate::checkHtml('cart.html', $__sgNoIdx, 'https://ornek.test', ['noindex_allowed' => true, 'site_name' => 'ExampleBrand Auto']);
 $__sgWarnCodes = array_column($__sgRep['warnings'], 'code');
 t('seo kapisi: noindex sayfada title_len/desc_len uyarlari yok', !in_array('title_len', $__sgWarnCodes, true) && !in_array('desc_len', $__sgWarnCodes, true));
-$__sgBrand = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>LEDAXIS Auto – Home</title><meta name="description" content="Kurumsal web tasarım hizmetimizle markanızın dijital büyümesini destekliyor, ölçülebilir sonuçlar sunuyoruz."><link rel="canonical" href="https://ornek.test/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script></head><body><main><h1>Home</h1></main></body></html>';
-$__sgRep2 = SeoGate::checkHtml('index.html', $__sgBrand, 'https://ornek.test', ['site_name' => 'LEDAXIS Auto']);
+$__sgBrand = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>ExampleBrand Auto – Home</title><meta name="description" content="Kurumsal web tasarım hizmetimizle markanızın dijital büyümesini destekliyor, ölçülebilir sonuçlar sunuyoruz."><link rel="canonical" href="https://ornek.test/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script></head><body><main><h1>Home</h1></main></body></html>';
+$__sgRep2 = SeoGate::checkHtml('index.html', $__sgBrand, 'https://ornek.test', ['site_name' => 'ExampleBrand Auto']);
 t('seo kapisi: marka tasiyan kisa baslik (15+) title_len uyarisi vermez', !in_array('title_len', array_column($__sgRep2['warnings'], 'code'), true));
 $__sdShort = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Dijital Mağaza - Test</title><meta name="description" content="Tek bir sonuç gösteriliyor."></head><body><main><h1>Dijital Mağaza</h1></main></body></html>';
 $__sdShortOut = SeoDescription::applyToHtml($__sdShort, ['Güncel bilgiler, hizmetler ve iletişim bilgileri.']);

@@ -15,8 +15,8 @@ Amaç: yeni bir kullanıcının kurulumdan ilk başarılı yayına kadar geçen 
 
 | Site / kurulum | Başlangıç | İlk yayın | Süre |
 |---|---|---|---|
-| senoloptik.com.tr (canlı kurulum) | 2026-12-28 08:35 UTC | 2026-12-28 17:27 UTC | 8 sa 51 dk |
-| ibayboya.com (canlı kurulum) | 2026-12-26 00:09 UTC | 2026-12-28 19:22 UTC | 2 gün 19 sa |
+| example.org (canlı kurulum) | 2026-12-28 08:35 UTC | 2026-12-28 17:27 UTC | 8 sa 51 dk |
+| example.com (canlı kurulum) | 2026-12-26 00:09 UTC | 2026-12-28 19:22 UTC | 2 gün 19 sa |
 | `hayos_smoke` otomatik kurulum (CLI smoke) | aynı saniye | aynı saniye | 0 sn |
 | Pilot Optik (otomatik yeni kullanıcı turu) | form açılışı 20:10:05 UTC | canlı site 20:10:10 UTC | 5 sn (duvar 9 sn) |
 

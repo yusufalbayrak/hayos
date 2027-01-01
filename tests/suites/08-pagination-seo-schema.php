@@ -68,7 +68,7 @@ t('schema: faqPairs demet ve nesne bicimi', count($__pairs) === 2 && $__pairs[1]
 
 // Subeler: aktif sube LocalBusiness dugumu, parentOrganization + department bagi.
 $__locSite = [
-    'name' => 'Şenol Optik', 'domain' => 'https://x.test',
+    'name' => 'Örnek Optik', 'domain' => 'https://x.test',
     'locations' => [
         ['name' => 'Antakya Şube', 'slug' => 'antakya', 'locality' => 'Antakya', 'street' => 'Atatürk Cd. No:1', 'country' => 'tr', 'lat' => '36.2', 'lng' => '36.16', 'phone' => '0326 111 22 33', 'opening_hours' => 'Pzt-Cum 08:00-18:00'],
         ['name' => 'Kapalı Şube', 'slug' => 'kapali', 'active' => 0],
@@ -129,11 +129,11 @@ t('schema: @context eksikse hata', SchemaService::validateJsonLd('{"@type":"WebP
 
 // SeoGate: temiz sayfa hata/uyari vermez.
 $__goodHtml = '<!doctype html><html lang="tr"><head><meta charset="utf-8">'
-    . '<title>Şenol Optik Antakya Gözlükçü Hizmetleri</title>'
+    . '<title>Örnek Optik Antakya Gözlükçü Hizmetleri</title>'
     . '<meta name="description" content="Antakya ve Kırıkhan şubelerimizde numaralı gözlük, güneş gözlüğü ve kontakt lens hizmetleri; randevu ile gelin.">'
     . '<link rel="canonical" href="https://x.test/hizmet">'
     . '<meta property="og:title" content="t"><meta property="og:description" content="d"><meta property="og:image" content="https://x.test/a.jpg"><meta property="og:url" content="https://x.test/hizmet">'
-    . '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Hizmet"},{"@type":"LocalBusiness","name":"Şenol"}]}</script>'
+    . '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Hizmet"},{"@type":"LocalBusiness","name":"Örnek"}]}</script>'
     . '</head><body><h1>Hizmetler</h1><img src="a.jpg" alt="Gözlük"></body></html>';
 $__gateGood = SeoGate::checkHtml('hizmet.html', $__goodHtml, 'https://x.test');
 t('gate: temiz sayfa hatasiz', $__gateGood['errors'] === []);
@@ -170,7 +170,7 @@ $__shortMsgs = implode('|', array_column($__shortGate['warnings'], 'message'));
 t('gate: kisa aciklama kesme isaretinde de dogru uzunlukla uyarir', str_contains($__shortMsgs, 'uzunlugu 13'));
 // Ters nitelik sirasi (WP temalari: <meta content="..." name="description"/>) ve
 // coklu meta: olcum ayni etikette kalmali, baska etikete sarkmamali.
-$__revDesc = "Antakya gözlükçü Şenol Optik: numaralı gözlük, güneş gözlüğü, kontakt lens ve gözlük camı; Kırıkhan ve Reyhanlı şubeleri.";
+$__revDesc = "Antakya gözlükçü Örnek Optik: numaralı gözlük, güneş gözlüğü, kontakt lens ve gözlük camı; Kırıkhan ve Reyhanlı şubeleri.";
 $__revHtml = (string)preg_replace('/<meta name="description" content="[^"]*">/', '<meta content="' . $__revDesc . '" name="description"/>', $__goodHtml, 1);
 $__revHtml = (string)preg_replace('#<meta property="(og:[a-z]+)" content="([^"]*)">#', '<meta content="$2" property="$1"/>', $__revHtml);
 $__revGate = SeoGate::checkHtml('hizmet.html', $__revHtml, 'https://x.test');
@@ -184,7 +184,7 @@ t('gate: 404 noindex yoksa uyari', in_array('noindex_missing', array_column(SeoG
 
 // FAQ gorunurluk: yalniz Question dugumlerinin adi soru sayilir (kurulus/WebPage adi degil).
 $__qGraph = ['@context' => 'https://schema.org', '@graph' => [
-    ['@type' => 'LocalBusiness', 'name' => 'Şenol Optik'],
+    ['@type' => 'LocalBusiness', 'name' => 'Örnek Optik'],
     ['@type' => 'FAQPage', 'mainEntity' => [
         ['@type' => 'Question', 'name' => 'Randevu gerekir mi?', 'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Evet.']],
     ]],
@@ -192,22 +192,22 @@ $__qGraph = ['@context' => 'https://schema.org', '@graph' => [
 $__qNames = SeoGate::questionNames($__qGraph);
 t('gate: soru adlari yalniz Question dugumunden', $__qNames === ['Randevu gerekir mi?']);
 $__faqGateBase = str_replace(
-    '{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Hizmet"},{"@type":"LocalBusiness","name":"Şenol"}]}',
+    '{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Hizmet"},{"@type":"LocalBusiness","name":"Örnek"}]}',
     json_encode($__qGraph, JSON_UNESCAPED_UNICODE),
     $__goodHtml
 );
 $__faqGateMissing = SeoGate::checkHtml('hizmet.html', $__faqGateBase, 'https://x.test');
 $__faqMsgs = array_column(array_filter($__faqGateMissing['warnings'], static fn($w) => $w['code'] === 'faq_visible'), 'message');
 t('gate: gorunmeyen FAQ sorusu uyarilir', count($__faqMsgs) === 1 && str_contains($__faqMsgs[0], 'Randevu gerekir mi?'));
-t('gate: marka adi soru sanilmaz', !implode(' ', $__faqMsgs) || !str_contains(implode(' ', $__faqMsgs), 'Şenol'));
+t('gate: marka adi soru sanilmaz', !implode(' ', $__faqMsgs) || !str_contains(implode(' ', $__faqMsgs), 'Örnek'));
 $__faqGateVisible = SeoGate::checkHtml('hizmet.html', str_replace('</h1>', '</h1><p>Randevu gerekir mi?</p>', $__faqGateBase), 'https://x.test');
 t('gate: gorunur FAQ sorusu uyarisiz', !in_array('faq_visible', array_column($__faqGateVisible['warnings'], 'code'), true));
 
 // checkRelease: tekrar eden title + izinli noindex, rapor kaydet/oku.
 $__gateDir = rtrim(sys_get_temp_dir(), '/') . '/hayos-gate-' . bin2hex(random_bytes(4));
 @mkdir($__gateDir, 0777, true);
-$__dupA = str_replace(['https://x.test/hizmet', 'Şenol Optik Antakya Gözlükçü Hizmetleri'], ['https://x.test/a', 'Aynı Başlık Aynı Sayfa Başlığı'], $__goodHtml);
-$__dupB = str_replace(['https://x.test/hizmet', 'Şenol Optik Antakya Gözlükçü Hizmetleri'], ['https://x.test/b', 'Aynı Başlık Aynı Sayfa Başlığı'], $__goodHtml);
+$__dupA = str_replace(['https://x.test/hizmet', 'Örnek Optik Antakya Gözlükçü Hizmetleri'], ['https://x.test/a', 'Aynı Başlık Aynı Sayfa Başlığı'], $__goodHtml);
+$__dupB = str_replace(['https://x.test/hizmet', 'Örnek Optik Antakya Gözlükçü Hizmetleri'], ['https://x.test/b', 'Aynı Başlık Aynı Sayfa Başlığı'], $__goodHtml);
 file_put_contents($__gateDir . '/a.html', $__dupA);
 file_put_contents($__gateDir . '/b.html', $__dupB);
 $__gateRep = SeoGate::checkRelease($__gateDir, 'https://x.test', ['noindex_allowed' => ['404.html' => true]]);

@@ -346,7 +346,7 @@ trait ThemePublisherRenderTrait
         // Onceki/sonraki yazi gezinmesi: siteData['posts'] yeni->eski sirali.
         // Yaygin blog/WP sozlesmesi: onceki yazi daha ESKI (i+1), sonraki yazi
         // daha YENI (i-1). Sablonlarda "← Onceki yazi" solda, "Sonraki yazi →"
-        // sagda bu sirayla kullanilir (Şenol Optik post.html).
+        // sagda bu sirayla kullanilir (Örnek Optik post.html).
         $listPosts = array_values($siteData['posts'] ?? []);
         $selfIdx = null;
         foreach ($listPosts as $ix => $lp) {

@@ -11,9 +11,9 @@ Motor tarafında iki false positive düzeltildi:
 
 Sonuç:
 
-- senoloptik.com.tr: orphan 0, unreachable 0.
+- example.org: orphan 0, unreachable 0.
 - yusufalbayrak.dev: `/kategori/hizmet` canlıda 301 → `/notlar` dönüyor; motor artık bu dosyayı saymıyor. Orphan 0, unreachable 0.
-- ibayboya.com: kalan 3 gerçek sayfa var.
+- example.com: kalan 3 gerçek sayfa var.
 
 ## İbayboya içerik planı
 
@@ -58,7 +58,7 @@ Kabul ölçütü: inbound en az 2, ana sayfadan derinlik en fazla 3, `unreachabl
 
 ### 4. İlgili kırık bağlantı
 
-LinkChecker ibayboya.com üzerinde `/notlar.html` hedefli 1 kırık bağlantı buldu. Bu bağlantı `/toz-boya-rehberi-ve-atolye-notlari` sayfasına yönlendirilmeli veya kaldırılmalı. Bu, yeni rehber hub bağlantısıyla aynı içerik düzenlemesinde çözülebilir.
+LinkChecker example.com üzerinde `/notlar.html` hedefli 1 kırık bağlantı buldu. Bu bağlantı `/toz-boya-rehberi-ve-atolye-notlari` sayfasına yönlendirilmeli veya kaldırılmalı. Bu, yeni rehber hub bağlantısıyla aynı içerik düzenlemesinde çözülebilir.
 
 ## Yusufalbayrak.dev
 

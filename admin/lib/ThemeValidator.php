@@ -143,7 +143,7 @@ class ThemeValidator
     // Editor kayitlarinda (scanContent) uzak referanslar serttir; upload
     // dogrulamasinda vendor gecisi karar verir.
     private bool $strictExternal = true;
-    /** Site kendi alan adi (ornegin "https://ibayboya.com"). Bossa muafiyet yok. */
+    /** Site kendi alan adi (ornegin "https://example.com"). Bossa muafiyet yok. */
     public string $siteDomain = '';
     // Ayni URL icin tekrar uyari/indir yok.
     private array $seenRemote = [];

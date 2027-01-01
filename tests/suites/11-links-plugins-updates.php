@@ -120,7 +120,7 @@ foreach (['index.html', 'hizmetler.html', 'randevu-al.html', '.redirects.json'] 
 // Kategori arsivi aciklamasi (kisa "X kategorisindeki yazilar." -> 70-155 araligi)
 $__catDescM = new ReflectionMethod('ThemePublisher', 'categoryDescription');
 $__catPub = (new ReflectionClass('ThemePublisher'))->newInstanceWithoutConstructor();
-$__cd1 = (string)$__catDescM->invoke($__catPub, 'Genel', 'Şenol Optik ve Lens', '');
+$__cd1 = (string)$__catDescM->invoke($__catPub, 'Genel', 'Örnek Optik ve Lens', '');
 $__cd2 = (string)$__catDescM->invoke($__catPub, str_repeat('K', 60), '', '');
 t('kategori aciklamasi: hedef aralikta ve kategori adini icerir', mb_strlen($__cd1) >= 70 && mb_strlen($__cd1) <= 155 && str_contains($__cd1, 'Genel'));
 t('kategori aciklamasi: uzun ad da aralikta kalir', mb_strlen($__cd2) >= 70 && mb_strlen($__cd2) <= 155);

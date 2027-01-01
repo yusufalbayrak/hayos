@@ -84,7 +84,7 @@ require_once $root . '/admin/lib/SeoGate.php';
 require_once $root . '/admin/lib/PerfGate.php';
 require_once $root . '/admin/lib/LinkChecker.php';
 // Denetlenecek site(lar): --site verildiyse yalniz o; verilmezse public/site
-// (alan adi canonical'dan algilanir) + varsa senoloptik test dizini.
+// (alan adi canonical'dan algilanir) + varsa example-site test dizini.
 $sites = [];
 $artDir = $root . '/public/site';
 if ($siteOpt !== '') {
@@ -108,9 +108,9 @@ if ($siteOpt !== '') {
     } else {
         $add('warn', 'site', 'public/site alan adi okunamadi (canonical/og:url yok); --site=... --domain=... verin');
     }
-    $senol = dirname($root) . '/senoloptik/hayos-goc/site_test';
-    if (is_dir($senol) && realpath($senol) !== realpath($artDir)) {
-        $sites[] = ['ad' => 'senoloptik.com.tr', 'dir' => $senol, 'domain' => 'https://senoloptik.com.tr', 'opts' => ['has_org' => true]];
+    $exampleSite = dirname($root) . '/example-site/hayos-goc/site_test';
+    if (is_dir($exampleSite) && realpath($exampleSite) !== realpath($artDir)) {
+        $sites[] = ['ad' => 'example.org', 'dir' => $exampleSite, 'domain' => 'https://example.org', 'opts' => ['has_org' => true]];
     }
 }
 foreach ($sites as $s) {

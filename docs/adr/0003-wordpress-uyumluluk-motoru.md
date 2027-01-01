@@ -12,7 +12,7 @@ HayOS çekirdeği hafif ve MIT lisanslı kalır; WordPress uyumluluk motoru ayr�
 ## Neden
 
 - WordPress teması PHP şablonları, hook'lar, customizer, widget'lar, sayfa yapıcılar ve eklenti API'lerinden oluşan bir çalışma zamanıdır; statik Mustache temasına otomatik ve kayıpsız çevrilemez.
-- `ledaxis.com` örneği: Astra 4.8.9 (29 MB), 213 KB `astra-settings`, ayrı UAGB CSS'leri, özel CSS, WooCommerce ve Astra Sites içeriği. Bunların Mustache karşılığına otomatik çevrilmesi garanti edilemez.
+- `example.com` örneği: Astra 4.8.9 (29 MB), 213 KB `astra-settings`, ayrı UAGB CSS'leri, özel CSS, WooCommerce ve Astra Sites içeriği. Bunların Mustache karşılığına otomatik çevrilmesi garanti edilemez.
 - "Her tema, sıfır tasarım kaybı" ancak temayı çalıştıran bir WordPress runtime ile mümkündür.
 
 ## Mimari
@@ -43,7 +43,7 @@ Her legacy site için:
 
 ### W0: Spike
 
-- `ledaxis.com` için WordPress çekirdeği + `wp-content` + veritabanı dump'ı yerel staging'e alınır
+- `example.com` için WordPress çekirdeği + `wp-content` + veritabanı dump'ı yerel staging'e alınır
 - Site değiştirilmiş tema/eklenti olmadan çalıştırılır
 - Canlı ve staging ekran görüntüleri desktop/mobilde pixel-diff ile karşılaştırılır
 - Çıktı: tasarım farkı raporu

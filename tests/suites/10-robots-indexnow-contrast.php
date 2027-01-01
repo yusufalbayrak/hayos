@@ -29,26 +29,26 @@ require_once dirname(__DIR__, 2) . '/admin/lib/IndexNow.php';
 $__inKey = IndexNow::newKey();
 t('indexnow: anahtar 32 karakter ve gecerli', strlen($__inKey) === 32 && IndexNow::isValidKey($__inKey));
 t('indexnow: gecersiz anahtar reddedilir', !IndexNow::isValidKey('kisa') && !IndexNow::isValidKey(str_repeat('a', 129)) && !IndexNow::isValidKey('bosluk var'));
-t('indexnow: host ayiklar', IndexNow::host('https://ibayboya.com:8443/yol?x=1') === 'ibayboya.com' && IndexNow::host('ornek.com') === 'ornek.com');
+t('indexnow: host ayiklar', IndexNow::host('https://example.com:8443/yol?x=1') === 'example.com' && IndexNow::host('ornek.com') === 'ornek.com');
 t('indexnow: yerel/test alan adlari atlanir', !IndexNow::shouldPing('http://localhost:8090', true) && !IndexNow::shouldPing('x.test', true) && !IndexNow::shouldPing('site.example.com', true) && !IndexNow::shouldPing('127.0.0.1', true));
-t('indexnow: gercek alan adi ve ayar anahtari', IndexNow::shouldPing('https://ibayboya.com', true) === true && IndexNow::shouldPing('https://ibayboya.com', false) === false);
+t('indexnow: gercek alan adi ve ayar anahtari', IndexNow::shouldPing('https://example.com', true) === true && IndexNow::shouldPing('https://example.com', false) === false);
 putenv('HAYOS_INDEXNOW=0');
-t('indexnow: ortam anahtari kapatir', IndexNow::shouldPing('https://ibayboya.com', true) === false);
+t('indexnow: ortam anahtari kapatir', IndexNow::shouldPing('https://example.com', true) === false);
 putenv('HAYOS_INDEXNOW');
-$__inPay = IndexNow::payload('ibayboya.com', $__inKey, ['https://ibayboya.com/', 'https://ibayboya.com/', 'https://baska.com/x', 'http://ibayboya.com/a', 'ftp://ibayboya.com/b', '']);
-t('indexnow: govde temizlenir (host filtresi + tekilleştirme)', $__inPay['host'] === 'ibayboya.com' && $__inPay['keyLocation'] === 'https://ibayboya.com/' . $__inKey . '.txt' && $__inPay['urlList'] === ['https://ibayboya.com/', 'http://ibayboya.com/a']);
+$__inPay = IndexNow::payload('example.com', $__inKey, ['https://example.com/', 'https://example.com/', 'https://baska.com/x', 'http://example.com/a', 'ftp://example.com/b', '']);
+t('indexnow: govde temizlenir (host filtresi + tekilleştirme)', $__inPay['host'] === 'example.com' && $__inPay['keyLocation'] === 'https://example.com/' . $__inKey . '.txt' && $__inPay['urlList'] === ['https://example.com/', 'http://example.com/a']);
 $__inMany = [];
-for ($__i = 0; $__i < 10005; $__i++) $__inMany[] = 'https://ibayboya.com/s' . $__i;
-t('indexnow: 10.000 URL siniri', count(IndexNow::payload('ibayboya.com', $__inKey, $__inMany)['urlList']) === 10000);
-t('indexnow: bos liste gonderilmez', IndexNow::send('http://127.0.0.1:9/x', IndexNow::payload('ibayboya.com', $__inKey, []))['ok'] === false);
-$__inFail = IndexNow::send('http://127.0.0.1:9/indexnow', IndexNow::payload('ibayboya.com', $__inKey, ['https://ibayboya.com/']), 2);
+for ($__i = 0; $__i < 10005; $__i++) $__inMany[] = 'https://example.com/s' . $__i;
+t('indexnow: 10.000 URL siniri', count(IndexNow::payload('example.com', $__inKey, $__inMany)['urlList']) === 10000);
+t('indexnow: bos liste gonderilmez', IndexNow::send('http://127.0.0.1:9/x', IndexNow::payload('example.com', $__inKey, []))['ok'] === false);
+$__inFail = IndexNow::send('http://127.0.0.1:9/indexnow', IndexNow::payload('example.com', $__inKey, ['https://example.com/']), 2);
 t('indexnow: ulasilamayan uca hata doner (istisna yok)', $__inFail['ok'] === false && $__inFail['status'] === 0);
 
 // changedSitemapUrls: onceki release ile karsilastirma
 $__inRoot = rtrim(sys_get_temp_dir(), '/') . '/hayos-in-' . bin2hex(random_bytes(4));
 @mkdir($__inRoot . '/yeni', 0777, true);
 @mkdir($__inRoot . '/eski', 0777, true);
-file_put_contents($__inRoot . '/yeni/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://ibayboya.com/</loc></url><url><loc>https://ibayboya.com/a</loc></url><url><loc>https://ibayboya.com/b</loc></url></urlset>');
+file_put_contents($__inRoot . '/yeni/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://example.com/</loc></url><url><loc>https://example.com/a</loc></url><url><loc>https://example.com/b</loc></url></urlset>');
 file_put_contents($__inRoot . '/yeni/index.html', 'ayni');
 file_put_contents($__inRoot . '/yeni/a.html', 'ayni');
 file_put_contents($__inRoot . '/yeni/b.html', 'yeni icerik');
@@ -59,9 +59,9 @@ $__inPub = (new ReflectionClass('ThemePublisher'))->newInstanceWithoutConstructo
 $__inRel = new ReflectionProperty('ThemePublisher', 'releasesDir');
 $__inRel->setValue($__inPub, $__inRoot);
 $__inChanged = (new ReflectionMethod('ThemePublisher', 'changedSitemapUrls'))->invoke($__inPub, $__inRoot . '/yeni', $__inRoot . '/eski');
-t('indexnow: yalniz degisen URL bildirilir', $__inChanged === ['https://ibayboya.com/b']);
+t('indexnow: yalniz degisen URL bildirilir', $__inChanged === ['https://example.com/b']);
 $__inAll = (new ReflectionMethod('ThemePublisher', 'changedSitemapUrls'))->invoke($__inPub, $__inRoot . '/yeni', $__inRoot . '/yok');
-t('indexnow: onceki release yoksa tum URLler', count($__inAll) === 3 && in_array('https://ibayboya.com/', $__inAll, true));
+t('indexnow: onceki release yoksa tum URLler', count($__inAll) === 3 && in_array('https://example.com/', $__inAll, true));
 $__inUrls = (new ReflectionMethod('ThemePublisher', 'sitemapUrls'))->invoke($__inPub, $__inRoot . '/yeni');
 t('indexnow: sitemap URLleri okunur', count($__inUrls) === 3);
 array_map('unlink', glob($__inRoot . '/yeni/*') ?: []);
@@ -127,8 +127,8 @@ $__ccCodes = array_column($__ccBad['warnings'], 'code');
 t('kontrast: dusuk kontrastlar uyarilir', in_array('CONTRAST_TEXT', $__ccCodes, true) && in_array('CONTRAST_MUTED', $__ccCodes, true) && in_array('CONTRAST_BRAND', $__ccCodes, true));
 $__ccMissing = ContrastChecker::analyze('body{color:#000}');
 t('kontrast: eksik token rolleri raporlanir', count(array_filter($__ccMissing['warnings'], static fn($w) => $w['code'] === 'MISSING_TOKEN')) >= 5);
-$__ccIbay = ContrastChecker::analyze(':root{--bg:#0a0c0f;--bg2:#10141a;--card:#141920;--ink:#eceef0;--mut:#98a0aa;--line:rgba(255,255,255,.1);--accb:#1e88d8;--acc:var(--accb)}');
-t('kontrast: ibay tokenlari taninir, otomatik en iyi metin secilir', $__ccIbay['ratios']['text_on_bg'] > 10 && $__ccIbay['ratios']['on_brand'] >= 4.5 && $__ccIbay['warnings'] === []);
+$__ccBrand = ContrastChecker::analyze(':root{--bg:#0a0c0f;--bg2:#10141a;--card:#141920;--ink:#eceef0;--mut:#98a0aa;--line:rgba(255,255,255,.1);--accb:#1e88d8;--acc:var(--accb)}');
+t('kontrast: marka tokenlari taninir, otomatik en iyi metin secilir', $__ccBrand['ratios']['text_on_bg'] > 10 && $__ccBrand['ratios']['on_brand'] >= 4.5 && $__ccBrand['warnings'] === []);
 $__ccOnBad = ContrastChecker::analyze(':root{--bg:#0a0c0f;--surface:#10141a;--ink:#eceef0;--muted:#98a0aa;--brand:#1e88d8;--brand-ink:#ffffff;--line:rgba(255,255,255,.1)}');
 t('kontrast: marka uzeri beyaz metin dusukse uyarilir', in_array('CONTRAST_ON_BRAND', array_column($__ccOnBad['warnings'], 'code'), true) && $__ccOnBad['ratios']['on_brand'] < 4.5);
 
@@ -200,7 +200,7 @@ t('wiring: renderer partiallari motora verir', str_contains((string)file_get_con
 // --- Faz 4: GscClient (Search Console) + SeoDashboard -------------------------
 require_once dirname(__DIR__, 2) . '/admin/lib/GscClient.php';
 require_once dirname(__DIR__, 2) . '/admin/lib/SeoDashboard.php';
-t('gsc: property bicimi', GscClient::property('ibayboya.com') === 'https://ibayboya.com/' && GscClient::property('ibayboya.com', 'sc-domain:ibayboya.com') === 'sc-domain:ibayboya.com' && GscClient::property('', '') === '');
+t('gsc: property bicimi', GscClient::property('example.com') === 'https://example.com/' && GscClient::property('example.com', 'sc-domain:example.com') === 'sc-domain:example.com' && GscClient::property('', '') === '');
 $__gscPkey = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
 $__gscPem = '';
 openssl_pkey_export($__gscPkey, $__gscPem);
@@ -222,8 +222,8 @@ t('gsc: ozet toplam ve agirlikli pozisyon', $__gscSum['total']['clicks'] === 15 
 
 $__gscDir = rtrim(sys_get_temp_dir(), '/') . '/hayos-gsc-' . bin2hex(random_bytes(4));
 @mkdir($__gscDir, 0777, true);
-t('gsc: baglanti yoksa fetch not_connected', (GscClient::fetch($__gscDir, 'ibayboya.com')['error'] ?? '') === 'not_connected');
-t('gsc: anahtar kaydedilir (0600) + durum', GscClient::saveCredential($__gscDir, (string)$__gscJson) && (GscClient::status($__gscDir, 'ibayboya.com')['connected'] ?? false) === true && (GscClient::status($__gscDir, 'ibayboya.com')['email'] ?? '') === 'bot@proje.iam.gserviceaccount.com');
+t('gsc: baglanti yoksa fetch not_connected', (GscClient::fetch($__gscDir, 'example.com')['error'] ?? '') === 'not_connected');
+t('gsc: anahtar kaydedilir (0600) + durum', GscClient::saveCredential($__gscDir, (string)$__gscJson) && (GscClient::status($__gscDir, 'example.com')['connected'] ?? false) === true && (GscClient::status($__gscDir, 'example.com')['email'] ?? '') === 'bot@proje.iam.gserviceaccount.com');
 $__gscHttp = static function (string $method, string $url, array $headers, string $body): array {
     if (str_contains($url, 'oauth2.googleapis.com/token')) {
         return ['status' => 200, 'body' => json_encode(['access_token' => 'tok-123', 'expires_in' => 3600])];
@@ -234,14 +234,14 @@ $__gscHttp = static function (string $method, string $url, array $headers, strin
         return ['status' => 200, 'body' => json_encode(['rows' => [['keys' => ['toz boya'], 'clicks' => 40, 'impressions' => 400, 'ctr' => 0.1, 'position' => 3.2]]])];
     }
     if ($dims === ['page']) {
-        return ['status' => 200, 'body' => json_encode(['rows' => [['keys' => ['https://ibayboya.com/'], 'clicks' => 50, 'impressions' => 500, 'ctr' => 0.1, 'position' => 2.1]]])];
+        return ['status' => 200, 'body' => json_encode(['rows' => [['keys' => ['https://example.com/'], 'clicks' => 50, 'impressions' => 500, 'ctr' => 0.1, 'position' => 2.1]]])];
     }
     return ['status' => 200, 'body' => json_encode(['rows' => [['clicks' => 50, 'impressions' => 500, 'ctr' => 0.1, 'position' => 2.4]]])];
 };
-$__gscRes = GscClient::fetch($__gscDir, 'ibayboya.com', '', 28, $__gscHttp);
-t('gsc: fetch raporu uretir (enjekte http)', !empty($__gscRes['ok']) && ($__gscRes['report']['totals']['clicks'] ?? 0) === 50 && ($__gscRes['report']['top_queries'][0]['key'] ?? '') === 'toz boya' && ($__gscRes['report']['top_pages'][0]['key'] ?? '') === 'https://ibayboya.com/' && is_file($__gscDir . '/seo/gsc-latest.json') && is_file($__gscDir . '/gsc/token.json'));
-t('gsc: durum son raporu dondurur', (GscClient::status($__gscDir, 'ibayboya.com')['last']['totals']['clicks'] ?? 0) === 50);
-t('gsc: baglanti kaldirilir', GscClient::removeCredential($__gscDir) && !is_file($__gscDir . '/gsc/service-account.json') && (GscClient::status($__gscDir, 'ibayboya.com')['connected'] ?? true) === false);
+$__gscRes = GscClient::fetch($__gscDir, 'example.com', '', 28, $__gscHttp);
+t('gsc: fetch raporu uretir (enjekte http)', !empty($__gscRes['ok']) && ($__gscRes['report']['totals']['clicks'] ?? 0) === 50 && ($__gscRes['report']['top_queries'][0]['key'] ?? '') === 'toz boya' && ($__gscRes['report']['top_pages'][0]['key'] ?? '') === 'https://example.com/' && is_file($__gscDir . '/seo/gsc-latest.json') && is_file($__gscDir . '/gsc/token.json'));
+t('gsc: durum son raporu dondurur', (GscClient::status($__gscDir, 'example.com')['last']['totals']['clicks'] ?? 0) === 50);
+t('gsc: baglanti kaldirilir', GscClient::removeCredential($__gscDir) && !is_file($__gscDir . '/gsc/service-account.json') && (GscClient::status($__gscDir, 'example.com')['connected'] ?? true) === false);
 
 // SeoDashboard: rapor dosyalarindan ozet + eksik listesi
 $__sdDir = rtrim(sys_get_temp_dir(), '/') . '/hayos-sd-' . bin2hex(random_bytes(4));
@@ -265,9 +265,9 @@ file_put_contents($__sdDir . '/seo/perf-latest.json', json_encode([
 ]));
 file_put_contents($__sdDir . '/seo/css-latest.json', json_encode(['files' => 2, 'saved_bytes' => 1000, 'removed_faces' => 0, 'data_uri_fonts' => []]));
 file_put_contents($__sdDir . '/seo/indexnow-latest.json', json_encode(['status' => 'sent', 'reason' => '', 'urls' => 5, 'http' => 200, 'generated_at' => '2026-12-27T10:00:00+00:00']));
-file_put_contents($__sdDir . '/site/sitemap.xml', '<?xml version="1.0"?><urlset><url><loc>https://ibayboya.com/</loc></url><url><loc>https://ibayboya.com/a</loc></url><url><loc>https://ibayboya.com/b</loc></url></urlset>');
+file_put_contents($__sdDir . '/site/sitemap.xml', '<?xml version="1.0"?><urlset><url><loc>https://example.com/</loc></url><url><loc>https://example.com/a</loc></url><url><loc>https://example.com/b</loc></url></urlset>');
 file_put_contents($__sdDir . '/verification/google1a2b3c4d5e6f7a8b.html', 'google-site-verification: google1a2b3c4d5e6f7a8b.html');
-$__sd = SeoDashboard::build($__sdDir, ['domain' => 'ibayboya.com', 'seo_robots' => '1', 'seo_ai_disallow' => 'ccbot,bytespider', 'indexnow_enabled' => '1'], $__sdDir . '/site', $__sdDir . '/verification');
+$__sd = SeoDashboard::build($__sdDir, ['domain' => 'example.com', 'seo_robots' => '1', 'seo_ai_disallow' => 'ccbot,bytespider', 'indexnow_enabled' => '1'], $__sdDir . '/site', $__sdDir . '/verification');
 t('panosu: kartlar dogru (gate/perf/indexnow/robots/dogrulama/sitemap)', $__sd['cards']['gate']['errors'] === 1 && $__sd['cards']['gate']['warnings'] === 2 && $__sd['cards']['perf']['warnings'] === 1 && $__sd['cards']['indexnow']['status'] === 'sent' && $__sd['cards']['robots']['blocked'] === 2 && $__sd['cards']['robots']['allowed'] === 6 && $__sd['cards']['verification']['count'] === 1 && $__sd['cards']['sitemap']['urls'] === 3 && $__sd['cards']['gsc']['connected'] === false);
 $__sdIssueMap = [];
 foreach ($__sd['issues'] as $it) $__sdIssueMap[$it['source'] . '|' . $it['code']] = $it;
@@ -286,7 +286,7 @@ array_map('unlink', glob($__gscDir . '/seo/*') ?: []);
 // --- Faz 4: GeoStore (GEO soru seti + aylik kayit ozeti) ---------------------
 require_once dirname(__DIR__, 2) . '/admin/lib/GeoStore.php';
 t('geo: varsayilan set 20 soru, kategorili', count(GeoStore::defaultPrompts()) === 20 && count(array_unique(array_column(GeoStore::defaultPrompts(), 1))) >= 5);
-t('geo: {marka} yer tutucusu degisir', GeoStore::renderText('{marka} nedir?', 'Ibay Boya') === 'Ibay Boya nedir?' && GeoStore::renderText('{marka} nedir?', '') === 'Marka nedir?');
+t('geo: {marka} yer tutucusu degisir', GeoStore::renderText('{marka} nedir?', 'Örnek Boya') === 'Örnek Boya nedir?' && GeoStore::renderText('{marka} nedir?', '') === 'Marka nedir?');
 t('geo: kesif sorulari marka adi icermez, {sektor} kullanir', count(GeoStore::defaultOpenPrompts()) === 5 && count(array_filter(GeoStore::defaultOpenPrompts(), static fn($p) => str_contains((string)$p[0], '{marka}'))) === 0 && count(array_filter(GeoStore::defaultOpenPrompts(), static fn($p) => str_contains((string)$p[0], '{sektor}'))) === 5);
 t('geo: {sektor} doldurulur, sektor yoksa kesif sorusu bos doner', GeoStore::renderText('{sektor} firmalari?', 'X', 'işitme cihazları') === 'işitme cihazları firmalari?' && GeoStore::renderText('{sektor} firmalari?', 'X', '') === '' && GeoStore::renderText('{marka} nedir?', 'X', 'işitme') === 'X nedir?');
 $__geoTests = [

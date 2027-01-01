@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { locationError } from '../locations-page'
 
 const base = {
-  name: 'Şenol Optik Antakya',
+  name: 'Örnek Optik Antakya',
   slug: 'antakya',
   street: 'Atatürk Cd. No:1',
   locality: 'Antakya',

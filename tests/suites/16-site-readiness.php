@@ -6,8 +6,8 @@ require_once dirname(__DIR__, 2) . '/admin/lib/SiteReadiness.php';
 $__rEmpty = SiteReadiness::evaluate([]);
 t('site readiness: bos sinyallerde 4 adim da acik', $__rEmpty['done'] === 0 && $__rEmpty['total'] === 4 && count($__rEmpty['steps']) === 4 && $__rEmpty['published'] === false && $__rEmpty['published_at'] === null);
 $__rFull = SiteReadiness::evaluate([
-    'site_name' => 'Şenol Optik',
-    'domain' => 'senoloptik.com.tr',
+    'site_name' => 'Örnek Optik',
+    'domain' => 'example.org',
     'active_theme' => true,
     'content_count' => 3,
     'published' => true,
