@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace MiniCms\Services;
 
 // Sirali gonderim: SMTP ayarlari tamamsa SMTP, degilse mail() fallback.
-// Basarisizlikta RuntimeException('mail_failed') — sessiz basari YOK.
+// Basarisizlikta RuntimeException('mail_failed') - sessiz basari YOK.
 final class Mailer
 {
     /** @param array<string,string> $s */

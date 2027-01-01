@@ -94,7 +94,7 @@ final class MustacheLite
 
     private function specialTags(string $tpl, array $data): string
     {
-        // {{menu:primary}} tag'ı — dosya cache'li menü render
+        // {{menu:primary}} tag'ı - dosya cache'li menü render
         $tpl = preg_replace_callback('/\{\{\s*menu:(\w+)\s*\}\}/', function ($m) {
             $location = $m[1];
             $cacheDir = hayos_storage_dir() . '/cache';
@@ -105,7 +105,7 @@ final class MustacheLite
             return $this->renderMenu($menus[$location]);
         }, $tpl);
 
-        // {{breadcrumb}} tag'ı — sayfa hiyerarşisinden otomatik
+        // {{breadcrumb}} tag'ı - sayfa hiyerarşisinden otomatik
         $tpl = preg_replace_callback('/\{\{\s*breadcrumb\s*\}\}/', function () use ($data) {
             return $this->renderBreadcrumb($data['page'] ?? null);
         }, $tpl);

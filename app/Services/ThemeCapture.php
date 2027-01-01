@@ -224,7 +224,7 @@ final class ThemeCapture
         file_put_contents($themeDir . '/posts.html', $this->adapter->postsTemplate($postsBodyClass, $headLinksInner));
         file_put_contents($themeDir . '/404.html', $this->adapter->notFoundTemplate($bodyClass, $headLinksInner));
 
-        $name = $title !== '' ? preg_replace('/\s+[|\-–]\s+.*$/', '', $title) : $slug;
+        $name = $title !== '' ? preg_replace('/\s+[|\-]\s+.*$/', '', $title) : $slug;
         $manifest = [
             'schema_version' => 1,
             'name' => $name,
