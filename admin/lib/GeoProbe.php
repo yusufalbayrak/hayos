@@ -66,7 +66,7 @@ final class GeoProbe
             if ($legacy !== null) {
                 $profiles = [[
                     'id' => 0,
-                    'name' => 'Varsayılan',
+                    'name' => 'Default',
                     'engine' => $legacy['engine'],
                     'base_url' => $legacy['base_url'],
                     'model' => $legacy['model'],
@@ -130,7 +130,7 @@ final class GeoProbe
                 $pAsked++;
                 $hit = self::mentioned($answer, $brand, $siteHost);
                 $source = self::findSource($answer, $siteHost);
-                GeoStore::saveRun($pdo, (int)$pr['id'], $period, $pf['engine'], $hit, $source, 'otomatik ölçüm' . ($pf['name'] !== '' ? ' (' . $pf['name'] . ')' : ''));
+                GeoStore::saveRun($pdo, (int)$pr['id'], $period, $pf['engine'], $hit, $source, 'auto measurement' . ($pf['name'] !== '' ? ' (' . $pf['name'] . ')' : ''));
                 if ($hit) {
                     $mentioned++;
                     $pMentioned++;
@@ -175,12 +175,12 @@ final class GeoProbe
     {
         require_once __DIR__ . '/GeoProviders.php';
         $pf = GeoProviders::find($pdo, $storageDir, $providerId);
-        if ($pf === null) return ['ok' => false, 'error' => 'profil bulunamadı'];
+        if ($pf === null) return ['ok' => false, 'error' => 'profile not found'];
         $t0 = microtime(true);
         $err = null;
-        $answer = self::ask($pf, 'Kısaca kendini tanıt (tek cümle, Türkçe).', $err);
+        $answer = self::ask($pf, 'Introduce yourself briefly (one sentence).', $err);
         $ms = (int)round((microtime(true) - $t0) * 1000);
-        if ($answer === null) return ['ok' => false, 'error' => (string)($err ?? 'yanıt alınamadı'), 'ms' => $ms];
+        if ($answer === null) return ['ok' => false, 'error' => (string)($err ?? 'no response received'), 'ms' => $ms];
         return ['ok' => true, 'answer' => mb_substr(trim($answer), 0, 200), 'model' => $pf['model'], 'ms' => $ms];
     }
 
@@ -213,7 +213,7 @@ final class GeoProbe
     /** Gecici hata mi? (baglanti, bos yanit, 408/425/429/5xx tekrar denenir) */
     public static function isRetryableError(string $err): bool
     {
-        if ($err === 'bağlantı kurulamadı' || $err === 'boş yanıt') return true;
+        if ($err === 'could not connect' || $err === 'empty response') return true;
         if (preg_match('/HTTP\s+(\d{3})/', $err, $m)) {
             return in_array((int)$m[1], [408, 425, 429, 500, 502, 503, 504], true);
         }
@@ -228,7 +228,7 @@ final class GeoProbe
     private static function ask(array $creds, string $prompt, ?string &$err = null): ?string
     {
         if (!function_exists('curl_init')) {
-            $err = 'curl yok';
+            $err = 'curl missing';
             return null;
         }
         $payload = json_encode([
@@ -242,12 +242,12 @@ final class GeoProbe
             'max_tokens' => 1500,
         ], JSON_UNESCAPED_UNICODE);
         $maxAttempts = 3;
-        $lastErr = 'yanıt alınamadı';
+        $lastErr = 'no response received';
         for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
             $err = null;
             $ch = curl_init($creds['base_url'] . '/chat/completions');
             if ($ch === false) {
-                $err = 'bağlantı kurulamadı';
+                $err = 'could not connect';
             } else {
                 curl_setopt_array($ch, [
                     CURLOPT_POST => true,
@@ -262,9 +262,9 @@ final class GeoProbe
                 curl_close($ch);
                 if (!is_string($body) || $code < 200 || $code >= 300) {
                     if ($code === 0) {
-                        $err = 'bağlantı kurulamadı';
+                        $err = 'could not connect';
                     } elseif ($code === 401 || $code === 403) {
-                        $err = 'anahtar reddedildi (HTTP ' . $code . ')';
+                        $err = 'key rejected (HTTP ' . $code . ')';
                     } else {
                         $err = 'HTTP ' . $code;
                     }
@@ -273,14 +273,14 @@ final class GeoProbe
                     $dec = json_decode($body, true);
                     $text = $dec['choices'][0]['message']['content'] ?? null;
                     if (is_string($text) && trim($text) !== '') return $text;
-                    $err = 'boş yanıt';
+                    $err = 'empty response';
                 }
             }
-            $lastErr = (string)($err ?? 'yanıt alınamadı');
+            $lastErr = (string)($err ?? 'no response received');
             if (!self::isRetryableError($lastErr)) break;
-            if ($lastErr === 'bağlantı kurulamadı' && $attempt >= 2) break;
+            if ($lastErr === 'could not connect' && $attempt >= 2) break;
             if ($attempt >= $maxAttempts) break;
-            $delayMs = $lastErr === 'bağlantı kurulamadı' ? 250 : (600 * $attempt);
+            $delayMs = $lastErr === 'could not connect' ? 250 : (600 * $attempt);
             usleep($delayMs * 1000);
         }
         $err = $lastErr;

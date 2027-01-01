@@ -25,7 +25,7 @@ $allowedIps = array_filter(array_map('trim', (array)($b['allowed_ips'] ?? [])));
 
 $data = [
     'enabled' => $enabled,
-    'message' => $message !== '' ? mb_substr($message, 0, 500) : 'Kısa süreli bakım yapıyoruz. Kısa süre içinde döneceğiz.',
+    'message' => $message !== '' ? mb_substr($message, 0, 500) : 'We are doing a short maintenance. We will be back shortly.',
     'allowed_ips' => array_values($allowedIps),
     'updated_at' => date('Y-m-d H:i:s'),
 ];

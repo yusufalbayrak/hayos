@@ -35,7 +35,7 @@ if ($action === 'save-options') {
 if ($action === 'subscribe') {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
     // Bulten kapaliysa (ayar) kayit kabul edilmez.
-    if (function_exists('feature_enabled') && !feature_enabled($pdo, 'feature_newsletter', true)) fail('disabled', 403, ['message' => 'Bülten kaydı kapalı.']);
+    if (function_exists('feature_enabled') && !feature_enabled($pdo, 'feature_newsletter', true)) fail('disabled', 403, ['message' => 'Newsletter signup is closed.']);
     RateLimit::check($pdo, 'newsletter', 10, 3600, RateLimit::trustedProxies());
     $b = body();
     if (trim((string)($b['website'] ?? '')) !== '') fail('spam', 422);
@@ -45,7 +45,7 @@ if ($action === 'subscribe') {
         fail($e->getMessage() === 'email' ? 'email' : 'store', $e->getMessage() === 'email' ? 422 : 500);
     }
     // Onay gonderilmeden "Kaydoldun" denmez; dogru durum her zaman doner.
-    out(['ok' => true, 'state' => $state, 'message' => 'Onay e-postası gönderildi. Lütfen e-postanızı doğrulayın.'], 201);
+    out(['ok' => true, 'state' => $state, 'message' => 'Confirmation e-mail sent. Please verify your e-mail.'], 201);
 }
 if ($action === 'confirm' || $action === 'unsubscribe') {
     $token = (string)($_GET['token'] ?? '');

@@ -148,7 +148,7 @@ if ($method === 'POST') {
     if (!$active) fail('no_active_theme', 404);
     $manifest = json_decode((string)$active['manifest_json'], true);
     if (!is_array($manifest)) {
-        fail('invalid', 422, ['message' => 'Tema manifesti okunamadı.']);
+        fail('invalid', 422, ['message' => 'Theme manifest could not be read.']);
     }
     // Betiksiz temalar da bu uctan gecer: onizleme icin tek render hatti
     // sart (kaydetme/srcdoc ayrimi motor farki yaratirdi). Betikler CSP ile
@@ -160,7 +160,7 @@ if ($method === 'POST') {
     // Basılacak sablon aktif temanin duzenlenebilir dosyalari arasinda olmali.
     $path = ltrim(str_replace('\\', '/', $path), '/');
     if ($path === '' || ThemeEditor::resolveSafePath($themeRoot, $path) === '') {
-        fail('invalid', 422, ['message' => 'Geçersiz şablon yolu.']);
+        fail('invalid', 422, ['message' => 'Invalid template path.']);
     }
 
     // Taslak katmani: kaydedilmemis dosyalar. Dogrulama kaydetme yolunun
@@ -168,7 +168,7 @@ if ($method === 'POST') {
     // bir degisikligi gosteremez.
     $clean = [];
     $total = 0;
-    if (count($drafts) > 80) fail('too_many', 422, ['message' => 'Çok fazla taslak dosyası (maks 80).']);
+    if (count($drafts) > 80) fail('too_many', 422, ['message' => 'Too many draft files (max 80).']);
     foreach ($drafts as $k => $v) {
         // API tipi tutarsizligi: istemci array, sunucu bazen harita bekliyor.
         // Liste halinde gonderilirse ["path"=>..., "content"=>...] veya [0=>["path"=>...], ...]
@@ -183,12 +183,12 @@ if ($method === 'POST') {
         // bakar) yerine yol sekli + kok hapsi dogrulanir.
         if (!themePathIsSafe($themeRoot, $rel)) continue;
         $total += strlen($content);
-        if ($total > 2500000) fail('too_large', 413, ['message' => 'Taslaklar çok büyük (maks ~2.5 MB).']);
+        if ($total > 2500000) fail('too_large', 413, ['message' => 'Drafts are too large (max ~2.5 MB).']);
         $check = ThemeEditor::validateContent($rel, $content, false, !$phpAllowed);
         if (!$check['ok']) {
             fail('invalid', 422, [
                 'issues' => array_slice($check['errors'], 0, 12),
-                'message' => 'Doğrulama engelledi: ' . implode(' ', array_slice($check['errors'], 0, 3)),
+                'message' => 'Validation blocked it: ' . implode(' ', array_slice($check['errors'], 0, 3)),
             ]);
         }
         $clean[$rel] = $content;
@@ -200,7 +200,7 @@ if ($method === 'POST') {
     if (!$rendered['ok']) fail('render_failed', 422, ['message' => $rendered['error']]);
     $html = $rendered['html'];
     if ($html === '' || strlen($html) > 900000) {
-        fail('required', 422, ['message' => 'Önizlenecek belge boş veya çok büyük (maks ~900 KB).']);
+        fail('required', 422, ['message' => 'The document to preview is empty or too large (max ~900 KB).']);
     }
 
     // Asset taslaklarini (CSS/JS) eslesen <link>/<script src> etiketine inline
@@ -297,7 +297,7 @@ if ($method === 'POST') {
         'manifest' => $manifest,
         'scripts' => !empty($manifest['scripts_enabled']),
     ]), LOCK_EX);
-    if ($wrote === false) fail('write_failed', 500, ['message' => 'Önizleme dosyası yazılamadı (storage/cache/previews yazılabilir olmalı).']);
+    if ($wrote === false) fail('write_failed', 500, ['message' => 'Preview file could not be written (storage/cache/previews must be writable).']);
     echo json_encode(['ok' => true, 'token' => $token]);
     exit;
 }
@@ -307,7 +307,7 @@ if ($method === 'POST') {
 $token = (string)($_GET['t'] ?? '');
 if (!preg_match('/^[a-f0-9]{24}$/', $token)) {
     http_response_code(404);
-    exit('Önizleme bulunamadı.');
+    exit('Preview not found.');
 }
 // Jeton tahminine karsi IP bazli fren (96-bit zaten tahmin edilemez;
 // bu, sizinti sonrasi toplu yoklamayi yavaslatir). Yalnizca belge isteklerine
@@ -324,13 +324,13 @@ if (!is_array($data) || ($data['exp'] ?? 0) < time() || !isset($data['html'])) {
     // Davranis: suresi dolmus/bozuk jeton dosyasi tuketimde silinir (diskte cop kalmaz).
     if (is_file($file)) @unlink($file);
     http_response_code(404);
-    exit('Önizlemenin süresi dolmuş.');
+    exit('The preview has expired.');
 }
 // Oturum bagi: jeton baska bir admin oturumuyla kullanilamaz. Cookie'siz
 // iframe (anonim) erisime devam eder; ayni oturum yeni sekmede de acar.
 if (!empty($data['sess']) && isset($_SESSION['admin_id']) && !hash_equals((string)$data['sess'], session_id() !== '' ? hash('sha256', session_id()) : '')) {
     http_response_code(404);
-    exit('Önizleme bulunamadı.');
+    exit('Preview not found.');
 }
 
 $frameHost = (string)($_SERVER['HTTP_HOST'] ?? '');
@@ -398,7 +398,7 @@ if ($f !== '') {
     $ext = strtolower((string)pathinfo($resolved, PATHINFO_EXTENSION));
     if ($target === false || $themeRoot === false) {
         http_response_code(404);
-        exit('Bulunamadı.');
+        exit('Not found.');
     }
     // Tema ici sayfa gezinmesi (iframe ici linkler): ayni render hatti.
     // Onceki duzende ORNEK veriyle basiliyordu; artik gercek DB verisi +
@@ -426,7 +426,7 @@ if ($f !== '') {
         } catch (Throwable $e) {
             error_log('live_frame page: ' . $e->getMessage());
             http_response_code(404);
-            exit('Bulunamadı.');
+            exit('Not found.');
         }
         // Gezilen sayfanin baglantilari da ayni kurala tabidir; aksi halde
         // ikinci tiklamada cerceve yine yayinlanmis siteye kacardi.
@@ -463,7 +463,7 @@ if ($f !== '') {
     ];
     if (!isset($allowedAsset[$ext])) {
         http_response_code(404);
-        exit('Bulunamadı.');
+        exit('Not found.');
     }
     header('Content-Type: ' . $allowedAsset[$ext]);
     header('X-Content-Type-Options: nosniff');

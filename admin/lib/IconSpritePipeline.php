@@ -41,19 +41,19 @@ final class IconSpritePipeline
         $stats = ['families' => 0, 'glyphs' => 0, 'rules' => 0, 'faces_removed' => 0, 'files_deleted' => 0, 'sprite_bytes' => 0, 'skipped' => ''];
         $script = dirname(__DIR__, 2) . '/scripts/icon-font-to-sprite.py';
         if (!is_file($script)) {
-            $stats['skipped'] = 'icon-font-to-sprite.py yok';
+            $stats['skipped'] = 'icon-font-to-sprite.py missing';
             return $stats;
         }
         $python = self::pythonBinary();
         if ($python === '') {
-            $stats['skipped'] = 'python3 + fontTools/brotli yok';
+            $stats['skipped'] = 'python3 + fontTools/brotli missing';
             return $stats;
         }
 
         // 1) @font-face aileleri -> dosyalar (aile basina ilk dosya kullanilir)
         $faces = self::collectFaces($cssTexts, $releasePath);
         if ($faces === []) {
-            $stats['skipped'] = 'font yuzu yok';
+            $stats['skipped'] = 'no font face';
             return $stats;
         }
         $inspectArgs = [];
@@ -79,7 +79,7 @@ final class IconSpritePipeline
             $iconFams[$fam] = ['file' => $info['files'][0], 'cmap' => $cmap, 'key' => $slug];
         }
         if ($iconFams === []) {
-            $stats['skipped'] = 'ikon fontu yok';
+            $stats['skipped'] = 'no icon font';
             return $stats;
         }
 
@@ -113,7 +113,7 @@ final class IconSpritePipeline
             $final[$fam] = $cps;
         }
         if ($final === []) {
-            $stats['skipped'] = 'cevrilebilir ikon kurali yok';
+            $stats['skipped'] = 'no translatable icon rule';
             return $stats;
         }
 

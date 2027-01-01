@@ -49,6 +49,6 @@ $status = !empty($b['publish']) ? 'published' : 'draft';
 if ($status === 'published') {
     $publication = site_rebuild();
 } else {
-    $publication = ['ok' => true, 'message' => 'Taslak çeviri için yayın gerekmez'];
+    $publication = ['ok' => true, 'message' => 'Publishing is not needed for a draft translation'];
 }
 out_with_publication(['post_id' => $pid, 'lang' => $lang, 'status' => $status], $publication);

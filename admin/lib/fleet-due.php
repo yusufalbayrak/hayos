@@ -20,7 +20,8 @@ try {
 }
 $sum = $res['summary'];
 if ($res['ran'] > 0) {
-    echo 'fleet-due: ' . $res['ran'] . ' plan calisti (basarili ' . $sum['success'] . ', atlanan ' . $sum['skipped'] . ', hata ' . $sum['failed'] . ")\n";
+    echo 'fleet-due: ' . $res['ran'] . ' plan(s) ran (ok ' . $sum['success'] . ', skipped ' . $sum['skipped'] . ', failed ' . $sum['failed'] . ")\n";
 } else {
-    echo "fleet-due: vade yok\n";
+    echo "fleet-due: nothing due
+";
 }

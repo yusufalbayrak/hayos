@@ -133,7 +133,7 @@ try {
 } catch (Throwable $e) {
     error_log('content onboarding: ' . $e->getMessage());
 }
-$publication = ($target === 'published' || $wasPublished) ? site_rebuild() : ['ok' => true, 'message' => 'Taslak için yayın gerekmez'];
+$publication = ($target === 'published' || $wasPublished) ? site_rebuild() : ['ok' => true, 'message' => 'Publishing is not needed for a draft'];
 audit('posts_publish');
 if ($target === 'published' && !empty($publication['ok'])) {
     \MiniCms\Support\Events::emit($pdo, 'post.published', ['id' => $id, 'slug' => $slug, 'title' => $title]);

@@ -63,7 +63,7 @@ try {
             $ids = is_array($b['ids'] ?? null) ? array_map('intval', $b['ids']) : [];
             $results = FleetManager::runActionAll($pdo, $storage, $ids, $batchAction);
             $summary = FleetManager::summarizeResults($results);
-            audit('fleet_batch_action', $batchAction . ' ' . $summary['success'] . '/' . $summary['total'] . ' basarili, ' . $summary['failed'] . ' hata, ' . $summary['skipped'] . ' atlandi');
+            audit('fleet_batch_action', $batchAction . ' ' . $summary['success'] . '/' . $summary['total'] . ' ok, ' . $summary['failed'] . ' failed, ' . $summary['skipped'] . ' skipped');
             out(['ok' => true, 'results' => $results, 'summary' => $summary, 'sites' => FleetManager::listSites($pdo, $storage)]);
         case 'schedule_create':
             $planIn = $b;

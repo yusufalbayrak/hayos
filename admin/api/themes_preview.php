@@ -53,7 +53,7 @@ $tParam = (string)($_GET['t'] ?? '');
 if ($tParam !== '') {
     if (!preg_match('/^[a-f0-9]{24}$/', $tParam)) {
         http_response_code(404);
-        echo '<!doctype html><html lang="tr"><body>Önizleme bulunamadı.</body></html>';
+        echo '<!doctype html><html lang="en"><body>Preview not found.</body></html>';
         exit;
     }
     $tFile = $cacheDir . '/tp-' . $tParam . '.json';
@@ -61,14 +61,14 @@ if ($tParam !== '') {
     if (!is_array($tData) || ($tData['exp'] ?? 0) < time()) {
         if (is_file($tFile)) @unlink($tFile);
         http_response_code(404);
-        echo '<!doctype html><html lang="tr"><body>Önizlemenin süresi dolmuş.</body></html>';
+        echo '<!doctype html><html lang="en"><body>The preview has expired.</body></html>';
         exit;
     }
     $slug = (string)($tData['slug'] ?? '');
     $version = (string)($tData['version'] ?? '');
     if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || !preg_match('/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/', $version)) {
         http_response_code(404);
-        echo '<!doctype html><html lang="tr"><body>Önizleme bulunamadı.</body></html>';
+        echo '<!doctype html><html lang="en"><body>Preview not found.</body></html>';
         exit;
     }
     $tokenMode = true;
@@ -94,7 +94,7 @@ $fileOk = $fileParam !== '' && !str_contains($fileParam, '..') && !str_starts_wi
 
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || !preg_match('/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/', $version)) {
     http_response_code(400);
-    echo '<!doctype html><html lang="tr"><body>Geçersiz tema parametresi (ERR_PREVIEW_PARAMS)</body></html>';
+    echo '<!doctype html><html lang="en"><body>Invalid theme parameter (ERR_PREVIEW_PARAMS)</body></html>';
     exit;
 }
 if (!in_array($mode, ['desktop', 'tablet', 'mobile'], true)) $mode = 'desktop';
@@ -104,7 +104,7 @@ $repo = new ThemeRepository($pdo, $config['paths']['themes_dir'] ?? __DIR__ . '/
 $theme = $repo->getBySlugAndVersion($slug, $version);
 if (!$theme) {
     http_response_code(404);
-    echo '<!doctype html><html lang="tr"><body>Tema bulunamadı (ERR_PREVIEW_NOT_FOUND)</body></html>';
+    echo '<!doctype html><html lang="en"><body>Theme not found (ERR_PREVIEW_NOT_FOUND)</body></html>';
     exit;
 }
 
@@ -119,7 +119,7 @@ $base = realpath($config['paths']['themes_dir'] ?? (__DIR__ . '/../../storage/th
 $realTheme = realpath($themePath);
 if ($base === false || $realTheme === false || !str_starts_with($realTheme, $base . DIRECTORY_SEPARATOR)) {
     http_response_code(500);
-    echo '<!doctype html><html lang="tr"><body>Tema yolu geçersiz (ERR_PREVIEW_PATH)</body></html>';
+    echo '<!doctype html><html lang="en"><body>Invalid theme path (ERR_PREVIEW_PATH)</body></html>';
     exit;
 }
 // file parametresi gercekten temada yoksa (or. ornek veri uretimi baglantilar)
@@ -142,7 +142,7 @@ if ($fParam !== '') {
     if ($ok && $ext === 'html') {
         if (!is_file($realTheme . '/' . $fPath)) {
             http_response_code(404);
-            exit('Bulunamadı.');
+            exit('Not found.');
         }
         $fileParam = $fPath;
         $fileOk = true;
@@ -161,7 +161,7 @@ if ($fParam !== '') {
         $target = ($ok && isset($allowedAsset[$ext])) ? realpath($realTheme . '/' . $fPath) : false;
         if ($target === false || !str_starts_with($target, $realTheme . DIRECTORY_SEPARATOR) || !is_file($target) || is_link($target)) {
             http_response_code(404);
-            exit('Bulunamadı.');
+            exit('Not found.');
         }
         header('Content-Type: ' . $allowedAsset[$ext]);
         header('X-Content-Type-Options: nosniff');
@@ -232,7 +232,7 @@ try {
 } catch (Throwable $e) {
     error_log('theme preview: ' . $e->getMessage());
     http_response_code(500);
-    $renderError = 'Render hatası (ERR_PREVIEW_RENDER)';
+    $renderError = 'Render error (ERR_PREVIEW_RENDER)';
     $html = '';
 }
 
@@ -267,7 +267,7 @@ if ($html !== '') {
 $width = $mode === 'mobile' ? 375 : ($mode === 'tablet' ? 768 : 1280);
 
 if ($renderError !== '') {
-    echo '<!doctype html><html lang="tr"><head><meta charset="UTF-8"><title>Önizleme hatası</title></head>'
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Preview error</title></head>'
         . '<body><p role="alert">' . htmlspecialchars($renderError, ENT_QUOTES, 'UTF-8') . '</p></body></html>';
     exit;
 }

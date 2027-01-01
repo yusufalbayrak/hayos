@@ -19,7 +19,7 @@ final class PageDraft
     public static function fromBrief(PDO $pdo, array $brief, string $source = 'seo'): array
     {
         $title = trim((string)($brief['title'] ?? ''));
-        if ($title === '') return ['ok' => false, 'error' => 'Brif başlığı boş'];
+        if ($title === '') return ['ok' => false, 'error' => 'Brief title is empty'];
         $title = mb_substr($title, 0, 120);
         $slug = self::uniqueSlug($pdo, self::slugify($title));
 
@@ -32,10 +32,10 @@ final class PageDraft
             $h = trim((string)$h);
             if ($h === '') continue;
             $parts[] = '<h2>' . $esc($h) . '</h2>';
-            $parts[] = '<p>(Bu bölümün metnini buraya yazın.)</p>';
+            $parts[] = '<p>(Write the text of this section here.)</p>';
         }
         $body = implode("\n", $parts);
-        if ($body === '') $body = '<p>(Bu sayfanın metnini buraya yazın.)</p>';
+        if ($body === '') $body = '<p>(Write the text of this page here.)</p>';
 
         $descr = mb_substr(trim((string)($brief['subject'] ?? '')), 0, 200);
 

@@ -21,16 +21,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
 if (!isset($_FILES['theme_zip']) || $_FILES['theme_zip']['error'] !== UPLOAD_ERR_OK) {
     $err = $_FILES['theme_zip']['error'] ?? UPLOAD_ERR_NO_FILE;
     $messages = [
-        UPLOAD_ERR_INI_SIZE => 'Dosya çok büyük (php.ini limiti)',
-        UPLOAD_ERR_FORM_SIZE => 'Dosya çok büyük (form limiti)',
-        UPLOAD_ERR_PARTIAL => 'Kısmi yükleme',
-        UPLOAD_ERR_NO_FILE => 'Dosya seçilmedi',
-        UPLOAD_ERR_NO_TMP_DIR => 'Geçici klasör yok',
-        UPLOAD_ERR_CANT_WRITE => 'Yazma hatası',
-        UPLOAD_ERR_EXTENSION => 'PHP uzantısı engelledi',
+        UPLOAD_ERR_INI_SIZE => 'File is too large (php.ini limit)',
+        UPLOAD_ERR_FORM_SIZE => 'File is too large (form limit)',
+        UPLOAD_ERR_PARTIAL => 'Partial upload',
+        UPLOAD_ERR_NO_FILE => 'No file selected',
+        UPLOAD_ERR_NO_TMP_DIR => 'No temporary folder',
+        UPLOAD_ERR_CANT_WRITE => 'Write error',
+        UPLOAD_ERR_EXTENSION => 'Blocked by the PHP extension',
     ];
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'UPLOAD_FAILED', 'message' => $messages[$err] ?? 'Yükleme hatası']);
+    echo json_encode(['ok' => false, 'error' => 'UPLOAD_FAILED', 'message' => $messages[$err] ?? 'Upload error']);
     exit;
 }
 
@@ -51,13 +51,13 @@ if ($mime !== 'application/zip' && $mime !== 'application/x-zip-compressed') {
         || strtolower((string)pathinfo($uploadName, PATHINFO_EXTENSION)) === 'html';
     if (!$isHtml) {
         http_response_code(400);
-        echo json_encode(['ok' => false, 'error' => 'INVALID_ZIP', 'message' => 'Dosya geçerli bir ZIP değil (MIME: ' . $mime . ')']);
+        echo json_encode(['ok' => false, 'error' => 'INVALID_ZIP', 'message' => 'File is not a valid ZIP (MIME: ' . $mime . ')']);
         exit;
     }
     $rawHtml = file_get_contents($tmpPath);
     if ($rawHtml === false) {
         http_response_code(400);
-        echo json_encode(['ok' => false, 'error' => 'HTML_READ_FAILED', 'message' => 'HTML dosyası okunamadı']);
+        echo json_encode(['ok' => false, 'error' => 'HTML_READ_FAILED', 'message' => 'HTML file could not be read']);
         exit;
     }
     require_once __DIR__ . '/../lib/AIThemeAdaptor.php';
@@ -65,7 +65,7 @@ if ($mime !== 'application/zip' && $mime !== 'application/x-zip-compressed') {
     $converted = $adaptor->convert($rawHtml, $uploadName);
     if (!$converted['ok']) {
         http_response_code(400);
-        echo json_encode(['ok' => false, 'error' => $converted['error'] ?? 'CONVERT_FAILED', 'message' => 'Tek-dosya tema dönüştürülemedi', 'warnings' => $converted['warnings'] ?? []]);
+        echo json_encode(['ok' => false, 'error' => $converted['error'] ?? 'CONVERT_FAILED', 'message' => 'Single-file theme could not be converted', 'warnings' => $converted['warnings'] ?? []]);
         exit;
     }
     $convertedDir = (string)$converted['dir'];
@@ -74,7 +74,7 @@ if ($mime !== 'application/zip' && $mime !== 'application/x-zip-compressed') {
     if ($za->open($convertedZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
         $adaptor->cleanup();
         http_response_code(500);
-        echo json_encode(['ok' => false, 'error' => 'ZIP_FAILED', 'message' => 'Dönüştürülen paket ZIPlenemedi']);
+        echo json_encode(['ok' => false, 'error' => 'ZIP_FAILED', 'message' => 'Converted package could not be zipped']);
         exit;
     }
     $base = rtrim($convertedDir, '/') . '/';
@@ -92,7 +92,7 @@ if ($mime !== 'application/zip' && $mime !== 'application/x-zip-compressed') {
         if (!@copy($convertedZip, $outerZip)) {
             $adaptor->cleanup();
             http_response_code(500);
-            echo json_encode(['ok' => false, 'error' => 'ZIP_FAILED', 'message' => 'Dönüştürülen paket taşınamadı']);
+            echo json_encode(['ok' => false, 'error' => 'ZIP_FAILED', 'message' => 'Converted package could not be moved']);
             exit;
         }
     }
@@ -106,7 +106,7 @@ $signature = $handle ? fread($handle, 4) : false;
 if ($handle) fclose($handle);
 if ($signature !== 'PK' . chr(3) . chr(4) && $signature !== 'PK' . chr(5) . chr(6) && $signature !== 'PK' . chr(7) . chr(8)) {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'INVALID_ZIP', 'message' => 'Geçersiz ZIP imzası']);
+    echo json_encode(['ok' => false, 'error' => 'INVALID_ZIP', 'message' => 'Invalid ZIP signature']);
     exit;
 }
 
@@ -122,7 +122,7 @@ if (!$result['ok']) {
     echo json_encode([
         'ok' => false,
         'error' => $result['errors'][0]['code'] ?? 'VALIDATION_FAILED',
-        'message' => $result['errors'][0]['message'] ?? 'Doğrulama başarısız',
+        'message' => $result['errors'][0]['message'] ?? 'Validation failed',
         'details' => $result['errors'],
         'warnings' => $result['warnings'] ?? [],
     ]);
@@ -151,7 +151,7 @@ if ($existing) {
         echo json_encode([
             'ok' => false,
             'error' => 'THEME_EXISTS',
-            'message' => "Bu tema (slug: $slug, version: $version) zaten yüklü",
+            'message' => "This theme (slug: $slug, version: $version) is already installed",
             'existing' => [
                 'id' => (int)$existing['id'],
                 'name' => (string)$existing['name'],
@@ -208,18 +208,18 @@ $backupDir = '';
 try {
     if (is_dir($themeDir)) {
         if (!$replaceExisting) {
-            throw new RuntimeException('hedef klasör zaten var: ' . basename($themeDir));
+            throw new RuntimeException('target folder already exists: ' . basename($themeDir));
         }
         // Mevcut surumu yedekle: DB guncellemesi/tema medya senkronu
         // basarisiz olursa geri alinabilir olmali (onceki surum sessizce
         // kaybolmamali).
         $backupDir = $themeDir . '.replaced-' . date('Ymd-His');
         if (!hayos_move_dir($themeDir, $backupDir)) {
-            throw new RuntimeException('mevcut tema yedeklenemedi');
+            throw new RuntimeException('current theme could not be backed up');
         }
     }
     if (!hayos_move_dir($extractPath, $themeDir)) {
-        throw new RuntimeException('gecici klasor tasinamadi');
+        throw new RuntimeException('temporary folder could not be moved');
     }
     $moved = true;
     chmod($themeDir, 0755);
@@ -313,7 +313,7 @@ try {
     // Paralel ayni slug+version: UNIQUE ihlali 409 olmali.
     if ($e instanceof PDOException && (string)$e->getCode() === '23000') {
         http_response_code(409);
-        echo json_encode(['ok' => false, 'error' => 'THEME_EXISTS', 'message' => "Bu tema (slug: $slug, version: $version) zaten yüklü"]);
+        echo json_encode(['ok' => false, 'error' => 'THEME_EXISTS', 'message' => "This theme (slug: $slug, version: $version) is already installed"]);
         exit;
     }
     http_response_code(500);
@@ -331,7 +331,7 @@ try {
     error_log('theme onboarding: ' . $e->getMessage());
 }
 if (!empty($manifest['php_enabled'])) {
-    audit('theme.php_trust', $slug . ' ' . $version . ' (tema PHP calistiriyor)');
+    audit('theme.php_trust', $slug . ' ' . $version . ' (theme runs PHP)');
 }
 
 $previewUrl = '';
@@ -342,8 +342,8 @@ if (!empty($manifest['preview_image']) && is_file($themeDir . '/' . $manifest['p
 echo json_encode([
     'ok' => true,
     'message' => $replaceExisting
-        ? 'Tema aynı sürümün üzerine yazıldı ve doğrulandı'
-        : 'Tema başarıyla yüklendi ve doğrulandı',
+        ? 'Theme overwrote the same version and was validated'
+        : 'Theme uploaded and validated successfully',
     'replaced' => $replaceExisting,
     'theme' => [
         'slug' => $slug,

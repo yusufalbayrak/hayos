@@ -104,7 +104,7 @@ if (!is_array($pairs)) {
     if (isset($b['from'], $b['to'])) $pairs = [['from' => $b['from'], 'to' => $b['to']]];
     else fail('invalid', 422, ['message' => 'pairs dizisi zorunlu.']);
 }
-if ($pairs === []) fail('invalid', 422, ['message' => 'En az bir çift gerekli.']);
+if ($pairs === []) fail('invalid', 422, ['message' => 'At least one pair is required.']);
 if (count($pairs) > 200) fail('too_many', 422);
 
 // Mevcut elle listeyi oku; yeni ciftleri ekle/guncelle (from anahtari, kucuk harf).
@@ -131,8 +131,8 @@ foreach ($pairs as $pair) {
     $from = trim((string)($pair['from'] ?? ''));
     $to = trim((string)($pair['to'] ?? ''));
     // Kopya yonlendirmesi yalniz site-ici yol hedefler.
-    if (!preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{1,180}$#', $from)) fail('invalid_from', 422, ['message' => "Geçersiz kaynak: $from"]);
-    if ($from === '/' || !preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{0,180}$#', $to)) fail('invalid_to', 422, ['message' => "Geçersiz hedef: $to"]);
+    if (!preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{1,180}$#', $from)) fail('invalid_from', 422, ['message' => "Invalid source: $from"]);
+    if ($from === '/' || !preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{0,180}$#', $to)) fail('invalid_to', 422, ['message' => "Invalid target: $to"]);
     if (strcasecmp($from, $to) === 0) fail('invalid', 422, ['message' => "Kaynak=hedef: $from"]);
     $map[strtolower($from)] = ['from' => $from, 'to' => $to];
     $added++;

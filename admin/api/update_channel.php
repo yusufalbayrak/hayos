@@ -54,7 +54,7 @@ try {
             ignore_user_abort(true);
             $rel = $channel->verifiedCachedRelease($current); // imza + surum yeniden dogrulanir
             $maintFile = $root . '/storage/.maintenance.json';
-            file_put_contents($maintFile, json_encode(['enabled' => true, 'message' => 'Güncelleme uygulanıyor. Kısa süre içinde döneceğiz.', 'allowed_ips' => [], 'updated_at' => date('Y-m-d H:i:s')], JSON_UNESCAPED_UNICODE));
+            file_put_contents($maintFile, json_encode(['enabled' => true, 'message' => 'An update is being applied. We will be back shortly.', 'allowed_ips' => [], 'updated_at' => date('Y-m-d H:i:s')], JSON_UNESCAPED_UNICODE));
             $tmp = '';
             try {
                 $dbBackup = (new BackupService($pdo, $root))->run();

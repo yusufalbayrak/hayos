@@ -174,7 +174,7 @@ if ($id > 0) {
     $st->execute([$id]);
     $storedStatus = (string)($st->fetchColumn() ?: 'draft');
 }
-if ($status !== 'draft' && in_array($storedStatus, ['draft', 'archived'], true) && $faqComplete < 3 && !in_array($purposeRaw, ['home', 'posts'], true)) fail('faq_min', 422, ['message' => 'Yayın için en az 3 SSS gerekli (soru ve cevabı dolu). Taslak olarak kaydedebilirsiniz.']);
+if ($status !== 'draft' && in_array($storedStatus, ['draft', 'archived'], true) && $faqComplete < 3 && !in_array($purposeRaw, ['home', 'posts'], true)) fail('faq_min', 422, ['message' => 'At least 3 FAQs are required to publish (question and answer filled). You can save it as a draft.']);
 $faqJson = json_encode($faq, JSON_UNESCAPED_UNICODE);
 $seoScore = min(100, max(0, (int)($b['seo_score'] ?? 50)));
 $scheduledAt = null;
@@ -235,7 +235,7 @@ try {
         // 409 slug_taken döner (insert dalı ve pages_autosave ile aynı davranış).
         $hit = $pdo->prepare("SELECT id FROM pages WHERE slug = ? AND id <> ? LIMIT 1");
         $hit->execute([$slug, $id]);
-        if ($hit->fetch()) fail('slug_taken', 409, ['message' => 'Bu slug başka bir sayfa tarafından kullanılıyor.']);
+        if ($hit->fetch()) fail('slug_taken', 409, ['message' => 'This slug is already used by another page.']);
         if ($ctaShow === null) {
             $cur = $pdo->prepare('SELECT cta_show FROM pages WHERE id = ?');
             $cur->execute([$id]);
@@ -257,7 +257,7 @@ try {
     } else {
         $check = $pdo->prepare("SELECT id FROM pages WHERE slug = ?");
         $check->execute([$slug]);
-        if ($check->fetch()) fail('slug_taken', 409, ['message' => 'Bu slug başka bir sayfa tarafından kullanılıyor.']);
+        if ($check->fetch()) fail('slug_taken', 409, ['message' => 'This slug is already used by another page.']);
         
         $stmt = $pdo->prepare("INSERT INTO pages (title, short, hero_title, hero_subtitle, slug, body, blocks, status, template, purpose, category, category_id, cover_image, cover_alt, descr, meta_title, meta_description, og_image, no_index, cta_show, cta_title, cta_text, cta_button, cta_link, parent_id, sort_order, ozet, faq, seo_score, scheduled_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$title, $short, $heroTitle, $heroSubtitle, $slug, $body, $blocksJson, $status, $template, $purpose, $category, $categoryId, ($coverImage !== '' ? $coverImage : null), $coverAlt, $descr, $metaTitle, $metaDescription, $ogImage, $noIndex, ($ctaShow ?? 1), $ctaTitle, $ctaText, $ctaButton, $ctaLink, $parentDb, $sortOrder, ($ozet !== '' ? $ozet : null), $faqJson, $seoScore, $scheduledAt]);
@@ -272,7 +272,7 @@ try {
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     // Yarış koşulunda bile kırık 500 yerine temiz 409 slug_taken dön.
-    if ($e instanceof PDOException && (string)$e->getCode() === '23000') fail('slug_taken', 409, ['message' => 'Bu slug başka bir sayfa tarafından kullanılıyor.']);
+    if ($e instanceof PDOException && (string)$e->getCode() === '23000') fail('slug_taken', 409, ['message' => 'This slug is already used by another page.']);
     error_log('pages_save: ' . $e->getMessage());
     fail('store', 500);
 }

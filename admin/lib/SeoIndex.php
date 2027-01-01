@@ -67,7 +67,7 @@ final class SeoIndex
             $cred = GscClient::validateServiceAccount($credRaw);
             $property = trim((string)($gscCreds['property'] ?? ''));
             if ($cred === null) {
-                $providers['google_search_console'] = ['configured' => true, 'ok' => false, 'error' => 'Servis hesabı JSON geçersiz.'];
+                $providers['google_search_console'] = ['configured' => true, 'ok' => false, 'error' => 'Service account JSON is invalid.'];
             } else {
                 $res = GscClient::fetchWithCredential($this->storageDir, $this->domain, $property, $cred, 28, $http, true);
                 if (!empty($res['ok']) && is_array($res['report'] ?? null)) {
@@ -83,11 +83,11 @@ final class SeoIndex
                         'generated_at' => (string)($r['generated_at'] ?? ''),
                     ];
                 } else {
-                    $providers['google_search_console'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'GSC verisi alınamadı.')];
+                    $providers['google_search_console'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'GSC data could not be fetched.')];
                 }
             }
         } else {
-            $providers['google_search_console'] = ['configured' => false, 'ok' => false, 'error' => 'Entegrasyon kaydı yok.'];
+            $providers['google_search_console'] = ['configured' => false, 'ok' => false, 'error' => 'No integration record.'];
         }
 
         // Bing Webmaster
@@ -111,10 +111,10 @@ final class SeoIndex
                     'generated_at' => (string)($r['generated_at'] ?? ''),
                 ];
             } else {
-                $providers['bing'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'Bing verisi alınamadı.')];
+                $providers['bing'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'Bing data could not be fetched.')];
             }
         } else {
-            $providers['bing'] = ['configured' => false, 'ok' => false, 'error' => 'Entegrasyon kaydı yok.'];
+            $providers['bing'] = ['configured' => false, 'ok' => false, 'error' => 'No integration record.'];
         }
 
         // Yandex Webmaster
@@ -131,10 +131,10 @@ final class SeoIndex
                     'generated_at' => (string)($r['generated_at'] ?? ''),
                 ];
             } else {
-                $providers['yandex'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'Yandex verisi alınamadı.')];
+                $providers['yandex'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'Yandex data could not be fetched.')];
             }
         } else {
-            $providers['yandex'] = ['configured' => false, 'ok' => false, 'error' => 'Entegrasyon kaydı yok.'];
+            $providers['yandex'] = ['configured' => false, 'ok' => false, 'error' => 'No integration record.'];
         }
 
         // Google Analytics 4 (Data API; GSC servis hesabi property'de Viewer olmali)
@@ -142,9 +142,9 @@ final class SeoIndex
             $propId = trim((string)($ga4Creds['property_id'] ?? ''));
             $saCred = GscClient::validateServiceAccount((string)($gscCreds['service_account_json'] ?? ''));
             if ($propId === '') {
-                $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => 'GA4 property ID tanımlı değil (Entegrasyonlar → Google Analytics 4).'];
+                $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => 'GA4 property ID is not configured (Integrations → Google Analytics 4).'];
             } elseif ($saCred === null) {
-                $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => 'GA4 Data API için GSC servis hesabı JSON\'u gerekli.'];
+                $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => 'A GSC service account JSON is required for the GA4 Data API.'];
             } else {
                 $res = Ga4Client::fetch($this->storageDir, $propId, $saCred, 28, $http);
                 if (!empty($res['ok']) && is_array($res['report'] ?? null)) {
@@ -159,11 +159,11 @@ final class SeoIndex
                         'generated_at' => (string)($r['generated_at'] ?? ''),
                     ];
                 } else {
-                    $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'GA4 verisi alınamadı.')];
+                    $providers['google_analytics'] = ['configured' => true, 'ok' => false, 'error' => (string)($res['message'] ?? 'GA4 data could not be fetched.')];
                 }
             }
         } else {
-            $providers['google_analytics'] = ['configured' => false, 'ok' => false, 'error' => 'Entegrasyon kaydı yok.'];
+            $providers['google_analytics'] = ['configured' => false, 'ok' => false, 'error' => 'No integration record.'];
         }
 
         $report = [

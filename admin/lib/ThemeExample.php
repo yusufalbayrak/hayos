@@ -39,22 +39,22 @@ final class ThemeExample
     public static function createZip(): string
     {
         if (!class_exists('ZipArchive')) {
-            throw new RuntimeException('ZipArchive eklentisi yok.');
+            throw new RuntimeException('ZipArchive extension is missing.');
         }
         $dir = self::dir();
         $files = self::files();
         if ($files === []) {
-            throw new RuntimeException('Örnek tema dosyaları bulunamadı.');
+            throw new RuntimeException('Sample theme files not found.');
         }
         $tmp = tempnam(sys_get_temp_dir(), 'hayos-theme-example-');
         if ($tmp === false) {
-            throw new RuntimeException('Geçici dosya oluşturulamadı.');
+            throw new RuntimeException('Temporary file could not be created.');
         }
         @unlink($tmp);
         $zip = new ZipArchive();
         if ($zip->open($tmp, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
             @unlink($tmp);
-            throw new RuntimeException('Örnek ZIP açılamadı.');
+            throw new RuntimeException('Sample ZIP could not be extracted.');
         }
         foreach ($files as $rel) {
             $zip->addFile($dir . '/' . $rel, $rel);

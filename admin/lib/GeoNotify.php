@@ -55,10 +55,12 @@ final class GeoNotify
         $asked = (int)($res['asked'] ?? 0);
         $mentioned = (int)($res['mentioned'] ?? 0);
         $errors = (int)($res['errors'] ?? 0);
-        $subject = 'GEO haftalık ölçüm: ' . $mentioned . '/' . $asked . ' marka geçti';
-        $body = "GEO haftalık otomatik ölçüm ($period)\n"
+        $subject = 'GEO weekly measurement: ' . $mentioned . '/' . $asked . 'brand mentioned';
+        $body = "GEO weekly auto measurement ($period)
+
+"
             . "Soru sorulan: $asked\n"
-            . "Yanıtta marka geçen: $mentioned" . ($asked > 0 ? ' (%' . (int)round(100 * $mentioned / $asked) . ')' : '') . "\n"
+            . "Answers mentioning the brand: $mentioned" . ($asked > 0 ? ' (%' . (int)round(100 * $mentioned / $asked) . ')' : '') . "\n"
             . 'Hata: ' . $errors
             . (($res['engine'] ?? '') !== '' ? "\nMotor: " . (string)$res['engine'] : '');
         foreach ((array)($res['per_provider'] ?? []) as $pp) {
@@ -66,7 +68,8 @@ final class GeoNotify
             $body .= "\n- " . (string)($pp['name'] ?? 'Profil') . ' (' . (string)($pp['engine'] ?? '') . '): '
                 . (int)($pp['asked'] ?? 0) . ' soru, ' . (int)($pp['mentioned'] ?? 0) . ' marka';
         }
-        if (empty($res['ok'])) $body .= "\nSonuç: ölçüm tamamlanamadı" . (($res['error'] ?? '') !== '' ? ' (' . (string)$res['error'] . ')' : '');
+        if (empty($res['ok'])) $body .= "
+Result: measurement could not be completed" . (($res['error'] ?? '') !== '' ? ' (' . (string)$res['error'] . ')' : '');
         return [$subject, $body];
     }
 
@@ -86,7 +89,8 @@ final class GeoNotify
             $dr = GeoStore::dropped($pdo, 5);
             $items = (array)($dr['items'] ?? []);
             if ($items !== []) {
-                $body .= "\nDüşen sorular (" . (string)$dr['prev'] . ' → ' . (string)$dr['latest'] . '): ' . count($items);
+                $body .= "
+Dropped questions (" . (string)$dr['prev'] . ' → ' . (string)$dr['latest'] . '): ' . count($items);
                 foreach (array_slice($items, 0, 3) as $d) $body .= "\n- " . (string)$d['prompt'];
             }
         } catch (Throwable $e) {
@@ -105,8 +109,8 @@ final class GeoNotify
             $c = $vault->getCredentials('telegram');
             $token = trim((string)($c['bot_token'] ?? ''));
             $chat = trim((string)($c['chat_id'] ?? ''));
-            if ($token === '' || $chat === '') return 'tanımsız';
-            if (!function_exists('curl_init')) return 'curl yok';
+            if ($token === '' || $chat === '') return 'undefined';
+            if (!function_exists('curl_init')) return 'curl missing';
             $payload = json_encode(['chat_id' => $chat, 'text' => mb_substr($text, 0, 4000), 'disable_web_page_preview' => true], JSON_UNESCAPED_UNICODE);
             $ch = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
             if ($ch === false) return 'hata';
@@ -140,7 +144,7 @@ final class GeoNotify
                 $st = $pdo->query("SELECT email FROM admins WHERE role = 'admin' AND email IS NOT NULL AND email <> '' ORDER BY id LIMIT 1");
                 $to = trim((string)($st ? $st->fetchColumn() : ''));
             }
-            if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) return 'alıcı yok';
+            if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) return 'no recipients';
             require_once dirname(__DIR__, 2) . '/app/Services/Mailer.php';
             \MiniCms\Services\Mailer::send($pdo, $to, $subject, $body);
             return 'ok';

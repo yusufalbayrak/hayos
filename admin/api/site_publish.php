@@ -29,7 +29,7 @@ if ($slug === '') {
     $row = $pdo->query("SELECT slug, version FROM themes WHERE status = 'active' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
     if (!$row) {
         http_response_code(409);
-        echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Aktif tema yok']);
+        echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme']);
         exit;
     }
     $slug = (string)$row['slug'];
@@ -38,7 +38,7 @@ if ($slug === '') {
 
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || $version === '') {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'MISSING_PARAMS', 'message' => 'slug ve version gerekli']);
+    echo json_encode(['ok' => false, 'error' => 'MISSING_PARAMS', 'message' => 'slug and version are required']);
     exit;
 }
 
@@ -47,7 +47,7 @@ $repo = new ThemeRepository($pdo, $themesDir);
 $theme = $repo->getBySlugAndVersion($slug, $version);
 if (!$theme) {
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Tema bulunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Theme not found']);
     exit;
 }
 
@@ -128,7 +128,7 @@ if (!$result['ok']) {
     echo json_encode([
         'ok' => false,
         'error' => $result['error'] ?? 'PUBLISH_FAILED',
-        'message' => $result['message'] ?? 'Yayınlama başarısız',
+        'message' => $result['message'] ?? 'Publishing failed',
     ]);
     exit;
 }
@@ -145,7 +145,7 @@ try {
 
 echo json_encode([
     'ok' => true,
-    'message' => 'Site yayınlandı',
+    'message' => 'Site published',
     'release' => $result['release'],
     'theme' => ['slug' => $slug, 'version' => $version, 'name' => $theme['name']],
 ]);

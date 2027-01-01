@@ -246,14 +246,14 @@ final class FleetManager
     {
         self::ensure($pdo);
         $name = trim((string)($in['name'] ?? ''));
-        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Site adı zorunlu (1-120 karakter).');
+        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Site name is required (1-120 characters).');
         $url = self::normalizeUrl((string)($in['url'] ?? ''), 190);
-        if ($url === null) throw new InvalidArgumentException('Site adresi güvenli https adres olmalı (yerel geliştirme için http://127.0.0.1 veya http://localhost kabul edilir).');
+        if ($url === null) throw new InvalidArgumentException('Site URL must be a secure https address (http://127.0.0.1 or http://localhost accepted for local development).');
         $panelRaw = trim((string)($in['panel_url'] ?? ''));
         $panelUrl = $panelRaw === '' ? '' : (self::normalizeUrl($panelRaw, 255) ?? '');
-        if ($panelRaw !== '' && $panelUrl === '') throw new InvalidArgumentException('Panel adresi geçersiz.');
+        if ($panelRaw !== '' && $panelUrl === '') throw new InvalidArgumentException('Panel URL is invalid.');
         $key = trim((string)($in['key'] ?? ''));
-        if (strlen($key) < 16 || strlen($key) > 200) throw new InvalidArgumentException('Fleet anahtarı 16-200 karakter olmalı.');
+        if (strlen($key) < 16 || strlen($key) > 200) throw new InvalidArgumentException('Fleet key must be 16-200 characters.');
         $vault = new IntegrationVault($pdo, $storageDir);
         $enc = $vault->encryptCredentials(['key' => $key]);
         try {
@@ -281,7 +281,7 @@ final class FleetManager
     public static function pingSite(PDO $pdo, string $storageDir, int $id, ?callable $http = null, ?string $endpoint = null): array
     {
         $row = self::raw($pdo, $id);
-        if ($row === null) throw new InvalidArgumentException('Fleet sitesi bulunamadı.');
+        if ($row === null) throw new InvalidArgumentException('Fleet site not found.');
         $key = '';
         try {
             $vault = new IntegrationVault($pdo, $storageDir);
@@ -295,7 +295,7 @@ final class FleetManager
         $error = '';
         $meta = [];
         try {
-            if ($key === '') throw new RuntimeException('Fleet anahtarı çözülemedi.');
+            if ($key === '') throw new RuntimeException('Fleet key could not be decrypted.');
             $res = $http('GET', $endpoint, ['Accept: application/json', 'X-Fleet-Key: ' . $key], '', 10);
             $code = (int)($res['status'] ?? 0);
             $json = json_decode((string)($res['body'] ?? ''), true);
@@ -304,25 +304,25 @@ final class FleetManager
                 $serverMsg = is_array($json) ? (string)($json['message'] ?? $json['error'] ?? '') : '';
                 if ($serverMsg !== '') $error .= ' (' . mb_substr($serverMsg, 0, 120) . ')';
             } elseif (!is_array($json) || empty($json['ok']) || !is_array($json['data'] ?? null)) {
-                $error = 'Agent yanıtı geçersiz.';
+                $error = 'Agent response is invalid.';
             } else {
                 $meta = self::parseMeta((array)$json['data']);
                 $status = 'online';
             }
         } catch (Throwable $e) {
-            $error = 'Bağlantı hatası: ' . mb_substr($e->getMessage(), 0, 160);
+            $error = 'Connection error: ' . mb_substr($e->getMessage(), 0, 160);
         }
         if ($status === 'online') {
             $pdo->prepare("UPDATE fleet_sites SET status='online', last_seen_at=NOW(), last_error=NULL, meta_json=?, updated_at=NOW() WHERE id=?")
                 ->execute([json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id]);
         } else {
             $pdo->prepare("UPDATE fleet_sites SET status='offline', last_error=?, updated_at=NOW() WHERE id=?")
-                ->execute([$error !== '' ? $error : 'Bağlantı kurulamadı.', $id]);
+                ->execute([$error !== '' ? $error : 'Could not connect.', $id]);
         }
         return self::getSite($pdo, $storageDir, $id) ?? [];
     }
 
-    public const ACTIONS = ['rebuild' => 'Yeniden yayınla', 'cache_purge' => 'Cloudflare önbelleğini temizle'];
+    public const ACTIONS = ['rebuild' => 'Republish', 'cache_purge' => 'Purge Cloudflare cache'];
 
     /**
      * Secili bir sitede izinli bir Fleet aksiyonu calistirir (POST /api/fleet/agent).
@@ -333,7 +333,7 @@ final class FleetManager
     {
         if (!isset(self::ACTIONS[$action])) throw new InvalidArgumentException('Bilinmeyen Fleet aksiyonu.');
         $row = self::raw($pdo, $id);
-        if ($row === null) throw new InvalidArgumentException('Fleet sitesi bulunamadı.');
+        if ($row === null) throw new InvalidArgumentException('Fleet site not found.');
         $key = '';
         try {
             $vault = new IntegrationVault($pdo, $storageDir);
@@ -345,7 +345,7 @@ final class FleetManager
         $http = $http ?? [GscClient::class, 'http'];
         $result = ['site_id' => (int)$row['id'], 'site_name' => (string)$row['name'], 'action' => $action, 'status' => 'failed', 'message' => '', 'release' => null];
         try {
-            if ($key === '') throw new RuntimeException('Fleet anahtarı çözülemedi.');
+            if ($key === '') throw new RuntimeException('Fleet key could not be decrypted.');
             $res = $http('POST', $endpoint, [
                 'Accept: application/json',
                 'Content-Type: application/json',
@@ -359,21 +359,21 @@ final class FleetManager
                 return $result;
             }
             if (!is_array($json) || empty($json['ok']) || !is_array($json['action'] ?? null)) {
-                $result['message'] = 'Agent aksiyon yanıtı geçersiz.';
+                $result['message'] = 'Agent action response is invalid.';
                 return $result;
             }
             $act = $json['action'];
             $ok = !empty($act['ok']);
             $skipped = !empty($act['skipped']);
             $result['status'] = $ok ? 'success' : ($skipped ? 'skipped' : 'failed');
-            $result['message'] = mb_substr(trim((string)($act['message'] ?? ($ok ? 'Tamamlandı.' : 'İşlem başarısız.'))), 0, 300);
+            $result['message'] = mb_substr(trim((string)($act['message'] ?? ($ok ? 'Completed.' : 'Action failed.'))), 0, 300);
             if (isset($act['result']['release']) && $act['result']['release'] !== '') $result['release'] = mb_substr((string)$act['result']['release'], 0, 120);
             if (is_array($json['data'] ?? null)) {
                 $pdo->prepare("UPDATE fleet_sites SET status='online', last_seen_at=NOW(), last_error=NULL, meta_json=?, updated_at=NOW() WHERE id=?")
                     ->execute([json_encode(self::parseMeta($json['data']), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $id]);
             }
         } catch (Throwable $e) {
-            $result['message'] = 'Bağlantı hatası: ' . mb_substr($e->getMessage(), 0, 160);
+            $result['message'] = 'Connection error: ' . mb_substr($e->getMessage(), 0, 160);
             try {
                 $pdo->prepare("UPDATE fleet_sites SET status='offline', last_error=?, updated_at=NOW() WHERE id=?")->execute([$result['message'], $id]);
             } catch (Throwable $ignored) {
@@ -391,8 +391,8 @@ final class FleetManager
     {
         if (!isset(self::ACTIONS[$action])) throw new InvalidArgumentException('Bilinmeyen Fleet aksiyonu.');
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn(int $v): bool => $v > 0)));
-        if ($ids === []) throw new InvalidArgumentException('En az bir site seçin.');
-        if (count($ids) > 50) throw new InvalidArgumentException('Tek seferde en fazla 50 site seçilebilir.');
+        if ($ids === []) throw new InvalidArgumentException('Select at least one site.');
+        if (count($ids) > 50) throw new InvalidArgumentException('At most 50 sites can be selected at once.');
         $out = [];
         foreach ($ids as $id) {
             try {

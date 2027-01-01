@@ -7,7 +7,7 @@ declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 requireRole('editor');
 // Otomatik ceviri (dis API + kota) kapaliysa (ayar) calismaz.
-if (function_exists('feature_enabled') && !feature_enabled($pdo, 'feature_translate', true)) fail('disabled', 403, ['message' => 'Çeviri özelliği kapalı.']);
+if (function_exists('feature_enabled') && !feature_enabled($pdo, 'feature_translate', true)) fail('disabled', 403, ['message' => 'Translation feature is off.']);
 $langs = ['en', 'ar', 'es', 'fr', 'it', 'de', 'pt', 'ru'];
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
 $b = body();
@@ -118,7 +118,7 @@ function mm_translate_plain(string $text, string $lang): string {
             $j = json_decode($raw, true);
             $t = trim((string)($j['responseData']['translatedText'] ?? ''));
             if ($t === '' || strcasecmp($t, 'invalid email') === 0 || stripos($t, 'query length limit exceeded') !== false) {
-                throw new RuntimeException('ceviri basarisiz: ' . mb_substr($t === '' ? 'bos yanit' : $t, 0, 80));
+                throw new RuntimeException('translation failed: ' . mb_substr($t === '' ? 'bos yanit' : $t, 0, 80));
             }
             if (!empty($j['quotaFinished'])) throw new RuntimeException('gunluk ceviri kotasi doldu, yarin tekrar dene.');
             $done[] = $t;
@@ -212,7 +212,7 @@ if (!empty($SITE_TRANSLATE_RUN)) {
         } // if quota
     } catch (Throwable $e) {
         error_log('site-translate: ' . $e->getMessage());
-        fail('translate', 502, ['detail' => 'Site çevirisi yarıda kesildi, tekrar dene.']);
+        fail('translate', 502, ['detail' => 'Site translation was interrupted, try again.']);
     }
     $publication = site_rebuild();
     out_with_publication(['ok' => true, 'lang' => $lang, 'report' => $report], $publication);

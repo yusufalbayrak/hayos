@@ -177,7 +177,7 @@ final class ContentBrief
             'nedir' => 1, 'nasil' => 1, 'hangi' => 1, 'icin' => 1, 'mi' => 1, 'mu' => 1, 'midir' => 1,
             'neden' => 1, 'kimdir' => 1, 'nerede' => 1, 'kadar' => 1, 'daha' => 1, 've' => 1, 'ile' => 1,
             'bir' => 1, 'bu' => 1, 'olarak' => 1, 'mı' => 1, 'mıdır' => 1, 'midir?' => 1, 'nasıldır' => 1,
-            'nasıl' => 1, 'nerede' => 1, 'hangi' => 1, 'kimin' => 1, 'gibi' => 1, 'çok' => 1, 'en' => 1,
+            'nasıl' => 1, 'nerede' => 1, 'hangi' => 1, 'kimin' => 1, 'gibi' => 1, 'very' => 1, 'en' => 1,
         ];
         $parts = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($question, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $out = [];
@@ -320,7 +320,7 @@ final class ContentBrief
         $m = self::titleCase($subject);
         return [
             $m . ' nedir?',
-            $m . ' nasıl yapılır?',
+            $m . 'how is it done?',
             $m . ' kimler için uygun?',
             $m . ' fiyatları neye göre belirlenir?',
         ];

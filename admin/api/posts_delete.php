@@ -41,6 +41,6 @@ try {
     error_log('posts_delete: ' . $e->getMessage());
     fail('store', 500);
 }
-$publication = ($post['status'] ?? '') === 'published' ? site_rebuild() : ['ok' => true, 'message' => 'Yayın gerekmez'];
+$publication = ($post['status'] ?? '') === 'published' ? site_rebuild() : ['ok' => true, 'message' => 'Publishing is not needed'];
 audit('posts_delete');
 out_with_publication(['trashed' => true, 'id' => $id], $publication);

@@ -20,7 +20,7 @@ $input = body();
 $id = (int)($input['id'] ?? 0);
 if ($id <= 0) {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'MISSING_ID', 'message' => 'Tema ID gerekli']);
+    echo json_encode(['ok' => false, 'error' => 'MISSING_ID', 'message' => 'Theme ID is required']);
     exit;
 }
 
@@ -30,12 +30,12 @@ $stmt->execute([$id]);
 $theme = $stmt->fetch();
 if (!$theme) {
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Tema bulunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Theme not found']);
     exit;
 }
 if (($theme['status'] ?? '') === 'active') {
     http_response_code(409);
-    echo json_encode(['ok' => false, 'error' => 'ACTIVE_THEME_DELETE', 'message' => 'Aktif tema silinemez. Önce başka bir temayı etkinleştirin.']);
+    echo json_encode(['ok' => false, 'error' => 'ACTIVE_THEME_DELETE', 'message' => 'The active theme cannot be deleted. Activate another theme first.']);
     exit;
 }
 
@@ -43,7 +43,7 @@ if (($theme['status'] ?? '') === 'active') {
 $deleted = $repo->delete($id);
 if (!$deleted) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'DELETE_FAILED', 'message' => 'Veritabanından silinemedi']);
+    echo json_encode(['ok' => false, 'error' => 'DELETE_FAILED', 'message' => 'Could not be deleted from the database']);
     exit;
 }
 $path = (string)($theme['storage_path'] ?? '');
@@ -62,4 +62,4 @@ if ($real !== false && $base !== false && $real !== $base && str_starts_with($re
     @rmdir($real);
 }
 audit('theme.delete', (string)$theme['slug'] . ' ' . (string)$theme['version']);
-echo json_encode(['ok' => true, 'message' => 'Tema silindi']);
+echo json_encode(['ok' => true, 'message' => 'Theme deleted']);

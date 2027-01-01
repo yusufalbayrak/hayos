@@ -18,21 +18,21 @@ $path = (string)($_GET['path'] ?? '');
 $repo = new ThemeRepository($pdo, $config['paths']['themes_dir'] ?? __DIR__ . '/../../storage/themes');
 $active = $repo->getActive();
 if (!$active) {
-    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Etkin tema yok']);
+    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme']);
     exit;
 }
 
 $full = ThemeEditor::resolveSafePath((string)$active['storage_path'], $path);
 if ($full === '') {
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'NOT_FOUND', 'message' => 'Dosya düzenlenemez veya bulunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'NOT_FOUND', 'message' => 'File cannot be edited or was not found']);
     exit;
 }
 
 $content = file_get_contents($full);
 if ($content === false) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'READ_FAILED', 'message' => 'Dosya okunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'READ_FAILED', 'message' => 'File could not be read']);
     exit;
 }
 
@@ -67,7 +67,7 @@ if ($backingSlug !== null) $payload['page_backed'] = $backingSlug;
 $out = json_encode($payload);
 if ($out === false) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'ENCODING', 'message' => 'Dosya içeriği kodlanamadı (kodlama sorunu).']);
+    echo json_encode(['ok' => false, 'error' => 'ENCODING', 'message' => 'File content could not be encoded (encoding problem).']);
     exit;
 }
 echo $out;

@@ -38,7 +38,7 @@ foreach ($allowed as $key) {
     $value = trim((string)$body[$key]);
     if (preg_match('/[\x00-\x08\x0A\x0B\x0C\x0D\x0E-\x1F\x7F]/', $value)) fail('invalid_value', 422, ['field' => $key]);
     if (in_array($key, ['site_name', 'author_name'], true) && $value === '') fail('required', 422, ['field' => $key]);
-    if ($key === 'role' && !in_array($value, ['Marka Danışmanı', 'SEO Danışmanı', 'Web Stratejisti', 'Dijital Pazarlama Danışmanı', 'İçerik Stratejisti', 'Yönetici'], true)) fail('role', 422, ['field' => $key, 'message' => 'Geçerli bir unvan seçin.']);
+    if ($key === 'role' && !in_array($value, ['Marka Danışmanı', 'SEO Danışmanı', 'Web Stratejisti', 'Dijital Pazarlama Danışmanı', 'İçerik Stratejisti', 'Yönetici'], true)) fail('role', 422, ['field' => $key, 'message' => 'Select a valid title.']);
     if ($key === 'domain') {
         $host = strtolower((string)(parse_url(str_contains($value, '://') ? $value : 'https://' . $value, PHP_URL_HOST) ?: ''));
         if ($host === '' || !preg_match('/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $host)) {
@@ -49,7 +49,7 @@ foreach ($allowed as $key) {
     if ($key === 'email' && $value !== '' && !filter_var($value, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['field' => $key]);
     // Telefon/konum tema ciktisinda href ve JSON-LD'ye gomulur: tirnak ve
     // kose parantez tasinamaz (cikti butunlugu).
-    if (in_array($key, ['phone', 'location'], true) && preg_match('/["<>]/', $value)) fail('invalid_value', 422, ['field' => $key, 'message' => 'Tırnak işareti kullanılamaz.']);
+    if (in_array($key, ['phone', 'location'], true) && preg_match('/["<>]/', $value)) fail('invalid_value', 422, ['field' => $key, 'message' => 'Quotation marks cannot be used.']);
     if (in_array($key, ['social_x', 'social_linkedin', 'social_instagram', 'newsletter_webhook'], true)
         && $value !== '' && (!preg_match('#^https://#i', $value) || !filter_var($value, FILTER_VALIDATE_URL))) fail('url', 422, ['field' => $key]);
     // Davranis: logo/avatar/favicon icin `..` reddedilir; yerel yollar ortak
@@ -64,25 +64,25 @@ foreach ($allowed as $key) {
     if ($key === 'default_lang' && !in_array($value, ['tr', 'en'], true)) fail('lang', 422, ['field' => $key]);
     if ($key === 'timezone' && !in_array($value, timezone_identifiers_list(), true)) fail('timezone', 422, ['field' => $key]);
     if ($key === 'panel_edition' && !in_array($value, ['core', 'pro', 'commerce'], true)) {
-        fail('edition', 422, ['field' => $key, 'message' => 'Geçerli bir paket seçin (core, pro, commerce).']);
+        fail('edition', 422, ['field' => $key, 'message' => 'Select a valid package (core, pro, commerce).']);
     }
     // Yerel is schema.org: ulke kodu iki harf, koordinatlar gecerli aralikta.
     if ($key === 'address_country' && $value !== '' && !preg_match('/^[A-Za-z]{2}$/', $value)) {
-        fail('country', 422, ['field' => $key, 'message' => 'Ülke kodu iki harf olmalı (TR, DE...).']);
+        fail('country', 422, ['field' => $key, 'message' => 'Country code must be two letters (TR, DE...).']);
     }
     if (in_array($key, ['geo_lat', 'geo_lng'], true) && $value !== '') {
-        if (!is_numeric($value)) fail('geo', 422, ['field' => $key, 'message' => 'Koordinat sayı olmalı.']);
+        if (!is_numeric($value)) fail('geo', 422, ['field' => $key, 'message' => 'Coordinates must be numbers.']);
         $lim = $key === 'geo_lat' ? 90.0 : 180.0;
         if ((float)$value < -$lim || (float)$value > $lim) {
-            fail('geo', 422, ['field' => $key, 'message' => 'Koordinat geçerli aralık dışında.']);
+            fail('geo', 422, ['field' => $key, 'message' => 'Coordinates are outside the valid range.']);
         }
     }
     // Anasayfa secimi: bos (tema varsayilani) ya da kayitli sayfa id'si.
     if ($key === 'static_page_home' && $value !== '') {
-        if (!ctype_digit($value)) fail('static_page_home', 422, ['field' => $key, 'message' => 'Geçerli bir sayfa seçin.']);
+        if (!ctype_digit($value)) fail('static_page_home', 422, ['field' => $key, 'message' => 'Select a valid page.']);
         $chk = $pdo->prepare('SELECT 1 FROM pages WHERE id = ? LIMIT 1');
         $chk->execute([(int)$value]);
-        if (!$chk->fetchColumn()) fail('static_page_home', 422, ['field' => $key, 'message' => 'Seçili sayfa bulunamadı.']);
+        if (!$chk->fetchColumn()) fail('static_page_home', 422, ['field' => $key, 'message' => 'Selected page not found.']);
     }
     if ($key === 'newsletter_provider' && $value !== '' && !in_array($value, ['mailchimp', 'brevo', 'custom'], true)) fail('provider', 422, ['field' => $key]);
     if ($key === 'smtp_port' && $value !== '' && (!ctype_digit($value) || (int)$value < 1 || (int)$value > 65535)) fail('smtp_port', 422, ['field' => $key]);
@@ -90,16 +90,16 @@ foreach ($allowed as $key) {
         $value = strtolower(trim($value));
         if ($value !== '') {
             if (mb_strlen($value) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $value) || PostsArchive::reserved($value)) {
-                fail('invalid_value', 422, ['field' => $key, 'message' => 'Adres küçük harf, rakam ve tireden oluşmalı (ör. yazilar).']);
+                fail('invalid_value', 422, ['field' => $key, 'message' => 'The address must use lowercase letters, digits and hyphens (e.g. posts).']);
             }
             $chk = $pdo->prepare("SELECT 1 FROM pages WHERE slug = ? AND status <> 'archived' LIMIT 1");
             $chk->execute([$value]);
-            if ($chk->fetchColumn()) fail('invalid_value', 422, ['field' => $key, 'message' => 'Bu adres başka bir sayfada kullanılıyor.']);
+            if ($chk->fetchColumn()) fail('invalid_value', 422, ['field' => $key, 'message' => 'This address is used by another page.']);
         }
     }
-    if ($key === 'posts_page_title' && mb_strlen($value) > 120) fail('too_long', 422, ['field' => $key, 'message' => 'Arşiv başlığı en fazla 120 karakter olabilir.']);
-    if ($key === 'posts_page_subtitle' && mb_strlen($value) > 200) fail('too_long', 422, ['field' => $key, 'message' => 'Arşiv alt başlığı en fazla 200 karakter olabilir.']);
-    if ($key === 'posts_page_description' && mb_strlen($value) > 300) fail('too_long', 422, ['field' => $key, 'message' => 'Arşiv açıklaması en fazla 300 karakter olabilir.']);
+    if ($key === 'posts_page_title' && mb_strlen($value) > 120) fail('too_long', 422, ['field' => $key, 'message' => 'Archive title can be at most 120 characters.']);
+    if ($key === 'posts_page_subtitle' && mb_strlen($value) > 200) fail('too_long', 422, ['field' => $key, 'message' => 'Archive subtitle can be at most 200 characters.']);
+    if ($key === 'posts_page_description' && mb_strlen($value) > 300) fail('too_long', 422, ['field' => $key, 'message' => 'Archive description can be at most 300 characters.']);
     if (in_array($key, ['smtp_user', 'smtp_host'], true) && mb_strlen($value) > 255) fail('too_long', 422, ['field' => $key]);
     if ($key === 'smtp_from' && $value !== '' && !filter_var($value, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['field' => $key]);
     if ($key === 'smtp_pass') {
@@ -123,7 +123,7 @@ foreach ($allowed as $key) {
         if ($key === 'static_page_posts' && $value !== '') {
             $chk = $pdo->prepare('SELECT 1 FROM pages WHERE id = ? LIMIT 1');
             $chk->execute([(int)$value]);
-            if (!$chk->fetchColumn()) fail('static_page_posts', 422, ['field' => $key, 'message' => 'Seçili sayfa bulunamadı.']);
+            if (!$chk->fetchColumn()) fail('static_page_posts', 422, ['field' => $key, 'message' => 'Selected page not found.']);
         }
         // checkout/privacy/terms/distance: ayar anahtari degil sayfa amaci
         // yazilir (tek kaynak pages.purpose; yayinci buradan okur).
@@ -133,7 +133,7 @@ foreach ($allowed as $key) {
             if ($pid > 0) {
                 $chk = $pdo->prepare('SELECT 1 FROM pages WHERE id = ? LIMIT 1');
                 $chk->execute([$pid]);
-                if (!$chk->fetchColumn()) fail('static_page', 422, ['field' => $key, 'message' => 'Seçili sayfa bulunamadı.']);
+                if (!$chk->fetchColumn()) fail('static_page', 422, ['field' => $key, 'message' => 'Selected page not found.']);
             }
             $purposeAssign[$purpose] = $pid;
             continue;
@@ -150,7 +150,7 @@ foreach ($allowed as $key) {
         $okGsc = str_starts_with($value, 'sc-domain:')
             ? (bool)preg_match('/^sc-domain:[a-z0-9.-]+\.[a-z]{2,}$/i', $value)
             : (bool)preg_match('#^https?://[^\s"\'<>]+$#i', $value);
-        if (!$okGsc || mb_strlen($value) > 200) fail('invalid_value', 422, ['field' => $key, 'message' => 'sc-domain:ornek.com ya da https://ornek.com/ biciminde girin.']);
+        if (!$okGsc || mb_strlen($value) > 200) fail('invalid_value', 422, ['field' => $key, 'message' => 'Enter in sc-domain:example.com or https://example.com/ form.']);
     }
     if ($key === 'seo_gate_mode' && !in_array($value, ['off', 'warn', 'strict', ''], true)) fail('invalid_value', 422, ['field' => $key]);
     if ($key === 'perf_gate_mode' && !in_array($value, ['off', 'warn', 'strict', ''], true)) fail('invalid_value', 422, ['field' => $key]);
@@ -158,7 +158,7 @@ foreach ($allowed as $key) {
     if ($key === 'seo_score_min') {
         $value = trim($value);
         if ($value === '') $value = '0';
-        if (!preg_match('/^\d{1,3}$/', $value) || (int)$value > 100) fail('invalid_value', 422, ['field' => $key, 'message' => 'SEO skor eşiği 0-100 arasında bir sayı olmalı.']);
+        if (!preg_match('/^\d{1,3}$/', $value) || (int)$value > 100) fail('invalid_value', 422, ['field' => $key, 'message' => 'SEO score threshold must be a number between 0 and 100.']);
         $value = (string)(int)$value;
     }
     // AI tarayici politikasi: yalniz bilinen bot anahtarlari, normalize CSV.
@@ -191,7 +191,7 @@ try {
     $__slugConflict = false;
 }
 if ($__slugConflict && $__newSlugEffPreview !== PostsArchive::DEFAULT_SLUG) {
-    fail('invalid_value', 422, ['field' => 'posts_page_slug', 'message' => 'Yazılar sayfası adresi başka bir sayfada kullanılıyor; farklı bir adres girin.']);
+    fail('invalid_value', 422, ['field' => 'posts_page_slug', 'message' => 'The posts page address is used by another page; enter a different address.']);
 }
 $__oldSlugEff = $__archiveSlug((string)$__oldArchive['posts_page_slug'], (string)$__oldArchive['posts_page_title']);
 $__newSlugEff = $__archiveSlug(

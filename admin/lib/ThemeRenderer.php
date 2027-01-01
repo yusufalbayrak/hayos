@@ -102,7 +102,7 @@ class ThemeRenderer
     public function setEngine(string $engine): void
     {
         if (!in_array($engine, ThemeValidator::ALLOWED_ENGINES, true)) {
-            throw new \InvalidArgumentException('Geçersiz motor: ' . $engine);
+            throw new \InvalidArgumentException('Invalid engine: ' . $engine);
         }
         $this->engine = $engine;
     }
@@ -183,7 +183,7 @@ class ThemeRenderer
         // izin (theme_php) acikken calisir. setPhpEnabled(false) iken sunucu
         // tarafli degerlendirme YAPILMAZ; aksi halde bayrak olumsuz olur.
         if (!$this->phpEnabled) {
-            throw new RuntimeException('Tema PHP çalıştırması devre dışı');
+            throw new RuntimeException('Theme PHP execution is disabled');
         }
         if (!preg_match('/<\?(php|=)/i', $template)) return $template;
         $data = $this->data;
@@ -200,7 +200,7 @@ class ThemeRenderer
             $out = (string)ob_get_clean();
         } catch (Throwable $e) {
             if (ob_get_level() > 0) ob_end_clean();
-            throw new RuntimeException('Şablon PHP hatası: ' . $e->getMessage());
+            throw new RuntimeException('Template PHP error: ' . $e->getMessage());
         } finally {
             if (is_string($prev)) @chdir($prev);
         }
@@ -214,21 +214,21 @@ class ThemeRenderer
         $posts = [];
         for ($i = 1; $i <= 2; $i++) {
             $posts[] = [
-                'id' => $i, 'slug' => 'ornek-yazi-' . $i, 'title' => 'Örnek Yazı ' . $i,
-                'descr' => 'Örnek açıklama ' . $i, 'description' => 'Örnek açıklama ' . $i,
-                'summary' => 'Örnek özet ' . $i, 'category' => $i === 1 ? 'Reklam' : 'SEO',
+                'id' => $i, 'slug' => 'ornek-yazi-' . $i, 'title' => 'Sample Post ' . $i,
+                'descr' => 'Sample description ' . $i, 'description' => 'Sample description ' . $i,
+                'summary' => 'Sample summary ' . $i, 'category' => $i === 1 ? 'Reklam' : 'SEO',
                 'cover_image' => '', 'cover_alt' => '', 'url' => $domain . '/ornek-yazi-' . $i . '.html',
-                'body' => '<p>Örnek gövde ' . $i . '</p>', 'body_html' => '<p>Örnek gövde ' . $i . '</p>',
+                'body' => '<p>Sample body ' . $i . '</p>', 'body_html' => '<p>Sample body ' . $i . '</p>',
                 'faq' => [], 'faq_html' => '',
-                'json_ld' => '{"@context":"https://schema.org","@type":"BlogPosting","headline":"Örnek Yazı ' . $i . '"}',
+                'json_ld' => '{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sample Post ' . $i . '"}',
                 'published_at' => date('Y-m-d H:i:s', strtotime('-' . $i . ' days')),
                 'published_at_formatted' => date('d M Y', strtotime('-' . $i . ' days')),
                 'reading_minutes' => 3 + $i, 'reading_min' => 3 + $i, 'is_first' => ($i === 1),
             ];
         }
         $brand = [
-            'site_name' => 'Önizleme Sitesi', 'site_desc' => 'Tema önizlemesi için örnek içerik',
-            'author_name' => 'Örnek Yazar', 'author_bio' => 'Bu bir önizleme biyografisidir.',
+            'site_name' => 'Preview Site', 'site_desc' => 'Sample content for the theme preview',
+            'author_name' => 'Sample Author', 'author_bio' => 'This is a preview biography.',
             'author_avatar' => '', 'logo' => '', 'favicon' => '', 'theme_color' => '#6c5cff',
             'email' => '', 'phone' => '', 'location' => '',
             'social_x' => '', 'social_linkedin' => '', 'social_instagram' => '',
@@ -271,7 +271,7 @@ class ThemeRenderer
         $full = $this->resolve($name);
         $content = file_get_contents($full);
         if ($content === false) {
-            if ($mustExist) throw new RuntimeException("Şablon okunamadı: $name");
+            if ($mustExist) throw new RuntimeException("Template could not be read: $name");
             return '';
         }
         return $content;
@@ -281,10 +281,10 @@ class ThemeRenderer
     private function assertSafeName(string $name): void
     {
         if ($name === '' || str_contains($name, "\0")) {
-            throw new RuntimeException('Geçersiz şablon adı');
+            throw new RuntimeException('Invalid template name');
         }
         $base = realpath($this->themePath);
-        if ($base === false) throw new RuntimeException('Tema klasörü yok');
+        if ($base === false) throw new RuntimeException('Theme folder missing');
         $full = $base . '/' . ltrim(str_replace('\\', '/', $name), '/');
         $real = realpath($full);
         // Dosya henuz uretilmemisse dirname uzerinden kok kontrolu.
@@ -292,7 +292,7 @@ class ThemeRenderer
         // ayraç-sınırlı karşılaştırma gerekir.
         $check = $real ?: realpath(dirname($full));
         if ($check === false || ($check !== $base && !str_starts_with($check, $base . DIRECTORY_SEPARATOR))) {
-            throw new RuntimeException("Şablon tema dışına çıkamaz: $name");
+            throw new RuntimeException("Template cannot escape the theme: $name");
         }
     }
 
@@ -302,7 +302,7 @@ class ThemeRenderer
         $base = (string)realpath($this->themePath);
         $full = $base . '/' . ltrim(str_replace('\\', '/', $name), '/');
         if (!is_file($full)) {
-            throw new RuntimeException("Şablon dosyası bulunamadı: $name");
+            throw new RuntimeException("Template file not found: $name");
         }
         return $full;
     }

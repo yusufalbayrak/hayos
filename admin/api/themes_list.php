@@ -42,7 +42,7 @@ foreach ($themes as $t) {
         'tags' => array_values(array_filter(array_map('strval', (array)($manifest['tags'] ?? [])))),
         'preview_url' => '/admin/api/themes_preview.php?theme=' . rawurlencode((string)$t['slug']) . '&version=' . rawurlencode((string)$t['version']) . '&mode=desktop',
         'php_warning' => !empty($manifest['php_enabled'])
-            ? 'Bu tema sunucuda PHP kodu çalıştırır; yalnızca güvendiğiniz temaları yükleyin.'
+            ? 'This theme runs PHP code on the server; only upload themes you trust.'
             : null,
         'manifest' => [
             'schema_version' => $manifest['schema_version'] ?? null,

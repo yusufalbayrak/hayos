@@ -19,6 +19,6 @@ try {
     error_log('posts_archive: ' . $e->getMessage());
     fail('store', 500);
 }
-$publication = (($row['status'] ?? '') === 'published') ? site_rebuild() : ['ok' => true, 'message' => 'Yayın gerekmez'];
+$publication = (($row['status'] ?? '') === 'published') ? site_rebuild() : ['ok' => true, 'message' => 'Publishing is not needed'];
 audit('posts_archive', (string)$id);
 out_with_publication(['id' => $id, 'status' => 'archived'], $publication);

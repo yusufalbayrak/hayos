@@ -235,7 +235,7 @@ final class ContrastChecker
         foreach (['background', 'surface', 'text', 'muted', 'brand', 'line'] as $role) {
             if ($roles[$role] === null) {
                 $aliases = implode(', ', self::ROLES[$role]);
-                $add('MISSING_TOKEN', "Kök token bulunamadı: {$role} ({$aliases}); bu rolün kontrastı denetlenemedi.");
+                $add('MISSING_TOKEN', "Root token not found: {$role} ({$aliases}); contrast for this role could not be checked.");
             }
         }
         $fmt = static fn(?array $r): string => $r === null ? '-' : $r[0] . ' ' . self::hex($r[1]);
@@ -245,13 +245,13 @@ final class ContrastChecker
             $ratio = self::ratio($roles['text'][1], $roles['background'][1]);
             $ratios['text_on_bg'] = $ratio;
             if ($ratio < self::TEXT_MIN) {
-                $add('CONTRAST_TEXT', "Metin/arka plan kontrastı düşük: {$fmt($roles['text'])} / {$fmt($roles['background'])} = {$ratio}:1 (hedef ≥ 4.5:1).");
+                $add('CONTRAST_TEXT', "Text/background contrast is low: {$fmt($roles['text'])} / {$fmt($roles['background'])} = {$ratio}:1 (target ≥ 4.5:1).");
             }
             if ($roles['surface'] !== null && $roles['surface'][0] !== $roles['background'][0]) {
                 $sr = self::ratio($roles['text'][1], $roles['surface'][1]);
                 $ratios['text_on_surface'] = $sr;
                 if ($sr < self::TEXT_MIN) {
-                    $add('CONTRAST_TEXT', "Metin/yüzey kontrastı düşük: {$fmt($roles['text'])} / {$fmt($roles['surface'])} = {$sr}:1 (hedef ≥ 4.5:1).");
+                    $add('CONTRAST_TEXT', "Text/surface contrast is low: {$fmt($roles['text'])} / {$fmt($roles['surface'])} = {$sr}:1 (target ≥ 4.5:1).");
                 }
             }
         }
@@ -259,14 +259,14 @@ final class ContrastChecker
             $ratio = self::ratio($roles['muted'][1], $roles['background'][1]);
             $ratios['muted_on_bg'] = $ratio;
             if ($ratio < self::TEXT_MIN) {
-                $add('CONTRAST_MUTED', "Soluk metin kontrastı düşük: {$fmt($roles['muted'])} / {$fmt($roles['background'])} = {$ratio}:1 (hedef ≥ 4.5:1).");
+                $add('CONTRAST_MUTED', "Muted text contrast is low: {$fmt($roles['muted'])} / {$fmt($roles['background'])} = {$ratio}:1 (target ≥ 4.5:1).");
             }
         }
         if ($roles['background'] !== null && $roles['brand'] !== null) {
             $ratio = self::ratio($roles['brand'][1], $roles['background'][1]);
             $ratios['brand_on_bg'] = $ratio;
             if ($ratio < self::UI_MIN) {
-                $add('CONTRAST_BRAND', "Marka rengi arka planda zayıf: {$fmt($roles['brand'])} / {$fmt($roles['background'])} = {$ratio}:1 (hedef ≥ 3:1).");
+                $add('CONTRAST_BRAND', "Brand colour is weak on the background: {$fmt($roles['brand'])} / {$fmt($roles['background'])} = {$ratio}:1 (target ≥ 3:1).");
             }
             if ($roles['brand_ink'] !== null) {
                 $onRatio = self::ratio($roles['brand_ink'][1], $roles['brand'][1]);
@@ -281,7 +281,7 @@ final class ContrastChecker
             }
             $ratios['on_brand'] = $onRatio;
             if ($onRatio < self::TEXT_MIN) {
-                $add('CONTRAST_ON_BRAND', "Marka rengi üzerindeki metin kontrastı düşük: {$onDesc} / {$fmt($roles['brand'])} = {$onRatio}:1 (hedef ≥ 4.5:1).");
+                $add('CONTRAST_ON_BRAND', "Text contrast on the brand colour is low: {$onDesc} / {$fmt($roles['brand'])} = {$onRatio}:1 (target ≥ 4.5:1).");
             }
         }
         return ['tokens' => $tokens, 'ratios' => $ratios, 'warnings' => $warnings];

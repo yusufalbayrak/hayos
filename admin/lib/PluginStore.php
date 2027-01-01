@@ -38,35 +38,35 @@ final class PluginStore
         $fail = static fn(string $e): array => ['ok' => false, 'error' => $e, 'items' => []];
         if ((int)($raw['schema_version'] ?? 1) !== 1) return $fail('Katalog schema_version desteklenmiyor.');
         $items = $raw['items'] ?? null;
-        if (!is_array($items)) return $fail('Katalog items dizisi gerekli.');
-        if (count($items) > self::MAX_ITEMS) return $fail('Katalog çok fazla öğe içeriyor.');
+        if (!is_array($items)) return $fail('Catalog items array is required.');
+        if (count($items) > self::MAX_ITEMS) return $fail('Catalog contains too many items.');
         $out = [];
         $seen = [];
         foreach ($items as $i => $it) {
-            if (!is_array($it)) return $fail("items[$i] nesne olmalı.");
+            if (!is_array($it)) return $fail("items[$i] must be an object.");
             $slug = trim((string)($it['slug'] ?? ''));
-            if (!PluginManager::slugValid($slug)) return $fail("items[$i] slug geçersiz.");
-            if (isset($seen[$slug])) return $fail("items[$i] slug tekrarı: $slug");
+            if (!PluginManager::slugValid($slug)) return $fail("items[$i] slug is invalid.");
+            if (isset($seen[$slug])) return $fail("items[$i] duplicate slug: $slug");
             $seen[$slug] = true;
             $name = trim((string)($it['name'] ?? ''));
             if ($name === '' || mb_strlen($name) > 120) return $fail("items[$i] name zorunlu (1-120).");
             $version = trim((string)($it['version'] ?? ''));
-            if (!preg_match('/^\d+\.\d+(?:\.\d+)?(?:-[A-Za-z0-9.-]+)?$/', $version)) return $fail("items[$i] version geçersiz.");
+            if (!preg_match('/^\d+\.\d+(?:\.\d+)?(?:-[A-Za-z0-9.-]+)?$/', $version)) return $fail("items[$i] version is invalid.");
             $type = in_array(($it['type'] ?? 'free'), ['free', 'paid'], true) ? (string)($it['type'] ?? 'free') : 'free';
             $licenseReq = array_key_exists('license_required', $it) ? (bool)$it['license_required'] : ($type === 'paid');
             $url = trim((string)($it['zip_url'] ?? ''));
-            if (!\MiniCms\Services\UpdateService::urlAllowed($url)) return $fail("items[$i] zip_url güvenli https adres olmalı.");
+            if (!\MiniCms\Services\UpdateService::urlAllowed($url)) return $fail("items[$i] zip_url must be a secure https address.");
             $fileVer = \MiniCms\Services\UpdateService::parseVersion(rawurldecode((string)(parse_url($url, PHP_URL_PATH) ?: '')));
             // zip adi hayos-vX surumune zorlanmaz; eklenti paketi farkli adlandirilabilir.
             $sha = strtolower(trim((string)($it['sha256'] ?? '')));
-            if (!preg_match('/^[a-f0-9]{64}$/', $sha)) return $fail("items[$i] sha256 64 haneli hex olmalı.");
+            if (!preg_match('/^[a-f0-9]{64}$/', $sha)) return $fail("items[$i] sha256 must be 64 hex characters.");
             $homepage = trim((string)($it['homepage'] ?? ''));
-            if ($homepage !== '' && !\MiniCms\Services\UpdateService::urlAllowed($homepage)) return $fail("items[$i] homepage güvenli https adres olmalı.");
+            if ($homepage !== '' && !\MiniCms\Services\UpdateService::urlAllowed($homepage)) return $fail("items[$i] homepage must be a secure https address.");
             $priceCents = isset($it['price_cents']) && is_numeric($it['price_cents']) ? max(0, (int)$it['price_cents']) : 0;
             $currency = strtoupper(trim((string)($it['currency'] ?? 'TRY')));
             if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) $currency = 'TRY';
             $sellerSlug = trim((string)($it['seller_slug'] ?? ''));
-            if ($sellerSlug !== '' && !PluginManager::slugValid($sellerSlug)) return $fail("items[$i] seller_slug geçersiz.");
+            if ($sellerSlug !== '' && !PluginManager::slugValid($sellerSlug)) return $fail("items[$i] seller_slug is invalid.");
             $out[] = [
                 'slug' => $slug,
                 'name' => $name,
@@ -75,7 +75,7 @@ final class PluginStore
                 'author' => mb_substr(trim((string)($it['author'] ?? '')), 0, 120),
                 'type' => $type,
                 'license_required' => $licenseReq,
-                'price' => mb_substr(trim((string)($it['price'] ?? ($type === 'paid' ? 'Ücretli' : 'Ücretsiz'))), 0, 40),
+                'price' => mb_substr(trim((string)($it['price'] ?? ($type === 'paid' ? 'Paid' : 'Free'))), 0, 40),
                 'price_cents' => $priceCents,
                 'currency' => $currency,
                 'seller_slug' => $sellerSlug,
@@ -96,16 +96,16 @@ final class PluginStore
     public static function refresh(PDO $pdo, string $storageDir, ?string $urlOverride = null, ?callable $http = null): array
     {
         $url = trim((string)($urlOverride ?? LicenseManager::setting($pdo, 'store_catalog_url')));
-        if ($url === '') throw new InvalidArgumentException('Katalog adresi tanımlı değil.');
-        if (!\MiniCms\Services\UpdateService::urlAllowed($url)) throw new InvalidArgumentException('Katalog adresi güvenli https URL olmalı.');
+        if ($url === '') throw new InvalidArgumentException('Catalog URL is not configured.');
+        if (!\MiniCms\Services\UpdateService::urlAllowed($url)) throw new InvalidArgumentException('Catalog URL must be a secure https URL.');
         $http = $http ?? [GscClient::class, 'http'];
         $res = $http('GET', $url, ['Accept: application/json'], '', 15);
         $status = (int)($res['status'] ?? 0);
         if ($status !== 200) throw new RuntimeException('Katalog indirilemedi (HTTP ' . $status . ').');
         $body = (string)($res['body'] ?? '');
-        if ($body === '' || strlen($body) > self::MAX_FEED_BYTES) throw new RuntimeException('Katalog boyutu geçersiz.');
+        if ($body === '' || strlen($body) > self::MAX_FEED_BYTES) throw new RuntimeException('Catalog size is invalid.');
         $raw = json_decode($body, true);
-        if (!is_array($raw)) throw new RuntimeException('Katalog geçersiz JSON.');
+        if (!is_array($raw)) throw new RuntimeException('Catalog is not valid JSON.');
         $norm = self::normalize($raw);
         if (!$norm['ok']) throw new RuntimeException((string)$norm['error']);
         // Onaylı yerel satıcı ürünlerini uzak katalogla birleştir.
@@ -156,7 +156,7 @@ final class PluginStore
                 'author' => (string)($r['author'] ?? ''),
                 'type' => $type,
                 'license_required' => (bool)$r['license_required'],
-                'price' => $priceCents > 0 ? number_format($priceCents / 100, 2, ',', '.') . ' ' . $currency : ($type === 'paid' ? 'Ücretli' : 'Ücretsiz'),
+                'price' => $priceCents > 0 ? number_format($priceCents / 100, 2, ',', '.') . ' ' . $currency : ($type === 'paid' ? 'Paid' : 'Free'),
                 'price_cents' => $priceCents,
                 'currency' => $currency,
                 'seller_slug' => (string)$r['seller_slug'],
@@ -201,10 +201,10 @@ final class PluginStore
     {
         $item = null;
         foreach ((array)($catalog['items'] ?? []) as $it) if (($it['slug'] ?? '') === $slug) { $item = $it; break; }
-        if ($item === null) throw new InvalidArgumentException('Paket katalogda bulunamadı: ' . $slug);
+        if ($item === null) throw new InvalidArgumentException('Package not found in the catalog: ' . $slug);
         if (!empty($item['license_required']) || ($item['type'] ?? 'free') === 'paid') {
             if (!LicenseManager::isActive($pdo, $storageDir, $slug, $siteDomain)) {
-                throw new RuntimeException('Bu eklenti için geçerli bir lisans gerekli. Lisans anahtarını Mağaza ekranından ekleyin.');
+                throw new RuntimeException('A valid licence is required for this plugin. Add the licence key from the Store screen.');
             }
         }
         $zip = $download !== null ? (string)$download($item) : \MiniCms\Services\UpdateService::downloadToTemp((string)$item['zip_url']);
@@ -212,7 +212,7 @@ final class PluginStore
         try {
             $actual = hash_file('sha256', $zip);
             if (!is_string($actual) || !hash_equals((string)$item['sha256'], strtolower($actual))) {
-                throw new RuntimeException('Paket sha256 doğrulaması başarısız (checksum).');
+                throw new RuntimeException('Package sha256 verification failed (checksum).');
             }
             $plugin = $pm->installZip($zip, basename((string)(parse_url((string)$item['zip_url'], PHP_URL_PATH) ?: 'plugin.zip')));
             return ['plugin' => $plugin, 'item' => ['slug' => $slug, 'name' => $item['name'], 'version' => $item['version']]];

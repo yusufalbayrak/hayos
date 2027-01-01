@@ -29,10 +29,10 @@ final class CachePurge
         $token = trim((string)($c['api_token'] ?? ''));
         $zone = trim((string)($c['zone_id'] ?? ''));
         if ($token === '' || $zone === '') {
-            return ['ok' => false, 'skipped' => true, 'error' => 'not_configured', 'message' => 'Cloudflare entegrasyonu tanımlı değil.'];
+            return ['ok' => false, 'skipped' => true, 'error' => 'not_configured', 'message' => 'Cloudflare integration is not configured.'];
         }
         if (!preg_match('/^[a-f0-9]{32}$/i', $zone) || strlen($token) < 20) {
-            return ['ok' => false, 'skipped' => false, 'error' => 'bad_credentials', 'message' => 'Cloudflare token/zone bilgileri geçersiz.'];
+            return ['ok' => false, 'skipped' => false, 'error' => 'bad_credentials', 'message' => 'Cloudflare token/zone details are invalid.'];
         }
         $http = $http ?? [GscClient::class, 'http'];
         $url = 'https://api.cloudflare.com/client/v4/zones/' . rawurlencode($zone) . '/purge_cache';
@@ -45,7 +45,7 @@ final class CachePurge
             'skipped' => false,
             'http' => $status,
             'error' => $ok ? '' : ('http_' . $status),
-            'message' => $ok ? 'Cloudflare önbelleği temizlendi.' : ('Cloudflare purge başarısız (HTTP ' . $status . ').'),
+            'message' => $ok ? 'Cloudflare cache purged.' : ('Cloudflare purge failed (HTTP ' . $status . ').'),
             'at' => date('c'),
         ];
         $dir = rtrim($storageDir, '/') . '/cache';

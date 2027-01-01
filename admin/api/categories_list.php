@@ -65,6 +65,6 @@ try {
     }
 } catch (Throwable $e) {
     error_log('categories_list: ' . $e->getMessage());
-    fail('store', 500, ['message' => 'Kategoriler okunamadı (veritabanı hatası).']);
+    fail('store', 500, ['message' => 'Categories could not be read (database error).']);
 }
 out(['ok' => true, 'categories' => $categories ?? []]);

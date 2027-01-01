@@ -15,7 +15,7 @@ $res = StoreOrders::handleStripeWebhook($pdo, $storage, $raw, $sig);
 if (empty($res['ok'])) {
     $code = (string)($res['error'] ?? 'webhook');
     $http = in_array($code, ['signature'], true) ? 400 : ($code === 'order_not_found' ? 404 : ($code === 'webhook_secret_missing' ? 409 : 400));
-    fail($code, $http, ['message' => (string)($res['message'] ?? 'Webhook işlenemedi.')]);
+    fail($code, $http, ['message' => (string)($res['message'] ?? 'Webhook could not be processed.')]);
 }
 audit('store_webhook', (string)($res['event'] ?? '') . ' ' . (!empty($res['handled']) ? 'handled' : 'ignored'));
 out(['ok' => true, 'handled' => !empty($res['handled']), 'event' => (string)($res['event'] ?? '')]);

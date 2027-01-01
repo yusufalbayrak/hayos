@@ -47,7 +47,7 @@ $storageMark = $storageRoot . '/logs/publish-due.last';
 $cronMark = $storageMark;
 $health['cron_last'] = is_file($cronMark) ? date('d.m.Y H:i', (int)filemtime($cronMark)) : 'bilinmiyor';
 // Disk / storage
-$health['disk_free'] = function_exists('disk_free_space') ? round((float)disk_free_space($root) / 1073741824, 1) . ' GB boş' : '?';
+$health['disk_free'] = function_exists('disk_free_space') ? round((float)disk_free_space($root) / 1073741824, 1) . ' GB free' : '?';
 $upSize = 0;
 $upDir = $storageRoot . '/uploads';
 if (is_dir($upDir)) {
@@ -92,11 +92,11 @@ try {
     $rows = $pdo->query("SELECT k, v FROM settings WHERE k IN ('site_name','author_name','domain')")->fetchAll();
     $map = [];
     foreach ($rows as $r) $map[$r['k']] = trim((string)$r['v']);
-    foreach (['site_name' => 'Site adı', 'author_name' => 'Yazar adı', 'domain' => 'Alan adı'] as $k => $lbl) {
+    foreach (['site_name' => 'Site name', 'author_name' => 'Author name', 'domain' => 'Domain'] as $k => $lbl) {
         if (($map[$k] ?? '') === '') $missing[] = $lbl;
     }
 } catch (Throwable $e) {
-    $missing[] = 'ayarlar okunamadı';
+    $missing[] = 'settings could not be read';
 }
 $health['missing'] = $missing;
 // Yonlendirme sayisi (settings tabanli; yayinda .redirects.json).
@@ -129,7 +129,7 @@ foreach (['content_pages' => 'pages', 'content_posts' => 'posts', 'content_categ
     try {
         $health[$key] = (int)$pdo->query("SELECT COUNT(*) FROM `{$table}`")->fetchColumn();
     } catch (Throwable $e) {
-        $health[$key] = 'tablo yok';
+        $health[$key] = 'table missing';
     }
 }
 // Disk uyarisi: shared hosting kotasi icin erken sinyal.

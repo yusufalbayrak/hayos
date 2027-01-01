@@ -51,7 +51,7 @@ try {
     $broken = $repo->brokenRefs($upDir);
 } catch (Throwable $e) {
     error_log('media_list brokenRefs: ' . $e->getMessage());
-    fail('media_scan_failed', 500, ['message' => 'Kırık referans taraması başarısız (DB hatası); sonuçlar eksik olabilir.']);
+    fail('media_scan_failed', 500, ['message' => 'Broken reference scan failed (DB error); results may be incomplete.']);
 }
 // Aktif tema gorselleri (salt-okunur; secicide/yazida `assets/...` olarak kullanilir).
 // Kutuphaneye aktarilmis olanlar listelenmez: ayni gorsel iki kez gorunmesin.

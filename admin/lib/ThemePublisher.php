@@ -123,7 +123,7 @@ if (!function_exists('tr_date_faz8')) {
         $d = substr($iso, 0, 10);
         $p = explode('-', $d);
         if (count($p) !== 3) return '';
-        $ay = ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+        $ay = ['', 'Oca', 'Feb', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Aug', 'Eyl', 'Eki', 'Kas', 'Ara'];
         return ltrim($p[2], '0') . ' ' . ($ay[(int)$p[1]] ?? '') . ' ' . $p[0];
     }
 }

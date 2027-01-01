@@ -9,10 +9,12 @@ $b = body();
 $to = trim((string)($b['to'] ?? ''));
 if (!\MiniCms\Support\Validator::email($to)) fail('email', 422);
 $subject = trim((string)($b['subject'] ?? ''));
-if ($subject === '') $subject = 'HayOS test e-postası';
+if ($subject === '') $subject = 'HayOS test e-mail';
 if (mb_strlen($subject) > 200) fail('too_long', 422, ['field' => 'subject']);
 try {
-    \MiniCms\Services\Mailer::send($pdo, $to, $subject, "HayOS panelinden gönderilen test e-postası.\n\nE-posta ayarlarınız SMTP üzerinden çalışıyor.");
+    \MiniCms\Services\Mailer::send($pdo, $to, $subject, "Test e-mail sent from the HayOS panel.
+
+Your e-mail settings work over SMTP.");
 } catch (\InvalidArgumentException $e) {
     fail('email', 422);
 } catch (\Throwable $e) {

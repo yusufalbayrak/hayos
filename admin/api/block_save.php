@@ -26,14 +26,14 @@ $content = (string)($input['content'] ?? '');
 
 if ($role === '') {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'MISSING_ROLE', 'message' => 'Blok rolü gerekli']);
+    echo json_encode(['ok' => false, 'error' => 'MISSING_ROLE', 'message' => 'Block role is required']);
     exit;
 }
 
 $allowedRoles = ['header', 'hero', 'features', 'content', 'cta', 'testimonials', 'contact', 'footer'];
 if (!in_array($role, $allowedRoles, true)) {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'INVALID_ROLE', 'message' => 'Geçersiz blok rolü: ' . $role]);
+    echo json_encode(['ok' => false, 'error' => 'INVALID_ROLE', 'message' => 'Invalid block role: ' . $role]);
     exit;
 }
 
@@ -41,14 +41,14 @@ $repo = new ThemeRepository($pdo, $config['paths']['themes_dir'] ?? __DIR__ . '/
 $active = $repo->getActive();
 if (!$active) {
     http_response_code(409);
-    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Etkin tema yok']);
+    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme']);
     exit;
 }
 
 $root = realpath((string)$active['storage_path']);
 if ($root === false || !is_dir($root)) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'THEME_MISSING', 'message' => 'Tema dosyaları bulunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'THEME_MISSING', 'message' => 'Theme files not found']);
     exit;
 }
 
@@ -58,7 +58,7 @@ if (!is_array($manifest)) $manifest = [];
 $blocks = $manifest['blocks'] ?? [];
 if (!is_array($blocks) || !isset($blocks[$role])) {
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'BLOCK_NOT_FOUND', 'message' => 'Bu temada "' . $role . '" rolünde blok tanımlı değil']);
+    echo json_encode(['ok' => false, 'error' => 'BLOCK_NOT_FOUND', 'message' => 'Bu temada "' . $role . '" role has no block defined']);
     exit;
 }
 
@@ -71,7 +71,7 @@ if (!is_string($relPath) || $relPath === '' || str_contains($relPath, "\0")
     || str_starts_with($relPath, '/') || str_starts_with($relPath, '\\')
     || preg_match('~(^|[/\\\\])\.\.($|[/\\\\])~', $relPath)) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'error' => 'PATH_TRAVERSAL', 'message' => 'Blok yolu tema dışına çıkamaz']);
+    echo json_encode(['ok' => false, 'error' => 'PATH_TRAVERSAL', 'message' => 'Block path cannot escape the theme']);
     exit;
 }
 $full = ThemeEditor::resolveSafePath($root, $relPath);
@@ -80,7 +80,7 @@ if ($full === '') {
     $dir = $root . '/' . dirname($relPath);
     if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
         http_response_code(500);
-        echo json_encode(['ok' => false, 'error' => 'CREATE_FAILED', 'message' => 'Blok klasörü oluşturulamadı']);
+        echo json_encode(['ok' => false, 'error' => 'CREATE_FAILED', 'message' => 'Block folder could not be created']);
         exit;
     }
     $full = $root . '/' . $relPath;
@@ -94,7 +94,7 @@ $phpOff = empty($manifest['php_enabled']);
 $validation = ThemeEditor::validateContent($relPath, $content, $scriptsOff, $phpOff);
 if (!$validation['ok']) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'Blok içeriği doğrulamadan geçemedi', 'issues' => $validation['errors']]);
+    echo json_encode(['ok' => false, 'error' => 'VALIDATION_FAILED', 'message' => 'Block content failed validation', 'issues' => $validation['errors']]);
     exit;
 }
 
@@ -103,7 +103,7 @@ $before = is_file($full) ? file_get_contents($full) : '';
 $written = file_put_contents($full, $content, LOCK_EX);
 if ($written === false) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'WRITE_FAILED', 'message' => 'Blok dosyası yazılamadı', 'issues' => []]);
+    echo json_encode(['ok' => false, 'error' => 'WRITE_FAILED', 'message' => 'Block file could not be written', 'issues' => []]);
     exit;
 }
 ThemeEditor::snapshot($pdo, (int)$active['id'], $relPath, $before !== false ? $before : '');
@@ -130,7 +130,7 @@ try {
     );
     $publication = $publisher->publish($active['slug'], $active['version']);
 } catch (Throwable $e) {
-    $publication = ['ok' => false, 'message' => 'Yayın hatası: ' . $e->getMessage()];
+    $publication = ['ok' => false, 'message' => 'Publish error: ' . $e->getMessage()];
 }
 
 if (empty($publication['ok'])) {
@@ -139,7 +139,7 @@ if (empty($publication['ok'])) {
         'ok' => true,
         'saved' => true,
         'publication' => $publication,
-        'message' => 'Blok kaydedildi ancak site yayınlanamadı.',
+        'message' => 'Block saved but the site could not be published.',
     ]);
     exit;
 }
@@ -148,5 +148,5 @@ echo json_encode([
     'ok' => true,
     'saved' => true,
     'publication' => $publication,
-    'message' => 'Blok kaydedildi ve site yeniden yayınlandı.',
+    'message' => 'Block saved and the site was republished.',
 ]);

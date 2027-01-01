@@ -68,9 +68,9 @@ final class SellerManager
         $name = trim((string)($in['name'] ?? ''));
         $email = strtolower(trim((string)($in['email'] ?? '')));
         $password = (string)($in['password'] ?? '');
-        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Satıcı adı zorunlu (en fazla 120 karakter).');
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Geçerli bir e-posta girin.');
-        if (strlen($password) < 8) throw new InvalidArgumentException('Şifre en az 8 karakter olmalı.');
+        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Seller name is required (max 120 characters).');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid e-mail.');
+        if (strlen($password) < 8) throw new InvalidArgumentException('Password must be at least 8 characters.');
         $slug = trim((string)($in['slug'] ?? ''));
         if ($slug === '') {
             $base = strtolower((string)preg_replace('/[^a-z0-9]+/', '-', self::ascii($name)));
@@ -78,15 +78,15 @@ final class SellerManager
             if ($slug === '') $slug = 'satici';
             $slug = substr($slug, 0, 56);
         }
-        if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $slug)) throw new InvalidArgumentException('Satıcı slug biçimi geçersiz (küçük harf, rakam, tire).');
+        if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $slug)) throw new InvalidArgumentException('Seller slug format is invalid (lowercase letters, digits, hyphen).');
         $rate = isset($in['commission_rate']) && $in['commission_rate'] !== '' ? (float)$in['commission_rate'] : 20.0;
-        if ($rate < 0 || $rate > 100) throw new InvalidArgumentException('Komisyon oranı 0-100 arasında olmalı.');
+        if ($rate < 0 || $rate > 100) throw new InvalidArgumentException('Commission rate must be between 0 and 100.');
         try {
             $st = $pdo->prepare('INSERT INTO sellers (slug, name, email, password_hash, status, commission_rate, payout_note, created_at, updated_at) VALUES (?,?,?,?,?,?,?,NOW(),NOW())');
             $st->execute([$slug, $name, $email, password_hash($password, PASSWORD_DEFAULT), 'active', $rate, mb_substr(trim((string)($in['payout_note'] ?? '')), 0, 1000)]);
             return self::mask(self::get($pdo, (int)$pdo->lastInsertId()) ?? []);
         } catch (PDOException $e) {
-            if (str_contains(strtolower($e->getMessage()), 'duplicate')) throw new InvalidArgumentException('Bu slug veya e-posta ile kayıtlı bir satıcı var.');
+            if (str_contains(strtolower($e->getMessage()), 'duplicate')) throw new InvalidArgumentException('A seller already exists with this slug or e-mail.');
             throw $e;
         }
     }
@@ -101,21 +101,21 @@ final class SellerManager
     public static function update(PDO $pdo, int $id, array $in): array
     {
         $row = self::get($pdo, $id);
-        if ($row === null) throw new InvalidArgumentException('Satıcı bulunamadı.');
+        if ($row === null) throw new InvalidArgumentException('Seller not found.');
         $name = array_key_exists('name', $in) ? trim((string)$in['name']) : (string)$row['name'];
         $email = array_key_exists('email', $in) ? strtolower(trim((string)$in['email'])) : (string)$row['email'];
         $status = array_key_exists('status', $in) ? (string)$in['status'] : (string)$row['status'];
         $rate = array_key_exists('commission_rate', $in) && $in['commission_rate'] !== '' ? (float)$in['commission_rate'] : (float)$row['commission_rate'];
         $payout = array_key_exists('payout_note', $in) ? mb_substr(trim((string)$in['payout_note']), 0, 1000) : (string)($row['payout_note'] ?? '');
-        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Satıcı adı geçersiz.');
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Geçerli bir e-posta girin.');
-        if (!in_array($status, self::STATUSES, true)) throw new InvalidArgumentException('Durum active veya suspended olmalı.');
-        if ($rate < 0 || $rate > 100) throw new InvalidArgumentException('Komisyon oranı 0-100 arasında olmalı.');
+        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Seller name is invalid.');
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid e-mail.');
+        if (!in_array($status, self::STATUSES, true)) throw new InvalidArgumentException('Status must be active or suspended.');
+        if ($rate < 0 || $rate > 100) throw new InvalidArgumentException('Commission rate must be between 0 and 100.');
         $sql = 'UPDATE sellers SET name=?, email=?, status=?, commission_rate=?, payout_note=?, updated_at=NOW()';
         $params = [$name, $email, $status, $rate, $payout];
         $password = (string)($in['password'] ?? '');
         if ($password !== '') {
-            if (strlen($password) < 8) throw new InvalidArgumentException('Şifre en az 8 karakter olmalı.');
+            if (strlen($password) < 8) throw new InvalidArgumentException('Password must be at least 8 characters.');
             $sql .= ', password_hash=?';
             $params[] = password_hash($password, PASSWORD_DEFAULT);
         }

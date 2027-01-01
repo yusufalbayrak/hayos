@@ -93,7 +93,7 @@ if ($active && isset($active['slug'], $active['version']) && (string)$active['sl
         );
         $publication = $publisher->publish($slug, (string)$active['version']);
     } catch (Throwable $e) {
-        $publication = ['ok' => false, 'message' => 'Yayın hatası: ' . $e->getMessage()];
+        $publication = ['ok' => false, 'message' => 'Publish error: ' . $e->getMessage()];
     }
 }
 

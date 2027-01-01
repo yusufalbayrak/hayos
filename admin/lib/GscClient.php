@@ -247,13 +247,13 @@ final class GscClient
     {
         $status = self::status($storageDir, $domain, $propertyOverride);
         if (!$status['connected']) {
-            return ['ok' => false, 'error' => 'not_connected', 'message' => 'Search Console bağlantısı yok: servis hesabı anahtarını yükleyin.'];
+            return ['ok' => false, 'error' => 'not_connected', 'message' => 'No Search Console connection: upload the service account key.'];
         }
         if ($status['property'] === '') {
-            return ['ok' => false, 'error' => 'no_property', 'message' => 'GSC property tanımlı değil (site alan adı boş).'];
+            return ['ok' => false, 'error' => 'no_property', 'message' => 'GSC property is not configured (site domain is empty).'];
         }
         $cred = self::validateServiceAccount((string)@file_get_contents(self::credPath($storageDir)));
-        if ($cred === null) return ['ok' => false, 'error' => 'bad_credential', 'message' => 'Servis hesabı anahtarı geçersiz.'];
+        if ($cred === null) return ['ok' => false, 'error' => 'bad_credential', 'message' => 'Service account key is invalid.'];
         return self::fetchWithCredential($storageDir, $domain, $status['property'], $cred, $days, $http, false);
     }
 
@@ -266,9 +266,9 @@ final class GscClient
     public static function fetchWithCredential(string $storageDir, string $domain, string $property, array $cred, int $days = 28, ?callable $http = null, bool $withIndex = false): array
     {
         if ($property === '') $property = self::property($domain);
-        if ($property === '') return ['ok' => false, 'error' => 'no_property', 'message' => 'GSC property tanımlı değil.'];
+        if ($property === '') return ['ok' => false, 'error' => 'no_property', 'message' => 'GSC property is not configured.'];
         $token = self::accessToken($storageDir, $cred, $http);
-        if ($token === '') return ['ok' => false, 'error' => 'auth', 'message' => 'Google OAuth belirteci alınamadı (anahtar yetkisiz ya da ağ hatası).'];
+        if ($token === '') return ['ok' => false, 'error' => 'auth', 'message' => 'Google OAuth token could not be obtained (key unauthorised or network error).'];
 
         $end = date('Y-m-d', time() - 86400 * 2); // GSC verisi 2 gun gecikmeli
         $start = date('Y-m-d', strtotime($end . ' -' . max(1, $days - 1) . ' days'));
@@ -278,7 +278,7 @@ final class GscClient
         $queryRows = self::query($property, $token, $range + ['dimensions' => ['query'], 'rowLimit' => 10], $http);
         $pageRows = self::query($property, $token, $range + ['dimensions' => ['page'], 'rowLimit' => 10], $http);
         if ($totalRows === [] && $queryRows === [] && $pageRows === []) {
-            return ['ok' => false, 'error' => 'empty', 'message' => 'Search Console yanıtı boş (property doğrulanmamış ya da veri yok olabilir).'];
+            return ['ok' => false, 'error' => 'empty', 'message' => 'Search Console response is empty (property unverified or no data).'];
         }
         $totals = self::summarize($totalRows)['total'];
         $report = [

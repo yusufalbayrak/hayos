@@ -184,5 +184,5 @@ try {
     }
 } catch (Throwable $e) {
     error_log('pages_list: ' . $e->getMessage());
-    fail('store', 500, ['message' => 'Sayfalar okunamadı (veritabanı hatası).']);
+    fail('store', 500, ['message' => 'Pages could not be read (database error).']);
 }

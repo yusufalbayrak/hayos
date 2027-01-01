@@ -16,7 +16,7 @@ global $pdo, $config;
 $repo = new ThemeRepository($pdo, $config['paths']['themes_dir'] ?? __DIR__ . '/../../storage/themes');
 $active = $repo->getActive();
 if (!$active) {
-    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Etkin tema yok', 'blocks' => []]);
+    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme', 'blocks' => []]);
     exit;
 }
 

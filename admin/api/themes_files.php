@@ -36,13 +36,13 @@ if (!$active || $root === false || !is_dir($root)) {
     }
 }
 if (!$active) {
-    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'Etkin tema yok', 'theme' => null, 'files' => []]);
+    echo json_encode(['ok' => false, 'error' => 'NO_ACTIVE_THEME', 'message' => 'No active theme', 'theme' => null, 'files' => []]);
     exit;
 }
 
 $root = $root !== false ? $root : realpath((string)$active['storage_path']);
 if ($root === false || !is_dir($root)) {
-    echo json_encode(['ok' => false, 'error' => 'THEME_MISSING', 'message' => 'Tema dosyaları bulunamadı', 'theme' => ['slug' => $active['slug'], 'version' => $active['version'], 'name' => $active['name']], 'files' => []]);
+    echo json_encode(['ok' => false, 'error' => 'THEME_MISSING', 'message' => 'Theme files not found', 'theme' => ['slug' => $active['slug'], 'version' => $active['version'], 'name' => $active['name']], 'files' => []]);
     exit;
 }
 
@@ -53,9 +53,9 @@ $templates = array_map('strval', (array)($manifest['templates'] ?? []));
 $roles = array_flip($templates);
 $label = static function (string $path) use ($roles): string {
     $slug = $roles[$path] ?? '';
-    $map = ['home' => 'Anasayfa', 'posts' => 'Yazılar listesi', 'post' => 'Yazı şablonu', 'not_found' => '404'];
+    $map = ['home' => 'Home', 'posts' => 'Posts list', 'post' => 'Post template', 'not_found' => '404'];
     if (isset($map[$slug])) return $map[$slug];
-    if (isset($roles[$path])) return 'Şablon';
+    if (isset($roles[$path])) return 'Template';
     return (string)basename($path);
 };
 

@@ -181,7 +181,7 @@ class AIThemeAdaptor
             'slug' => $slug,
             'version' => '1.0.0',
             'author' => '',
-            'description' => 'AI tek-dosya temadan uyarlanmistir.',
+            'description' => 'Adapted from an AI single-file theme.',
             'engine' => 'mustache',
             'templates' => $templateOrder,
             'blocks' => $blocksMap,
@@ -381,7 +381,10 @@ class AIThemeAdaptor
             . $blockCalls()
             . '<section class="posts-list" aria-label="Yazilar">' . "\n"
             . "{{#posts}}\n<article>\n<h2><a href=\"{{ url }}\">{{ title }}</a></h2>\n<p>{{ description }}</p>\n</article>\n{{/posts}}\n"
-            . "{{^posts}}\n<p>Hen&uuml;z yaz&#305; yok.</p>\n{{/posts}}\n"
+            . "{{^posts}}
+<p>No posts yet.</p>
+{{/posts}}
+"
             . "</section>\n"
             . $jsScriptAtEnd
             . "</body>\n</html>\n";
@@ -393,7 +396,10 @@ class AIThemeAdaptor
             . '<h1>{{ page.title }}</h1>' . "\n"
             . '<p>{{ page.description }}</p>' . "\n"
             . "{{#posts}}\n<article>\n<h2><a href=\"{{ url }}\">{{ title }}</a></h2>\n<p>{{ description }}</p>\n</article>\n{{/posts}}\n"
-            . "{{^posts}}\n<p>Hen&uuml;z yaz&#305; yok.</p>\n{{/posts}}\n"
+            . "{{^posts}}
+<p>No posts yet.</p>
+{{/posts}}
+"
             . "</main>\n"
             . $jsScriptAtEnd
             . "</body>\n</html>\n";

@@ -30,7 +30,7 @@ final class ArchiveLinks
         }
         $postsPath = trim((string)($siteData['site']['posts_path'] ?? ''));
         if ($postsPath !== '' && $postsPath !== '/') {
-            $parts[] = '<a href="' . htmlspecialchars($postsPath, ENT_QUOTES, 'UTF-8') . '">Tüm yazılar</a>';
+            $parts[] = '<a href="' . htmlspecialchars($postsPath, ENT_QUOTES, 'UTF-8') . '">All posts</a>';
         }
         if ($parts === []) return '';
         return '<div class="' . self::TAXONOMY_CLASS . '" style="margin:0 0 10px;font-size:13px;opacity:.85">' . implode(' · ', $parts) . '</div>';
@@ -51,7 +51,7 @@ final class ArchiveLinks
         }
         $postsPath = trim((string)($siteData['site']['posts_path'] ?? ''));
         if ($postsPath !== '' && $postsPath !== '/') {
-            $items[] = '<a href="' . htmlspecialchars($postsPath, ENT_QUOTES, 'UTF-8') . '">Tüm yazılar</a>';
+            $items[] = '<a href="' . htmlspecialchars($postsPath, ENT_QUOTES, 'UTF-8') . '">All posts</a>';
         }
         if ($items === []) return '';
         return '<nav class="' . self::NAV_CLASS . '" aria-label="Kategoriler" style="margin:16px 0;font-size:14px">' . implode(' · ', $items) . '</nav>';

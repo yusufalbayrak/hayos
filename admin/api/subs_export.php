@@ -34,7 +34,7 @@ try {
     $rows = $stmt->fetchAll();
 } catch (Throwable $e) {
     error_log('subs_export: ' . $e->getMessage());
-    fail('store', 500, ['message' => 'Aboneler okunamadı (veritabanı hatası).']);
+    fail('store', 500, ['message' => 'Subscribers could not be read (database error).']);
 }
 
 $csv = fopen('php://temp', 'wb+');

@@ -56,13 +56,13 @@ $validation = ThemeEditor::validateContent($path, $content, $scriptsOff, $phpOff
 if (!$validation['ok']) {
     fail('invalid', 422, [
         'issues' => array_slice($validation['errors'], 0, 12),
-        'message' => 'Doğrulama engelledi: ' . implode(' ', array_slice($validation['errors'], 0, 3)),
+        'message' => 'Validation blocked it: ' . implode(' ', array_slice($validation['errors'], 0, 3)),
     ]);
 }
 
 $before = (string)file_get_contents($full);
 if ($before === $content) {
-    echo json_encode(['ok' => true, 'unchanged' => true, 'message' => 'Değişiklik yok']);
+    echo json_encode(['ok' => true, 'unchanged' => true, 'message' => 'No changes']);
     exit;
 }
 
@@ -80,13 +80,13 @@ $backingSynced = false;
 if ($backing !== null) {
     $newBody = ThemeEditor::extractBody($content);
     if ($newBody === null) {
-        out(['ok' => false, 'error' => 'invalid', 'saved' => true, 'message' => 'Sayfa gövdesi bulunamadı. Bu sayfa panelden yönetiliyor; içeriği <main id="main">…</main> arasında tutun.'], 422);
+        out(['ok' => false, 'error' => 'invalid', 'saved' => true, 'message' => 'Page body not found. This page is managed from the panel; keep its content inside <main id="main">…</main>.'], 422);
     }
     if ($newBody !== $backing['body']) {
         $upd = $pdo->prepare('UPDATE pages SET body = ?, updated_at = NOW() WHERE id = ?');
         $upd->execute([$newBody, $backing['id']]);
         $backingSynced = true;
-        audit('page.edit', $backing['slug'] . ' (tema editorunden)');
+        audit('page.edit', $backing['slug'] . ' (from the theme editor)');
     }
 }
 
@@ -98,12 +98,12 @@ audit('theme.edit', $path . ' @ ' . ($active['slug'] ?? '') . ' ' . ($active['ve
 
 $publication = site_rebuild();
 if (empty($publication['ok'])) {
-    out(['ok' => false, 'error' => 'publish_failed', 'saved' => true, 'message' => 'Dosya kaydedildi fakat site yeniden üretilemedi.', 'publication' => $publication], 500);
+    out(['ok' => false, 'error' => 'publish_failed', 'saved' => true, 'message' => 'File saved but the site could not be rebuilt.', 'publication' => $publication], 500);
 }
 header('Content-Type: application/json; charset=utf-8');
 $message = $backing !== null
-    ? 'Dosya kaydedildi ve sayfa yayınlandı'
-    : 'Dosya kaydedildi ve site yeniden üretildi';
+    ? 'File saved and the page published'
+    : 'File saved and the site rebuilt';
 echo json_encode([
     'ok' => true,
     'message' => $message,

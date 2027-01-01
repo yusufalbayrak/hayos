@@ -26,12 +26,13 @@ if ($theme === '' || !is_dir($theme)) {
 $base = realpath($theme);
 $manifest = json_decode((string)file_get_contents($base . '/theme.json'), true);
 if (!is_array($manifest)) {
-    fwrite(STDERR, "theme.json okunamadi\n");
+    fwrite(STDERR, "theme.json could not be read
+");
     exit(1);
 }
 $outDir = $root . '/theme-packages';
 if (!is_dir($outDir) && !mkdir($outDir, 0775, true) && !is_dir($outDir)) {
-    fwrite(STDERR, "theme-packages olusturulamadi\n");
+    fwrite(STDERR, "theme-packages could not be created\n");
     exit(1);
 }
 $out = $outDir . '/' . $manifest['slug'] . '-' . $manifest['version'] . '.zip';
@@ -82,7 +83,7 @@ foreach ($it as $f) {
         continue;
     }
     if (!in_array($ext, ThemeValidator::ALLOWED_EXTENSIONS, true)) {
-        $skipped[] = $rel . ' (izin verilmeyen uzanti)';
+        $skipped[] = $rel . ' (extension not allowed)';
         continue;
     }
     $files[$rel] = $f->getPathname();
@@ -94,7 +95,8 @@ ksort($files);
 // paket "gecerli" diye dogrulandigi icin sorun ancak canliya cikinca fark edilir.
 if ($skipped !== [] && !$allowMissing) {
     fwrite(STDERR, sprintf(
-        "DOGRULAMA BASARISIZ, paket yazilmadi: %d dosya pakete giremez.\n"
+        "VALIDATION FAILED, package not written: %d files cannot be packed.
+"
         . "  Bunlar ya silinmeli ya da kurallara uyacak sekilde yeniden adlandirilmali.\n"
         . "  (Gercekten kasitli istisna gerekiyorsa: --allow-missing)\n",
         count($skipped)
@@ -125,12 +127,15 @@ if (empty($r['ok'])) {
 rename($tmp, $out);
 
 printf("paketlendi: theme-packages/%s\n", basename($out));
-printf("  dosya: %d  dizin: %d  boyut: %.0f KB\n", count($files), count($dirs), filesize($out) / 1024);
+printf(" files: %d  dirs: %d  size: %.0f KB
+", count($files), count($dirs), filesize($out) / 1024);
 printf("  dogrulama: GECTI (ok)\n");
 if ($skipped !== []) {
-    printf("  !! bilerek atlanan: %d dosya (--allow-missing)\n", count($skipped));
+    printf("  !! deliberately skipped: %d files (--allow-missing)
+", count($skipped));
     foreach ($skipped as $s) echo '    - ', $s, "\n";
 }
 if ($ignored !== []) {
-    printf("  isletim sistemi copu atlandi: %d dosya\n", count($ignored));
+    printf(" OS junk skipped: %d files
+", count($ignored));
 }

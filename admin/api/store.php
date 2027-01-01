@@ -41,10 +41,10 @@ try {
             $url = trim((string)($b['catalog_url'] ?? ''));
             $pub = trim((string)($b['public_key'] ?? ''));
             if ($url !== '' && !\MiniCms\Services\UpdateService::urlAllowed($url)) {
-                throw new InvalidArgumentException('Katalog adresi güvenli bir https URL olmalı.');
+                throw new InvalidArgumentException('Catalog URL must be a secure https URL.');
             }
             if ($pub !== '' && !\MiniCms\Services\UpdateService::publicKeyValid($pub)) {
-                throw new InvalidArgumentException('Mağaza açık anahtarı base64 Ed25519 (32 bayt) biçiminde olmalı.');
+                throw new InvalidArgumentException('Store public key must be base64 Ed25519 (32 bytes).');
             }
             $signing = trim((string)($b['signing_key'] ?? ''));
             if ($signing !== '') LicenseManager::saveSigningKey($pdo, $storage, $signing);
@@ -61,32 +61,32 @@ try {
 
         case 'license_save':
             $slug = trim((string)($b['slug'] ?? ''));
-            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Eklenti slug biçimi geçersiz.');
+            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Plugin slug format is invalid.');
             $token = trim((string)($b['license_key'] ?? ''));
-            if ($token === '') throw new InvalidArgumentException('Lisans anahtarı boş olamaz.');
+            if ($token === '') throw new InvalidArgumentException('Licence key cannot be empty.');
             $rec = LicenseManager::save($pdo, $storage, $slug, $token, $domain);
             audit('store_license', $slug . ' ' . (string)$rec['status']);
             out(['ok' => true, 'license' => $rec, 'licenses' => LicenseManager::all($pdo, $storage)]);
 
         case 'license_revalidate':
             $slug = trim((string)($b['slug'] ?? ''));
-            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Eklenti slug biçimi geçersiz.');
+            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Plugin slug format is invalid.');
             $rec = LicenseManager::revalidate($pdo, $storage, $slug, $domain);
             audit('store_license_revalidate', $slug . ' ' . (string)$rec['status']);
             out(['ok' => true, 'license' => $rec, 'licenses' => LicenseManager::all($pdo, $storage)]);
 
         case 'license_delete':
             $slug = trim((string)($b['slug'] ?? ''));
-            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Eklenti slug biçimi geçersiz.');
+            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Plugin slug format is invalid.');
             LicenseManager::delete($pdo, $slug);
             audit('store_license_delete', $slug);
             out(['ok' => true, 'licenses' => LicenseManager::all($pdo, $storage)]);
 
         case 'install':
             $slug = trim((string)($b['slug'] ?? ''));
-            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Eklenti slug biçimi geçersiz.');
+            if (!PluginManager::slugValid($slug)) throw new InvalidArgumentException('Plugin slug format is invalid.');
             $catalog = PluginStore::load($storage);
-            if ($catalog === null) throw new RuntimeException('Katalog önbelleği boş. Önce "Kataloğu yenile" düğmesine basın.');
+            if ($catalog === null) throw new RuntimeException('Catalog cache is empty. Press the "Refresh catalog" button first.');
             $res = PluginStore::install($pdo, $storage, $pm, $slug, $catalog, $domain);
             audit('store_install', $slug . ' ' . (string)($res['item']['version'] ?? ''));
             out(['ok' => true, 'plugin' => $res['plugin'], 'item' => $res['item'], 'installed' => $pm->listPlugins()]);

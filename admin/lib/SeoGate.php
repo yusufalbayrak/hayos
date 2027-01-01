@@ -153,7 +153,7 @@ final class SeoGate
             // 404 indekslenmez: yalnizca noindex beklentisi denetlenir.
             $hasNoindex = (bool)preg_match('/<meta\b[^>]*\bname=["\']robots["\'][^>]*\bcontent=["\'][^"\']*noindex/i', $html)
                 || (bool)preg_match('/<meta\b[^>]*\bcontent=["\'][^"\']*noindex[^"\']*["\'][^>]*\bname=["\']robots["\']/i', $html);
-            if (!$hasNoindex) $warn('noindex_missing', '404 sayfasinda noindex meta yok');
+            if (!$hasNoindex) $warn('noindex_missing', '404 page has no noindex meta');
             return ['file' => $rel, 'url' => $url, 'title' => '', 'errors' => $errors, 'warnings' => $warnings];
         }
 
@@ -173,14 +173,14 @@ final class SeoGate
 
         // --- H1: tam olarak 1 ---
         $h1 = preg_match_all('/<h1[\s>]/i', $html);
-        if ($h1 !== 1) $err('h1', 'H1 sayisi ' . $h1 . ' (tam 1 olmali)');
+        if ($h1 !== 1) $err('h1', 'H1 sayisi ' . $h1 . ' (must be exactly 1)');
 
         // --- Title ---
         if (preg_match('#<title[^>]*>(.*?)</title>#is', $head, $tm)) {
             $title = trim(html_entity_decode(strip_tags((string)$tm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         }
         if ($title === '') {
-            $err('title', 'Title yok veya bos');
+            $err('title', 'Title missing or empty');
         } else {
             $len = mb_strlen($title);
             // Marka adini tasiyan kisa baslik (or. "Marka - Home", 15+) uyari uretmez.
@@ -202,7 +202,7 @@ final class SeoGate
             $desc = trim(html_entity_decode((string)$dm[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         }
         if ($desc === '') {
-            $warn('description', 'Meta description yok');
+            $warn('description', 'Missing meta description');
         } else {
             $len = mb_strlen($desc);
             if (!$pageNoindex && ($len < 70 || $len > 155)) $warn('desc_len', 'Meta description uzunlugu ' . $len . ' (hedef 70-155)');
@@ -215,7 +215,7 @@ final class SeoGate
             $canon = trim((string)$cm[1]);
         }
         if ($canon === '') {
-            $err('canonical', 'Canonical etiketi yok');
+            $err('canonical', 'No canonical tag');
         } elseif (!self::sameUrl($canon, $url)) {
             $err('canonical_self', 'Canonical kendi URL\'si degil: ' . $canon);
         }
@@ -224,7 +224,7 @@ final class SeoGate
         $hasNoindex = (bool)preg_match_all('/<meta\b[^>]*\bname=["\']robots["\'][^>]*>/i', $html, $rm)
             && (bool)preg_match('/<meta\b[^>]*\bname=["\']robots["\'][^>]*\bcontent=["\'][^"\']*noindex/i', $html);
         if ($hasNoindex && empty($opts['noindex_allowed'])) {
-            $err('noindex_unexpected', 'Beklenmeyen noindex (bu sayfa indekslenebilir olmali)');
+            $err('noindex_unexpected', 'Unexpected noindex (this page must be indexable)');
         }
 
         // --- Gorsel alt ---
@@ -234,7 +234,7 @@ final class SeoGate
             foreach ($imgs[0] as $tag) {
                 if (!preg_match('/\balt\s*=/i', $tag)) $missingAlt++;
             }
-            if ($missingAlt > 0) $warn('img_alt', $missingAlt . '/' . $imgTotal . ' gorselde alt yok');
+            if ($missingAlt > 0) $warn('img_alt', $missingAlt . '/' . $imgTotal . 'image missing alt');
         }
 
         // --- og:* temel alanlari ---
@@ -283,14 +283,14 @@ final class SeoGate
             if ($rel === 'index.html' && !empty($opts['has_org'])) $groups[] = ['LocalBusiness'];
         }
         if ($blocks === []) {
-            $err('jsonld_missing', 'JSON-LD blogu yok (sayfa tipi icin zorunlu)');
+            $err('jsonld_missing', 'No JSON-LD block (required for the page type)');
         } elseif ($jsonldValid) {
             foreach ($groups as $group) {
                 $hit = false;
                 foreach ($group as $want) {
                     if (in_array($want, $types, true)) { $hit = true; break; }
                 }
-                if (!$hit) $err('jsonld_type', 'Zorunlu sema tipi yok: ' . implode('/', $group));
+                if (!$hit) $err('jsonld_type', 'Required schema type missing: ' . implode('/', $group));
             }
         }
 
@@ -307,7 +307,7 @@ final class SeoGate
                 if (!is_array($dec)) continue;
                 foreach (self::questionNames($dec) as $qText) {
                     if (!self::containsLoose($visible, $qText)) {
-                        $warn('faq_visible', 'FAQ sorusu gorunur icerikte yok: ' . mb_substr($qText, 0, 60));
+                        $warn('faq_visible', 'FAQ question not in visible content: ' . mb_substr($qText, 0, 60));
                         break;
                     }
                 }

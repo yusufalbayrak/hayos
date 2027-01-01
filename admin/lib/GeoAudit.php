@@ -18,34 +18,34 @@ final class GeoAudit
 
     /** Sorun kodu => [panel etiketi, puan dususu]. Site seviyesi kodlar '-s' degil, ayri listede. */
     public const ISSUE_LABELS = [
-        'no_faq' => ['SSS/FAQ yapısı yok (FAQPage şeması veya soru başlıkları)', 15],
-        'no_answer_first' => ['Cevap önce paragrafı yok (kısa doğrudan yanıt)', 12],
-        'no_structured_data' => ['Yapısal veri (JSON-LD) yok', 10],
-        'no_entity' => ['Kurum/kişi varlığı şeması yok (Organization, LocalBusiness, Person)', 8],
-        'no_data' => ['Sayısal/tarihsel kanıt yok (rakam, yıl, oran)', 10],
-        'no_lists' => ['Liste veya tablo yok', 6],
-        'no_citations' => ['Dış kaynağa atıf yok', 8],
-        'no_freshness' => ['Güncelleme tarihi yok (dateModified / time)', 6],
-        'long_paragraphs' => ['Çok uzun paragraf (120+ kelime)', 6],
-        'desc_missing' => ['Meta açıklama yok', 8],
-        'thin_content' => ['İnce içerik (200 kelimeden az)', 12],
+        'no_faq' => ['No FAQ structure (FAQPage schema or question headings)', 15],
+        'no_answer_first' => ['No answer-first paragraph (short direct answer)', 12],
+        'no_structured_data' => ['No structured data (JSON-LD)', 10],
+        'no_entity' => ['No organisation/person entity schema (Organization, LocalBusiness, Person)', 8],
+        'no_data' => ['No numeric/historical evidence (number, year, ratio)', 10],
+        'no_lists' => ['No list or table', 6],
+        'no_citations' => ['No citation of external sources', 8],
+        'no_freshness' => ['No update date (dateModified / time)', 6],
+        'long_paragraphs' => ['Paragraph too long (120+ words)', 6],
+        'desc_missing' => ['Missing meta description', 8],
+        'thin_content' => ['Thin content (under 200 words)', 12],
     ];
     public const SITE_ISSUE_LABELS = [
-        'llms_missing' => ['llms.txt yayında yok', 10],
-        'ai_policy_missing' => ['robots.txt içinde açık AI bot politikası yok', 8],
+        'llms_missing' => ['llms.txt not published', 10],
+        'ai_policy_missing' => ['no explicit AI bot policy in robots.txt', 8],
     ];
 
     /** Icerik brifindeki kontrol listesi: sorun kodu => editorun yapacagi is. */
     public const ISSUE_FIXES = [
         'no_faq' => 'Sayfanin SSS alanina 3-4 soru ekleyin; cevaplar 40-60 kelime, ilk cumle net yanit olsun (FAQPage semasi otomatik basilir).',
         'no_answer_first' => 'Giris paragrafini 8-75 kelime arasinda, sorunun dogrudan yanitini verecek sekilde yeniden yazin.',
-        'no_data' => 'Metne en az bir sayisal veri, oran, sure veya tarih ekleyin (kaynakli olcü/ucret bilgisi idealdir).',
-        'no_citations' => 'Guvenilir bir dis kaynaga (resmi kurum, standart, arastirma) baglanti ekleyin.',
+        'no_data' => 'Add at least one numeric data point, ratio, duration or date to the text (a sourced size/price figure is ideal).',
+        'no_citations' => 'Link to a trustworthy external source (official body, standard, research).',
         'no_lists' => 'Adimlari ya da maddeleri liste veya tablo halinde ayirin.',
         'no_freshness' => 'Sayfayi guncelleyin; motor Article/WebPage semasina dateModified ekler.',
         'long_paragraphs' => '120 kelimeyi gecen paragraflari ara basliklarla bolun.',
-        'thin_content' => 'Sayfayi en az 400 kelimeye cikarin: kisa yanit, ayrintili aciklama, ornek ve SSS ekleyin.',
-        'desc_missing' => 'Sayfa aciklamasini 150-160 karakterlik net bir yanitla tamamlayin.',
+        'thin_content' => 'Expand the page to at least 400 words: add a short answer, detailed explanation, examples and an FAQ.',
+        'desc_missing' => 'Complete the page description with a clear 150-160 character answer.',
         'no_entity' => 'Kurum/kisi semasinin sayfada bulundugundan emin olun (sema ayarlarini yayinlayin).',
         'no_structured_data' => 'Sayfayi yeniden yayinlayin; motor JSON-LD semasini bassin.',
     ];
@@ -57,7 +57,7 @@ final class GeoAudit
     public static function run(string $siteDir): array
     {
         $root = realpath($siteDir);
-        if ($root === false || !is_dir($root)) throw new RuntimeException('Yayınlanmış site bulunamadı (önce yayınlayın).');
+        if ($root === false || !is_dir($root)) throw new RuntimeException('Published site not found (publish first).');
         require_once __DIR__ . '/ContentBrief.php';
 
         // Site seviyesi: robots.txt AI politikasi + llms.txt
@@ -84,7 +84,7 @@ final class GeoAudit
             if ($info['noindex']) continue;
             $pages[] = $info;
         }
-        if ($pages === []) throw new RuntimeException('Sitede analiz edilecek HTML sayfası bulunamadı.');
+        if ($pages === []) throw new RuntimeException('No HTML pages to analyse on the site.');
 
         $scores = [];
         $issueCounts = [];
@@ -136,9 +136,9 @@ final class GeoAudit
                 'subject' => $subject,
                 'questions' => [
                     $subject . ' nedir?',
-                    $subject . ' nasıl yapılır?',
-                    $subject . ' kimler için uygundur?',
-                    $subject . ' ne kadar sürer?',
+                    $subject . 'how is it done?',
+                    $subject . 'who is it suitable for?',
+                    $subject . 'how long does it take?',
                 ],
             ];
             if (count($faqDrafts) >= 20) break;
@@ -178,17 +178,17 @@ final class GeoAudit
                 'home' => $path === '/',
                 'checklist' => $checklist,
                 'headings' => [
-                    'Kısa yanıt',
+                    'Short answer',
                     $subject . ' nedir?',
-                    $subject . ' nasıl uygulanır?',
-                    $subject . ' avantajları ve dikkat edilmesi gerekenler',
-                    'Sık sorulan sorular',
+                    $subject . 'how is it implemented?',
+                    $subject . 'advantages and things to watch out for',
+                    'Frequently asked questions',
                 ],
                 'faq' => [
                     $subject . ' nedir?',
-                    $subject . ' nasıl yapılır?',
-                    $subject . ' kimler için uygundur?',
-                    $subject . ' ne kadar sürer?',
+                    $subject . 'how is it done?',
+                    $subject . 'who is it suitable for?',
+                    $subject . 'how long does it take?',
                 ],
             ];
             if (count($contentBriefs) >= 40) break;

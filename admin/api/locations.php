@@ -30,20 +30,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
 $b = body();
 $list = $b['locations'] ?? null;
 if (!is_array($list)) fail('invalid', 422, ['message' => 'locations dizisi zorunlu.']);
-if (count($list) > 50) fail('too_many', 422, ['message' => 'En fazla 50 şube kaydedilebilir.']);
+if (count($list) > 50) fail('too_many', 422, ['message' => 'At most 50 branches can be saved.']);
 
 $clean = [];
 $seenSlug = [];
 foreach ($list as $row) {
     if (!is_array($row)) fail('invalid', 422);
     $name = mb_substr(trim((string)($row['name'] ?? '')), 0, 120);
-    if ($name === '') fail('required', 422, ['message' => 'Şube adı zorunlu.']);
+    if ($name === '') fail('required', 422, ['message' => 'Branch name is required.']);
     $slug = strtolower(trim((string)($row['slug'] ?? '')));
     if ($slug === '') $slug = SchemaService::slugify($name);
     if ($slug === '' || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || mb_strlen($slug) > 120) {
-        fail('slug', 422, ['message' => 'Geçersiz şube slug: ' . $slug]);
+        fail('slug', 422, ['message' => 'Invalid branch slug: ' . $slug]);
     }
-    if (isset($seenSlug[$slug])) fail('duplicate', 422, ['message' => 'Yinelenen şube slug: ' . $slug]);
+    if (isset($seenSlug[$slug])) fail('duplicate', 422, ['message' => 'Duplicate branch slug: ' . $slug]);
     $seenSlug[$slug] = true;
 
     $country = strtoupper(trim((string)($row['country'] ?? '')));
@@ -53,7 +53,7 @@ foreach ($list as $row) {
     if ($lat !== '' && SchemaService::decimalInRange($lat, -90.0, 90.0) === null) fail('invalid_value', 422, ['field' => 'lat']);
     if ($lng !== '' && SchemaService::decimalInRange($lng, -180.0, 180.0) === null) fail('invalid_value', 422, ['field' => 'lng']);
     $email = trim((string)($row['email'] ?? ''));
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['message' => 'Geçersiz şube e-postası.']);
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['message' => 'Invalid branch e-mail.']);
 
     $clean[] = [
         'name' => $name,
@@ -94,10 +94,10 @@ try {
     // Tablo yoksa (eski kurulum, migration çalışmamış) genel "store" mesajı
     // yerine nedeni söyle: kullanıcı ne yapacağını bilsin.
     if ($e instanceof PDOException && ($e->errorInfo[1] ?? 0) === 1146) {
-        fail('store', 500, ['message' => 'Şubeler tablosu yok. Veritabanı güncellemesini çalıştırın (admin/db/migrate.php).']);
+        fail('store', 500, ['message' => 'Branches table is missing. Run the database update (admin/db/migrate.php).']);
     }
     fail('store', 500);
 }
 $publication = site_rebuild();
-audit('locations_save', count($clean) . ' şube');
+audit('locations_save', count($clean) . 'branch');
 out_with_publication(['ok' => true, 'saved_count' => count($clean), 'locations' => $clean], $publication);

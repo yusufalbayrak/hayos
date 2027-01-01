@@ -109,25 +109,25 @@ final class StoreOrders
         self::ensure($pdo);
         $item = null;
         foreach ((array)($catalog['items'] ?? []) as $it) if (($it['slug'] ?? '') === $slug) { $item = $it; break; }
-        if ($item === null) throw new InvalidArgumentException('Paket katalogda bulunamadı: ' . $slug);
+        if ($item === null) throw new InvalidArgumentException('Package not found in the catalog: ' . $slug);
         $buyerEmail = strtolower(trim($buyerEmail));
-        if (!filter_var($buyerEmail, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Geçerli bir alıcı e-postası girin.');
-        if (!isset(PaymentGateway::PROVIDERS[$provider])) throw new InvalidArgumentException('Ödeme sağlayıcısı geçersiz.');
-        if (empty($item['license_required']) && ($item['type'] ?? 'free') !== 'paid') throw new InvalidArgumentException('Bu paket ücretsiz; lisans siparişi gerekmez.');
+        if (!filter_var($buyerEmail, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid recipient e-mail.');
+        if (!isset(PaymentGateway::PROVIDERS[$provider])) throw new InvalidArgumentException('Payment provider is invalid.');
+        if (empty($item['license_required']) && ($item['type'] ?? 'free') !== 'paid') throw new InvalidArgumentException('This package is free; no licence order is needed.');
         $amount = (int)($item['price_cents'] ?? 0);
-        if ($amount <= 0) throw new InvalidArgumentException('Paket için price_cents tanımlı değil (ücretli paketler için gerekli).');
+        if ($amount <= 0) throw new InvalidArgumentException('price_cents is not defined for the package (required for paid packages).');
         $orderNo = 'HS' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
         $pdo->prepare('INSERT INTO store_orders (order_no, plugin_slug, plugin_name, seller_slug, buyer_email, buyer_name, amount_cents, currency, provider, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,NOW(),NOW())')
             ->execute([$orderNo, $slug, (string)$item['name'], (string)($item['seller_slug'] ?? '') ?: null, $buyerEmail, mb_substr(trim($buyerName), 0, 120), $amount, (string)($item['currency'] ?? 'TRY'), $provider, 'pending']);
         $id = (int)$pdo->lastInsertId();
         $row = self::get($pdo, $id);
-        if ($row === null) throw new RuntimeException('Sipariş kaydı oluşturulamadı.');
+        if ($row === null) throw new RuntimeException('Order record could not be created.');
         $start = PaymentGateway::start($pdo, $storageDir, $row, $baseUrl, $http);
         $ref = (string)($start['provider_ref'] ?? '');
         $status = (string)($start['status'] ?? 'failed');
         if ($status === 'failed') {
             $pdo->prepare("UPDATE store_orders SET status='failed', provider_ref=?, updated_at=NOW() WHERE id=?")->execute([$ref, $id]);
-            return self::out(self::get($pdo, $id) ?? $row, false, $pdo, $storageDir) + ['redirect_url' => '', 'message' => (string)($start['message'] ?? 'Ödeme başlatılamadı.')];
+            return self::out(self::get($pdo, $id) ?? $row, false, $pdo, $storageDir) + ['redirect_url' => '', 'message' => (string)($start['message'] ?? 'Payment could not be started.')];
         }
         $pdo->prepare('UPDATE store_orders SET provider_ref=?, updated_at=NOW() WHERE id=?')->execute([$ref, $id]);
         if ($status === 'paid') {
@@ -145,9 +145,9 @@ final class StoreOrders
     {
         self::ensure($pdo);
         $row = self::get($pdo, $orderId);
-        if ($row === null) throw new InvalidArgumentException('Sipariş bulunamadı.');
+        if ($row === null) throw new InvalidArgumentException('Order not found.');
         if (($row['status'] ?? '') === 'paid') {
-            return self::out($row, false, $pdo, $storageDir) + ['message' => 'Sipariş zaten ödenmiş.'];
+            return self::out($row, false, $pdo, $storageDir) + ['message' => 'The order is already paid.'];
         }
         $pdo->prepare("UPDATE store_orders SET status='paid', paid_at=COALESCE(paid_at, NOW()), provider_ref=CASE WHEN ?<>'' THEN ? ELSE provider_ref END, updated_at=NOW() WHERE id=?")
             ->execute([$providerRef, $providerRef, $orderId]);
@@ -164,7 +164,7 @@ final class StoreOrders
             }
         }
         $fresh = self::get($pdo, $orderId) ?? $row;
-        return self::out($fresh, false, $pdo, $storageDir) + ['message' => 'Ödeme onaylandı.'];
+        return self::out($fresh, false, $pdo, $storageDir) + ['message' => 'Payment confirmed.'];
     }
 
     /**
@@ -178,14 +178,14 @@ final class StoreOrders
         $vault = new IntegrationVault($pdo, $storageDir);
         $creds = $vault->getCredentials('stripe');
         $secret = trim((string)($creds['webhook_secret'] ?? ''));
-        if ($secret === '') return ['ok' => false, 'error' => 'webhook_secret_missing', 'message' => 'Stripe webhook anahtarı tanımlı değil.'];
+        if ($secret === '') return ['ok' => false, 'error' => 'webhook_secret_missing', 'message' => 'Stripe webhook secret is not configured.'];
         if (!PaymentGateway::verifyStripeSignature($rawBody, $sigHeader, $secret)) {
-            return ['ok' => false, 'error' => 'signature', 'message' => 'Webhook imzası doğrulanamadı.'];
+            return ['ok' => false, 'error' => 'signature', 'message' => 'Webhook signature could not be verified.'];
         }
         $event = json_decode($rawBody, true);
-        if (!is_array($event)) return ['ok' => false, 'error' => 'bad_json', 'message' => 'Webhook gövdesi geçersiz.'];
+        if (!is_array($event)) return ['ok' => false, 'error' => 'bad_json', 'message' => 'Webhook body is invalid.'];
         $type = (string)($event['type'] ?? '');
-        if ($type !== 'checkout.session.completed') return ['ok' => true, 'handled' => false, 'event' => $type, 'message' => 'Olay yok sayıldı.'];
+        if ($type !== 'checkout.session.completed') return ['ok' => true, 'handled' => false, 'event' => $type, 'message' => 'Event ignored.'];
         $session = is_array($event['data']['object'] ?? null) ? $event['data']['object'] : [];
         $ref = trim((string)($session['id'] ?? ''));
         $orderNo = trim((string)($session['client_reference_id'] ?? ''));
@@ -202,7 +202,7 @@ final class StoreOrders
             $r = $st->fetch(PDO::FETCH_ASSOC);
             if (is_array($r)) $row = $r;
         }
-        if ($row === null) return ['ok' => false, 'error' => 'order_not_found', 'message' => 'Sipariş bulunamadı.'];
+        if ($row === null) return ['ok' => false, 'error' => 'order_not_found', 'message' => 'Order not found.'];
         $paid = self::markPaid($pdo, $storageDir, (int)$row['id'], $ref, LicenseManager::setting($pdo, 'domain'));
         return ['ok' => true, 'handled' => true, 'event' => $type, 'order' => $paid];
     }

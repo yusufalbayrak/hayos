@@ -105,10 +105,10 @@ final class Ga4Client
     {
         $propertyId = trim($propertyId);
         if (!self::validatePropertyId($propertyId)) {
-            return ['ok' => false, 'error' => 'bad_property', 'message' => 'GA4 property ID sayisal olmali (or. 392817537).'];
+            return ['ok' => false, 'error' => 'bad_property', 'message' => 'GA4 property ID must be numeric (e.g. 392817537).'];
         }
         if (GscClient::validateServiceAccount((string)json_encode($cred)) === null) {
-            return ['ok' => false, 'error' => 'bad_credential', 'message' => 'Servis hesabi anahtari gecersiz.'];
+            return ['ok' => false, 'error' => 'bad_credential', 'message' => 'Service account key is invalid.'];
         }
         $token = self::accessToken($storageDir, $cred, $http);
         if ($token === '') return ['ok' => false, 'error' => 'auth', 'message' => 'GA4 OAuth belirteci alinamadi.'];

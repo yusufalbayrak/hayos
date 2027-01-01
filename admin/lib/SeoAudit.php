@@ -19,24 +19,24 @@ final class SeoAudit
 
     /** Sorun kodlari -> panel etiketi + skor agirligi (puan dususu). */
     public const ISSUE_LABELS = [
-        'title_missing' => ['Başlık yok', 20],
-        'title_length' => ['Başlık uzunluğu 25-65 dışında', 8],
-        'desc_missing' => ['Meta açıklama yok', 15],
-        'desc_length' => ['Meta açıklama uzunluğu 70-155 dışında', 6],
-        'h1_missing' => ['H1 yok', 10],
+        'title_missing' => ['Missing title', 20],
+        'title_length' => ['Title length outside 25-65', 8],
+        'desc_missing' => ['Missing meta description', 15],
+        'desc_length' => ['Meta description length outside 70-155', 6],
+        'h1_missing' => ['Missing H1', 10],
         'h1_multiple' => ['Birden fazla H1', 5],
-        'thin_content' => ['İnce içerik (300 kelimeden az)', 15],
-        'orphan' => ['Yetim sayfa (iç bağlantı yok)', 12],
-        'unreachable' => ['Ana sayfadan ulaşılamıyor', 10],
-        'deep' => ['Derinlik 3+ (ana sayfadan çok uzak)', 6],
-        'img_alt' => ['Görserlde alt metni eksik', 6],
-        'canonical_missing' => ['Canonical yok', 5],
-        'duplicate_title' => ['Başlık başka sayfayla aynı', 8],
-        'duplicate_description' => ['Açıklama başka sayfayla aynı', 6],
-        'noindex' => ['noindex: arama motorlarına kapalı', 0],
+        'thin_content' => ['Thin content (under 300 words)', 15],
+        'orphan' => ['Orphan page (no internal links)', 12],
+        'unreachable' => ['Unreachable from the home page', 10],
+        'deep' => ['Depth 3+ (far from the home page)', 6],
+        'img_alt' => ['Images missing alt text', 6],
+        'canonical_missing' => ['Missing canonical', 5],
+        'duplicate_title' => ['Title duplicates another page', 8],
+        'duplicate_description' => ['Description duplicates another page', 6],
+        'noindex' => ['noindex: closed to search engines', 0],
         'hreflang_no_xdefault' => ['hreflang: x-default eksik', 3],
-        'hreflang_duplicate' => ['hreflang: aynı dil kodu iki kez', 3],
-        'hreflang_no_return' => ['hreflang: karşılıklı geri bağlantı yok', 4],
+        'hreflang_duplicate' => ['hreflang: duplicate language code', 3],
+        'hreflang_no_return' => ['hreflang: no reciprocal link back', 4],
     ];
 
     private const STOPWORDS = ['ve', 'ile', 'icin', 'için', 'bir', 'bu', 'da', 'de', 'mi', 'mı', 'mu', 'mü', 'en', 'cok', 'çok', 'gibi', 'olan', 'olarak', 'veya', 'ama', 'daha', 'her', 'kadar', 'sonra', 'once', 'önce', 'ise', 'the', 'and', 'for', 'with', 'your', 'you', 'from', 'this', 'that'];
@@ -48,7 +48,7 @@ final class SeoAudit
     public static function run(string $siteDir, string $baseUrl = ''): array
     {
         $root = realpath($siteDir);
-        if ($root === false || !is_dir($root)) throw new RuntimeException('Yayınlanmış site bulunamadı (önce yayınlayın).');
+        if ($root === false || !is_dir($root)) throw new RuntimeException('Published site not found (publish first).');
         $siteHost = $baseUrl !== '' ? (string)parse_url($baseUrl, PHP_URL_HOST) : '';
 
         // 1) Sayfalar (tam belge olan .html dosyalari)
@@ -71,7 +71,7 @@ final class SeoAudit
             $aliases['/' . ltrim($url, '/')] = $rel;
             if (str_ends_with($url, '/')) $aliases[rtrim($url, '/')] = $rel;
         }
-        if ($pages === []) throw new RuntimeException('Sitede HTML sayfası bulunamadı.');
+        if ($pages === []) throw new RuntimeException('No HTML page found on the site.');
         $home = isset($pages['index.html']) ? 'index.html' : array_key_first($pages);
 
         // 2) Parse + link grafigi

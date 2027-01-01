@@ -193,7 +193,7 @@ final class InternalLinks
     /** Ilgili sayfalar blogu (satir ici stil: tema CSS'i gerektirmez). */
     private static function blockHtml(array $links, bool $tr): string
     {
-        $label = $tr ? 'İlgili sayfalar' : 'Related pages';
+        $label = $tr ? 'Related pages' : 'Related pages';
         $items = '';
         foreach ($links as $l) {
             $items .= '<li style="margin:.3rem 0"><a href="' . htmlspecialchars($l['url'], ENT_QUOTES) . '">'

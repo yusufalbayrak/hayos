@@ -11,7 +11,7 @@ final class WebVitals
         'cls' => ['good' => 0.1, 'poor' => 0.25],
         'inp' => ['good' => 200, 'poor' => 500],
     ];
-    public const RATINGS = ['good' => 'İyi', 'ni' => 'Geliştirilmeli', 'poor' => 'Zayıf'];
+    public const RATINGS = ['good' => 'Good', 'ni' => 'Needs improvement', 'poor' => 'Poor'];
     public const MAX_VALUES = ['lcp' => 60000, 'cls' => 10, 'inp' => 120000];
 
     public static function ensure(PDO $pdo): void

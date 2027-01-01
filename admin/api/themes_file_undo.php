@@ -73,7 +73,7 @@ audit('theme.undo', $path . ' @ ' . ($active['slug'] ?? '') . ' ' . ($active['ve
 
 $publication = site_rebuild();
 if (empty($publication['ok'])) {
-    out(['ok' => false, 'error' => 'publish_failed', 'saved' => true, 'message' => 'Dosya geri alındı fakat site yeniden üretilemedi.', 'publication' => $publication], 500);
+    out(['ok' => false, 'error' => 'publish_failed', 'saved' => true, 'message' => 'File restored but the site could not be rebuilt.', 'publication' => $publication], 500);
 }
 header('Content-Type: application/json; charset=utf-8');
-echo json_encode(['ok' => true, 'message' => 'Dosya önceki sürüme geri alındı ve site yeniden üretildi', 'publication' => $publication]);
+echo json_encode(['ok' => true, 'message' => 'File restored to the previous version and the site was rebuilt', 'publication' => $publication]);

@@ -36,25 +36,25 @@ final class EnvironmentPreflight
         $backups = $storage . '/backups';
         $checks = [];
 
-        $checks[] = ['key' => 'php', 'label' => 'PHP sürümü', 'label_code' => 'pf_lbl_php', 'ok' => PHP_VERSION_ID >= 80100, 'detail' => PHP_VERSION, 'detail_code' => PHP_VERSION_ID >= 80100 ? 'pf_php_ok' : 'pf_php_low'];
+        $checks[] = ['key' => 'php', 'label' => 'PHP version', 'label_code' => 'pf_lbl_php', 'ok' => PHP_VERSION_ID >= 80100, 'detail' => PHP_VERSION, 'detail_code' => PHP_VERSION_ID >= 80100 ? 'pf_php_ok' : 'pf_php_low'];
         foreach (['pdo_mysql' => 'PDO MySQL', 'mbstring' => 'MBString', 'dom' => 'DOM', 'curl' => 'cURL', 'fileinfo' => 'Fileinfo', 'gd' => 'GD', 'zip' => 'Zip'] as $ext => $label) {
             $on = extension_loaded($ext);
-            $checks[] = ['key' => 'ext_' . $ext, 'label' => $label, 'ok' => $on, 'detail' => $on ? 'yüklü' : 'eksik', 'detail_code' => $on ? 'pf_ext_on' : 'pf_ext_off'];
+            $checks[] = ['key' => 'ext_' . $ext, 'label' => $label, 'ok' => $on, 'detail' => $on ? 'installed' : 'eksik', 'detail_code' => $on ? 'pf_ext_on' : 'pf_ext_off'];
         }
 
         $exec = self::hasExec();
         $tar = self::which('tar');
         $zip = class_exists('ZipArchive');
-        $checks[] = ['key' => 'exec', 'label' => 'Sunucu komutları', 'label_code' => 'pf_lbl_exec', 'ok' => $exec || $zip, 'detail' => $exec ? 'exec açık' : ($zip ? 'exec kapalı · PHP/ZIP fallback aktif' : 'exec kapalı ve ZIP fallback yok'), 'detail_code' => $exec ? 'pf_exec_on' : ($zip ? 'pf_exec_off_zip' : 'pf_exec_off_nozip')];
-        $checks[] = ['key' => 'tar', 'label' => 'Arşivleme', 'label_code' => 'pf_lbl_tar', 'ok' => $tar || $zip, 'detail' => $tar ? 'tar hazır' : ($zip ? 'tar yok · ZipArchive fallback hazır' : 'tar yok ve ZipArchive yok'), 'detail_code' => $tar ? 'pf_tar_on' : ($zip ? 'pf_tar_zip' : 'pf_tar_off')];
+        $checks[] = ['key' => 'exec', 'label' => 'Server commands', 'label_code' => 'pf_lbl_exec', 'ok' => $exec || $zip, 'detail' => $exec ? 'exec enabled' : ($zip ? 'exec off · PHP/ZIP fallback active' : 'exec off and no ZIP fallback'), 'detail_code' => $exec ? 'pf_exec_on' : ($zip ? 'pf_exec_off_zip' : 'pf_exec_off_nozip')];
+        $checks[] = ['key' => 'tar', 'label' => 'Archiving', 'label_code' => 'pf_lbl_tar', 'ok' => $tar || $zip, 'detail' => $tar ? 'tar ready' : ($zip ? 'no tar · ZipArchive fallback ready' : 'no tar and no ZipArchive'), 'detail_code' => $tar ? 'pf_tar_on' : ($zip ? 'pf_tar_zip' : 'pf_tar_off')];
         $mysqlDump = self::which('mysqldump');
-        $checks[] = ['key' => 'mysqldump', 'label' => 'Veritabanı yedeği', 'label_code' => 'pf_lbl_mysqldump', 'ok' => true, 'detail' => $mysqlDump ? 'mysqldump hazır' : 'mysqldump yok · PHP tablo dökümü kullanılır', 'detail_code' => $mysqlDump ? 'pf_mysqldump_on' : 'pf_mysqldump_php'];
+        $checks[] = ['key' => 'mysqldump', 'label' => 'Database backup', 'label_code' => 'pf_lbl_mysqldump', 'ok' => true, 'detail' => $mysqlDump ? 'mysqldump ready' : 'no mysqldump · PHP table dump is used', 'detail_code' => $mysqlDump ? 'pf_mysqldump_on' : 'pf_mysqldump_php'];
 
         $storageOk = is_dir($storage) && is_writable($storage);
         $backupOk = (is_dir($backups) && is_writable($backups)) || (!is_dir($backups) && is_writable($storage));
-        $checks[] = ['key' => 'storage', 'label' => 'Depolama yazma izni', 'label_code' => 'pf_lbl_storage', 'ok' => $storageOk, 'detail' => $storageOk ? 'storage yazılabilir' : 'storage yazılamıyor', 'detail_code' => $storageOk ? 'pf_storage_ok' : 'pf_storage_no'];
-        $checks[] = ['key' => 'backups', 'label' => 'Yedek klasörü', 'label_code' => 'pf_lbl_backups', 'ok' => $backupOk, 'detail' => $backupOk ? 'yedekler yazılabilir' : 'storage/backups yazılamıyor', 'detail_code' => $backupOk ? 'pf_backups_ok' : 'pf_backups_no'];
-        $checks[] = ['key' => 'disk', 'label' => 'Boş disk alanı', 'label_code' => 'pf_lbl_disk', 'ok' => !function_exists('disk_free_space') || (float)@disk_free_space($root) > 524288000, 'detail' => function_exists('disk_free_space') ? round((float)@disk_free_space($root) / 1073741824, 1) . ' GB' : 'ölçülemiyor', 'detail_code' => function_exists('disk_free_space') ? 'pf_disk_free' : 'pf_disk_na'];
+        $checks[] = ['key' => 'storage', 'label' => 'Depolama yazma izni', 'label_code' => 'pf_lbl_storage', 'ok' => $storageOk, 'detail' => $storageOk ? 'storage is writable' : 'storage is not writable', 'detail_code' => $storageOk ? 'pf_storage_ok' : 'pf_storage_no'];
+        $checks[] = ['key' => 'backups', 'label' => 'Backups folder', 'label_code' => 'pf_lbl_backups', 'ok' => $backupOk, 'detail' => $backupOk ? 'backups are writable' : 'storage/backups is not writable', 'detail_code' => $backupOk ? 'pf_backups_ok' : 'pf_backups_no'];
+        $checks[] = ['key' => 'disk', 'label' => 'Free disk space', 'label_code' => 'pf_lbl_disk', 'ok' => !function_exists('disk_free_space') || (float)@disk_free_space($root) > 524288000, 'detail' => function_exists('disk_free_space') ? round((float)@disk_free_space($root) / 1073741824, 1) . ' GB' : 'not measurable', 'detail_code' => function_exists('disk_free_space') ? 'pf_disk_free' : 'pf_disk_na'];
 
         $ok = true;
         foreach ($checks as $check) if (!$check['ok']) $ok = false;

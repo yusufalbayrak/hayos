@@ -21,7 +21,7 @@ if ($method === 'POST') {
         echo json_encode(['ok' => $ok, 'status' => Debug::status()]);
         exit;
     }
-    fail('bad_action', 400, ['message' => 'Bilinmeyen işlem.']);
+    fail('bad_action', 400, ['message' => 'Unknown action.']);
 }
 
 $n = (int)($_GET['n'] ?? 200);

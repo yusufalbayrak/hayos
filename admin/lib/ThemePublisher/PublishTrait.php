@@ -214,7 +214,7 @@ trait ThemePublisherPublishTrait
             }
             if ($seoMode === 'strict' && $seoScoreMin > 0 && !$scorePassed) {
                 $scoreNow = $scoreAudit !== null ? (int)($scoreAudit['summary']['score'] ?? 0) : 0;
-                throw new RuntimeException('SEO skoru eşiği: puan ' . $scoreNow . ', en az ' . $seoScoreMin . ' gerekli.');
+                throw new RuntimeException('SEO score threshold: score ' . $scoreNow . ', at least ' . $seoScoreMin . ' required.');
             }
             // Performans butcesi (Katman 4): rapor her zaman yazilir; mod
             // 'strict' ise butce uyarisi/olcum yoklugu yayini durdurur

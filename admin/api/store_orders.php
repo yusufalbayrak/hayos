@@ -35,7 +35,7 @@ try {
     switch ($action) {
         case 'checkout':
             $catalog = PluginStore::load($storage);
-            if ($catalog === null) throw new RuntimeException('Katalog önbelleği boş. Önce Mağaza ekranından kataloğu yenileyin.');
+            if ($catalog === null) throw new RuntimeException('Catalog cache is empty. Refresh the catalog from the Store screen first.');
             $order = StoreOrders::createOrder(
                 $pdo, $storage, $catalog,
                 trim((string)($b['slug'] ?? '')),

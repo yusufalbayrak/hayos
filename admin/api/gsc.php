@@ -29,10 +29,10 @@ if ($method === 'GET') {
 if ($method === 'POST') {
     $f = $_FILES['file'] ?? null;
     if (is_array($f) && ($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
-        if ((int)($f['size'] ?? 0) > 32768) fail('too_large', 422, ['field' => 'file', 'message' => 'Anahtar dosyası çok büyük (en fazla 32 KB).']);
+        if ((int)($f['size'] ?? 0) > 32768) fail('too_large', 422, ['field' => 'file', 'message' => 'Key file is too large (max 32 KB).']);
         $json = (string)@file_get_contents((string)$f['tmp_name']);
         if (GscClient::validateServiceAccount($json) === null) {
-            fail('invalid_credential', 422, ['field' => 'file', 'message' => 'Geçerli bir Google servis hesabı JSON anahtarı değil.']);
+            fail('invalid_credential', 422, ['field' => 'file', 'message' => 'Not a valid Google service account JSON key.']);
         }
         if (!GscClient::saveCredential($storage, $json)) fail('store', 500, ['message' => 'Anahtar kaydedilemedi.']);
         audit('gsc.upload', 'service-account');
@@ -44,7 +44,7 @@ if ($method === 'POST') {
         if (empty($res['ok'])) {
             $code = (string)($res['error'] ?? 'gsc');
             $status = $code === 'not_connected' ? 409 : 502;
-            fail($code, $status, ['message' => (string)($res['message'] ?? 'Search Console verisi alınamadı.')]);
+            fail($code, $status, ['message' => (string)($res['message'] ?? 'Search Console data could not be fetched.')]);
         }
         audit('gsc.refresh', (string)($res['report']['property'] ?? ''));
         out(['ok' => true, 'gsc' => GscClient::status($storage, $domain, $property), 'report' => $res['report']]);

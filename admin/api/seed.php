@@ -11,17 +11,17 @@ use MiniCms\Security\RateLimit;
 RateLimit::check($pdo, 'seed:admin', 3, 3600);
 
 $demo = [
-    ['ornek-ilk-yazi', 'Örnek: ilk yazını yayınla', 'Reklam', 'Bu demo yazıyı düzenle ya da sil, yerine kendi içeriğini koy.'],
-    ['ornek-medya-kullanimi', 'Örnek: medya ve kapak görseli', 'Web Tasarım', 'Medya ekranından görsel yükle, yazıya kapak olarak seç.'],
+    ['ornek-ilk-yazi', 'Example: publish your first post', 'Reklam', 'Edit or delete this demo post and put your own content in its place.'],
+    ['ornek-medya-kullanimi', 'Example: media and cover image', 'Web Design', 'Upload an image from the Media screen and pick it as the post cover.'],
 ];
 $ins = $pdo->prepare("INSERT INTO posts (slug, file, title, descr, category, status, published_at, cover_alt, ozet, body, faq, words, reading_min, seo_score)
   VALUES (:slug, :file, :title, :descr, :cat, 'published', NOW(), 'Demo kapak alt metni', :ozet, :body, '[]', 60, 1, 80)
   ON DUPLICATE KEY UPDATE slug = slug");
 foreach ($demo as $d) {
-    $body = '<p>' . $d[3] . ' Bu metin en az 200 kelime kuralını tek başına karşılamaz; yayın kurallarını görmek için SEO paneline bak.</p>';
+    $body = '<p>' . $d[3] . ' This text alone does not meet the 200-word rule; check the SEO panel for publishing rules.</p>';
     $ins->execute([
         'slug' => $d[0], 'file' => $d[0] . '.html', 'title' => $d[1],
-        'descr' => mb_substr($d[1] . ' - demo açıklama metni, arama sonucunda görünür.', 0, 160),
+        'descr' => mb_substr($d[1] . ' - demo description text, visible in search results.', 0, 160),
         'cat' => $d[2], 'ozet' => $d[3], 'body' => $body,
     ]);
 }

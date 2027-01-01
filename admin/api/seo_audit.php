@@ -74,15 +74,15 @@ if ($action === 'brief_draft') {
         }
         $mapped = ContentBrief::fromGeoDropped($one, $brand);
         $brief = $mapped[0] ?? null;
-        if ($brief === null) fail('brief_not_found', 404, ['message' => 'Dusen soru bulunamadi (donem degismis olabilir; denetimi yenileyin).']);
+        if ($brief === null) fail('brief_not_found', 404, ['message' => 'Dropped question not found (the period may have changed; run the audit again).']);
     } else {
         $path = (string)($b['path'] ?? '');
         $rep = SeoAudit::load($storage);
         $brief = $rep['briefs'][$path] ?? null;
-        if (!is_array($brief)) fail('brief_not_found', 404, ['message' => 'Brif bulunamadi; once denetimi yeniden calistirin.']);
+        if (!is_array($brief)) fail('brief_not_found', 404, ['message' => 'Brief not found; run the audit again first.']);
     }
     $res = PageDraft::fromBrief($pdo, (array)$brief, $source);
-    if (empty($res['ok'])) fail('draft_failed', 422, ['message' => (string)($res['error'] ?? 'Taslak olusturulamadi')]);
+    if (empty($res['ok'])) fail('draft_failed', 422, ['message' => (string)($res['error'] ?? 'Draft could not be created')]);
     audit('seo_brief_draft', $source . ' -> page#' . (int)$res['id'] . ' ' . (string)$res['slug']);
     out(['ok' => true, 'id' => (int)$res['id'], 'slug' => (string)$res['slug'], 'source' => $source]);
 }
@@ -93,9 +93,9 @@ if ($action === 'allow_index') {
     require_once __DIR__ . '/../lib/IndexPolicy.php';
     $b = body();
     $path = '/' . ltrim(trim((string)($b['path'] ?? '')), '/');
-    if ($path === '/') fail('invalid_path', 422, ['message' => 'Anasayfa bu yolla acilamaz']);
+    if ($path === '/') fail('invalid_path', 422, ['message' => 'The home page cannot be opened this way']);
     if (IndexPolicy::isUtilitySlug($path) || str_starts_with(ltrim($path, '/'), 'kategori/')) {
-        fail('policy_locked', 422, ['message' => 'Bu sayfa politika geregi noindex (yardimci sayfa ya da ince arsiv); indekslenebilir yapilamaz.']);
+        fail('policy_locked', 422, ['message' => 'This page is noindex by policy (helper page or thin archive); it cannot be made indexable.']);
     }
     $rep = SeoAudit::load($storage);
     $rel = '';
@@ -107,8 +107,8 @@ if ($action === 'allow_index') {
             break;
         }
     }
-    if ($rel === '') fail('not_found', 404, ['message' => 'Sayfa raporda yok; once denetimi yenileyin.']);
-    if (!$isNo) fail('not_noindex', 422, ['message' => 'Bu sayfa zaten indekslenebilir.']);
+    if ($rel === '') fail('not_found', 404, ['message' => 'Page is not in the report; run the audit again.']);
+    if (!$isNo) fail('not_noindex', 422, ['message' => 'This page is already indexable.']);
     $slug = trim($path, '/');
     $changed = 0;
     try {
@@ -123,7 +123,7 @@ if ($action === 'allow_index') {
         $changed += $st->rowCount();
     } catch (Throwable $e) {
     }
-    if ($changed === 0) fail('not_found', 404, ['message' => 'Sayfa veritabaninda no_index=1 olarak bulunamadi (otomatik etiketlenmis olabilir).']);
+    if ($changed === 0) fail('not_found', 404, ['message' => 'Page not found in the database as no_index=1 (it may be auto-tagged).']);
     audit('seo_allow_index', $path);
     $publication = site_rebuild();
     out_with_publication(['ok' => true, 'path' => $path, 'changed' => $changed]);
@@ -143,7 +143,7 @@ if ($action === 'ignore' || $action === 'redirect') {
     $st->execute([$id]);
     $from = (string)$st->fetchColumn();
     if ($from === '') fail('not_found', 404);
-    if (!MissingUrls::addRedirect($pdo, $from, $to)) fail('invalid_to', 422, ['message' => 'Geçersiz hedef adres (site içi /yol ya da https:// adres olmalı).']);
+    if (!MissingUrls::addRedirect($pdo, $from, $to)) fail('invalid_to', 422, ['message' => 'Invalid target address (must be an in-site /path or a https:// address).']);
     MissingUrls::setStatus($pdo, $id, 'redirected');
     audit('missing_url_redirect', $from . ' -> ' . $to);
     $publication = site_rebuild();

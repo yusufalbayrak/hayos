@@ -53,16 +53,16 @@ final class StoreSubmissions
     public static function inspectZip(string $zipFile): array
     {
         $fail = static fn(string $e): array => ['ok' => false, 'error' => $e];
-        if (!class_exists('ZipArchive')) return $fail('ZipArchive eklentisi yok.');
-        if (!is_file($zipFile)) return $fail('Paket dosyası bulunamadı.');
+        if (!class_exists('ZipArchive')) return $fail('ZipArchive extension is missing.');
+        if (!is_file($zipFile)) return $fail('Package file not found.');
         $size = (int)filesize($zipFile);
-        if ($size <= 0) return $fail('Paket dosyası boş.');
-        if ($size > PluginManager::MAX_ZIP_BYTES) return $fail('Paket çok büyük (en fazla 20 MB).');
+        if ($size <= 0) return $fail('Package file is empty.');
+        if ($size > PluginManager::MAX_ZIP_BYTES) return $fail('Package is too large (max 20 MB).');
         $zip = new ZipArchive();
-        if ($zip->open($zipFile) !== true) return $fail('ZIP paketi açılamadı.');
+        if ($zip->open($zipFile) !== true) return $fail('ZIP package could not be extracted.');
         $tmp = rtrim(sys_get_temp_dir(), '/') . '/hayos-sub-' . bin2hex(random_bytes(5));
         try {
-            if ($zip->numFiles > PluginManager::MAX_ZIP_FILES) return $fail('ZIP çok fazla dosya içeriyor (en fazla ' . PluginManager::MAX_ZIP_FILES . ').');
+            if ($zip->numFiles > PluginManager::MAX_ZIP_FILES) return $fail('ZIP contains too many files (max ' . PluginManager::MAX_ZIP_FILES . ').');
             $total = 0;
             $entries = [];
             $manifestName = null;
@@ -71,37 +71,37 @@ final class StoreSubmissions
                 $name = (string)$zip->getNameIndex($i);
                 $norm = str_replace('\\', '/', $name);
                 if ($norm === '' || str_starts_with($norm, '/') || preg_match('#(^|/)\.\.(/|$)#', $norm) || preg_match('/^[A-Za-z]:/', $norm)) {
-                    return $fail('Paket güvensiz dosya yolu içeriyor: ' . $name);
+                    return $fail('Package contains an unsafe file path: ' . $name);
                 }
                 $stat = $zip->statIndex($i);
                 $total += (int)($stat['size'] ?? 0);
-                if ($total > PluginManager::MAX_UNZIPPED_BYTES) return $fail('Paket açıldığında çok büyük (en fazla 50 MB).');
+                if ($total > PluginManager::MAX_UNZIPPED_BYTES) return $fail('Package is too large when extracted (max 50 MB).');
                 if (str_ends_with($norm, '/')) continue;
                 $entries[] = $norm;
                 if (preg_match('#^(?:([a-z0-9][a-z0-9_-]{0,63})/)?plugin\.json$#', $norm, $mm)) {
-                    if ($manifestName !== null) return $fail('Pakette birden fazla plugin.json var.');
+                    if ($manifestName !== null) return $fail('The package contains more than one plugin.json.');
                     $manifestName = $norm;
                     $prefix = isset($mm[1]) && $mm[1] !== '' ? $mm[1] . '/' : '';
                 }
             }
-            if ($manifestName === null) return $fail('Paket içinde plugin.json bulunamadı.');
-            if (!mkdir($tmp, 0755, true) && !is_dir($tmp)) return $fail('Geçici klasör oluşturulamadı.');
+            if ($manifestName === null) return $fail('plugin.json not found in the package.');
+            if (!mkdir($tmp, 0755, true) && !is_dir($tmp)) return $fail('Temporary folder could not be created.');
             foreach ($entries as $norm) {
                 if ($prefix !== '' && !str_starts_with($norm, $prefix)) continue;
                 $rel = $prefix !== '' ? substr($norm, strlen($prefix)) : $norm;
                 if ($rel === '') continue;
                 $target = $tmp . '/' . $rel;
                 $dir = dirname($target);
-                if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) return $fail('Paket açılamadı: ' . $rel);
+                if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) return $fail('Package could not be opened: ' . $rel);
                 $data = $zip->getFromName($norm);
-                if ($data === false) return $fail('Paket dosyası okunamadı: ' . $rel);
-                if (file_put_contents($target, $data) === false) return $fail('Paket dosyası yazılamadı: ' . $rel);
+                if ($data === false) return $fail('Package file could not be read: ' . $rel);
+                if (file_put_contents($target, $data) === false) return $fail('Package file could not be written: ' . $rel);
             }
             $raw = json_decode((string)@file_get_contents($tmp . '/plugin.json'), true);
-            if (!is_array($raw)) return $fail('plugin.json geçersiz JSON.');
+            if (!is_array($raw)) return $fail('plugin.json is not valid JSON.');
             $slug = $prefix !== '' ? rtrim($prefix, '/') : (string)($raw['slug'] ?? '');
             $norm = PluginManager::normalizeManifest($slug, $raw, $tmp);
-            if (empty($norm['ok'])) return $fail('Manifest geçersiz: ' . (string)($norm['error'] ?? 'bilinmeyen hata'));
+            if (empty($norm['ok'])) return $fail('Manifest invalid: ' . (string)($norm['error'] ?? 'unknown error'));
             return ['ok' => true, 'error' => '', 'slug' => $slug, 'manifest' => $norm['manifest'] ?? $raw, 'size' => $size];
         } finally {
             $zip->close();
@@ -149,7 +149,7 @@ final class StoreSubmissions
         $st = $pdo->prepare('SELECT * FROM store_submissions WHERE id = ? LIMIT 1');
         $st->execute([$id]);
         $r = $st->fetch(PDO::FETCH_ASSOC);
-        if (!is_array($r)) throw new InvalidArgumentException('Başvuru bulunamadı.');
+        if (!is_array($r)) throw new InvalidArgumentException('Application not found.');
         return $r;
     }
 
@@ -197,21 +197,21 @@ final class StoreSubmissions
     {
         self::ensure($pdo);
         $sellerSlug = trim((string)($seller['slug'] ?? ''));
-        if (!PluginManager::slugValid($sellerSlug)) throw new InvalidArgumentException('Satıcı oturumu geçersiz.');
-        if (!preg_match('/\.zip$/i', $originalName)) throw new InvalidArgumentException('Yalnız .zip paketi yükleyebilirsiniz.');
+        if (!PluginManager::slugValid($sellerSlug)) throw new InvalidArgumentException('Seller session is invalid.');
+        if (!preg_match('/\.zip$/i', $originalName)) throw new InvalidArgumentException('You can only upload a .zip package.');
         $info = self::inspectZip($tmpPath);
-        if (empty($info['ok'])) throw new InvalidArgumentException((string)($info['error'] ?? 'Paket geçersiz.'));
+        if (empty($info['ok'])) throw new InvalidArgumentException((string)($info['error'] ?? 'Package is invalid.'));
         $slug = (string)$info['slug'];
         $manifest = (array)$info['manifest'];
         $type = ($meta['type'] ?? 'paid') === 'free' ? 'free' : 'paid';
         $currency = strtoupper(trim((string)($meta['currency'] ?? 'TRY')));
-        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Para birimi TRY, USD veya EUR olmalı.');
+        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Currency must be TRY, USD or EUR.');
         $priceCents = isset($meta['price_cents']) && is_numeric($meta['price_cents']) ? max(0, (int)$meta['price_cents']) : 0;
         if ($type === 'free') {
             $priceCents = 0;
             $licenseRequired = false;
         } else {
-            if ($priceCents <= 0) throw new InvalidArgumentException('Ücretli ürün için sıfırdan büyük bir fiyat girin.');
+            if ($priceCents <= 0) throw new InvalidArgumentException('Enter a price greater than zero for a paid product.');
             $licenseRequired = !isset($meta['license_required']) || (bool)$meta['license_required'];
         }
         $descOverride = trim((string)($meta['description'] ?? ''));
@@ -225,13 +225,13 @@ final class StoreSubmissions
         $st->execute([$slug]);
         $r = $st->fetch(PDO::FETCH_ASSOC);
         if (is_array($r)) {
-            if ((string)$r['seller_slug'] !== $sellerSlug) throw new InvalidArgumentException('Bu eklenti adı başka bir satıcıya ait.');
-            if ((string)$r['status'] !== 'rejected') throw new InvalidArgumentException('Bu eklenti için zaten bekleyen veya yayında olan bir başvuru var.');
+            if ((string)$r['seller_slug'] !== $sellerSlug) throw new InvalidArgumentException('This plugin name belongs to another seller.');
+            if ((string)$r['status'] !== 'rejected') throw new InvalidArgumentException('There is already a pending or live application for this plugin.');
             $existing = $r;
         }
 
         $dir = self::uploadsDir($storageDir);
-        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) throw new RuntimeException('Yükleme klasörü oluşturulamadı.');
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) throw new RuntimeException('Upload folder could not be created.');
         $stored = 'uploads/' . bin2hex(random_bytes(8)) . '.zip';
         $target = rtrim($storageDir, '/') . '/store/' . $stored;
         $ok = is_uploaded_file($tmpPath) ? move_uploaded_file($tmpPath, $target) : copy($tmpPath, $target);
@@ -260,21 +260,21 @@ final class StoreSubmissions
     public static function approve(PDO $pdo, string $storageDir, int $id, array $overrides = []): array
     {
         $row = self::raw($pdo, $id);
-        if ((string)$row['status'] !== 'pending') throw new InvalidArgumentException('Yalnız bekleyen başvuru onaylanabilir.');
+        if ((string)$row['status'] !== 'pending') throw new InvalidArgumentException('Only a pending application can be approved.');
         if (array_key_exists('type', $overrides)) {
             $type = $overrides['type'] === 'free' ? 'free' : ($overrides['type'] === 'paid' ? 'paid' : null);
-            if ($type === null) throw new InvalidArgumentException('Tür free veya paid olmalı.');
+            if ($type === null) throw new InvalidArgumentException('Type must be free or paid.');
         } else {
             $type = (string)$row['type'] === 'free' ? 'free' : 'paid';
         }
         $currency = array_key_exists('currency', $overrides) ? strtoupper(trim((string)$overrides['currency'])) : (string)$row['currency'];
-        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Para birimi TRY, USD veya EUR olmalı.');
+        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Currency must be TRY, USD or EUR.');
         $priceCents = array_key_exists('price_cents', $overrides) && is_numeric($overrides['price_cents']) ? max(0, (int)$overrides['price_cents']) : (int)$row['price_cents'];
         if ($type === 'free') {
             $priceCents = 0;
             $licenseRequired = false;
         } else {
-            if ($priceCents <= 0) throw new InvalidArgumentException('Ücretli ürün için fiyat sıfırdan büyük olmalı.');
+            if ($priceCents <= 0) throw new InvalidArgumentException('Price must be greater than zero for a paid product.');
             $licenseRequired = array_key_exists('license_required', $overrides) ? (bool)$overrides['license_required'] : (bool)$row['license_required'];
         }
         $desc = array_key_exists('description', $overrides) ? mb_substr(trim((string)$overrides['description']), 0, 1000) : (string)($row['description'] ?? '');
@@ -289,7 +289,7 @@ final class StoreSubmissions
     {
         $row = self::raw($pdo, $id);
         $note = trim($note);
-        if (mb_strlen($note) < 2) throw new InvalidArgumentException('Red nedeni gerekli.');
+        if (mb_strlen($note) < 2) throw new InvalidArgumentException('Rejection reason is required.');
         if (mb_strlen($note) > 500) $note = mb_substr($note, 0, 500);
         $pdo->prepare("UPDATE store_submissions SET status='rejected', review_note=?, reviewed_at=NOW(), updated_at=NOW() WHERE id=?")->execute([$note, $id]);
         if ((string)$row['status'] === 'approved') PluginStore::syncLocal($pdo, $storageDir);
@@ -309,8 +309,8 @@ final class StoreSubmissions
     public static function withdraw(PDO $pdo, string $storageDir, int $id, string $sellerSlug): bool
     {
         $row = self::raw($pdo, $id);
-        if ((string)$row['seller_slug'] !== $sellerSlug) throw new InvalidArgumentException('Bu başvuru size ait değil.');
-        if ((string)$row['status'] === 'approved') throw new InvalidArgumentException('Yayındaki ürünü kaldırmak için yöneticiye başvurun.');
+        if ((string)$row['seller_slug'] !== $sellerSlug) throw new InvalidArgumentException('This application does not belong to you.');
+        if ((string)$row['status'] === 'approved') throw new InvalidArgumentException('Contact an admin to remove a live product.');
         $pdo->prepare('DELETE FROM store_submissions WHERE id = ?')->execute([$id]);
         self::unlinkFile($storageDir, (string)$row['zip_file']);
         return true;

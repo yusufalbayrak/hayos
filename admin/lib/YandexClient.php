@@ -46,7 +46,7 @@ final class YandexClient
     public static function fetch(string $storageDir, array $creds, string $domain, ?callable $http = null, int $days = 30): array
     {
         $token = trim((string)($creds['token'] ?? ''));
-        if (!self::validateToken($token)) return ['ok' => false, 'error' => 'bad_token', 'message' => 'Yandex OAuth tokeni geçersiz.'];
+        if (!self::validateToken($token)) return ['ok' => false, 'error' => 'bad_token', 'message' => 'Yandex OAuth token is invalid.'];
         $http = $http ?? [self::class, 'http'];
         $headers = ['Authorization: OAuth ' . $token, 'Accept: application/json'];
 
@@ -60,7 +60,7 @@ final class YandexClient
         $userId = trim((string)($creds['user_id'] ?? ''));
         if ($userId === '') {
             $u = $get('/user/');
-            if ($u['status'] !== 200 || !is_array($u['json'])) return ['ok' => false, 'error' => 'http_' . $u['status'], 'message' => 'Yandex kullanıcı bilgisi alınamadı (HTTP ' . $u['status'] . ').'];
+            if ($u['status'] !== 200 || !is_array($u['json'])) return ['ok' => false, 'error' => 'http_' . $u['status'], 'message' => 'Yandex user info could not be fetched (HTTP ' . $u['status'] . ').'];
             $userId = (string)($u['json']['user_id'] ?? '');
         }
         if ($userId === '' || !preg_match('/^\d+$/', $userId)) return ['ok' => false, 'error' => 'no_user', 'message' => 'Yandex user_id belirlenemedi.'];
@@ -68,7 +68,7 @@ final class YandexClient
         $hostId = trim((string)($creds['host_id'] ?? ''));
         if ($hostId === '') {
             $h = $get('/user/' . rawurlencode($userId) . '/hosts/');
-            if ($h['status'] !== 200 || !is_array($h['json'])) return ['ok' => false, 'error' => 'http_' . $h['status'], 'message' => 'Yandex site listesi alınamadı (HTTP ' . $h['status'] . ').'];
+            if ($h['status'] !== 200 || !is_array($h['json'])) return ['ok' => false, 'error' => 'http_' . $h['status'], 'message' => 'Yandex site list could not be fetched (HTTP ' . $h['status'] . ').'];
             $wanted = self::hostIdFor($domain);
             $hostAscii = strtolower((string)preg_replace('#^https?://#i', '', $domain));
             $hostAscii = rtrim((string)preg_replace('#/.*$#', '', $hostAscii), '/');
@@ -78,7 +78,7 @@ final class YandexClient
                 if ($hid === $wanted || ($hostAscii !== '' && str_contains($ah, $hostAscii))) { $hostId = $hid; break; }
             }
         }
-        if ($hostId === '') return ['ok' => false, 'error' => 'no_host', 'message' => 'Yandex Webmaster hesabında bu site bulunamadı.'];
+        if ($hostId === '') return ['ok' => false, 'error' => 'no_host', 'message' => 'This site was not found in the Yandex Webmaster account.'];
 
         $dateTo = gmdate('Y-m-d');
         $dateFrom = gmdate('Y-m-d', time() - max(1, $days) * 86400);
@@ -88,7 +88,7 @@ final class YandexClient
         // bu durumu bos veri hatasindan ayir ki panel anlasilir mesaj gostersin.
         $hostInfo = $get($base . '/');
         if (($hostInfo['status'] === 200) && (($hostInfo['json']['host_data_status'] ?? '') === 'NOT_LOADED')) {
-            return ['ok' => false, 'error' => 'host_not_loaded', 'message' => 'Yandex Webmaster bu site verisini henüz yüklemedi (NOT_LOADED). Yandex veriyi hazırladığında günlük tazeleme otomatik doldurur.'];
+            return ['ok' => false, 'error' => 'host_not_loaded', 'message' => 'Yandex Webmaster has not uploaded data for this site yet (NOT_LOADED). The daily refresh fills it in automatically once Yandex prepares the data.'];
         }
 
         $inSearch = null;
@@ -112,7 +112,7 @@ final class YandexClient
         }
 
         if ($inSearch === null && $indexing === []) {
-            return ['ok' => false, 'error' => 'empty', 'message' => 'Yandex Webmaster verisi alınamadı (yetki ya da veri yok).'];
+            return ['ok' => false, 'error' => 'empty', 'message' => 'Yandex Webmaster data could not be fetched (no permission or no data).'];
         }
         $report = [
             'version' => 1,

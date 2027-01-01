@@ -52,7 +52,7 @@ if ($wxr && $sourceUrl !== '') {
     @set_time_limit(900);
     try {
         $host = (string)parse_url($sourceUrl, PHP_URL_HOST);
-        if ($host === '' || !preg_match('#^https?://#i', $sourceUrl)) throw new RuntimeException('Geçersiz kaynak site adresi.');
+        if ($host === '' || !preg_match('#^https?://#i', $sourceUrl)) throw new RuntimeException('Invalid source site address.');
         $themeSlug = 'captured-' . trim((string)preg_replace('/[^a-z0-9]+/', '-', strtolower($host)), '-');
         $themeSlug = substr($themeSlug, 0, 48);
         $themesDir = (string)($config['paths']['themes_dir'] ?? (__DIR__ . '/../../storage/themes'));
@@ -68,7 +68,7 @@ if ($wxr && $sourceUrl !== '') {
         $captured = (new ThemeCapture())->capture($sourceUrl, $themeSlug, $themesDir, array_keys($capturePaths));
         $manifestPath = $captured['theme_dir'] . '/theme.json';
         $manifest = json_decode((string)@file_get_contents($manifestPath), true);
-        if (!is_array($manifest)) throw new RuntimeException('Tema manifesti okunamadı.');
+        if (!is_array($manifest)) throw new RuntimeException('Theme manifest could not be read.');
         require_once __DIR__ . '/../lib/ThemeRepository.php';
         $repo = new ThemeRepository($pdo, $themesDir);
         $themeData = [
@@ -107,7 +107,7 @@ if ($wxr && $sourceUrl !== '') {
                     $updatedBodies += $st->rowCount();
                 }
             }
-            if ($updatedBodies > 0) $warnings[] = $updatedBodies . ' sayfa/yazı rendered HTML ile güncellendi.';
+            if ($updatedBodies > 0) $warnings[] = $updatedBodies . ' page/post updated with the rendered HTML.';
         }
         if ($homeId) {
             $pdo->prepare("INSERT INTO settings (k, v) VALUES ('static_page_home', ?) ON DUPLICATE KEY UPDATE v = VALUES(v)")->execute([(string)(int)$homeId]);
@@ -127,7 +127,7 @@ if ($wxr && $sourceUrl !== '') {
         audit('transfer_theme_capture', $captured['slug'] . ' ' . $captured['version']);
     } catch (Throwable $e) {
         $themeCapture = ['ok' => false, 'error' => $e->getMessage()];
-        $warnings[] = 'Tema yakalama atlandı: ' . $e->getMessage();
+        $warnings[] = 'Theme capture skipped: ' . $e->getMessage();
         audit('transfer_theme_capture_failed', mb_substr($e->getMessage(), 0, 200));
     }
 }
@@ -141,14 +141,14 @@ if (is_array($themeCapture) && ($themeCapture['ok'] ?? false) && $sourceUrl !== 
             $scheme = (str_starts_with($domain, '127.0.0.1') || str_starts_with($domain, 'localhost')) ? 'http' : 'https';
             $candidateUrl = $scheme . '://' . $domain . '/';
         }
-        if ($candidateUrl === '') throw new RuntimeException('Hedef site adresi (domain ayari) bulunamadi.');
+        if ($candidateUrl === '') throw new RuntimeException('Target site address (domain setting) not found.');
         $visualDiff = (new \MiniCms\Services\ThemeVisualVerifier())->verify($sourceUrl, $candidateUrl, [
             'max_changed_pct' => (float)(getenv('HAYOS_VISUAL_DIFF_MAX_PCT') ?: 2.5),
             'threshold' => (int)(getenv('HAYOS_VISUAL_DIFF_THRESHOLD') ?: 25),
             'report_dir' => (string)(($config['paths']['storage'] ?? (__DIR__ . '/../../storage')) . '/cache/visual-diff'),
         ]);
         if (($visualDiff['skipped'] ?? false) === true) {
-            $warnings[] = 'Pixel-diff atlandi: ' . (string)($visualDiff['error'] ?? 'runner yok');
+            $warnings[] = 'Pixel-diff atlandi: ' . (string)($visualDiff['error'] ?? 'no runner');
         } elseif (($visualDiff['pass'] ?? false) !== true) {
             $warnings[] = 'Pixel-diff esigi asildi: %' . (string)($visualDiff['changed_pct'] ?? '?');
         }

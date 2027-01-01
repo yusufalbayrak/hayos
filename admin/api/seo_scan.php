@@ -31,7 +31,7 @@ try {
     foreach ($iterator as $file) {
         if (!$file->isFile() || strtolower($file->getExtension()) !== 'html') continue;
         $relative = str_replace(DIRECTORY_SEPARATOR, '/', substr($file->getPathname(), strlen($siteRoot) + 1));
-        $pages[$relative] = $relative === 'index.html' ? 'Ana sayfa' : ($relative === 'notlar.html' ? 'Yazılar' : $relative);
+        $pages[$relative] = $relative === 'index.html' ? 'Home' : ($relative === 'notlar.html' ? 'Posts' : $relative);
     }
     ksort($pages);
 
@@ -108,22 +108,22 @@ try {
 
     $short = static fn(array $items): string => mb_substr(implode(', ', array_slice($items, 0, 3)), 0, 110);
     $rows = [
-        ['robots.txt yayında', $robots !== '' ? 'dosya mevcut' : 'bulunamadı', (int)($robots !== '')],
-        ['robots sitemap satırı', stripos($robots, 'sitemap:') !== false ? 'adres tanımlı' : 'sitemap satırı yok', (int)(stripos($robots, 'sitemap:') !== false)],
-        ['sitemap.xml', $urlCount > 0 && str_contains($sitemap, '<lastmod>') ? $urlCount . ' adres listeli' : 'okunamadı veya lastmod yok', (int)($urlCount > 0 && str_contains($sitemap, '<lastmod>'))],
-        ['Sayfa başına tek H1', $h1Bad ? 'sorunlu: ' . $short($h1Bad) : count($pages) . ' sayfa temiz', (int)!$h1Bad],
-        ['Sayfa başına title', $titleBad ? 'eksik veya boş: ' . $short($titleBad) : 'tüm sayfalarda tek ve dolu', (int)!$titleBad],
-        ['Canonical etiketi', $canonBad ? 'eksik: ' . $short($canonBad) : 'tüm sayfalarda mevcut', (int)!$canonBad],
-        ['Meta description', $descBad ? 'eksik: ' . $short($descBad) : 'tüm sayfalarda mevcut', (int)!$descBad],
-        ['noindex kontrolü', $indexBad ? 'hatalı: ' . $short($indexBad) : '404 hariç indekslenebilir', (int)!$indexBad],
-        ['Mobil viewport', $viewBad ? 'eksik: ' . $short($viewBad) : 'tüm sayfalarda mevcut', (int)!$viewBad],
-        ['Kırık iç link', $linkBad ? 'kırık: ' . $short($linkBad) : 'kırık link yok', (int)!$linkBad],
-        ['Canonical alan adı', $canonMismatch ? 'uyumsuz: ' . $short($canonMismatch) : 'tümü eşleşiyor', (int)!$canonMismatch],
-        ['Sitemap URL eşleşmesi', $sitemapMissing ? 'eksik: ' . $short($sitemapMissing) : 'tüm sayfalar listeli', (int)!$sitemapMissing],
-        ['JSON-LD geçerliliği', $jsonldBad ? 'bozuk: ' . $short($jsonldBad) : 'tümü geçerli', (int)!$jsonldBad],
+        ['robots.txt published', $robots !== '' ? 'file exists' : 'not found', (int)($robots !== '')],
+        ['robots sitemap line', stripos($robots, 'sitemap:') !== false ? 'address defined' : 'no sitemap line', (int)(stripos($robots, 'sitemap:') !== false)],
+        ['sitemap.xml', $urlCount > 0 && str_contains($sitemap, '<lastmod>') ? $urlCount . ' adres listeli' : 'could not be read or no lastmod', (int)($urlCount > 0 && str_contains($sitemap, '<lastmod>'))],
+        ['One H1 per page', $h1Bad ? 'sorunlu: ' . $short($h1Bad) : count($pages) . 'page clean', (int)!$h1Bad],
+        ['Title per page', $titleBad ? 'missing or empty: ' . $short($titleBad) : 'unique and filled on all pages', (int)!$titleBad],
+        ['Canonical etiketi', $canonBad ? 'eksik: ' . $short($canonBad) : 'present on all pages', (int)!$canonBad],
+        ['Meta description', $descBad ? 'eksik: ' . $short($descBad) : 'present on all pages', (int)!$descBad],
+        ['noindex check', $indexBad ? 'failed: ' . $short($indexBad) : ' indexable except 404', (int)!$indexBad],
+        ['Mobil viewport', $viewBad ? 'eksik: ' . $short($viewBad) : 'present on all pages', (int)!$viewBad],
+        ['Broken internal link', $linkBad ? 'broken: ' . $short($linkBad) : 'no broken links', (int)!$linkBad],
+        ['Canonical domain', $canonMismatch ? 'uyumsuz: ' . $short($canonMismatch) : 'all match', (int)!$canonMismatch],
+        ['Sitemap URL match', $sitemapMissing ? 'eksik: ' . $short($sitemapMissing) : 'all pages listed', (int)!$sitemapMissing],
+        ['JSON-LD validity', $jsonldBad ? 'bozuk: ' . $short($jsonldBad) : 'all valid', (int)!$jsonldBad],
     ];
 
     out(['ok' => true, 'rows' => $rows, 'pages' => $checks, 'scanned' => count($pages), 'at' => date('H:i:s')]);
 } catch (Throwable $e) {
-    out(['ok' => false, 'error' => 'scan_failed', 'message' => 'Tarama sırasında hata oluştu.']);
+    out(['ok' => false, 'error' => 'scan_failed', 'message' => 'An error occurred during the scan.']);
 }

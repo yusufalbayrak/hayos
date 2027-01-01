@@ -44,14 +44,14 @@ final class BingClient
     public static function fetch(string $storageDir, string $siteUrl, string $apiKey, ?callable $http = null, int $days = 28): array
     {
         $site = self::siteUrl($siteUrl);
-        if ($site === '') return ['ok' => false, 'error' => 'no_site', 'message' => 'Bing için site adresi gerekli.'];
-        if (!self::validateKey($apiKey)) return ['ok' => false, 'error' => 'bad_key', 'message' => 'Bing API anahtarı geçersiz.'];
+        if ($site === '') return ['ok' => false, 'error' => 'no_site', 'message' => 'A site URL is required for Bing.'];
+        if (!self::validateKey($apiKey)) return ['ok' => false, 'error' => 'bad_key', 'message' => 'Bing API key is invalid.'];
         $http = $http ?? [self::class, 'http'];
         $q = 'siteUrl=' . rawurlencode($site) . '&apikey=' . rawurlencode(trim($apiKey));
 
         $crawlRes = $http('GET', self::API_BASE . 'GetCrawlStats?' . $q, ['Accept: application/json'], '');
         if (($crawlRes['status'] ?? 0) !== 200) {
-            return ['ok' => false, 'error' => 'http_' . (int)($crawlRes['status'] ?? 0), 'message' => 'Bing API yanıtı alınamadı (HTTP ' . (int)($crawlRes['status'] ?? 0) . ').'];
+            return ['ok' => false, 'error' => 'http_' . (int)($crawlRes['status'] ?? 0), 'message' => 'Bing API response could not be fetched (HTTP ' . (int)($crawlRes['status'] ?? 0) . ').'];
         }
         $crawl = json_decode((string)($crawlRes['body'] ?? ''), true);
         $rows = is_array($crawl) && is_array($crawl['d'] ?? null) ? $crawl['d'] : [];

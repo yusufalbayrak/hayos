@@ -67,7 +67,7 @@ class ThemeRenderService
             $html = $renderer->render($template);
         } catch (Throwable $e) {
             error_log('theme render: ' . $e->getMessage());
-            return ['ok' => false, 'html' => '', 'template' => $template, 'error' => 'Şablon render edilemedi: ' . $e->getMessage()];
+            return ['ok' => false, 'html' => '', 'template' => $template, 'error' => 'Template could not be rendered: ' . $e->getMessage()];
         }
         return ['ok' => true, 'html' => $html, 'template' => $template, 'error' => ''];
     }
@@ -176,7 +176,7 @@ class ThemeRenderService
     private function filterDrafts(string $themePath, array $drafts): array
     {
         $base = realpath($themePath);
-        if ($base === false) throw new RuntimeException('Tema klasörü yok');
+        if ($base === false) throw new RuntimeException('Theme folder missing');
         $out = [];
         foreach ($drafts as $rel => $content) {
             $rel = ltrim(str_replace('\\', '/', (string)$rel), '/');
@@ -187,16 +187,16 @@ class ThemeRenderService
             foreach (explode('/', $rel) as $seg) {
                 if ($seg === '' || $seg === '.' || $seg === '..' || str_starts_with($seg, '.')) $bad = true;
             }
-            if ($bad) throw new RuntimeException("Taslak yolu geçersiz: $rel");
+            if ($bad) throw new RuntimeException("Invalid draft path: $rel");
             $full = $base . '/' . $rel;
             $real = realpath($full);
             if ($real !== false) {
-                if (is_link($real) || !is_file($real)) throw new RuntimeException("Taslak bir dosya degil: $rel");
+                if (is_link($real) || !is_file($real)) throw new RuntimeException("Not a draft file: $rel");
                 if (!str_starts_with($real, $base . DIRECTORY_SEPARATOR)) {
-                    throw new RuntimeException("Taslak tema disina cikiyor: $rel");
+                    throw new RuntimeException("Draft escapes the theme: $rel");
                 }
             } elseif (realpath(dirname($full)) === false) {
-                throw new RuntimeException("Taslak dizini yok: $rel");
+                throw new RuntimeException("Draft directory missing: $rel");
             }
             $out[$rel] = (string)$content;
         }

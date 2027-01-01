@@ -122,51 +122,51 @@ final class FleetSchedules
     {
         self::ensure($pdo);
         $name = trim((string)($in['name'] ?? ''));
-        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Plan adı zorunlu (1-120 karakter).');
+        if ($name === '' || mb_strlen($name) > 120) throw new InvalidArgumentException('Plan name is required (1-120 characters).');
         $action = trim((string)($in['action'] ?? ''));
         if (!isset(FleetManager::ACTIONS[$action])) throw new InvalidArgumentException('Bilinmeyen Fleet aksiyonu.');
         $rawIds = is_array($in['site_ids'] ?? null) ? $in['site_ids'] : [];
         $ids = array_values(array_unique(array_filter(array_map('intval', $rawIds), static fn(int $v): bool => $v > 0)));
-        if ($ids === []) throw new InvalidArgumentException('En az bir site seçin.');
-        if (count($ids) > 50) throw new InvalidArgumentException('Tek planda en fazla 50 site seçilebilir.');
+        if ($ids === []) throw new InvalidArgumentException('Select at least one site.');
+        if (count($ids) > 50) throw new InvalidArgumentException('At most 50 sites can be selected per plan.');
         $ph = implode(',', array_fill(0, count($ids), '?'));
         $st = $pdo->prepare("SELECT id FROM fleet_sites WHERE id IN ($ph)");
         $st->execute($ids);
         $found = array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN));
-        if (count($found) !== count($ids)) throw new InvalidArgumentException('Seçili sitelerden bazıları Fleet listesinde yok.');
+        if (count($found) !== count($ids)) throw new InvalidArgumentException('Some of the selected sites are not in the Fleet list.');
 
         $freq = trim((string)($in['frequency'] ?? ''));
-        if (!in_array($freq, self::FREQUENCIES, true)) throw new InvalidArgumentException('Sıklık once, interval, daily veya weekly olmalı.');
+        if (!in_array($freq, self::FREQUENCIES, true)) throw new InvalidArgumentException('Frequency must be once, interval, daily or weekly.');
         $row = ['frequency' => $freq, 'time_of_day' => '', 'weekday' => null, 'interval_minutes' => null];
         $runAt = null;
         $nowTs = time();
         if ($freq === 'once') {
             $raw = trim((string)($in['run_at'] ?? ''));
-            if ($raw === '') throw new InvalidArgumentException('Tek seferlik plan için tarih/saat girin.');
+            if ($raw === '') throw new InvalidArgumentException('Enter a date/time for a one-off plan.');
             $raw = str_replace('T', ' ', $raw);
-            if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/', $raw)) throw new InvalidArgumentException('Tarih/saat biçimi geçersiz (YYYY-MM-DD HH:MM).');
+            if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/', $raw)) throw new InvalidArgumentException('Date/time format is invalid (YYYY-MM-DD HH:MM).');
             $ts = strtotime($raw);
-            if ($ts === false) throw new InvalidArgumentException('Tarih/saat çözümlenemedi.');
-            if ($ts <= $nowTs) throw new InvalidArgumentException('Tek seferlik plan için gelecekte bir tarih seçin.');
+            if ($ts === false) throw new InvalidArgumentException('Date/time could not be parsed.');
+            if ($ts <= $nowTs) throw new InvalidArgumentException('Pick a future date for a one-off plan.');
             $runAt = date('Y-m-d H:i:s', $ts);
             $row['run_at'] = $runAt;
             $row['next_run_at'] = $runAt;
         } elseif ($freq === 'interval') {
             $min = (int)($in['interval_minutes'] ?? 0);
-            if ($min < 15 || $min > 10080) throw new InvalidArgumentException('Aralık 15-10080 dakika arasında olmalı.');
+            if ($min < 15 || $min > 10080) throw new InvalidArgumentException('The interval must be between 15 and 10080 minutes.');
             $row['interval_minutes'] = $min;
         } else {
             $tod = trim((string)($in['time_of_day'] ?? ''));
-            if (self::timeSeconds($tod) === null) throw new InvalidArgumentException('Saat biçimi HH:MM olmalı.');
+            if (self::timeSeconds($tod) === null) throw new InvalidArgumentException('Time format must be HH:MM.');
             $row['time_of_day'] = $tod;
             if ($freq === 'weekly') {
                 $wd = (int)($in['weekday'] ?? 0);
-                if ($wd < 1 || $wd > 7) throw new InvalidArgumentException('Haftanın günü 1 (Pazartesi) - 7 (Pazar) olmalı.');
+                if ($wd < 1 || $wd > 7) throw new InvalidArgumentException('Day of week must be 1 (Monday) - 7 (Sunday).');
                 $row['weekday'] = $wd;
             }
         }
         $next = $freq === 'once' ? $runAt : self::nextAfterRow($row, $nowTs);
-        if ($next === null) throw new InvalidArgumentException('Sonraki çalışma zamanı hesaplanamadı.');
+        if ($next === null) throw new InvalidArgumentException('Next run time could not be calculated.');
         $pdo->prepare("INSERT INTO fleet_schedules (name, action, site_ids_json, frequency, run_at, time_of_day, weekday, interval_minutes, next_run_at, status, run_count, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,'active',0,NOW(),NOW())")
             ->execute([$name, $action, json_encode($ids), $freq, $runAt, $row['time_of_day'] !== '' ? $row['time_of_day'] : null, $row['weekday'], $row['interval_minutes'], $next]);
         return self::get($pdo, (int)$pdo->lastInsertId()) ?? [];
@@ -267,7 +267,7 @@ final class FleetSchedules
             if (is_array($r)) $raw = $r;
         } catch (Throwable $e) {
         }
-        if ($raw === null) throw new InvalidArgumentException('Zamanlanmış plan bulunamadı.');
+        if ($raw === null) throw new InvalidArgumentException('Scheduled plan not found.');
         $siteIds = json_decode((string)$raw['site_ids_json'], true);
         $siteIds = is_array($siteIds) ? array_values(array_map('intval', $siteIds)) : [];
         $results = FleetManager::runActionAll($pdo, $storageDir, $siteIds, (string)$raw['action'], $http);
@@ -300,9 +300,9 @@ final class FleetSchedules
             if (is_array($r)) $raw = $r;
         } catch (Throwable $e) {
         }
-        if ($raw === null) throw new InvalidArgumentException('Zamanlanmış plan bulunamadı.');
+        if ($raw === null) throw new InvalidArgumentException('Scheduled plan not found.');
         $status = (string)$raw['status'];
-        if ($status === 'done') throw new InvalidArgumentException('Tamamlanmış plan yeniden etkinleştirilemez.');
+        if ($status === 'done') throw new InvalidArgumentException('A completed plan cannot be re-enabled.');
         if ($status === 'active') {
             $pdo->prepare("UPDATE fleet_schedules SET status = 'paused', updated_at = NOW() WHERE id = ?")->execute([$id]);
         } else {

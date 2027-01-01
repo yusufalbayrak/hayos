@@ -29,7 +29,7 @@ try {
 } catch (Throwable $e) {
     error_log('theme rollback: ' . $e->getMessage());
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'ROLLBACK_FAILED', 'message' => 'Geri alma başarısız (ERR_ROLLBACK_FAILED)']);
+    echo json_encode(['ok' => false, 'error' => 'ROLLBACK_FAILED', 'message' => 'Rollback failed (ERR_ROLLBACK_FAILED)']);
     exit;
 }
 
@@ -38,7 +38,7 @@ if (!$result['ok']) {
     echo json_encode([
         'ok' => false,
         'error' => $result['error'] ?? 'ROLLBACK_FAILED',
-        'message' => $result['message'] ?? 'Geri alma başarısız',
+        'message' => $result['message'] ?? 'Rollback failed',
     ]);
     exit;
 }

@@ -35,7 +35,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         'kind' => $kind,
         'template' => $template,
         'slug' => mb_substr(trim((string)($b['slug'] ?? '')), 0, 64),
-        'title' => mb_substr(trim((string)($b['title'] ?? 'Taslak önizleme')), 0, 200),
+        'title' => mb_substr(trim((string)($b['title'] ?? 'Draft preview')), 0, 200),
         'descr' => mb_substr(trim((string)($b['descr'] ?? '')), 0, 200),
         'ozet' => trim((string)($b['ozet'] ?? '')),
         'body' => clean_body((string)($b['body'] ?? '')),

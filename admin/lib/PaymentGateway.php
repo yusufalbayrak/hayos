@@ -9,7 +9,7 @@ require_once __DIR__ . '/GscClient.php';
 
 final class PaymentGateway
 {
-    public const PROVIDERS = ['manual' => 'Manuel / Havale', 'test' => 'Test (simülasyon)', 'stripe' => 'Stripe Checkout'];
+    public const PROVIDERS = ['manual' => 'Manuel / Havale', 'test' => 'Test (simulation)', 'stripe' => 'Stripe Checkout'];
 
     private static function money(int $cents, string $currency): string
     {
@@ -24,16 +24,16 @@ final class PaymentGateway
     {
         $provider = (string)($order['provider'] ?? 'manual');
         if (!isset(self::PROVIDERS[$provider])) {
-            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Bilinmeyen ödeme sağlayıcısı.'];
+            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Unknown payment provider.'];
         }
         if ($provider === 'manual') {
             return [
                 'ok' => true, 'status' => 'pending', 'provider_ref' => '', 'redirect_url' => '',
-                'message' => 'Manuel ödeme: ' . self::money((int)$order['amount_cents'], (string)$order['currency']) . ' tutarını havale/EFT ile gönderin; açıklamaya ' . $order['order_no'] . ' yazın. Yönetici ödemeyi onaylayınca lisans üretilir.',
+                'message' => 'Manual payment: ' . self::money((int)$order['amount_cents'], (string)$order['currency']) . ' via wire/EFT transfer; write ' . $order['order_no'] . ' in the description. The licence is created once an admin confirms the payment.',
             ];
         }
         if ($provider === 'test') {
-            return ['ok' => true, 'status' => 'paid', 'provider_ref' => 'test_' . $order['order_no'], 'redirect_url' => '', 'message' => 'Test ödemesi başarılı.'];
+            return ['ok' => true, 'status' => 'paid', 'provider_ref' => 'test_' . $order['order_no'], 'redirect_url' => '', 'message' => 'Test payment succeeded.'];
         }
 
         // Stripe Checkout
@@ -41,7 +41,7 @@ final class PaymentGateway
         $creds = $vault->getCredentials('stripe');
         $secret = trim((string)($creds['secret_key'] ?? ''));
         if ($secret === '') {
-            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Stripe entegrasyonu tanımlı değil (Entegrasyonlar).'];
+            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Stripe integration is not configured (Integrations).'];
         }
         $http = $http ?? [GscClient::class, 'http'];
         $base = rtrim(trim($baseUrl), '/');
@@ -66,9 +66,9 @@ final class PaymentGateway
         $status = (int)($res['status'] ?? 0);
         $json = json_decode((string)($res['body'] ?? ''), true);
         if ($status !== 200 || !is_array($json) || empty($json['id']) || empty($json['url'])) {
-            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Stripe oturumu oluşturulamadı (HTTP ' . $status . ').'];
+            return ['ok' => false, 'status' => 'failed', 'provider_ref' => '', 'redirect_url' => '', 'message' => 'Stripe session could not be created (HTTP ' . $status . ').'];
         }
-        return ['ok' => true, 'status' => 'pending', 'provider_ref' => (string)$json['id'], 'redirect_url' => (string)$json['url'], 'message' => 'Stripe ödeme sayfasına yönlendiriliyorsunuz.'];
+        return ['ok' => true, 'status' => 'pending', 'provider_ref' => (string)$json['id'], 'redirect_url' => (string)$json['url'], 'message' => 'Redirecting to the Stripe payment page.'];
     }
 
     /**

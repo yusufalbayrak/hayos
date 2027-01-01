@@ -25,7 +25,7 @@ $version = (string)($input['version'] ?? '');
 
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug) || $version === '') {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'MISSING_PARAMS', 'message' => 'slug ve version gerekli']);
+    echo json_encode(['ok' => false, 'error' => 'MISSING_PARAMS', 'message' => 'slug and version are required']);
     exit;
 }
 
@@ -33,13 +33,13 @@ $repo = new ThemeRepository($pdo, $config['paths']['themes_dir'] ?? __DIR__ . '/
 $theme = $repo->getBySlugAndVersion($slug, $version);
 if (!$theme) {
     http_response_code(404);
-    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Tema bulunamadı']);
+    echo json_encode(['ok' => false, 'error' => 'THEME_NOT_FOUND', 'message' => 'Theme not found']);
     exit;
 }
 // Tema zaten aktif olsa da yayin devam eder: panelden "Yayinla" calismali.
 // Eskiden burada erken cikiyordu ve site yeniden uretilmiyordu.
 if (($theme['status'] ?? '') === 'active') {
-    audit('theme.activate_already_active', $slug . ' ' . $version . ' (yayin yine de calisti)');
+    audit('theme.activate_already_active', $slug . ' ' . $version . ' (publish ran anyway)');
 }
 
 $publicDir = $config['paths']['public'] ?? (__DIR__ . '/../../public');
@@ -60,7 +60,7 @@ if (!$result['ok']) {
     echo json_encode([
         'ok' => false,
         'error' => $result['error'] ?? 'PUBLISH_FAILED',
-        'message' => $result['message'] ?? 'Yayınlama başarısız',
+        'message' => $result['message'] ?? 'Publishing failed',
     ]);
     exit;
 }
@@ -78,11 +78,11 @@ $sync = ThemeMediaSync::sync($pdo, (string)($config['paths']['uploads_dir'] ?? '
 audit('theme.media_import', $slug . ' ' . $version . ': ' . $sync['imported'] . ' yeni, ' . $sync['skipped'] . ' mevcut');
 $themeManifest = json_decode((string)($theme['manifest_json'] ?? ''), true);
 if (is_array($themeManifest) && !empty($themeManifest['php_enabled'])) {
-    audit('theme.php_trust', $slug . ' ' . $version . ' etkinlestirildi (tema PHP calistiriyor)');
+    audit('theme.php_trust', $slug . ' ' . $version . 'activated (theme runs PHP)');
 }
 echo json_encode([
     'ok' => true,
-    'message' => 'Tema etkinleştirildi ve site yeniden üretildi',
+    'message' => 'Theme activated and the site was rebuilt',
     'release' => $result['release'],
     'theme' => ['slug' => $slug, 'version' => $version, 'name' => $theme['name']],
 ]);

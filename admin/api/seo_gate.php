@@ -19,5 +19,5 @@ out([
     'report' => $report,
     'perf' => $perf,
     'indexnow' => $indexnow,
-    'message' => $report === null ? 'Henüz yayın raporu yok.' : '',
+    'message' => $report === null ? 'No publish report yet.' : '',
 ]);

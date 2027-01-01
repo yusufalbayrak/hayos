@@ -147,10 +147,10 @@ final class SellerPayouts
     {
         self::ensure($pdo);
         $currency = strtoupper(trim($currency));
-        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Para birimi TRY, USD veya EUR olmalı.');
+        if (!in_array($currency, ['TRY', 'USD', 'EUR'], true)) throw new InvalidArgumentException('Currency must be TRY, USD or EUR.');
         $seller = null;
         foreach (SellerManager::all($pdo) as $s) if ((string)$s['slug'] === $sellerSlug) { $seller = $s; break; }
-        if ($seller === null) throw new InvalidArgumentException('Satıcı bulunamadı.');
+        if ($seller === null) throw new InvalidArgumentException('Seller not found.');
         $rate = (float)$seller['commission_rate'];
         $started = false;
         if (!$pdo->inTransaction()) { $pdo->beginTransaction(); $started = true; }
@@ -158,7 +158,7 @@ final class SellerPayouts
             $st = $pdo->prepare("SELECT id, amount_cents FROM store_orders WHERE seller_slug = ? AND currency = ? AND status = 'paid' AND payout_id IS NULL FOR UPDATE");
             $st->execute([$sellerSlug, $currency]);
             $rows = $st->fetchAll(PDO::FETCH_ASSOC);
-            if ($rows === []) throw new InvalidArgumentException('Bu para biriminde uygun hakediş bakiyesi yok.');
+            if ($rows === []) throw new InvalidArgumentException('No available payout balance in this currency.');
             $gross = 0;
             $commission = 0;
             $ids = [];
@@ -187,8 +187,8 @@ final class SellerPayouts
     public static function markPaid(PDO $pdo, int $id, string $note = '', string $ref = ''): array
     {
         $row = self::get($pdo, $id);
-        if ($row === null) throw new InvalidArgumentException('Hakediş talebi bulunamadı.');
-        if ((string)$row['status'] !== 'requested') throw new InvalidArgumentException('Yalnız bekleyen hakediş talebi ödendi işaretlenebilir.');
+        if ($row === null) throw new InvalidArgumentException('Payout request not found.');
+        if ((string)$row['status'] !== 'requested') throw new InvalidArgumentException('Only a pending payout request can be marked as paid.');
         $pdo->prepare("UPDATE seller_payouts SET status='paid', payout_ref=?, admin_note=?, processed_at=NOW(), updated_at=NOW() WHERE id=?")
             ->execute([mb_substr(trim($ref), 0, 120), mb_substr(trim($note), 0, 500), $id]);
         return self::get($pdo, $id) ?? [];
@@ -198,10 +198,10 @@ final class SellerPayouts
     public static function reject(PDO $pdo, int $id, string $note): array
     {
         $row = self::get($pdo, $id);
-        if ($row === null) throw new InvalidArgumentException('Hakediş talebi bulunamadı.');
-        if ((string)$row['status'] !== 'requested') throw new InvalidArgumentException('Yalnız bekleyen hakediş talebi reddedilebilir.');
+        if ($row === null) throw new InvalidArgumentException('Payout request not found.');
+        if ((string)$row['status'] !== 'requested') throw new InvalidArgumentException('Only a pending payout request can be rejected.');
         $note = trim($note);
-        if (mb_strlen($note) < 2) throw new InvalidArgumentException('Red nedeni gerekli.');
+        if (mb_strlen($note) < 2) throw new InvalidArgumentException('Rejection reason is required.');
         if (mb_strlen($note) > 500) $note = mb_substr($note, 0, 500);
         $started = false;
         if (!$pdo->inTransaction()) { $pdo->beginTransaction(); $started = true; }

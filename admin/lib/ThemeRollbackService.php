@@ -29,7 +29,7 @@ class ThemeRollbackService
     {
         $previous = $this->repo->getPreviousActive();
         if (!$previous || empty($previous['slug']) || empty($previous['version'])) {
-            return ['ok' => false, 'error' => 'NO_PREVIOUS', 'message' => 'Geri dönülecek önceki tema yok'];
+            return ['ok' => false, 'error' => 'NO_PREVIOUS', 'message' => 'No previous theme to roll back to'];
         }
         $slug = (string)$previous['slug'];
         $version = (string)$previous['version'];
@@ -46,7 +46,7 @@ class ThemeRollbackService
                     try {
                         if (!flock($lock, LOCK_EX | LOCK_NB)) {
                             fclose($lock);
-                            return ['ok' => false, 'error' => 'PUBLISH_LOCKED', 'message' => 'Başka bir yayın sürüyor, sonra tekrar deneyin'];
+                            return ['ok' => false, 'error' => 'PUBLISH_LOCKED', 'message' => 'Another publish is in progress, try again later'];
                         }
                         $sw = $this->switchPublic($path);
                         if (!$sw['ok']) {
@@ -67,13 +67,13 @@ class ThemeRollbackService
                         }
                         throw $e;
                     }
-                    return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $release, 'message' => 'Tema geri alındı: ' . $slug . ' v' . $version];
+                    return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $release, 'message' => 'Theme rolled back: ' . $slug . ' v' . $version];
                 }
                 $sw = $this->switchPublic($path);
                 if (!$sw['ok']) return $sw;
                 $this->markActive($slug, $version, $release);
                 if (!empty($sw['backup']) && is_dir($sw['backup'])) $this->rrmdir($sw['backup']);
-                return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $release, 'message' => 'Tema geri alındı: ' . $slug . ' v' . $version];
+                return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $release, 'message' => 'Theme rolled back: ' . $slug . ' v' . $version];
             }
         }
         // Release kaybi: publisher ile yeniden build (eski aktif korunur, hata canliyi degistirmez).
@@ -81,14 +81,14 @@ class ThemeRollbackService
         require_once __DIR__ . '/ThemeRenderer.php';
         $theme = $this->repo->getBySlugAndVersion($slug, $version);
         if (!$theme || !is_dir((string)$theme['storage_path'])) {
-            return ['ok' => false, 'error' => 'RELEASE_NOT_FOUND', 'message' => 'Önceki tema dosyaları yok: ' . $slug . ' ' . $version];
+            return ['ok' => false, 'error' => 'RELEASE_NOT_FOUND', 'message' => 'Previous theme files missing: ' . $slug . ' ' . $version];
         }
         $pub = new ThemePublisher($this->pdo, $this->publicDir, $this->releasesDir, new ThemeRenderer((string)$theme['storage_path']), $this->repo);
         $res = $pub->publish($slug, $version);
         if (!$res['ok']) {
-            return ['ok' => false, 'error' => $res['error'] ?? 'ROLLBACK_FAILED', 'message' => $res['message'] ?? 'Geri alma başarısız'];
+            return ['ok' => false, 'error' => $res['error'] ?? 'ROLLBACK_FAILED', 'message' => $res['message'] ?? 'Rollback failed'];
         }
-        return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $res['release'] ?? '', 'message' => 'Tema geri alındı: ' . $slug . ' v' . $version];
+        return ['ok' => true, 'slug' => $slug, 'version' => $version, 'release' => $res['release'] ?? '', 'message' => 'Theme rolled back: ' . $slug . ' v' . $version];
     }
 
     /** @return array{ok:bool,error?:string,message:string,backup?:string,slug?:string,version?:string,release?:string} */
@@ -113,7 +113,7 @@ class ThemeRollbackService
         } catch (Throwable $e) {
             if (is_dir($staging)) $this->rrmdir($staging);
             if ($moved && !is_dir($siteDir) && is_dir($backup)) rename($backup, $siteDir);
-            return ['ok' => false, 'error' => 'SWITCH_FAILED', 'message' => 'Site switch başarısız: ' . $e->getMessage()];
+            return ['ok' => false, 'error' => 'SWITCH_FAILED', 'message' => 'Site switch failed: ' . $e->getMessage()];
         }
         return ['ok' => true, 'message' => 'ok', 'backup' => $moved ? $backup : ''];
     }
@@ -142,7 +142,7 @@ class ThemeRollbackService
                     $prevPath = $this->releasesDir . '/' . $prev;
                     if (is_dir($prevPath)) {
                         $sw = $this->switchPublic($prevPath);
-                        if (!$sw['ok']) error_log('theme rollback restore: ' . ($sw['message'] ?? 'switch basarisiz'));
+                        if (!$sw['ok']) error_log('theme rollback restore: ' . ($sw['message'] ?? 'switch failed'));
                     }
                 }
             } catch (Throwable $ignored) {

@@ -52,16 +52,16 @@ if ($action === 'brief_draft') {
     if ($path === '/') {
         $hid = 0;
         try { $hid = (int)$pdo->query("SELECT v FROM settings WHERE k = 'static_page_home' LIMIT 1")->fetchColumn(); } catch (Throwable $e) {}
-        fail('home_page', 422, ['message' => 'Anasayfa SSS’si mevcut anasayfa sayfasından düzenlenir; yeni taslak açılmaz.', 'home_id' => $hid]);
+        fail('home_page', 422, ['message' => 'Homepage FAQ is edited from the existing home page; no new draft is opened.', 'home_id' => $hid]);
     }
     $rep = GeoAudit::load($storage);
     $brief = null;
     foreach ((array)($rep['content_briefs'] ?? []) as $item) {
         if (is_array($item) && (string)($item['path'] ?? '') === $path) { $brief = $item; break; }
     }
-    if (!is_array($brief)) fail('brief_not_found', 404, ['message' => 'GEO içerik brifi bulunamadı; önce GEO denetimini yenileyin.']);
+    if (!is_array($brief)) fail('brief_not_found', 404, ['message' => 'GEO content brief not found; refresh the GEO audit first.']);
     $res = PageDraft::fromBrief($pdo, $brief, 'geo');
-    if (empty($res['ok'])) fail('draft_failed', 422, ['message' => (string)($res['error'] ?? 'Taslak oluşturulamadı')]);
+    if (empty($res['ok'])) fail('draft_failed', 422, ['message' => (string)($res['error'] ?? 'Draft could not be created')]);
     audit('geo_brief_draft', $path . ' -> page#' . (int)$res['id'] . ' ' . (string)$res['slug']);
     out(['ok' => true, 'id' => (int)$res['id'], 'slug' => (string)$res['slug'], 'path' => $path]);
 }

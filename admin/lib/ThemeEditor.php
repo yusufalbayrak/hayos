@@ -106,7 +106,7 @@ class ThemeEditor
         // PHP dosyalari: php kapaliysa ret; aciksa kod-calistirma taramasi.
         if (in_array($ext, ['php', 'php3', 'php4', 'php5', 'phtml', 'phar'], true)) {
             if ($phpOff) {
-                $errors[] = 'Bu temada PHP kapalı (manifest php_enabled gerekli).';
+                $errors[] = 'PHP is disabled for this theme (manifest php_enabled required).';
             } else {
                 $phpScan = $validator->scanPhp($relPath, $content);
                 foreach ($phpScan['errors'] ?? [] as $err) {
@@ -130,7 +130,7 @@ class ThemeEditor
             $openDouble = substr_count($countSrc, '{{') - $openTriple;
             $closeDouble = substr_count($countSrc, '}}') - $closeTriple;
             if ($openDouble !== $closeDouble || $openTriple !== $closeTriple) {
-                $errors[] = 'Eşleşmeyen Mustache tutamacı ({{ }}) var; etiketleri dengeleyin.';
+                $errors[] = 'Unmatched Mustache tag ({{ }}); balance the tags.';
             }
         }
 
@@ -181,8 +181,8 @@ class ThemeEditor
                 $stack[] = $name;
             } elseif ($closing) {
                 $open = array_pop($stack);
-                if ($open === null) return "Kapanış etiketi</$name> eşleşmesiz (açılış yok).";
-                if ($open !== $name) return "Etiket uyumsuz: açılan <$open> kapatıldı </$name>.";
+                if ($open === null) return "Closing tag </$name> has no match (no opening tag).";
+                if ($open !== $name) return "Tag mismatch: <$open> closed by </$name>.";
             }
             $i = $k + 1;
         }
@@ -190,7 +190,7 @@ class ThemeEditor
             $names = array_count_values($stack);
             $list = [];
             foreach ($names as $n => $c) $list[] = "<$n> ($c)";
-            return 'Kapanmamış etiketler: ' . implode(', ', $list) . '.';
+            return 'Unclosed tags: ' . implode(', ', $list) . '.';
         }
         return '';
     }

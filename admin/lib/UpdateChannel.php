@@ -51,13 +51,13 @@ final class UpdateChannel
         $channel = array_key_exists('channel', $in) ? trim((string)$in['channel']) : $cur['channel'];
         $pk = array_key_exists('public_key', $in) ? trim((string)$in['public_key']) : $cur['public_key'];
         if ($feed !== '' && !MiniCms\Services\UpdateService::urlAllowed($feed)) {
-            throw new InvalidArgumentException('Feed adresi guvenli bir https URL olmali.');
+            throw new InvalidArgumentException('Feed URL must be a secure https URL.');
         }
         if (!in_array($channel, MiniCms\Services\UpdateService::CHANNELS, true)) {
-            throw new InvalidArgumentException('Kanal stable veya beta olmali.');
+            throw new InvalidArgumentException('Channel must be stable or beta.');
         }
         if ($pk !== '' && !MiniCms\Services\UpdateService::publicKeyValid($pk)) {
-            throw new InvalidArgumentException('Acik anahtar base64 Ed25519 (32 bayt) biciminde olmali.');
+            throw new InvalidArgumentException('Public key must be base64 Ed25519 (32 bytes).');
         }
         $st = $this->pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)');
         foreach (['feed_url' => $feed, 'channel' => $channel, 'public_key' => $pk] as $f => $val) {
@@ -69,7 +69,7 @@ final class UpdateChannel
     /** Feed'i indirir (https, en fazla 256 KB, 15 sn). @return array<string,mixed> */
     public function fetchFeed(string $url): array
     {
-        if (!MiniCms\Services\UpdateService::urlAllowed($url)) throw new RuntimeException('Feed adresi guvenli https URL olmali.');
+        if (!MiniCms\Services\UpdateService::urlAllowed($url)) throw new RuntimeException('Feed URL must be a secure https URL.');
         $raw = null;
         if (function_exists('curl_init')) {
             $ch = curl_init($url);
@@ -95,7 +95,7 @@ final class UpdateChannel
         }
         if (strlen($raw) > self::MAX_FEED_BYTES) throw new RuntimeException('Feed cok buyuk.');
         $feed = json_decode($raw, true);
-        if (!is_array($feed)) throw new RuntimeException('Feed gecersiz JSON.');
+        if (!is_array($feed)) throw new RuntimeException('Feed is not valid JSON.');
         return $feed;
     }
 
@@ -108,15 +108,15 @@ final class UpdateChannel
     public function check(string $currentVersion, ?array $feedOverride = null): array
     {
         $cfg = $this->config();
-        if ($cfg['public_key'] === '') throw new RuntimeException('Imza dogrulamasi icin acik anahtar tanimli degil (ayarlardan girin).');
-        if (!MiniCms\Services\UpdateService::publicKeyValid($cfg['public_key'])) throw new RuntimeException('Kayitli acik anahtar gecersiz.');
+        if ($cfg['public_key'] === '') throw new RuntimeException('No public key defined for signature verification (add it in settings).');
+        if (!MiniCms\Services\UpdateService::publicKeyValid($cfg['public_key'])) throw new RuntimeException('Stored public key is invalid.');
         $feed = $feedOverride ?? $this->fetchFeed($cfg['feed_url']);
         if ((int)($feed['schema_version'] ?? 1) !== 1) throw new RuntimeException('Feed schema_version desteklenmiyor.');
-        if (isset($feed['releases']) && !is_array($feed['releases'])) throw new RuntimeException('Feed releases dizi olmali.');
+        if (isset($feed['releases']) && !is_array($feed['releases'])) throw new RuntimeException('Feed releases must be an array.');
         $release = MiniCms\Services\UpdateService::pickRelease($feed, $cfg['channel'], $currentVersion);
         if ($release !== null) {
             $relErr = MiniCms\Services\UpdateService::validateRelease($release);
-            if ($relErr !== null) throw new RuntimeException('Release gecersiz: ' . $relErr);
+            if ($relErr !== null) throw new RuntimeException('Release is invalid: ' . $relErr);
             if (!MiniCms\Services\UpdateService::verifyRelease($release, $cfg['public_key'])) {
                 throw new RuntimeException('Release imzasi dogrulanamadi (signature_invalid).');
             }
@@ -170,7 +170,7 @@ final class UpdateChannel
         if (!empty($cache['update_available']) && is_array($rel)) {
             // onbellekten gelen release'lerde signature dogrulamasi yapilir
             $relErr = MiniCms\Services\UpdateService::validateRelease($rel);
-            if ($relErr !== null) throw new RuntimeException('Onbellekteki surum gecersiz: ' . $relErr);
+            if ($relErr !== null) throw new RuntimeException('Cached version is invalid: ' . $relErr);
             if (!MiniCms\Services\UpdateService::verifyRelease($rel, $cfg['public_key'])) {
                 throw new RuntimeException('Onbellekteki surumun imzasi dogrulanamadi.');
             }
@@ -179,7 +179,7 @@ final class UpdateChannel
             }
             return $rel;
         }
-        throw new RuntimeException('Uygulanacak guncelleme yok (once kontrol calistirin).');
+        throw new RuntimeException('No update to apply (run the check first).');
     }
 
     /** @return list<array<string,mixed>> */

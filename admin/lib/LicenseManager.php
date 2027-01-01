@@ -153,19 +153,19 @@ final class LicenseManager
         $token = trim($token);
         if ($token === '') return $fail('unlicensed', '');
         $parsed = self::parseToken($token);
-        if ($parsed === null) return $fail('invalid', 'Lisans anahtarı biçimi geçersiz.');
+        if ($parsed === null) return $fail('invalid', 'Licence key format is invalid.');
         $payload = $parsed['payload'];
         $pub = self::setting($pdo, 'store_public_key');
-        if ($pub === '') return $fail('invalid', 'Mağaza açık anahtarı tanımlı değil.');
-        if (!self::verify($payload, $parsed['sig'], $pub)) return $fail('invalid', 'Lisans imzası doğrulanamadı.');
-        if ($payload['slug'] !== $expectedSlug) return $fail('invalid', 'Lisans bu eklentiye ait değil.');
+        if ($pub === '') return $fail('invalid', 'Store public key is not configured.');
+        if (!self::verify($payload, $parsed['sig'], $pub)) return $fail('invalid', 'Licence signature could not be verified.');
+        if ($payload['slug'] !== $expectedSlug) return $fail('invalid', 'The licence does not belong to this plugin.');
         $exp = trim($payload['expires_at']);
-        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $exp)) return $fail('invalid', 'Lisans son kullanma tarihi geçersiz.');
-        if ($exp < gmdate('Y-m-d')) return ['status' => 'expired', 'plan' => (string)$payload['plan'], 'expires_at' => $exp, 'domain' => (string)$payload['domain'], 'error' => 'Lisans süresi dolmuş.'];
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $exp)) return $fail('invalid', 'Licence expiry date is invalid.');
+        if ($exp < gmdate('Y-m-d')) return ['status' => 'expired', 'plan' => (string)$payload['plan'], 'expires_at' => $exp, 'domain' => (string)$payload['domain'], 'error' => 'The licence has expired.'];
         $licDomain = strtolower(trim((string)$payload['domain']));
         $siteHost = self::hostOf($siteDomain);
         if ($licDomain !== '' && $licDomain !== '*' && $licDomain !== $siteHost) {
-            return ['status' => 'invalid', 'plan' => (string)$payload['plan'], 'expires_at' => $exp, 'domain' => $licDomain, 'error' => 'Lisans farklı bir alan adına bağlı.'];
+            return ['status' => 'invalid', 'plan' => (string)$payload['plan'], 'expires_at' => $exp, 'domain' => $licDomain, 'error' => 'The licence is bound to a different domain.'];
         }
         return ['status' => 'active', 'plan' => (string)$payload['plan'], 'expires_at' => $exp, 'domain' => $licDomain, 'error' => ''];
     }
@@ -215,7 +215,7 @@ final class LicenseManager
     public static function revalidate(PDO $pdo, string $storageDir, string $slug, string $siteDomain): array
     {
         $token = self::storedToken($pdo, $storageDir, $slug);
-        if ($token === '') return ['plugin_slug' => $slug, 'status' => 'unlicensed', 'error' => 'Lisans anahtarı yok.'];
+        if ($token === '') return ['plugin_slug' => $slug, 'status' => 'unlicensed', 'error' => 'No licence key.'];
         return self::save($pdo, $storageDir, $slug, $token, $siteDomain);
     }
 
@@ -234,7 +234,7 @@ final class LicenseManager
         $secretKeyB64 = trim($secretKeyB64);
         $raw = base64_decode($secretKeyB64, true);
         if (!is_string($raw) || strlen($raw) !== SODIUM_CRYPTO_SIGN_SECRETKEYBYTES) {
-            throw new InvalidArgumentException('İmzalama gizli anahtarı base64 Ed25519 (64 bayt) biçiminde olmalı.');
+            throw new InvalidArgumentException('Signing secret key must be base64 Ed25519 (64 bytes).');
         }
         $vault = new IntegrationVault($pdo, $storageDir);
         self::saveSetting($pdo, 'store_license_secret_enc', $vault->encryptCredentials(['key' => $secretKeyB64]));
@@ -266,7 +266,7 @@ final class LicenseManager
     {
         $secret = self::signingKey($pdo, $storageDir);
         if ($secret === '' || !self::signingKeySet($pdo, $storageDir)) {
-            throw new RuntimeException('İmzalama gizli anahtarı tanımlı değil (Mağaza ayarları).');
+            throw new RuntimeException('Signing secret key is not configured (Store settings).');
         }
         $days = max(1, $days);
         $expires = gmdate('Y-m-d', time() + $days * 86400);

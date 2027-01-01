@@ -36,7 +36,7 @@ $status = 'up';
 $checks = [];
 try {
     $cfg = panel_config();
-    if (!$cfg) throw new RuntimeException('config yok');
+    if (!$cfg) throw new RuntimeException('no config');
     if ($authed) {
         $pdo = new PDO(
             'mysql:host=' . $cfg['db_host'] . ';dbname=' . $cfg['db_name'] . ';charset=utf8mb4',

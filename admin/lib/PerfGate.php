@@ -159,9 +159,9 @@ final class PerfGate
             }
         }
         $fontCount = count($fonts);
-        if ($fontCount > 0 && !$hasFontPreload) $warn('font_preload', 'Font dosyası var ama preload yok (kritik font için preload ekleyin)');
+        if ($fontCount > 0 && !$hasFontPreload) $warn('font_preload', 'Font file present but no preload (add preload for the critical font)');
         $fontAnalysis = FontPipeline::analyze($cssBody);
-        if ($fontAnalysis['unused'] !== []) $warn('font_unused', count($fontAnalysis['unused']) . ' @font-face yüzü kullanılmıyor (aile/agirlik eslesmiyor)');
+        if ($fontAnalysis['unused'] !== []) $warn('font_unused', count($fontAnalysis['unused']) . ' @font-face face is not used (family/weight mismatch)');
 
         // --- Font kalite kontrolleri ---
         $dfBlocks = preg_match_all('/@font-face\s*\{([^}]*)\}/i', $cssBody, $ff) ? $ff[1] : [];
@@ -169,7 +169,7 @@ final class PerfGate
         foreach ($dfBlocks as $block) {
             if (!preg_match('/font-display\s*:/i', $block)) $noDisplay++;
         }
-        if ($noDisplay > 0) $warn('font_display', $noDisplay . ' @font-face blogunda font-display yok');
+        if ($noDisplay > 0) $warn('font_display', $noDisplay . ' @font-face block has no font-display');
         $duCount = 0;
         $duBytes = 0;
         if (preg_match_all('/url\(\s*["\']?data:(?:font|application\/font|application\/octet-stream)[^)]*\)/i', $cssBody, $du)) {
@@ -179,7 +179,7 @@ final class PerfGate
             }
         }
         if ($duCount > 0) {
-            $warn('font_data_uri', $duCount . ' gömülü data-URI font (' . round($duBytes / 1024, 1) . ' KB); yayında woff2 dosyası kullanın');
+            $warn('font_data_uri', $duCount . ' embedded data-URI font (' . round($duBytes / 1024, 1) . ' KB); use woff2 files in production');
         }
 
         // --- Gorseller: width/height ve srcset ---
@@ -221,13 +221,13 @@ final class PerfGate
         }
 
         // --- Esik karsilastirmalari ---
-        if ($blocking > $budget['css_files']) $warn('css_blocking', $blocking . ' render-blocking CSS dosyası (hedef <= ' . $budget['css_files'] . ')');
-        if ($cssKb > $budget['css_gzip_kb']) $warn('css_size', 'Toplam CSS ' . $cssKb . ' KB gzip (hedef <= ' . $budget['css_gzip_kb'] . ')');
-        if ($jsKb > $budget['js_gzip_kb']) $warn('js_size', 'Toplam JS ' . $jsKb . ' KB gzip (hedef <= ' . $budget['js_gzip_kb'] . ')');
-        if ($fontCount > $budget['fonts']) $warn('font_count', $fontCount . ' font dosyası (hedef <= ' . $budget['fonts'] . ')');
-        if ($imgDims > 0) $warn('img_dimensions', $imgDims . '/' . $imgTotal . ' görselde width/height eksik (CLS riski)');
-        if ($imgSrcset > 0) $warn('img_srcset', $imgSrcset . '/' . $imgTotal . ' görselde srcset yok');
-        if ($imgContent > 0 && !$hasLcpHint) $warn('lcp_preload', 'İçerik görseli var ama LCP ipucu yok (preload as=image / fetchpriority=high)');
+        if ($blocking > $budget['css_files']) $warn('css_blocking', $blocking . ' render-blocking CSS files (target <= ' . $budget['css_files'] . ')');
+        if ($cssKb > $budget['css_gzip_kb']) $warn('css_size', 'Total CSS ' . $cssKb . ' KB gzip (target <= ' . $budget['css_gzip_kb'] . ')');
+        if ($jsKb > $budget['js_gzip_kb']) $warn('js_size', 'Total JS ' . $jsKb . ' KB gzip (target <= ' . $budget['js_gzip_kb'] . ')');
+        if ($fontCount > $budget['fonts']) $warn('font_count', $fontCount . ' font files (target <= ' . $budget['fonts'] . ')');
+        if ($imgDims > 0) $warn('img_dimensions', $imgDims . '/' . $imgTotal . ' images missing width/height (CLS risk)');
+        if ($imgSrcset > 0) $warn('img_srcset', $imgSrcset . '/' . $imgTotal . ' images missing srcset');
+        if ($imgContent > 0 && !$hasLcpHint) $warn('lcp_preload', 'Content image present but no LCP hint (preload as=image / fetchpriority=high)');
 
         return [
             'file' => $rel,
@@ -269,7 +269,7 @@ final class PerfGate
             $parts[] = (string)($p['file'] ?? '?') . ' [' . (string)($w['code'] ?? '?') . '] ' . mb_substr((string)($w['message'] ?? ''), 0, 80);
             if (count($parts) >= 3) break;
         }
-        $head = $breach . ' sayfada ' . $warn . ' performans bütçesi uyarısı';
+        $head = $breach . ' page(s) with ' . $warn . ' performance budget warning(s)';
         return $parts === [] ? $head : $head . ': ' . implode('; ', $parts);
     }
 
@@ -281,9 +281,9 @@ final class PerfGate
     public static function strictBlock(?array $report, string $mode): ?string
     {
         if ($mode !== 'strict') return null;
-        if ($report === null) return 'Performans kapısı (katı mod): performans bütçesi ölçülemedi.';
+        if ($report === null) return 'Performance gate (strict mode): the performance budget could not be measured.';
         if (!empty($report['ok'])) return null;
-        return 'Performans kapısı (katı mod): ' . self::warningSummary($report);
+        return 'Performance gate (strict mode): ' . self::warningSummary($report);
     }
 
     /** @return array<string,mixed>|null */

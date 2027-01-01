@@ -65,5 +65,5 @@ try {
     error_log('trash_restore: ' . $e->getMessage());
     fail('store', 500);
 }
-$publication = ($post['status'] ?? '') === 'published' ? site_rebuild() : ['ok' => true, 'message' => 'Yayın gerekmez'];
+$publication = ($post['status'] ?? '') === 'published' ? site_rebuild() : ['ok' => true, 'message' => 'Publishing is not needed'];
 out_with_publication(['restored' => true, 'id' => $newId], $publication);

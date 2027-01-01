@@ -88,25 +88,25 @@ final class GeoProviders
         $apiKey = trim((string)($in['api_key'] ?? ''));
         $active = !empty($in['active']) || $id === 0;
 
-        if ($name === '' || mb_strlen($name) > 80) return ['ok' => false, 'error' => 'Profil adı gerekli (en fazla 80 karakter)'];
-        if (!isset(GeoStore::ENGINES[$engine])) return ['ok' => false, 'error' => 'Geçersiz motor'];
-        if ($base === '' || !preg_match('#^https://[^\s/]+#i', $base)) return ['ok' => false, 'error' => 'API adresi https:// ile başlamalı'];
-        if ($model === '' || mb_strlen($model) > 80) return ['ok' => false, 'error' => 'Model gerekli'];
-        if ($apiKey !== '' && mb_strlen($apiKey) > 400) return ['ok' => false, 'error' => 'API anahtarı çok uzun'];
+        if ($name === '' || mb_strlen($name) > 80) return ['ok' => false, 'error' => 'Profile name is required (max 80 characters)'];
+        if (!isset(GeoStore::ENGINES[$engine])) return ['ok' => false, 'error' => 'Invalid engine'];
+        if ($base === '' || !preg_match('#^https://[^\s/]+#i', $base)) return ['ok' => false, 'error' => 'API URL must start with https://'];
+        if ($model === '' || mb_strlen($model) > 80) return ['ok' => false, 'error' => 'Model is required'];
+        if ($apiKey !== '' && mb_strlen($apiKey) > 400) return ['ok' => false, 'error' => 'API key is too long'];
 
         if ($id <= 0) {
             $count = (int)$pdo->query('SELECT COUNT(*) FROM geo_providers')->fetchColumn();
-            if ($count >= self::MAX) return ['ok' => false, 'error' => 'En fazla ' . self::MAX . ' profil tanımlanabilir'];
-            if ($apiKey === '') return ['ok' => false, 'error' => 'Yeni profil için API anahtarı gerekli'];
+            if ($count >= self::MAX) return ['ok' => false, 'error' => 'En fazla ' . self::MAX . 'profile can be defined'];
+            if ($apiKey === '') return ['ok' => false, 'error' => 'An API key is required for a new profile'];
         } else {
             $st = $pdo->prepare('SELECT id FROM geo_providers WHERE id = ? LIMIT 1');
             $st->execute([$id]);
-            if ((int)$st->fetchColumn() !== $id) return ['ok' => false, 'error' => 'Profil bulunamadı'];
+            if ((int)$st->fetchColumn() !== $id) return ['ok' => false, 'error' => 'Profile not found'];
         }
         if ($active) {
             $dup = $pdo->prepare('SELECT id FROM geo_providers WHERE engine = ? AND active = 1 AND id <> ? LIMIT 1');
             $dup->execute([$engine, $id]);
-            if ((int)$dup->fetchColumn() > 0) return ['ok' => false, 'error' => 'Bu motor için zaten aktif bir profil var (önce onu kapatın)'];
+            if ((int)$dup->fetchColumn() > 0) return ['ok' => false, 'error' => 'An active profile already exists for this engine (close it first)'];
         }
 
         $enc = null;
@@ -224,7 +224,7 @@ final class GeoProviders
         if ($id <= 0) return;
         $txt = !empty($res['ok'])
             ? 'test ok' . (isset($res['ms']) ? ' · ' . (int)$res['ms'] . ' ms' : '') . (($res['model'] ?? '') !== '' ? ' · ' . (string)$res['model'] : '')
-            : 'test hata: ' . (string)($res['error'] ?? 'bilinmiyor');
+            : 'test error: ' . (string)($res['error'] ?? 'bilinmiyor');
         $pdo->prepare('UPDATE geo_providers SET last_test = ?, last_test_at = NOW() WHERE id = ?')
             ->execute([mb_substr($txt, 0, 200), $id]);
     }

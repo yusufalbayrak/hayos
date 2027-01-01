@@ -67,9 +67,9 @@ if ($n > 0) {
                 $revertPage->execute([$pid]);
             }
         } catch (Throwable $e) {
-            fwrite(STDERR, 'publish-due: revert basarisiz: ' . $e->getMessage() . "\n");
+            fwrite(STDERR, 'publish-due: revert failed: ' . $e->getMessage() . "\n");
         }
-        return ['n' => $n, 'ok' => false, 'message' => (string)($publication['message'] ?? 'bilinmeyen hata')];
+        return ['n' => $n, 'ok' => false, 'message' => (string)($publication['message'] ?? 'unknown error')];
     }
     return ['n' => $n, 'ok' => true];
 }
@@ -102,10 +102,11 @@ if ((php_sapi_name() === 'cli' || php_sapi_name() === 'phpdbg') && realpath($_SE
         exit(1);
     }
     if (!$hayosDueResult['ok']) {
-        fwrite(STDERR, 'publish-due: icerik yayinlandi fakat site uretilemedi: ' . ($hayosDueResult['message'] ?? 'bilinmeyen hata') . "\n");
+        fwrite(STDERR, 'publish-due: icerik yayinlandi fakat site uretilemedi: ' . ($hayosDueResult['message'] ?? 'unknown error') . "\n");
         exit(1);
     }
-    echo $hayosDueResult['n'] > 0 ? "publish-due: {$hayosDueResult['n']} icerik yayinlandi\n" : "publish-due: vade yok\n";
+    echo $hayosDueResult['n'] > 0 ? "publish-due: {$hayosDueResult['n']} icerik yayinlandi\n" : "publish-due: nothing due
+";
     // Fleet zamanlanmis toplu islemleri (ayni cron turu icinde).
     try {
         require_once __DIR__ . '/FleetSchedules.php';
@@ -113,7 +114,7 @@ if ((php_sapi_name() === 'cli' || php_sapi_name() === 'phpdbg') && realpath($_SE
         $fleetDue = FleetSchedules::runDue($pdo, $fleetStorage);
         if (($fleetDue['ran'] ?? 0) > 0) {
             $fs = $fleetDue['summary'];
-            echo 'publish-due: ' . $fleetDue['ran'] . ' fleet plani calisti (basarili ' . $fs['success'] . ', atlanan ' . $fs['skipped'] . ', hata ' . $fs['failed'] . ")\n";
+            echo 'publish-due: ' . $fleetDue['ran'] . ' fleet plan(s) ran (ok ' . $fs['success'] . ', skipped ' . $fs['skipped'] . ', failed ' . $fs['failed'] . ")\n";
         }
     } catch (Throwable $e) {
         fwrite(STDERR, 'publish-due fleet: ' . $e->getMessage() . "\n");

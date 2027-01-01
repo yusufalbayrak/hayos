@@ -3,7 +3,7 @@
  * SeoTitle — <title> / meta başlık normalizasyonu.
  *
  * SeoAudit ve SeoGate'in ölçtüğü aralık 25-65 karakter (TITLE_MIN/TITLE_MAX).
- * Migrasyon sayfalarında başlık çoğu zaman yalın sayfa adıdır ("İletişim",
+ * Migrasyon sayfalarında başlık çoğu zaman yalın sayfa adıdır ("Contact",
  * "Sepet", "SEO Paketleri"); marka eklenmeyince denetim "başlık uzunluğu"
  * uyarısı verir. fit():
  *  1. çok uzun başlığı kelime sınırından keser (marka eki varsa markayı korur),

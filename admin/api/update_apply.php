@@ -25,10 +25,10 @@ if ($sha !== '' && !preg_match('/^[a-f0-9]{64}$/i', $sha)) fail('sha256', 422);
 // icin (tempnam -> hayos-upd-XXXX) dosya adindan okunamaz. URL'den ayristirip
 // ACIKCA geciririz; surum bilinmiyorsa guncelleme calismaz (regresyon korumasi).
 $declared = UpdateService::parseVersion(rawurldecode((string)(parse_url($url, PHP_URL_PATH) ?: '')));
-if ($declared === null) fail('version_unknown', 422, ['message' => 'Sürüm okunamadı: URL hayos-vX.Y.Z.zip biçiminde olmalı.']);
+if ($declared === null) fail('version_unknown', 422, ['message' => 'Version could not be read: the URL must look like hayos-vX.Y.Z.zip.']);
 
 $maintFile = $root . '/storage/.maintenance.json';
-file_put_contents($maintFile, json_encode(['enabled' => true, 'message' => 'Güncelleme uygulanıyor. Kısa süre içinde döneceğiz.', 'allowed_ips' => [], 'updated_at' => date('Y-m-d H:i:s')], JSON_UNESCAPED_UNICODE));
+file_put_contents($maintFile, json_encode(['enabled' => true, 'message' => 'An update is being applied. We will be back shortly.', 'allowed_ips' => [], 'updated_at' => date('Y-m-d H:i:s')], JSON_UNESCAPED_UNICODE));
 $tmp = '';
 try {
     $dbBackup = (new BackupService($pdo, $root))->run();

@@ -59,29 +59,29 @@ final class PluginManager
     public static function normalizeManifest(string $slug, array $raw, ?string $baseDir = null): array
     {
         $fail = static fn(string $e): array => ['ok' => false, 'error' => $e, 'manifest' => []];
-        if (!self::slugValid($slug)) return $fail('slug bicimi gecersiz');
+        if (!self::slugValid($slug)) return $fail('slug format is invalid');
         $mSlug = trim((string)($raw['slug'] ?? ''));
         if ($mSlug === '' || $mSlug !== $slug) return $fail('manifest slug klasor adiyla ayni degil');
         $name = trim((string)($raw['name'] ?? ''));
         if ($name === '' || mb_strlen($name) > 120) return $fail('name zorunlu (1-120 karakter)');
         $version = trim((string)($raw['version'] ?? ''));
-        if (!preg_match('/^\d+\.\d+(?:\.\d+)?(?:[-.+][A-Za-z0-9.-]+)?$/', $version)) return $fail('version gecersiz (or. 1.0.0)');
+        if (!preg_match('/^\d+\.\d+(?:\.\d+)?(?:[-.+][A-Za-z0-9.-]+)?$/', $version)) return $fail('version is invalid (e.g. 1.0.0)');
         $author = trim((string)($raw['author'] ?? ''));
         if (mb_strlen($author) > 120) $author = mb_substr($author, 0, 120);
         $description = trim((string)($raw['description'] ?? ''));
         if (mb_strlen($description) > 1000) $description = mb_substr($description, 0, 1000);
         $entry = trim((string)($raw['entry'] ?? 'plugin.php'));
-        if (!preg_match('/^[a-z0-9][a-z0-9_.-]{0,64}\.php$/', $entry)) return $fail('entry bicimi gecersiz (.php, alt dizin yok)');
+        if (!preg_match('/^[a-z0-9][a-z0-9_.-]{0,64}\.php$/', $entry)) return $fail('entry format is invalid (.php, no subdirectory)');
         if ($baseDir !== null) {
             $realBase = realpath($baseDir);
             $realEntry = realpath($baseDir . '/' . $entry);
             if ($realBase === false || $realEntry === false || !str_starts_with($realEntry, $realBase . DIRECTORY_SEPARATOR) || !is_file($realEntry)) {
-                return $fail('giris dosyasi bulunamadi: ' . $entry);
+                return $fail('entry file not found: ' . $entry);
             }
         }
         $caps = [];
         foreach ((array)($raw['capabilities'] ?? []) as $c) {
-            if (!is_string($c)) return $fail('capabilities dizi olmali');
+            if (!is_string($c)) return $fail('capabilities must be an array');
             $c = trim($c);
             if ($c === '') continue;
             if (!in_array($c, self::CAPABILITIES, true)) return $fail('bilinmeyen yetenek: ' . $c);
@@ -92,16 +92,16 @@ final class PluginManager
         $settings = [];
         $seen = [];
         $rawSettings = $raw['settings'] ?? [];
-        if (!is_array($rawSettings)) return $fail('settings dizi olmali');
-        if (count($rawSettings) > 20) return $fail('en fazla 20 ayar alani');
+        if (!is_array($rawSettings)) return $fail('settings must be an array');
+        if (count($rawSettings) > 20) return $fail('at most 20 setting fields');
         foreach ($rawSettings as $f) {
-            if (!is_array($f)) return $fail('ayar alani nesne olmali');
+            if (!is_array($f)) return $fail('setting field must be an object');
             $key = trim((string)($f['key'] ?? ''));
-            if (!preg_match('/^[a-z][a-z0-9_]{0,40}$/', $key)) return $fail('ayar anahtari gecersiz: ' . $key);
-            if (isset($seen[$key])) return $fail('ayar anahtari tekrarli: ' . $key);
+            if (!preg_match('/^[a-z][a-z0-9_]{0,40}$/', $key)) return $fail('setting key is invalid: ' . $key);
+            if (isset($seen[$key])) return $fail('duplicate setting key: ' . $key);
             $seen[$key] = true;
             $type = trim((string)($f['type'] ?? 'text'));
-            if (!in_array($type, self::SETTING_TYPES, true)) return $fail('ayar tipi gecersiz: ' . $type);
+            if (!in_array($type, self::SETTING_TYPES, true)) return $fail('setting type is invalid: ' . $type);
             $label = trim((string)($f['label'] ?? $key));
             if (mb_strlen($label) > 120) $label = mb_substr($label, 0, 120);
             $def = $f['default'] ?? match ($type) {
@@ -111,7 +111,7 @@ final class PluginManager
             };
             $err = '';
             $item = ['key' => $key, 'type' => $type, 'label' => $label, 'default' => self::castSetting($type, $def, null, $err)];
-            if (isset($err) && $err !== '') return $fail("ayar varsayilani gecersiz ($key): $err");
+            if (isset($err) && $err !== '') return $fail("setting default is invalid ($key): $err");
             if ($type === 'select') {
                 $opts = [];
                 foreach ((array)($f['options'] ?? []) as $o) {
@@ -199,7 +199,7 @@ final class PluginManager
             }
             $raw = json_decode((string)@file_get_contents($mf), true);
             if (!is_array($raw)) {
-                $out[$name] = ['slug' => $name, 'path' => $path, 'manifest' => [], 'valid' => false, 'error' => 'plugin.json gecersiz JSON'];
+                $out[$name] = ['slug' => $name, 'path' => $path, 'manifest' => [], 'valid' => false, 'error' => 'plugin.json is not valid JSON'];
                 continue;
             }
             $n = self::normalizeManifest($name, $raw, $path);
@@ -279,7 +279,7 @@ final class PluginManager
     public function enable(string $slug): void
     {
         $p = $this->get($slug);
-        if ($p === null) throw new RuntimeException('Eklenti bulunamadi: ' . $slug);
+        if ($p === null) throw new RuntimeException('Plugin not found: ' . $slug);
         if (($p['status'] ?? '') === 'missing' || empty($p['manifest']['slug'])) throw new RuntimeException('Eklenti dosyalari gecerli degil: ' . $slug);
         $this->pdo->prepare("UPDATE plugins SET enabled=1, status='active', error_message=NULL, updated_at=NOW() WHERE slug=?")->execute([$slug]);
     }
@@ -287,13 +287,13 @@ final class PluginManager
     public function disable(string $slug): void
     {
         $p = $this->get($slug);
-        if ($p === null) throw new RuntimeException('Eklenti bulunamadi: ' . $slug);
+        if ($p === null) throw new RuntimeException('Plugin not found: ' . $slug);
         $this->pdo->prepare("UPDATE plugins SET enabled=0, status=IF(status='missing','missing','disabled'), error_message=NULL, updated_at=NOW() WHERE slug=?")->execute([$slug]);
     }
 
     public function uninstall(string $slug): void
     {
-        if (!self::slugValid($slug)) throw new InvalidArgumentException('slug gecersiz');
+        if (!self::slugValid($slug)) throw new InvalidArgumentException('slug is invalid');
         $p = $this->get($slug);
         $dir = $this->dir . '/' . $slug;
         $realBase = realpath($this->dir);
@@ -313,7 +313,7 @@ final class PluginManager
     public function saveSettings(string $slug, array $values): array
     {
         $p = $this->get($slug);
-        if ($p === null) throw new RuntimeException('Eklenti bulunamadi: ' . $slug);
+        if ($p === null) throw new RuntimeException('Plugin not found: ' . $slug);
         $current = $this->mergeSettings($p['manifest'], $p['settings'] ?? []);
         $fields = $p['manifest']['settings'] ?? [];
         $saved = [];
@@ -349,10 +349,10 @@ final class PluginManager
      */
     public function installZip(string $zipFile, ?string $originalName = null): array
     {
-        if (!class_exists('ZipArchive')) throw new RuntimeException('ZipArchive uzantisi yok');
-        if (!is_file($zipFile)) throw new InvalidArgumentException('Yuklenen dosya bulunamadi');
+        if (!class_exists('ZipArchive')) throw new RuntimeException('ZipArchive extension missing');
+        if (!is_file($zipFile)) throw new InvalidArgumentException('Uploaded file not found');
         $size = (int)filesize($zipFile);
-        if ($size <= 0) throw new InvalidArgumentException('Bos dosya');
+        if ($size <= 0) throw new InvalidArgumentException('Empty file');
         if ($size > self::MAX_ZIP_BYTES) throw new InvalidArgumentException('ZIP cok buyuk (en fazla 20 MB)');
         if ($originalName !== null && $originalName !== '' && !preg_match('/\.zip$/i', $originalName)) throw new InvalidArgumentException('Yalniz .zip paketi kabul edilir');
 
@@ -360,7 +360,7 @@ final class PluginManager
         if ($zip->open($zipFile) !== true) throw new InvalidArgumentException('ZIP acilamadi');
         $tmp = $this->dir . '/.tmp-' . bin2hex(random_bytes(5));
         try {
-            if ($zip->numFiles > self::MAX_ZIP_FILES) throw new InvalidArgumentException('ZIP cok fazla dosya iceriyor');
+            if ($zip->numFiles > self::MAX_ZIP_FILES) throw new InvalidArgumentException('ZIP contains too many files');
             $manifestName = null;
             $prefix = '';
             $total = 0;
@@ -376,33 +376,33 @@ final class PluginManager
                 if (str_ends_with($norm, '/')) continue;
                 $entries[] = $norm;
                 if (preg_match('#^(?:([a-z0-9][a-z0-9_-]{0,63})/)?plugin\.json$#i', $norm, $mm)) {
-                    if ($manifestName !== null) throw new InvalidArgumentException('ZIP icinde birden fazla plugin.json var');
+                    if ($manifestName !== null) throw new InvalidArgumentException('The ZIP contains more than one plugin.json');
                     $manifestName = $norm;
                     $prefix = isset($mm[1]) && $mm[1] !== '' ? $mm[1] . '/' : '';
                 }
             }
-            if ($manifestName === null) throw new InvalidArgumentException('ZIP icinde plugin.json yok');
-            if (!mkdir($tmp, 0755, true) && !is_dir($tmp)) throw new RuntimeException('Gecici klasor olusturulamadi');
+            if ($manifestName === null) throw new InvalidArgumentException('No plugin.json in the ZIP');
+            if (!mkdir($tmp, 0755, true) && !is_dir($tmp)) throw new RuntimeException('Temporary folder could not be created');
             foreach ($entries as $norm) {
                 if ($prefix !== '' && !str_starts_with($norm, $prefix)) continue;
                 $rel = $prefix !== '' ? substr($norm, strlen($prefix)) : $norm;
                 if ($rel === '') continue;
                 $target = $tmp . '/' . $rel;
                 $dir = dirname($target);
-                if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) throw new RuntimeException('Klasor olusturulamadi: ' . $rel);
+                if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) throw new RuntimeException('Folder could not be created: ' . $rel);
                 $data = $zip->getFromName($norm);
-                if ($data === false) throw new RuntimeException('ZIP dosyasi okunamadi: ' . $rel);
+                if ($data === false) throw new RuntimeException('ZIP file could not be read: ' . $rel);
                 file_put_contents($target, $data);
             }
             $raw = json_decode((string)@file_get_contents($tmp . '/plugin.json'), true);
-            if (!is_array($raw)) throw new InvalidArgumentException('plugin.json gecersiz JSON');
+            if (!is_array($raw)) throw new InvalidArgumentException('plugin.json is not valid JSON');
             $slug = $prefix !== '' ? rtrim($prefix, '/') : (string)($raw['slug'] ?? '');
-            if (!self::slugValid($slug)) throw new InvalidArgumentException('slug gecersiz');
+            if (!self::slugValid($slug)) throw new InvalidArgumentException('slug is invalid');
             $n = self::normalizeManifest($slug, $raw, $tmp);
             if (!$n['ok']) throw new InvalidArgumentException((string)$n['error']);
             $dest = $this->dir . '/' . $slug;
             if (is_dir($dest)) throw new InvalidArgumentException('Bu eklenti zaten kurulu: ' . $slug);
-            if (!@rename($tmp, $dest)) throw new RuntimeException('Eklenti klasore tasinamadi');
+            if (!@rename($tmp, $dest)) throw new RuntimeException('Plugin could not be moved to its folder');
             $this->chmodTree($dest);
             $this->sync();
             return $this->get($slug) ?? [];

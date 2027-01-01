@@ -209,7 +209,7 @@ final class LinkChecker
                 // Kok ve index.html: index varsa 200 (index.html router'da ozel durum).
                 return is_file($releasePath . '/index.html')
                     ? self::finish('ok', '/', $hops, '', $firstKind)
-                    : self::finish('broken', '/', $hops, 'index.html yok', $firstKind);
+                    : self::finish('broken', '/', $hops, 'index.html missing', $firstKind);
             }
             // 1) kuyruk egik: /x/ -> /x (dosya varsa 301)
             if (str_ends_with($rel, '/')) {
@@ -257,7 +257,7 @@ final class LinkChecker
                 return self::finish('ok', '/' . $rel, $hops, '', $firstKind);
             }
             // 6) bulunamadi
-            $why = $hops > 0 ? 'yonlendirme hedefi bulunamadi: /' . $rel : 'hedef yok: /' . $rel;
+            $why = $hops > 0 ? 'redirect target not found: /' . $rel : 'target missing: /' . $rel;
             $code = $hops > 0 ? 'redirect_target_missing' : 'broken';
             return self::finish($code, '/' . $rel, $hops, $why, $firstKind);
         }

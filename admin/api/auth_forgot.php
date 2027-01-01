@@ -34,11 +34,14 @@ if (!empty($row)) {
     try {
         $direct = (string)($row['email'] ?? '');
         if ($direct !== '' && filter_var($direct, FILTER_VALIDATE_EMAIL)) {
-            \MiniCms\Services\Mailer::send($pdo, $direct, 'Parola sıfırlama', "Jeton (1 saat geçerli, tek kullanımlık):\n$token");
+            \MiniCms\Services\Mailer::send($pdo, $direct, 'Password reset', "Token (valid 1 hour, single use):
+$token");
         } else {
             $notify = (string)$pdo->query("SELECT v FROM settings WHERE k = 'email' LIMIT 1")->fetchColumn();
             if ($notify !== '' && filter_var($notify, FILTER_VALIDATE_EMAIL)) {
-                \MiniCms\Services\Mailer::send($pdo, $notify, 'Parola sıfırlama isteği', "Kullanıcı: $username\nJeton (1 saat geçerli, tek kullanımlık):\n$token");
+                \MiniCms\Services\Mailer::send($pdo, $notify, 'Password reset request', "User: $username
+Token (valid 1 hour, single use):
+$token");
             }
         }
     } catch (\Throwable $e) {

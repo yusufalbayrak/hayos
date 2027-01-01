@@ -661,18 +661,18 @@ class SchemaService
         if (trim($json) === '') return ['bos JSON-LD'];
         $dec = json_decode($json, true);
         if (json_last_error() !== JSON_ERROR_NONE || !is_array($dec)) {
-            return ['gecersiz JSON: ' . json_last_error_msg()];
+            return ['invalid JSON: ' . json_last_error_msg()];
         }
         $ctx = $dec['@context'] ?? null;
         if (!is_string($ctx) || $ctx === '') $errors[] = '@context eksik';
         $types = self::collectTypes($dec);
-        if ($types === []) $errors[] = '@type yok';
+        if ($types === []) $errors[] = '@type missing';
         foreach ($requiredGroups as $group) {
             $hit = false;
             foreach ($group as $want) {
                 if (in_array($want, $types, true)) { $hit = true; break; }
             }
-            if (!$hit) $errors[] = 'zorunlu tip yok: ' . implode('/', $group);
+            if (!$hit) $errors[] = 'required type missing: ' . implode('/', $group);
         }
         return $errors;
     }

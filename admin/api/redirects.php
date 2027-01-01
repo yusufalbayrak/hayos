@@ -28,7 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
 $b = body();
 $list = $b['redirects'] ?? null;
 if (!is_array($list)) fail('invalid', 422, ['message' => 'redirects dizisi zorunlu.']);
-if (count($list) > 2000) fail('too_many', 422, ['message' => 'En fazla 2000 yönlendirme (maks).']);
+if (count($list) > 2000) fail('too_many', 422, ['message' => 'At most 2000 redirects (max).']);
 $out = [];
 $seen = [];
 foreach ($list as $r) {
@@ -37,11 +37,11 @@ foreach ($list as $r) {
     $to = trim((string)($r['to'] ?? ''));
     if ($from === '' && $to === '') continue;
     // from: site-ici yol (/...), to: site-ici yol veya https URL.
-    if (!preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{1,180}$#', $from)) fail('invalid_from', 422, ['message' => "Geçersiz kaynak: $from"]);
+    if (!preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{1,180}$#', $from)) fail('invalid_from', 422, ['message' => "Invalid source: $from"]);
     if ($from === '/') fail('invalid_from', 422, ['message' => 'Kaynak / olamaz.']);
     $toLocal = preg_match('#^/[A-Za-z0-9._~!$&()*+,;=:@%/-]{0,180}$#', $to) === 1;
     $toRemote = preg_match('#^https://[A-Za-z0-9._~!$&()*+,;=:@%/-]+$#i', $to) === 1;
-    if (!$toLocal && !$toRemote) fail('invalid_to', 422, ['message' => "Geçersiz hedef: $to"]);
+    if (!$toLocal && !$toRemote) fail('invalid_to', 422, ['message' => "Invalid target: $to"]);
     if ($from === $to) fail('invalid', 422, ['message' => "Kaynak=hedef: $from"]);
     $key = strtolower($from);
     if (isset($seen[$key])) fail('duplicate', 422, ['message' => "Yinelenen kaynak: $from"]);

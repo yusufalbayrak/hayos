@@ -94,7 +94,7 @@ if ($method === 'POST') {
         global $config;
         $storage = rtrim((string)($config['paths']['storage'] ?? dirname(__DIR__, 2) . '/storage'), '/');
         $id = (int)($b['id'] ?? 0);
-        if ($id <= 0) fail('provider_test', 422, ['message' => 'Geçersiz profil']);
+        if ($id <= 0) fail('provider_test', 422, ['message' => 'Invalid profile']);
         \MiniCms\Security\RateLimit::check($pdo, 'geo_provider_test', 10, 60);
         $res = GeoProbe::test($pdo, $storage, $id);
         GeoProviders::markTest($pdo, $id, $res);
@@ -113,13 +113,13 @@ if ($method === 'POST') {
     if ($action === 'provider_toggle') {
         $id = (int)($b['id'] ?? 0);
         $active = !empty($b['active']);
-        if ($id <= 0 || !GeoProviders::toggle($pdo, $id, $active)) fail('provider_toggle', 422, ['message' => 'Profil açılamadı: aynı motor için aktif başka profil var olabilir']);
+        if ($id <= 0 || !GeoProviders::toggle($pdo, $id, $active)) fail('provider_toggle', 422, ['message' => 'Profile could not be opened: another active profile may exist for the same engine']);
         audit('geo.provider_toggle', 'id=' . $id . ' active=' . ($active ? '1' : '0'));
         out(['ok' => true, 'providers' => GeoProviders::list($pdo)]);
     }
     if ($action === 'provider_delete') {
         $id = (int)($b['id'] ?? 0);
-        if ($id <= 0) fail('provider_delete', 422, ['message' => 'Geçersiz profil']);
+        if ($id <= 0) fail('provider_delete', 422, ['message' => 'Invalid profile']);
         GeoProviders::delete($pdo, $id);
         audit('geo.provider_delete', 'id=' . $id);
         out(['ok' => true, 'providers' => GeoProviders::list($pdo)]);
@@ -142,7 +142,7 @@ if ($method === 'POST') {
     if ($action === 'prompt_add') {
         $prompt = trim((string)($b['prompt'] ?? ''));
         $category = trim((string)($b['category'] ?? ''));
-        if ($prompt === '' || mb_strlen($prompt) > 300) fail('invalid_prompt', 422, ['field' => 'prompt', 'message' => 'Soru 1-300 karakter olmalı.']);
+        if ($prompt === '' || mb_strlen($prompt) > 300) fail('invalid_prompt', 422, ['field' => 'prompt', 'message' => 'Question must be 1-300 characters.']);
         if (mb_strlen($category) > 40) fail('invalid_category', 422, ['field' => 'category']);
         try {
             $id = GeoStore::addPrompt($pdo, $prompt, $category);
@@ -179,7 +179,7 @@ if ($method === 'POST') {
         if (!preg_match('/^\d{4}-\d{2}$/', $period)) fail('period', 422, ['field' => 'period']);
         if (!isset(GeoStore::ENGINES[$engine])) fail('engine', 422, ['field' => 'engine']);
         if ($source !== '' && (!preg_match('#^https?://#i', $source) || !filter_var($source, FILTER_VALIDATE_URL) || mb_strlen($source) > 500)) {
-            fail('source_url', 422, ['field' => 'source_url', 'message' => 'Kaynak URL https:// ile başlamalı.']);
+            fail('source_url', 422, ['field' => 'source_url', 'message' => 'Source URL must start with https://.']);
         }
         if (mb_strlen($note) > 500) fail('note', 422, ['field' => 'note']);
         $id = GeoStore::saveRun($pdo, $promptId, $period, $engine, $mentioned, $source, $note);
@@ -202,9 +202,9 @@ if ($method === 'POST') {
         $periodIn = trim((string)($b['period'] ?? ''));
         $res = GeoProbe::runDue($pdo, $storage, $brand, $host, preg_match('/^\d{4}-\d{2}$/', $periodIn) ? $periodIn : null, 12);
         if (empty($res['ok']) && ($res['error'] ?? '') === 'not_configured') {
-            fail('not_configured', 409, ['message' => 'AI Görünürlük entegrasyonu tanımlı değil (Entegrasyonlar → AI Görünürlük (GEO)).']);
+            fail('not_configured', 409, ['message' => 'AI Visibility integration is not configured (Integrations → AI Visibility (GEO)).']);
         }
-        if (empty($res['ok'])) fail('auto_run_failed', 422, ['message' => 'Otomatik ölçüm başlatılamadı: ' . (string)($res['error'] ?? 'bilinmeyen')]);
+        if (empty($res['ok'])) fail('auto_run_failed', 422, ['message' => 'Auto-measurement could not be started: ' . (string)($res['error'] ?? 'bilinmeyen')]);
         audit('geo_auto_run', 'asked=' . (int)$res['asked'] . ' mentioned=' . (int)$res['mentioned'] . ' period=' . (string)$res['period']);
         out(array_merge(['ok' => true], $res));
     }

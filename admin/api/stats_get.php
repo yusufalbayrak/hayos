@@ -21,7 +21,7 @@ $subs = (int)$pdo->query('SELECT COUNT(*) c FROM subscribers')->fetch()['c'];
 $media = (int)$pdo->query('SELECT COUNT(*) c FROM media')->fetch()['c'];
 $views = (int)$pdo->query('SELECT COUNT(*) c FROM pageviews')->fetch()['c'];
 $avg = $pdo->query('SELECT AVG(seo_score) a FROM posts' . $scopeWhere)->fetch()['a'];
-$TR = [1 => 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+$TR = [1 => 'Oca', 'Feb', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Aug', 'Eyl', 'Eki', 'Kas', 'Ara'];
 $months = [];
 $firstYm = null;
 $r = $pdo->query('SELECT DATE_FORMAT(MIN(created_at), \'%Y-%m\') m FROM posts' . $scopeWhere)->fetch();
@@ -210,7 +210,7 @@ if ($slug2paths !== []) {
     arsort($acc);
     foreach (array_slice($acc, 0, 6, true) as $slug => $count) $top[] = ['slug' => $slug, 'views' => $count];
 }
-$rangeLabels = ['24h' => 'Son 24 saat', '7d' => 'Son 7 gün', 'month' => 'Bu ay', '3m' => 'Son 3 ay', '1y' => 'Son 1 yıl', 'all' => 'Tüm zamanlar', 'custom' => 'Özel'];
+$rangeLabels = ['24h' => 'Son 24 saat', '7d' => 'Last 7 days', 'month' => 'Bu ay', '3m' => 'Son 3 ay', '1y' => 'Last 1 year', 'all' => 'All time', 'custom' => 'Custom'];
 
 // Ilk yayin kontrol listesi: gercek ayar + tema + icerik + yayin hedefi durumu.
 $siteName = '';

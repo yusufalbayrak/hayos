@@ -35,7 +35,7 @@ if (isset($_FILES['plugin_zip'])) {
             UPLOAD_ERR_FORM_SIZE => 'Dosya cok buyuk (form limiti)',
             UPLOAD_ERR_PARTIAL => 'Kismi yukleme',
             UPLOAD_ERR_NO_FILE => 'Dosya secilmedi',
-            UPLOAD_ERR_NO_TMP_DIR => 'Gecici klasor yok',
+            UPLOAD_ERR_NO_TMP_DIR => 'No temporary folder',
             UPLOAD_ERR_CANT_WRITE => 'Yazma hatasi',
             UPLOAD_ERR_EXTENSION => 'PHP uzantisi engelledi',
         ];
