@@ -119,7 +119,7 @@ export default function SeoIndexPage() {
                 <>
                   <p className="text-3xl font-bold">{gsc.in_index !== null && gsc.in_index !== undefined ? fmt(gsc.in_index) : fmt(gsc.submitted)} <span className="text-sm font-normal text-muted-foreground">{gsc.in_index !== null && gsc.in_index !== undefined ? pt('idx_in_index') : pt('idx_sitemap_pages')}</span></p>
                   {gsc.submitted !== null && gsc.submitted !== undefined ? <p className="text-xs text-muted-foreground">{pt('idx_sitemap_line', { gonderilen: fmt(gsc.submitted), indekslenen: fmt(gsc.in_index) })}</p> : null}
-                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_property', { gun: gsc.days ?? 28, mulk: gsc.property })}</p>
+                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_property', { gun: gsc.days ?? 28, mulk: gsc.property ?? '' })}</p>
                   <TotalsLine totals={gsc.totals} />
                   <Queries rows={gsc.top_queries} />
                 </>
@@ -138,7 +138,7 @@ export default function SeoIndexPage() {
                 <>
                   <p className="text-3xl font-bold">{fmt(ga4.totals?.active_users)} <span className="text-sm font-normal text-muted-foreground">{pt('idx_active_users')}</span></p>
                   <p className="text-xs text-muted-foreground">{pt('idx_ga4_line', { oturum: fmt(ga4.totals?.sessions), goruntuleme: fmt(ga4.totals?.page_views) })}</p>
-                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_prop_id', { gun: ga4.days ?? 28, id: ga4.property_id })}</p>
+                  <p className="text-xs text-muted-foreground">{pt('idx_last_days_prop_id', { gun: ga4.days ?? 28, id: ga4.property_id ?? '' })}</p>
                   {ga4.top_channels && ga4.top_channels.length > 0 ? (
                     <div className="space-y-1">
                       <p className="text-xs font-medium text-muted-foreground">{pt('idx_channels')}</p>
