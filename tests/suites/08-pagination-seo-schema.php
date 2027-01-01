@@ -412,7 +412,7 @@ $__ilBase = [
 ];
 $__ilRep = InternalLinks::inject($__ilBase, 'https://ornek.test', true);
 t('ic link: yetim sayfa tespit edilir ve baglanir', $__ilRep['orphans'] === 1 && $__ilRep['linked_orphans'] === 1 && $__ilRep['remaining_orphans'] === 0 && $__ilRep['injected_pages'] === 1 && $__ilRep['links'] === 1);
-t('ic link: kaynak govdesine Ilgili sayfalar blogu eklenir', str_contains($__ilBase[1]['body'], 'class="hayos-related"') && str_contains($__ilBase[1]['body'], 'href="/e-ticaret-ajansi"') && str_contains($__ilBase[1]['body'], 'İlgili sayfalar'));
+t('ic link: kaynak govdesine Ilgili sayfalar blogu eklenir', str_contains($__ilBase[1]['body'], 'class="hayos-related"') && str_contains($__ilBase[1]['body'], 'href="/e-ticaret-ajansi"') && str_contains($__ilBase[1]['body'], 'Related pages'));
 t('ic link: ev sayfasi ve hedef sayfa degismez', !str_contains($__ilBase[0]['body'], 'hayos-related') && $__ilBase[2]['body'] === '<p>Sayfa içeriği burada.</p>');
 $__ilRep2 = InternalLinks::inject($__ilBase, 'https://ornek.test', true);
 t('ic link: ikinci cagri idempotent (blok tekrar etmez)', $__ilRep2['links'] === 0 && substr_count($__ilBase[1]['body'], 'class="hayos-related"') === 1);

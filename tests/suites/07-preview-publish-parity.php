@@ -253,7 +253,7 @@ $__saveSrc = (string)file_get_contents(dirname(__DIR__, 2) . '/admin/api/themes_
 t('editor DB destekli dosyada gercek kaynagi gosterir', str_contains($__getSrc, 'ThemeEditor::backingPage(') && str_contains($__getSrc, 'page_backed'));
 t('editor kaydetmede govdeyi sayfaya yazar', str_contains($__saveSrc, 'ThemeEditor::backingPage(') && str_contains($__saveSrc, 'UPDATE pages SET body = ?'));
 t('editor kaydetmede sayfa senkronunu bildirir', str_contains($__saveSrc, "'page_synced' => \$backing !== null"));
-t('editor govdesiz kaydetmeyi reddeder', str_contains($__saveSrc, 'Sayfa gövdesi bulunamadı'));
+t('editor govdesiz kaydetmeyi reddeder', str_contains($__saveSrc, 'Page body not found'));
 
 // Eşleme kuralı: yalnız aynı slug'da DB sayfası olan, ROL OLMAYAN kök
 // sayfa dosyaları. index/posts/page/404 bir rol şablonudur ve DB'ye

@@ -132,7 +132,7 @@ t('wxr: transfer dogrulamasi gecer', TransferService::validate($data) === []);
 t('wxr: kullanici tasinir', count($data['tables']['authors'] ?? []) === 1 && ($data['tables']['authors'][0]['username'] ?? '') === 'testuser' && ($data['tables']['authors'][0]['role'] ?? '') === 'author');
 t('wxr: yorumlar tasinir', count($data['tables']['comments'] ?? []) === 2 && ($data['tables']['comments'][0]['status'] ?? '') === 'onayli' && ($data['tables']['comments'][1]['status'] ?? '') === 'bekliyor');
 t('wxr: yorum html temizlenir', !str_contains((string)($data['tables']['comments'][0]['body'] ?? ''), '<a'));
-t('wxr: kullanici sifre uyarisi', str_contains(implode(' ', $data['notes']['warnings'] ?? []), 'şifre'));
+t('wxr: kullanici sifre uyarisi', str_contains(implode(' ', $data['notes']['warnings'] ?? []), 'password'));
 t('wxr: menu ve menu ogeleri tasinir', count($data['tables']['menus'] ?? []) === 1 && count($data['tables']['menu_items'] ?? []) === 1);
 t('wxr: menu ogesi sayfa basligi ve temiz url alir', ($data['tables']['menu_items'][0]['label'] ?? '') === 'Hakkımızda' && ($data['tables']['menu_items'][0]['url'] ?? '') === '/hakkimizda');
 

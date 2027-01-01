@@ -19,7 +19,7 @@ $__allClean = true; $__catsOk = false;
 foreach ($__catalog as $__theme) {
     $__desc = (string)($__theme['description'] ?? '');
     if (preg_match('/Novpix|PaulleDemon|SaaS Design|Start Bootstrap|MIT lisans|onWidget/i', $__desc)) $__allClean = false;
-    if ($__theme['slug'] === 'chatorigin' && in_array('Yapay Zekâ', (array)($__theme['categories'] ?? []), true) && in_array('SaaS', (array)($__theme['categories'] ?? []), true)) $__catsOk = true;
+    if ($__theme['slug'] === 'chatorigin' && in_array('AI', (array)($__theme['categories'] ?? []), true) && in_array('SaaS', (array)($__theme['categories'] ?? []), true)) $__catsOk = true;
 }
 t('galeri: sektor kategorileri dolu ve aciklamalar lisans/kaynak kalabaligindan temiz', $__catsOk && $__allClean);
 t('galeri: resmi olmayan slug reddedilir', OfficialThemes::find('yusuf-v1', $__config) === null && OfficialThemes::find('../etc', $__config) === null);

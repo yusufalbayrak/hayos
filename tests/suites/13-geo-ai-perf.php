@@ -62,7 +62,7 @@ t('geo denetimi: llms ve AI bot politikasi site seviyesinde olculur', ($__geoSum
 t('geo denetimi: site puani ve oneriler uretilir', $__geoSum['score'] >= 0 && $__geoSum['score'] <= 100 && $__geoSum['site_issues'] === [] && count($__geoSum['recommendations']) >= 3 && isset($__geoRep['issue_labels']['no_faq'], $__geoRep['issue_labels']['llms_missing']));
 $__geoBrief = null; $__geoBriefPaths = [];
 foreach ((array)($__geoRep['content_briefs'] ?? []) as $__b) { $__geoBriefPaths[] = (string)($__b['path'] ?? ''); if (($__b['path'] ?? '') === '/sayfa-a') $__geoBrief = $__b; }
-t('geo icerik brifi: dusuk puanli sayfa icin kontrol listesi, H2 ve SSS sorulari uretir', is_array($__geoBrief) && ($__geoSum['content_briefs'] ?? 0) >= 1 && (int)($__geoBrief['score'] ?? 100) < 60 && ($__geoBrief['target_words'] ?? 0) >= 400 && count($__geoBrief['checklist'] ?? []) >= 3 && in_array('Kısa yanıt', $__geoBrief['headings'] ?? [], true) && count($__geoBrief['faq'] ?? []) === 4 && !in_array('/', $__geoBriefPaths, true));
+t('geo icerik brifi: dusuk puanli sayfa icin kontrol listesi, H2 ve SSS sorulari uretir', is_array($__geoBrief) && ($__geoSum['content_briefs'] ?? 0) >= 1 && (int)($__geoBrief['score'] ?? 100) < 60 && ($__geoBrief['target_words'] ?? 0) >= 400 && count($__geoBrief['checklist'] ?? []) >= 3 && in_array('Short answer', $__geoBrief['headings'] ?? [], true) && count($__geoBrief['faq'] ?? []) === 4 && !in_array('/', $__geoBriefPaths, true));
 require_once dirname(__DIR__, 2) . '/admin/lib/ContentBrief.php';
 t('geo icerik brifi: yasal sayfalar hedef disi', ContentBrief::isNonContentPath('/geri-odeme-ve-iade-politikasi') && ContentBrief::isNonContentPath('/sartlar-ve-kosullar') && ContentBrief::isNonContentPath('/iptal-ve-iade-politikasi') && ContentBrief::isNonContentPath('/blog') && !ContentBrief::isNonContentPath('/hizmetlerimiz'));
 $__geoListDir = rtrim(sys_get_temp_dir(), '/') . '/hayos-geo-list-' . bin2hex(random_bytes(4));
@@ -92,7 +92,7 @@ $__geoNoLlms = GeoAudit::run($__geoNoLlmsDir);
 t('geo denetimi: llms ve AI politikasi yoksa site sorunu bildirilir', ($__geoNoLlms['summary']['llms']['exists'] ?? true) === false && ($__geoNoLlms['summary']['ai_policy']['explicit'] ?? true) === false && in_array('llms_missing', $__geoNoLlms['summary']['site_issues'], true) && in_array('ai_policy_missing', $__geoNoLlms['summary']['site_issues'], true) && $__geoNoLlms['summary']['score'] <= 90);
 $__geoErr = '';
 try { GeoAudit::run($__geoDir . '/yok-dizin'); } catch (Throwable $e) { $__geoErr = $e->getMessage(); }
-t('geo denetimi: yayin yoksa acik hata verir', str_contains($__geoErr, 'Yayınlanmış site'));
+t('geo denetimi: yayin yoksa acik hata verir', str_contains($__geoErr, 'Published site'));
 foreach ([$__geoDir, $__geoNoLlmsDir] as $__gd) { foreach (glob($__gd . '/*') ?: [] as $f) { is_dir($f) ? null : @unlink($f); } @rmdir($__gd); }
 @unlink($__geoFile); @rmdir($__geoStore . '/seo'); @rmdir($__geoStore);
 
@@ -253,8 +253,8 @@ $__pfReport = [
 ];
 $__pfClean = ['ok' => true, 'summary' => ['pages' => 1, 'warnings' => 0, 'breaching_pages' => 0], 'pages' => []];
 $__pfSum = PerfGate::warningSummary($__pfReport);
-t('perf esik: uyari ozeti sayfa/kod/mesaj icerir', str_contains($__pfSum, '2 sayfada 4 performans bütçesi uyarısı') && str_contains($__pfSum, 'index.html [js_size]') && str_contains($__pfSum, 'sayfa-a.html [css_blocking]') && PerfGate::warningSummary($__pfClean) === '0 sayfada 0 performans bütçesi uyarısı');
-t('perf esik: kati mod karari dogru (warn/off gecirir, strict uyari ve raporsuz durdurur)', PerfGate::strictBlock($__pfReport, 'warn') === null && PerfGate::strictBlock($__pfReport, 'off') === null && PerfGate::strictBlock($__pfClean, 'strict') === null && ($b = PerfGate::strictBlock($__pfReport, 'strict')) !== null && str_contains($b, 'Performans kapısı (katı mod)') && str_contains($b, '2 sayfada 4') && ($b2 = PerfGate::strictBlock(null, 'strict')) !== null && str_contains($b2, 'ölçülemedi') && PerfGate::strictBlock(null, 'warn') === null);
+t('perf esik: uyari ozeti sayfa/kod/mesaj icerir', str_contains($__pfSum, '2 page(s) with 4 performance budget warning(s)') && str_contains($__pfSum, 'index.html [js_size]') && str_contains($__pfSum, 'sayfa-a.html [css_blocking]') && PerfGate::warningSummary($__pfClean) === '0 page(s) with 0 performance budget warning(s)');
+t('perf esik: kati mod karari dogru (warn/off gecirir, strict uyari ve raporsuz durdurur)', PerfGate::strictBlock($__pfReport, 'warn') === null && PerfGate::strictBlock($__pfReport, 'off') === null && PerfGate::strictBlock($__pfClean, 'strict') === null && ($b = PerfGate::strictBlock($__pfReport, 'strict')) !== null && str_contains($b, 'Performance gate (strict mode)') && str_contains($b, '2 page(s) with 4') && ($b2 = PerfGate::strictBlock(null, 'strict')) !== null && str_contains($b2, 'could not be measured') && PerfGate::strictBlock(null, 'warn') === null);
 $__pfDefaults = (string)file_get_contents(dirname(__DIR__, 2) . '/config/defaults.php');
 $__pfSave = (string)file_get_contents(dirname(__DIR__, 2) . '/admin/api/settings_save.php');
 $__pfPub = (string)themePublisherSource();

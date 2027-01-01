@@ -197,7 +197,7 @@ try {
     $__poOrderRow = $__poPdo->query('SELECT * FROM store_orders WHERE id = ' . (int)$__poManual['id'])->fetch();
     t('odeme: manuel onay lisans uretir ve sifreli saklar', ($__poPaid['status'] ?? '') === 'paid' && ($__poPaid['license_issued'] ?? false) === true && str_starts_with((string)($__poPaid['license_tail'] ?? ''), '…') && !str_contains((string)($__poOrderRow['license_key_enc'] ?? ''), 'HAYOS-LIC-v1') && LicenseManager::isActive($__poPdo, $__poStore, 'zzstore-paid', 'https://www.ornek.test') === true);
     $__poAgain = StoreOrders::markPaid($__poPdo, $__poStore, (int)$__poManual['id'], '', 'https://www.ornek.test');
-    t('odeme: markPaid idempotent (ikinci cagri ayni sonucu korur)', ($__poAgain['status'] ?? '') === 'paid' && ($__poAgain['message'] ?? '') === 'Sipariş zaten ödenmiş.' && ($__poAgain['license_tail'] ?? '') === ($__poPaid['license_tail'] ?? 'x'));
+    t('odeme: markPaid idempotent (ikinci cagri ayni sonucu korur)', ($__poAgain['status'] ?? '') === 'paid' && ($__poAgain['message'] ?? '') === 'The order is already paid.' && ($__poAgain['license_tail'] ?? '') === ($__poPaid['license_tail'] ?? 'x'));
     $__poTest = StoreOrders::createOrder($__poPdo, $__poStore, $__poCat, 'zzstore-paid', 'ikinci@ornek.test', '', 'test', 'https://www.ornek.test');
     t('odeme: test saglayicisi aninda odemeyi tamamlar', ($__poTest['status'] ?? '') === 'paid' && ($__poTest['license_issued'] ?? false) === true);
 
@@ -298,7 +298,7 @@ $__subInsValid = StoreSubmissions::inspectZip($__subFreeZip);
 $__subInsEvil = StoreSubmissions::inspectZip($__subEvilZip);
 $__subInsNo = StoreSubmissions::inspectZip($__subNoManifest);
 $__subInsMis = StoreSubmissions::inspectZip($__subMismatch);
-t('basvuru: ZIP inceleme (gecerli paket, guvensiz yol, manifest eksik/uyumsuz reddi)', ($__subInsValid['ok'] ?? false) === true && ($__subInsValid['slug'] ?? '') === 'zzsub-free' && ($__subInsValid['manifest']['name'] ?? '') === 'Sub Free' && ($__subInsEvil['ok'] ?? true) === false && str_contains((string)($__subInsEvil['error'] ?? ''), 'güvensiz') && ($__subInsNo['ok'] ?? true) === false && str_contains((string)($__subInsNo['error'] ?? ''), 'plugin.json') && ($__subInsMis['ok'] ?? true) === false && str_contains((string)($__subInsMis['error'] ?? ''), 'Manifest'));
+t('basvuru: ZIP inceleme (gecerli paket, guvensiz yol, manifest eksik/uyumsuz reddi)', ($__subInsValid['ok'] ?? false) === true && ($__subInsValid['slug'] ?? '') === 'zzsub-free' && ($__subInsValid['manifest']['name'] ?? '') === 'Sub Free' && ($__subInsEvil['ok'] ?? true) === false && str_contains((string)($__subInsEvil['error'] ?? ''), 'unsafe') && ($__subInsNo['ok'] ?? true) === false && str_contains((string)($__subInsNo['error'] ?? ''), 'plugin.json') && ($__subInsMis['ok'] ?? true) === false && str_contains((string)($__subInsMis['error'] ?? ''), 'Manifest'));
 
 try {
     $__subPdo = new PDO(

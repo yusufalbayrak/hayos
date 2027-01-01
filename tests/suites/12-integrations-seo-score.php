@@ -233,7 +233,7 @@ $__saLoad = SeoAudit::load($__saStore);
 t('seo denetimi: rapor diske yazilir ve geri okunur', is_file($__saFile) && is_array($__saLoad) && $__saLoad['summary']['score'] === $__saSum['score']);
 $__saErr = '';
 try { SeoAudit::run($__saDir . '/yok-boyle-dizin'); } catch (Throwable $e) { $__saErr = $e->getMessage(); }
-t('seo denetimi: yayin yoksa acik hata verir', str_contains($__saErr, 'Yayınlanmış site'));
+t('seo denetimi: yayin yoksa acik hata verir', str_contains($__saErr, 'Published site'));
 foreach (glob($__saDir . '/*') ?: [] as $f) { is_dir($f) ? array_map('unlink', glob($f . '/*') ?: []) : @unlink($f); }
 @rmdir($__saDir . '/assets'); @rmdir($__saDir); @unlink($__saFile); @rmdir($__saStore . '/seo'); @rmdir($__saStore);
 
@@ -256,7 +256,7 @@ $__thrDefaults = (string)file_get_contents(dirname(__DIR__, 2) . '/config/defaul
 $__thrSave = (string)file_get_contents(dirname(__DIR__, 2) . '/admin/api/settings_save.php');
 $__thrPub = (string)themePublisherSource();
 $__thrUi = (string)settingsPageSource();
-t('seo esik: ayar, dogrulama, yayin kapisi ve panel alani bagli', str_contains($__thrDefaults, "'seo_score_min' => '0'") && str_contains($__thrSave, "'seo_score_min'") && str_contains($__thrSave, 'SEO skor eşiği') && str_contains($__thrPub, 'SeoAudit::thresholdCheck') && str_contains($__thrPub, 'SEO skoru eşiği') && str_contains($__thrUi, "seo_score_min"));
+t('seo esik: ayar, dogrulama, yayin kapisi ve panel alani bagli', str_contains($__thrDefaults, "'seo_score_min' => '0'") && str_contains($__thrSave, "'seo_score_min'") && str_contains($__thrSave, 'SEO score threshold') && str_contains($__thrPub, 'SeoAudit::thresholdCheck') && str_contains($__thrPub, 'SEO score threshold') && str_contains($__thrUi, "seo_score_min"));
 
 require_once dirname(__DIR__, 2) . '/admin/lib/BingClient.php';
 require_once dirname(__DIR__, 2) . '/admin/lib/YandexClient.php';
@@ -583,7 +583,7 @@ foreach (glob($__gdDir . '/*') ?: [] as $f) @unlink($f);
 require_once dirname(__DIR__, 2) . '/admin/lib/GeoProbe.php';
 t('geo probe: marka adi ve alan adi cevapta yakalanir', GeoProbe::mentioned('Grafin Medya bu alanda uzman.', 'Grafin Medya') && GeoProbe::mentioned('Kaynak: grafinmedya.com', 'Test', 'grafinmedya.com') && !GeoProbe::mentioned('Başka bir firma.', 'Grafin Medya'));
 t('geo probe: cevaptaki site URLsi kaynak olarak bulunur', GeoProbe::findSource('... https://www.grafinmedya.com/seo-paketleri ve baska link', 'grafinmedya.com') === 'https://www.grafinmedya.com/seo-paketleri' && GeoProbe::findSource('kaynak yok', 'grafinmedya.com') === '');
-t('geo probe: gecici hatalar tekrar denenir, yetki hatalari denenmez', GeoProbe::isRetryableError('HTTP 429') && GeoProbe::isRetryableError('HTTP 503') && GeoProbe::isRetryableError('boş yanıt') && GeoProbe::isRetryableError('bağlantı kurulamadı') && !GeoProbe::isRetryableError('anahtar reddedildi (HTTP 401)') && !GeoProbe::isRetryableError('HTTP 400'));
+t('geo probe: gecici hatalar tekrar denenir, yetki hatalari denenmez', GeoProbe::isRetryableError('HTTP 429') && GeoProbe::isRetryableError('HTTP 503') && GeoProbe::isRetryableError('empty response') && GeoProbe::isRetryableError('could not connect') && !GeoProbe::isRetryableError('key rejected (HTTP 401)') && !GeoProbe::isRetryableError('HTTP 400'));
 try {
     $__gpPdo = new PDO(
         'mysql:host=' . getenv('PANEL_DB_HOST') . ';dbname=' . getenv('PANEL_DB_NAME') . ';charset=utf8mb4',
