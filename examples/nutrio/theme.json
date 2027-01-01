@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "Nutrio",
+  "slug": "nutrio",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Sağlıklı yemek teması: taze menü kartları, beslenme vurguları, sipariş çağrısı ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/features/groups.png",
+    "assets/images/features/rainbow.png",
+    "assets/images/homepage/breakfast.jpg",
+    "assets/images/homepage/caption.jpg",
+    "assets/images/homepage/coffee.jpg",
+    "assets/images/homepage/dessert.jpg",
+    "assets/images/homepage/dinner.jpg",
+    "assets/images/homepage/hero.png",
+    "assets/images/homepage/lunch.jpg",
+    "assets/images/homepage/pizza.png",
+    "assets/images/homepage/restaurant.jpg",
+    "assets/images/homepage/wine.jpeg",
+    "assets/js/scripts.js",
+    "assets/logo/kitchen.png",
+    "assets/logo/trip-advisor.png",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

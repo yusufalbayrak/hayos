@@ -1,0 +1,104 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_DATABASE: hayos_ci
+          MARIADB_USER: hayos_ci
+          MARIADB_PASSWORD: test-pass
+          MARIADB_ROOT_PASSWORD: root-pass
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=10s --health-timeout=5s --health-retries=5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql, mbstring, dom, curl, fileinfo, gd, zip
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: '20' }
+      - name: PHP lint (tum proje)
+        run: find app admin config database resources tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Composer validate
+        run: composer validate --strict --no-check-publish
+      - name: Admin build + typecheck (React/shadcn tek kaynak)
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build:admin
+      - name: Admin statik güvenlik kapıları
+        run: |
+          test ! -d admin-src
+          ! rg -n '@tabler' package.json src
+          # NOT: style= bilerek yok; JSX style={{ }} mesru kullanimdir, kapiyi
+          # kizartir. Satir-ici HTML stili aranacaksa tema paketleri taranmali.
+          ! rg -n 'dangerouslySetInnerHTML|\b(alert|confirm|prompt)\s*\(' src
+          # execCommand: yalnizca 2 incelenmis mesru kullanim (clipboard yedegi +
+          # contentEditable editor); yeni kullanim kapida takilir.
+          ! rg -n 'document\.execCommand' src --glob '!src/lib/clipboard.ts' --glob '!src/components/shared/rich-text-editor.tsx'
+          test -f public/admin/assets/manifest.json
+      - name: git diff check
+        run: git diff --check
+      - name: Tema sozlesmesi guncel mi
+        run: php scripts/build-theme-contract.php --check
+      - name: Release smoke (calisma agaci)
+        run: php tests/release-smoke.php .
+      - name: Unit + tema guvenlik testleri
+        run: php tests/run.php
+      - name: Temiz kurulum (bos DB + migration zinciri)
+        env: { PANEL_DB_HOST: 127.0.0.1, PANEL_DB_NAME: hayos_ci, PANEL_DB_USER: hayos_ci, PANEL_DB_PASS: test-pass }
+        run: php tests/fresh-install-smoke.php
+      - name: Gecici admin + login/API + yayin smoke
+        env: { PANEL_DB_HOST: 127.0.0.1, PANEL_DB_NAME: hayos_ci, PANEL_DB_USER: hayos_ci, PANEL_DB_PASS: test-pass, PANEL_TEST_USER: ci_admin, PANEL_TEST_PASS: test-pass-12345 }
+        run: |
+          PANEL_DB_HOST=127.0.0.1 PANEL_DB_NAME=hayos_ci PANEL_DB_USER=hayos_ci PANEL_DB_PASS=test-pass php -r '
+            $pdo = new PDO("mysql:host=127.0.0.1;dbname=hayos_ci;charset=utf8mb4", "hayos_ci", "test-pass", [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+            $pdo->prepare("INSERT INTO admins (username, pass_hash) VALUES (?, ?) ON DUPLICATE KEY UPDATE pass_hash=VALUES(pass_hash)")->execute(["ci_admin", password_hash("test-pass-12345", PASSWORD_DEFAULT)]);
+            $pdo->prepare("INSERT INTO settings (k,v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)")->execute(["domain","https://ci.example.com"]);
+            $pdo->prepare("INSERT INTO settings (k,v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)")->execute(["site_name","CI"]);
+            $pdo->prepare("INSERT INTO settings (k,v) VALUES (?,?) ON DUPLICATE KEY UPDATE v=VALUES(v)")->execute(["author_name","CI"]);
+          '
+          sh admin/test.sh
+      - name: Uctan uca akislar (RBAC/sifirlama/yorum/form/aktarim/v1/guncelleyici)
+        env: { PANEL_DB_HOST: 127.0.0.1, PANEL_DB_NAME: hayos_ci, PANEL_DB_USER: hayos_ci, PANEL_DB_PASS: test-pass }
+        run: php tests/e2e-flows.php
+      - name: Playwright E2E + Axe (gorsel baseline haric)
+        if: matrix.php == '8.2'
+        env:
+          PANEL_DB_HOST: 127.0.0.1
+          PANEL_DB_NAME: hayos_ci
+          PANEL_DB_USER: hayos_ci
+          PANEL_DB_PASS: test-pass
+          E2E_PHP_BIN: php
+          E2E_SKIP_VISUAL: '1'
+        run: |
+          echo "127.0.0.1 panel.localhost" | sudo tee -a /etc/hosts
+          npx playwright install --with-deps chrome
+          npm run test:e2e
+      - name: Ornek tema yukleme + aktivasyon + rollback smoke
+        env: { PANEL_DB_HOST: 127.0.0.1, PANEL_DB_NAME: hayos_ci, PANEL_DB_USER: hayos_ci, PANEL_DB_PASS: test-pass }
+        run: |
+          cd examples/minimal-theme && zip -qr /tmp/hayos-example.zip theme.json index.html posts.html post.html 404.html assets/ && cd ../..
+          PANEL_DB_HOST=127.0.0.1 PANEL_DB_NAME=hayos_ci PANEL_DB_USER=hayos_ci PANEL_DB_PASS=test-pass php -r '
+            require "app/autoload.php"; require "app/Support/Content.php";
+            require "admin/lib/ThemeValidator.php"; require "admin/lib/ThemeRenderer.php";
+            require "admin/lib/ThemeRepository.php"; require "admin/lib/ThemePublisher.php"; require "admin/lib/ThemeRollbackService.php";
+            $v = new ThemeValidator(); $r = $v->validate("/tmp/hayos-example.zip");
+            if (!$r["ok"]) { fwrite(STDERR, "EXAMPLE INVALID\n"); exit(1); }
+            echo "example-zip ok\n";
+            $v->cleanup();
+          '
+          php tests/publish-rollback-smoke.php
+          php tests/preview-isolation-check.php

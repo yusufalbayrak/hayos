@@ -1,0 +1,14 @@
+<section class="block-testimonials">
+  <div class="container">
+    <h2>{{ site.name }} hakkında</h2>
+    {{#testimonials}}
+    <figure class="testimonial">
+      <blockquote>{{ quote }}</blockquote>
+      <figcaption>— {{ name }}{{#role}}, {{role}}{{/role}}</figcaption>
+    </figure>
+    {{/testimonials}}
+    {{^testimonials}}
+    <p class="muted">Henüz referans eklenmedi.</p>
+    {{/testimonials}}
+  </div>
+</section>

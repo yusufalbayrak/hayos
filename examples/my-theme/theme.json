@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "My HayOS Theme",
+  "slug": "my-theme",
+  "version": "1.0.0",
+  "author": "Sen",
+  "description": "HayOS icin baslangic temasi - minimal-theme kopyasi.",
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "not_found": "404.html"
+  },
+  "assets": [
+    "assets/css/style.css"
+  ],
+  "scripts_enabled": false
+}

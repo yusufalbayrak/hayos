@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS contact_rate_limits (
+  key_hash CHAR(64) PRIMARY KEY,
+  window_start DATETIME NOT NULL,
+  attempts TINYINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB;

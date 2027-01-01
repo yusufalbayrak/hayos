@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "Cocoon",
+  "slug": "cocoon",
+  "version": "1.0.0",
+  "author": "templatedeck.com",
+  "description": "Karanlık, animasyonlu modern danışmanlık/AI teması: parçalı hero, hizmetler, ekip, fiyatlandırma, diyaloglar ve modern blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/main.js",
+    "assets/favicon.png",
+    "assets/fonts/Geist-Variable.woff2",
+    "assets/fonts/GeistMono-Variable.woff2",
+    "assets/img/og-image.png",
+    "assets/img/teammember3.webp",
+    "assets/img/teammember11.webp",
+    "assets/img/floral1.webp",
+    "assets/img/floral3.webp",
+    "assets/img/floral4.webp",
+    "assets/img/floral5.webp",
+    "assets/img/floral7.webp"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

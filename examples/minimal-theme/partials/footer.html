@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="{{ site.domain }}/" class="brand">{{ site.name }}</a>
+      <p class="footer-desc">{{ site.description }}</p>
+    </div>
+    <nav class="footer-nav" aria-label="Alt menü">
+      {{#navigation}}<a href="{{ url }}">{{ label }}</a>{{/navigation}}
+    </nav>
+    <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
+  </div>
+</footer>

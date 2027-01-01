@@ -1,0 +1,73 @@
+<header
+            class="tw-fixed tw-top-0 tw-z-20 tw-flex tw-h-[60px] tw-w-full tw-px-[10%] max-lg:tw-mr-auto lg:tw-justify-around"
+        >
+            <div
+                class="tw-absolute tw-left-0 tw-top-0 tw-z-[-1] tw-h-0 tw-w-full tw-bg-white tw-shadow-md"
+                id="expanding-header-bg"
+            >
+                <!-- expands the white background as scroll -->
+            </div>
+
+            <div class="tw-flex tw-w-max tw-place-items-center tw-gap-3">
+                <!-- <img src="./assets/public accountant.jpg"
+                alt="Stroemer logo" class="tw-w-full tw-h-full tw-object"> -->
+                <div class="tw-h-[50px] tw-w-[50px] tw-p-[4px]">
+                    <img
+                        src="./assets/logo.png"
+                        alt="logo"
+                        class="tw-object tw-h-full tw-w-full"
+                    />
+                </div>
+            </div>
+            <div
+                class="collapsible-header animated-collapse"
+                id="collapsed-items"
+            >
+                <div
+                    class="tw-flex tw-h-full tw-w-max tw-gap-5 tw-text-base tw-text-white max-lg:tw-mt-[30px] max-lg:tw-flex-col max-lg:tw-place-items-end max-lg:tw-gap-5 lg:tw-mx-auto lg:tw-place-items-center"
+                >
+                    {{#navigation}}<a class="header-links" href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a>{{/navigation}}{{^navigation}}<a class="header-links" href="{{ site.domain }}/">Ana Sayfa</a><a class="header-links" href="{{ site.posts_url }}">Yazılar</a>{{/navigation}}
+                    
+                    
+                    
+                </div>
+                <div
+                    class="tw-flex tw-place-items-center tw-gap-[20px] tw-text-xl max-lg:tw-w-full max-lg:tw-place-content-center max-lg:!tw-text-white"
+                >
+                    <a
+                        href="https://www.instagram.com/"
+                        target="_blank"
+                        rel="no-referrer"
+                        area-label="instagram"
+                        class="header-links tw-transition-colors tw-duration-[0.3s]"
+                    >
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a
+                        href="https://twitter.com/pauls_freeman"
+                        target="_blank"
+                        rel="no-referrer"
+                        area-label="twitter"
+                        class="header-links tw-transition-colors tw-duration-[0.3s]"
+                    >
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a
+                        href="https://www.facebook.com/"
+                        target="_blank"
+                        rel="no-referrer"
+                        area-label="facebook"
+                        class="header-links tw-transition-colors tw-duration-[0.3s]"
+                    >
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                </div>
+            </div>
+            <button
+                class="bi bi-list tw-absolute tw-right-3 tw-top-3 tw-z-50 tw-text-3xl lg:tw-hidden"
+                aria-label="menu"
+                id="collapse-btn"
+            >
+                <!-- <i class="bi bi-list"></i> -->
+            </button>
+        </header>

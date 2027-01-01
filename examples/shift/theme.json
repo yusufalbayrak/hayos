@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "SHIFT/26",
+  "slug": "shift",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Konferans teması: konuşmacılar, program, biletler, mekan, SSS ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/hero-orbit.png",
+    "assets/img/speaker-1.png",
+    "assets/img/speaker-2.png",
+    "assets/img/speaker-3.png",
+    "assets/img/speaker-4.png",
+    "assets/img/speaker-5.png",
+    "assets/img/speaker-6.png",
+    "assets/img/speaker-7.png",
+    "assets/img/speaker-8.png",
+    "assets/img/venue-map.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

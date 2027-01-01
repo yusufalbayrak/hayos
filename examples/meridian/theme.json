@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": "Meridian",
+  "slug": "meridian",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Kurumsal danışmanlık teması: hizmetler, istatistikler, vaka çalışmaları, ekip, fiyatlandırma, iletişim ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/case-1.png",
+    "assets/img/case-2.png",
+    "assets/img/case-3.png",
+    "assets/img/og.png",
+    "assets/img/portrait-1.png",
+    "assets/img/portrait-2.png",
+    "assets/img/portrait-3.png",
+    "assets/img/portrait-4.png",
+    "assets/img/svc-digital.png",
+    "assets/img/svc-operations.png",
+    "assets/img/svc-people.png",
+    "assets/img/svc-strategy.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

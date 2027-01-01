@@ -1,0 +1,97 @@
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with: { php-version: '8.2', extensions: pdo_mysql, mbstring, dom, curl, fileinfo, gd, zip }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: '20' }
+      - name: Build check
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build:admin
+          composer validate --strict --no-check-publish
+          php tests/run.php
+      - name: Release ZIP (acik runtime allowlist)
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          OUT="hayos-${TAG}.zip"
+          zip -qr "$OUT" \
+            app admin config database public storage examples/minimal-theme examples/theme-author-starter examples/atlas-theme examples/clean-blog examples/agency examples/business-casual examples/devtools examples/cocoon examples/astrowind examples/pulse examples/sprout examples/ember-olive examples/meridian examples/volt examples/wildcard examples/iris examples/shift examples/amelia-james examples/mara-lind examples/celestial examples/lawgroup examples/saasai examples/saasydark examples/brickproperty examples/bistro examples/nutrio examples/jrdev examples/project-africa examples/chatorigin \
+            .env.example composer.json composer.lock LICENSE README.md SECURITY.md CHANGELOG.md THIRD-PARTY-LICENSES.md \
+            docs/INSTALL.md docs/HOSTING.md docs/THEMES.md docs/AI-THEME-GUIDE.md docs/theme-contract.json docs/llms.txt docs/PRODUCT.md docs/adr \
+            scripts/build-theme-contract.php \
+            -x "storage/backups/*" "storage/cache/*" "storage/releases/*" "storage/themes/*" "storage/uploads/*" "storage/logs/*" "public/site/*" \
+            -x "*.log" ".DS_Store"
+          sha256sum "$OUT" > "$OUT.sha256"
+          ls -la "$OUT" "$OUT.sha256"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+      - name: Release ZIP temiz-dizin smoke (kurulum dosyaları tam mı)
+        run: |
+          rm -rf /tmp/hayos-relcheck && mkdir -p /tmp/hayos-relcheck
+          unzip -q "$OUT" -d /tmp/hayos-relcheck
+          cd /tmp/hayos-relcheck
+          test -f admin/install.php || (echo "HATA: install.php yok" && exit 1)
+          test -f database/schema-1.0.0.sql || (echo "HATA: schema yok" && exit 1)
+          test -f database/migrations/015_newsletter_token.php || (echo "HATA: migration zinciri eksik" && exit 1)
+          test -f admin/api/health.php || (echo "HATA: health ucu yok" && exit 1)
+          ls public/admin/assets/app-*.js >/dev/null || (echo "HATA: build çıktısı yok" && exit 1)
+          test -f public/admin/assets/manifest.json || (echo "HATA: Vite manifesti yok" && exit 1)
+          test -f public/admin/asset-manifest.php || (echo "HATA: PHP manifest çözücüsü yok" && exit 1)
+          test -f examples/minimal-theme/theme.json || (echo "HATA: örnek tema yok" && exit 1)
+          test -f examples/theme-author-starter/theme.json || (echo "HATA: theme-author-starter yok" && exit 1)
+          test -f examples/atlas-theme/theme.json || (echo "HATA: atlas-theme yok" && exit 1)
+          test -f examples/clean-blog/theme.json || (echo "HATA: clean-blog yok" && exit 1)
+          test -f examples/agency/theme.json || (echo "HATA: agency yok" && exit 1)
+          test -f examples/business-casual/theme.json || (echo "HATA: business-casual yok" && exit 1)
+          test -f examples/devtools/theme.json || (echo "HATA: devtools yok" && exit 1)
+          test -f examples/cocoon/theme.json || (echo "HATA: cocoon yok" && exit 1)
+          test -f examples/astrowind/theme.json || (echo "HATA: astrowind yok" && exit 1)
+          test -f examples/pulse/theme.json || (echo "HATA: pulse yok" && exit 1)
+          test -f examples/sprout/theme.json || (echo "HATA: sprout yok" && exit 1)
+          test -f examples/ember-olive/theme.json || (echo "HATA: ember-olive yok" && exit 1)
+          test -f examples/meridian/theme.json || (echo "HATA: meridian yok" && exit 1)
+          test -f examples/volt/theme.json || (echo "HATA: volt yok" && exit 1)
+          test -f examples/wildcard/theme.json || (echo "HATA: wildcard yok" && exit 1)
+          test -f examples/iris/theme.json || (echo "HATA: iris yok" && exit 1)
+          test -f examples/shift/theme.json || (echo "HATA: shift yok" && exit 1)
+          test -f examples/amelia-james/theme.json || (echo "HATA: amelia-james yok" && exit 1)
+          test -f examples/mara-lind/theme.json || (echo "HATA: mara-lind yok" && exit 1)
+          test -f examples/celestial/theme.json || (echo "HATA: celestial yok" && exit 1)
+          test -f examples/lawgroup/theme.json || (echo "HATA: lawgroup yok" && exit 1)
+          test -f examples/saasai/theme.json || (echo "HATA: saasai yok" && exit 1)
+          test -f examples/saasydark/theme.json || (echo "HATA: saasydark yok" && exit 1)
+          test -f examples/brickproperty/theme.json || (echo "HATA: brickproperty yok" && exit 1)
+          test -f examples/bistro/theme.json || (echo "HATA: bistro yok" && exit 1)
+          test -f examples/nutrio/theme.json || (echo "HATA: nutrio yok" && exit 1)
+          test -f examples/jrdev/theme.json || (echo "HATA: jrdev yok" && exit 1)
+          test -f examples/project-africa/theme.json || (echo "HATA: project-africa yok" && exit 1)
+          test -f examples/chatorigin/theme.json || (echo "HATA: chatorigin yok" && exit 1)
+          test -f docs/theme-contract.json || (echo "HATA: theme-contract.json yok" && exit 1)
+          test -f docs/llms.txt || (echo "HATA: llms.txt yok" && exit 1)
+          test -f scripts/build-theme-contract.php || (echo "HATA: contract scripti yok" && exit 1)
+          test -f docs/PRODUCT.md || (echo "HATA: PRODUCT.md yok" && exit 1)
+          php scripts/build-theme-contract.php --check
+          php "$GITHUB_WORKSPACE/tests/release-smoke.php" /tmp/hayos-relcheck
+          test ! -d node_modules || (echo "HATA: node_modules release'e girdi" && exit 1)
+          test ! -d admin-src || (echo "HATA: admin-src release'e girdi" && exit 1)
+          test ! -f package.json || (echo "HATA: Node build dosyalari release'e girdi" && exit 1)
+          for f in storage/backups storage/cache storage/releases storage/themes storage/uploads; do
+            n=$(find "$f" -type f ! -name '.gitkeep' ! -name '.htaccess' 2>/dev/null | wc -l)
+            if [ "$n" != "0" ]; then echo "HATA: runtime sızıntısı $f ($n dosya)"; exit 1; fi
+          done
+          echo "release-smoke ok"
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: |
+            ${{ env.OUT }}
+            ${{ env.OUT }}.sha256
+          generate_release_notes: true

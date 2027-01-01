@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": "Brick Property",
+  "slug": "brickproperty",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Modern emlak teması: portföy vitrini, bölge kartları, danışman profilleri, değerleme çağrısı ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/homepage/apartment.jpg",
+    "assets/images/homepage/hero-image.jpg",
+    "assets/images/homepage/house.jpg",
+    "assets/images/homepage/property.jpg",
+    "assets/images/homepage/top-view.jpg",
+    "assets/js/scripts.js",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

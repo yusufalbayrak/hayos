@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa bulunamadı · {{ site.name }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/theme-extra.css" rel="stylesheet">
+</head>
+<body class="page-inner">
+{{{ blocks.header }}}
+<header class="agency-hero">
+  <div class="container text-center">
+    <p class="agency-kicker">Hata 404</p>
+    <h1>Sayfa bulunamadı</h1>
+    <p class="agency-lead">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
+  </div>
+</header>
+<main id="main">
+  <section class="page-section text-center">
+    <div class="container"><a class="btn btn-primary btn-xl text-uppercase" href="{{ site.domain }}/">Ana sayfaya dön</a></div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

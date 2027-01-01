@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/theme-extra.css" rel="stylesheet">
+</head>
+<body>
+{{{ blocks.header }}}
+<main id="main">
+  <section class="page-section about-heading">
+    <div class="container">
+      <img class="img-fluid rounded about-heading-img mb-3 mb-lg-0" src="assets/img/about.webp" alt="{{ page.h1 }}" width="1200" height="800">
+      <div class="about-heading-content">
+        <div class="row">
+          <div class="col-xl-9 col-lg-10 mx-auto">
+            <div class="bg-faded rounded p-5">
+              <h1 class="section-heading mb-4">
+                <span class="section-heading-upper">Günlük</span>
+                <span class="section-heading-lower">{{ page.h1 }}</span>
+              </h1>
+              {{#page.subtitle}}<p class="lead">{{ page.subtitle }}</p>{{/page.subtitle}}
+              <div class="blog-list">
+                {{#posts}}
+                <article class="blog-row">
+                  {{#cover_image}}<a class="blog-row-media" href="{{ url }}"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="640" height="400"></a>{{/cover_image}}
+                  <div class="blog-row-body">
+                    <p class="blog-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+                    <h2 class="h4"><a href="{{ url }}">{{ title }}</a></h2>
+                    <p class="mb-2">{{ description }}</p>
+                    <a class="fw-semibold" href="{{ url }}">Devamını oku →</a>
+                  </div>
+                </article>
+                {{/posts}}
+                {{^posts}}<p>Henüz yazı yok.</p>{{/posts}}
+              </div>
+              {{#pagination}}
+              <div class="d-flex justify-content-between mt-4">
+                {{#has_prev}}<a class="btn btn-outline-dark" href="{{ prev_url }}">← Yeni Yazılar</a>{{/has_prev}}
+                {{#has_next}}<a class="btn btn-dark" href="{{ next_url }}">Eski Yazılar →</a>{{/has_next}}
+              </div>
+              {{/pagination}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Clean Blog - HayOS eklentileri */
+body { padding-top: 0; }
+.social-links a { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 50%; background: #1a1a1a; color: #fff; font-weight: 700; text-decoration: none; }
+.social-links a:hover { background: #0085A1; color: #fff; }
+.post-body img { max-width: 100%; height: auto; border-radius: .35rem; }
+.post-body h2, .post-body h3 { margin-top: 2rem; }
+.post-body blockquote { border-left: 4px solid #0085A1; padding-left: 1rem; color: #555; font-style: italic; }
+.page-body p, .page-body li { font-size: 1.125rem; line-height: 1.75; }
+.category-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+@media (max-width: 991.98px) {
+  #mainNav .navbar-collapse.show { display: block; }
+  #mainNav .navbar-toggler[aria-expanded="true"] { outline: 3px solid rgba(0,133,161,.35); }
+}

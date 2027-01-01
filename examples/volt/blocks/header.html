@@ -1,0 +1,12 @@
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Volt Athletic Club home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3L7 18h8l-2 11 12-16h-8z" fill="currentColor"/></svg>
+      <span data-zt="brandName">{{ site.name }}</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Primary">{{#navigation}}<a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a>{{/navigation}}{{^navigation}}<a href="{{ site.domain }}/">Ana Sayfa</a><a href="{{ site.posts_url }}">Yazılar</a>{{/navigation}}</nav>
+  </div>
+</header>

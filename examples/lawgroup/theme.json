@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": "Law Group",
+  "slug": "lawgroup",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Modern hukuk bürosu teması: koyu lacivert hero, uygulama alanları, vaka çalışmaları, avukat profilleri, yorumlar ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/bootstrap-icons.min.css",
+    "assets/css/fonts/bootstrap-icons.woff",
+    "assets/css/fonts/bootstrap-icons.woff2",
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/homepage/case-study1.jpg",
+    "assets/images/homepage/case-study2.jpg",
+    "assets/images/homepage/case-study3.jpg",
+    "assets/images/homepage/law-group.jpg",
+    "assets/images/homepage/lawyer3.png",
+    "assets/images/icons/car-wash.png",
+    "assets/images/icons/seat-cleaning.png",
+    "assets/images/icons/vaccuming.png",
+    "assets/js/index.js",
+    "assets/js/utils.js",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

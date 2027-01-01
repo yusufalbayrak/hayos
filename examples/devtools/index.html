@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}" />
+    <link rel="canonical" href="{{ page.canonical }}" />
+    <meta property="og:title" content="{{ page.title }}" />
+    <meta property="og:description" content="{{ page.description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ page.canonical }}" />
+    <meta name="theme-color" content="{{ site.theme_color }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/theme-extra.css" />
+  </head>
+  <body class="bg-background font-sans text-foreground">
+    <div class="min-h-screen bg-background font-sans text-foreground">
+      {{{ blocks.header }}}
+
+    <a href="#features" class="block cursor-pointer border-b border-border bg-muted/60 transition-colors hover:bg-muted">
+      <div class="mx-auto flex max-w-6xl items-center justify-center gap-2 px-6 py-2 text-center text-xs sm:text-sm">
+        <span class="rounded-full bg-foreground px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-background">New</span>
+        <span class="font-medium">DevTools Edge Functions are now generally available.</span>
+        <span class="font-semibold underline-offset-4 hover:underline">Read more &rarr;</span>
+      </div>
+    </a>
+    <main class="mx-auto max-w-6xl border-x border-border">
+      <section class="border-b border-border px-6 pb-16 pt-16 text-center sm:px-16 sm:pt-24 lg:px-28">
+        <span class="df-rise inline-block"><span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">The platform for shipping fast</span></span>
+        <h1 class="df-rise mx-auto mt-6 max-w-3xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">Ship your code. We handle the rest.</h1>
+        <p class="df-rise-2 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">DevTools is the developer platform that builds, deploys, and scales your apps on a global edge network. Connect a repo and go live in under a minute.</p>
+        <div class="df-rise-2 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="#features" class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90">Start deploying <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="{{ site.posts_url }}" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-border bg-card px-5 py-2.5 text-sm font-semibold hover:bg-muted">Read the docs</a>
+        </div>
+        <div class="df-rise-2 mx-auto mt-10 max-w-md overflow-hidden rounded-lg border border-border bg-card text-left shadow-sm">
+          <div class="flex items-center gap-1.5 border-b border-border bg-muted px-3.5 py-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span><span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span><span class="h-2.5 w-2.5 rounded-full bg-muted-foreground/30"></span>
+            <span class="ml-2 font-mono text-[11px] text-muted-foreground">bash</span>
+          </div>
+          <div class="px-4 py-3.5 font-mono text-[12.5px] leading-relaxed">
+            <p><span class="text-muted-foreground">$</span> devtools deploy</p>
+            <p class="mt-1 text-muted-foreground">Building... <span class="text-foreground">done in 12s</span></p>
+            <p class="text-muted-foreground">Deployed to <span class="text-foreground underline underline-offset-2">devtools.app/acme</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-border px-6 py-9">
+        <p class="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">Trusted by teams at fast-moving companies</p>
+        <div class="relative mt-6 overflow-hidden" style="mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+          <div class="df-marquee flex w-max items-center gap-x-14 opacity-55">
+            <span class="shrink-0 text-base font-bold tracking-tight">Northwind</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Vela</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Cobalt</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Mainsail</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Brightline</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Orbit</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Tidewater</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Northwind</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Vela</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Cobalt</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Mainsail</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Brightline</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Orbit</span>
+            <span class="shrink-0 text-base font-bold tracking-tight">Tidewater</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="border-b border-border px-6 py-16 sm:px-16 lg:px-28">
+        <div class="max-w-2xl">
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Features</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Everything you need to ship.</h2>
+          <p class="mt-3 text-muted-foreground">From the first commit to global scale, DevTools handles the infrastructure so you can stay in your editor.</p>
+        </div>
+        <div class="mt-9 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Instant deploys</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Push to your branch and ship to production in seconds. No pipelines to babysit.</p>
+          </div>
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Global edge network</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Serve every request from the closest region, automatically, with zero config.</p>
+          </div>
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Preview environments</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Every pull request gets its own live URL to review before you merge.</p>
+          </div>
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Built-in observability</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Logs, traces, and metrics for every deploy, with no agents to install.</p>
+          </div>
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Instant rollbacks</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Something broke? Roll back to any previous deploy in one click.</p>
+          </div>
+          <div class="flex flex-col bg-card p-6">
+            <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted text-foreground"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+            <h3 class="mt-4 text-base font-semibold tracking-tight">Secrets and env vars</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">Encrypted environment variables, scoped per environment and per branch.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-border px-6 py-12 sm:px-16 lg:px-28">
+        <div class="flex flex-col items-center justify-between gap-5 sm:flex-row">
+          <div><span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Works with your stack</span><h2 class="mt-3 text-2xl font-bold tracking-[-0.02em]">Deploy any framework. Zero config.</h2></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">Next.js</span>
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">Astro</span>
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">SvelteKit</span>
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">Remix</span>
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">Nuxt</span>
+            <span class="rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">Vite</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-border px-6 py-16 sm:px-16 lg:px-28">
+        <div class="mx-auto max-w-2xl text-center"><span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">The dashboard</span><h2 class="mt-4 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">Every deploy, in one place.</h2><p class="mt-3 text-muted-foreground">Watch builds, inspect logs, and roll back, all from a dashboard that stays out of your way.</p></div>
+        <div class="mx-auto mt-9 max-w-4xl overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr]">
+            <aside class="hidden flex-col gap-1 border-r border-border p-3 text-left sm:flex">
+              <div class="mb-2 flex items-center gap-2 px-1"><span class="flex h-5 w-5 items-center justify-center rounded bg-foreground text-background"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v4H3zM3 10h12v4H3zM3 17h18v4H3z"/></svg></span><span class="text-xs font-bold">DevTools</span></div>
+              <span class="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground"><span class="h-1.5 w-1.5 rounded-sm bg-muted-foreground/50"></span> Overview</span>
+              <span class="flex items-center gap-2 rounded-md bg-muted px-2.5 py-1.5 text-xs font-semibold text-foreground"><span class="h-1.5 w-1.5 rounded-sm bg-muted-foreground/50"></span> Deployments</span>
+              <span class="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground"><span class="h-1.5 w-1.5 rounded-sm bg-muted-foreground/50"></span> Analytics</span>
+              <span class="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground"><span class="h-1.5 w-1.5 rounded-sm bg-muted-foreground/50"></span> Logs</span>
+              <span class="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground"><span class="h-1.5 w-1.5 rounded-sm bg-muted-foreground/50"></span> Settings</span>
+            </aside>
+            <div class="p-4 text-left">
+              <div class="flex items-center justify-between"><div><p class="text-sm font-bold tracking-tight">Deployments</p><p class="text-[11px] text-muted-foreground">acme / web</p></div><span class="rounded-md bg-foreground px-3 py-1.5 text-[11px] font-semibold text-background">Deploy</span></div>
+              <div class="mt-3 grid grid-cols-3 gap-2.5">
+                <div class="rounded-lg border border-border p-3"><p class="text-[10px] text-muted-foreground">Uptime</p><p class="mt-1 text-base font-bold tracking-tight">99.99%</p></div>
+                <div class="rounded-lg border border-border p-3"><p class="text-[10px] text-muted-foreground">Builds today</p><p class="mt-1 text-base font-bold tracking-tight">34</p></div>
+                <div class="rounded-lg border border-border p-3"><p class="text-[10px] text-muted-foreground">Avg build</p><p class="mt-1 text-base font-bold tracking-tight">11s</p></div>
+              </div>
+              <div class="mt-2.5 space-y-1.5">
+                <div class="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2"><span class="h-2 w-2 rounded-full bg-foreground"></span><span class="flex-1 font-mono text-[11px]">main</span><span class="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-muted-foreground">Ready</span><span class="font-mono text-[10px] text-muted-foreground">2m ago</span></div>
+                <div class="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2"><span class="h-2 w-2 rounded-full bg-muted-foreground/40"></span><span class="flex-1 font-mono text-[11px]">feat/api</span><span class="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-muted-foreground">Building</span><span class="font-mono text-[10px] text-muted-foreground">2m ago</span></div>
+                <div class="flex items-center gap-2.5 rounded-lg border border-border px-3 py-2"><span class="h-2 w-2 rounded-full bg-foreground"></span><span class="flex-1 font-mono text-[11px]">fix/auth</span><span class="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-muted-foreground">Ready</span><span class="font-mono text-[10px] text-muted-foreground">2m ago</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-border px-6 py-16 text-center sm:px-16 lg:px-28">
+        <blockquote class="mx-auto max-w-3xl text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl">"We moved our whole stack to DevTools in an afternoon and cut our deploy times from minutes to seconds. It just gets out of the way."</blockquote>
+        <div class="mt-6 flex items-center justify-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-muted text-sm font-bold">AK</span><div class="text-left"><p class="text-sm font-semibold">Avery Kim</p><p class="text-xs text-muted-foreground">Staff Engineer, Brightline</p></div></div>
+      </section>
+
+      <section class="px-6 py-20 text-center sm:px-16 lg:px-28">
+        <h2 class="mx-auto max-w-2xl text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Deploy your first project in minutes.</h2>
+        <p class="mx-auto mt-4 max-w-xl text-muted-foreground">Connect a repository and DevTools takes care of the build, the CDN, and the scaling. Free to start.</p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><a href="#features" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-foreground px-6 py-3 text-sm font-semibold text-background hover:opacity-90">Start deploying</a><a href="#features" class="inline-flex cursor-pointer items-center justify-center rounded-md border border-border bg-card px-6 py-3 text-sm font-semibold hover:bg-muted">View pricing</a></div>
+      </section>
+    </main>
+        {{{ blocks.footer }}}
+    </div>
+    <script src="assets/js/scripts.js" defer></script>
+  </body>
+</html>

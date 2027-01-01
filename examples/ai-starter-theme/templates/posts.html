@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.name }} — Notlar</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  {{#blocks.header}}{{{ blocks.header }}}{{/blocks.header}}
+
+  <main class="container">
+    <h1>Notlar</h1>
+    {{#posts}}
+    <article class="post-card">
+      <h2><a href="{{ url }}">{{ title }}</a></h2>
+      {{#description}}<p>{{ description }}</p>{{/description}}
+      {{#category}}<span class="tag">{{ category }}</span>{{/category}}
+    </article>
+    {{/posts}}
+    {{^posts}}<p class="muted">Henüz not yok.</p>{{/posts}}
+  </main>
+
+  {{#blocks.footer}}{{{ blocks.footer }}}{{/blocks.footer}}
+</body>
+</html>

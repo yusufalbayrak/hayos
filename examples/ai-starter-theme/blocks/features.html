@@ -1,0 +1,17 @@
+<section class="block-features" id="features">
+  <div class="container">
+    <h2>{{ page.features_title }}</h2>
+    <div class="features-grid">
+      {{#features}}
+      <article class="feature-card">
+        {{#icon}}<span class="feature-icon">{{ icon }}</span>{{/icon}}
+        <h3>{{ title }}</h3>
+        <p>{{ description }}</p>
+      </article>
+      {{/features}}
+      {{^features}}
+      <p class="muted">Henüz hizmet kartı eklenmedi.</p>
+      {{/features}}
+    </div>
+  </div>
+</section>

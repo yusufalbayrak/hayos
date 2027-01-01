@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "name": "DevTools",
+  "slug": "devtools",
+  "version": "1.0.0",
+  "author": "SaaS Design",
+  "description": "Yeni nesil monokrom SaaS/developer platform teması: kod pencereli hero, özellik ızgarası, dashboard görseli, CTA ve modern blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/scripts.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

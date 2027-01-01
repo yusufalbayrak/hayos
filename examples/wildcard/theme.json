@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "Wildcard",
+  "slug": "wildcard",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Yaratıcı ajans teması: büyük tipografi, kayan yazı, hizmet akordeonu, filtrelenebilir işler ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/og-image.png",
+    "assets/img/work-halcyon.png",
+    "assets/img/work-kiln.png",
+    "assets/img/work-mirth.png",
+    "assets/img/work-northbound.png",
+    "assets/img/work-oda.png",
+    "assets/img/work-parcel.png",
+    "assets/img/work-tessellate.png",
+    "assets/img/work-vessel.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

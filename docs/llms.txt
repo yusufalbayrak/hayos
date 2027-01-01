@@ -1,0 +1,49 @@
+# HayOS Theme Contract
+
+> HayOS mini-CMS tema ZIP sözleşmesi. Sürüm: v1. Kaynak: ThemeValidator + FormPolicy + ThemePublisher.
+
+## Zorunlu dosyalar
+- theme.json, index.html, posts.html, post.html, 404.html
+- İsteğe bağlı: `page.html`, `blocks/*.html` (header, hero, features, content, cta, testimonials, contact, footer), `assets/*`, `preview.png`.
+
+## Limitler
+- ZIP <= 10 MB; açılmış toplam <= 50 MB; tek dosya <= 10 MB; <= 500 dosya; sıkıştırma oranı <= 100.
+
+## theme.json
+- Zorunlu alanlar: `schema_version`, `name`, `slug`, `version`, `templates`.
+- İzinli anahtarlar: `schema_version`, `name`, `slug`, `version`, `author`, `description`, `templates`, `blocks`, `assets`, `engine`, `scripts_enabled`, `php_enabled`, `preview_image`, `supports`, `appearance`.
+- Motorlar: `mustache`, `raw`, `php`. `engine=php` için `php_enabled:true`, `engine=raw` için `php_enabled:false`.
+- Zorunlu şablon rolleri: `home`, `posts`, `post`, `not_found`; isteğe bağlı: `page`.
+- `supports`: `home`, `pages`, `posts`, `categories`.
+- Blok rolleri: `header`, `hero`, `features`, `content`, `cta`, `testimonials`, `contact`, `footer`.
+
+## Şablon kuralları
+- Şablonlar tam HTML iskeleti taşır; bloklar yalnızca bölüm içeriğidir ve `{{{ blocks.<rol> }}}` ile çağrılır.
+- Escape: `{{ var }}`; izinli raw değişkenler: `post.body`, `post.body_html`, `post.faq`, `post.faq_html`, `post.json_ld`, `page.body`, `page.faq`, `page.faq_html`, `page.intro`, `page.json_ld`, `blocks.header`, `blocks.hero`, `blocks.features`, `blocks.content`, `blocks.cta`, `blocks.testimonials`, `blocks.contact`, `blocks.footer`.
+- SEO başlığı `page.title`, görünür başlık `page.h1`; `page.title` H1 olarak kullanılmaz.
+- Yalnızca gerçekten üretilecek hedeflere bağlantı ver: `index.html`, `notlar.html` (varsayılan arşiv adresi; `{{ site.posts_url }}` güncel adresi verir), `{{ url }}`, `kategori/<slug>.html` ve panelde kayıtlı sayfalar.
+
+## Güvenlik
+- Harici CDN/JS/CSS yok; istisna: Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`).
+- Formlar: `method="post"` ve yalnızca `/api/contact`, `/api/subscribe`, `/api/comments`.
+- `scripts_enabled:false` iken `.js` ve aktif `<script>` yasak (JSON-LD serbest).
+- JS içinde yasak: `eval(`, `new Function(`, `document.write(`, `.innerHTML =`.
+- SVG dosyası ve `cgi`, `pl`, `py`, `pyc`, `pyo`, `sh`, `bash`, `zsh`, `ksh`, `exe`, `dll`, `so`, `dylib`, `bin`, `elf`, `o`, `a`, `htaccess`, `htpasswd`, `user.ini`, `env` uzantıları yasak.
+- PHP yalnızca `engine=php` + `php_enabled:true` ile kabul edilir.
+
+## Çıktı
+- Ana sayfa `index.html`; yazı listesi `notlar.html` (varsayılan; `settings.posts_page_slug` veya başlıktan türetilir); yazı `<slug>.html`; kategori `kategori/<slug>.html`; `404.html`, `sitemap.xml`, `robots.txt`.
+- Ek sayfalar: tema kökü `.html` (document olarak içe alınır) veya `template=page` + `page.html`.
+
+## AI kontrol listesi
+- ZIP tek klasör ve tek kök theme.json içermeli; build scripti, node_modules, README, SVG ve .php (engine=php değilse) koyma.
+- theme.json: schema_version=1, slug kebab-case, version semver; required templates home/posts/post/not_found; page varsa page.html ve templates.page ekle.
+- Şablonlar tam HTML belge iskeleti taşır; blocks/*.html yalnızca bölüm içeriğidir; bloklar {{{ blocks.<rol> }}} ile çağrılır.
+- Sadece sözleşmedeki değişkenleri kullan; raw çıktı yalnızca raw_vars listesindedir. SEO başlığı page.title, görünür H1 page.h1 olmalı.
+- Tüm CSS/JS/görseller assets/ altında ve relative yolda olmalı; sayfada referans verilen her dosya ZIP içinde gerçekten bulunmalı.
+- Harici CDN/JS/CSS yok (Google Fonts istisna); formlar yalnızca method=post ve izinli /api/... action kullanır.
+- Menü ve footer yalnızca gerçekten üretilecek hedeflere bağlanır: index.html, notlar.html, {{ url }} yazı URL’leri, kategori sayfaları ve panelde kayıtlı sayfalar.
+- Limitler: ZIP <= 10 MB, açılmış toplam <= 50 MB, tek dosya <= 10 MB, en fazla 500 dosya, sıkıştırma oranı <= 100.
+- Çıktıda theme.json, index.html, posts.html, post.html, 404.html (gerekirse page.html), blocks/, assets/ ve preview.png olsun.
+
+Tam makine okunur sözleşme: `theme-contract.json` (sürüm v1).

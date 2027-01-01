@@ -1,0 +1,28 @@
+{
+    "schema_version": 1,
+    "name": "AI Starter Theme",
+    "slug": "ai-starter-theme",
+    "version": "1.0.0",
+    "author": "HayOS Core",
+    "description": "AI'ya verilebilir baslangic paketi: header/footer/cta/testimonials/contact ayri ayri blok olarak tasarlanabilir.",
+    "engine": "mustache",
+    "templates": {
+        "home": "templates/index.html",
+        "posts": "templates/posts.html",
+        "post": "templates/post.html",
+        "not_found": "templates/404.html"
+    },
+    "blocks": {
+        "header": "blocks/header.html",
+        "hero": "blocks/hero.html",
+        "features": "blocks/features.html",
+        "content": "blocks/content.html",
+        "cta": "blocks/cta.html",
+        "testimonials": "blocks/testimonials.html",
+        "contact": "blocks/contact.html",
+        "footer": "blocks/footer.html"
+    },
+    "assets": [
+        "assets/css/style.css"
+    ]
+}

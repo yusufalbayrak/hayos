@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}" style="scroll-behavior: smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="font-sans antialiased">
+{{{ blocks.header }}}
+<main id="main">
+  <section class="py-[calc(32px+5vh)]">
+    <div class="mx-auto max-w-3xl px-6">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{{ site.name }}</p>
+      <h1 class="mt-4 text-4xl font-medium tracking-tight sm:text-5xl">{{ page.h1 }}</h1>
+      {{#page.subtitle}}<p class="mt-5 text-lg leading-relaxed text-muted-foreground">{{ page.subtitle }}</p>{{/page.subtitle}}
+      <div class="hayos-prose mt-10">{{{ page.body }}}</div>
+    </div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

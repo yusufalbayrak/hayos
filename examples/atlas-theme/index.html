@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  {{#site.logo}}<meta property="og:image" content="{{ site.logo }}">{{/site.logo}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  {{#site.favicon}}<link rel="icon" href="{{ site.favicon }}">{{/site.favicon}}
+  {{#page.json_ld}}<script type="application/ld+json">{{{ page.json_ld }}}</script>{{/page.json_ld}}
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{> header }}
+<main id="main" class="site-main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <p class="hero-kicker">{{ site.name }}</p>
+      {{#posts}}
+        {{#is_first}}
+        <h1 id="hero-title" class="hero-title"><a href="{{ url }}">{{ title }}</a></h1>
+        <p class="hero-lead">{{ description }}</p>
+        <div class="hero-meta">
+          <span class="tag">{{ category }}</span>
+          <time datetime="{{ published_at }}">{{ published_at_formatted }}</time>
+          <span>{{ reading_minutes }} dk okuma</span>
+        </div>
+        <a href="{{ url }}" class="btn btn-primary">Devamını oku</a>
+        {{/is_first}}
+      {{/posts}}
+      {{^posts}}
+        <h1 id="hero-title" class="hero-title">{{ site.name }}</h1>
+        <p class="hero-lead">{{ site.description }}</p>
+      {{/posts}}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="posts-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="posts-heading" class="section-title">Son Yazılar</h2>
+        <a href="{{ site.posts_url }}" class="view-all">Tümünü gör</a>
+      </div>
+      {{#posts}}
+      <div class="posts-grid">
+        <article class="post-card">
+          {{#cover_image}}
+          <a href="{{ url }}" class="post-thumb" aria-hidden="true" tabindex="-1">
+            <img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy">
+          </a>
+          {{/cover_image}}
+          <div class="post-body">
+            <span class="category">{{ category }}</span>
+            <h3 class="post-card-title"><a href="{{ url }}">{{ title }}</a></h3>
+            <p class="excerpt">{{ description }}</p>
+            <div class="post-meta">
+              <time datetime="{{ published_at }}">{{ published_at_formatted }}</time>
+              <span>{{ reading_minutes }} dk</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      {{/posts}}
+      {{^posts}}
+      <p class="empty">Henüz yazı yok.</p>
+      {{/posts}}
+    </div>
+  </section>
+</main>
+{{> footer }}
+</body>
+</html>

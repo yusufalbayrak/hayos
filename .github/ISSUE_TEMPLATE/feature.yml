@@ -1,0 +1,14 @@
+name: Feature
+description: Özellik önerisi
+body:
+  - type: textarea
+    attributes:
+      label: Söz
+      description: Ürün ne vaat etmeli, ne etmemeli?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Kabul kriteri
+    validations:
+      required: true

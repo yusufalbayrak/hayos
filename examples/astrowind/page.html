@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html class="2xl:text-[20px]" dir="ltr" lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="flex flex-col antialiased bg-page min-h-screen text-default tracking-tight">
+{{{ blocks.header }}}
+<main id="main" class="flex-1">
+  <header class="aw-page-head">
+    <p class="font-bold text-base tracking-wide uppercase" style="color:var(--aw-color-secondary)">{{ site.name }}</p>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p>{{ page.subtitle }}</p>{{/page.subtitle}}
+  </header>
+  <section class="mx-auto max-w-3xl px-5 pb-16"><div class="aw-prose">{{{ page.body }}}</div></section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+    "name": "hayos/cms",
+    "description": "HayOS (powered by Yusuf Albayrak): tek site odakli acik kaynak mini CMS - yazi, medya, ceviri, iletisim, SEO ve tema yonetimi (PHP + MySQL).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-dom": "*",
+        "ext-curl": "*",
+        "ext-fileinfo": "*",
+        "ext-json": "*",
+        "ext-gd": "*",
+        "ext-zip": "*"
+    },
+    "autoload": {
+        "psr-4": { "MiniCms\\": "app/" }
+    },
+    "scripts": {
+        "migrate": "php admin/db/migrate.php",
+        "publish": "php admin/lib/publish-site.php",
+        "demo": "php admin/db/seed_demo.php",
+        "test": "php tests/run.php",
+        "contract": "php scripts/build-theme-contract.php",
+        "contract:check": "php scripts/build-theme-contract.php --check",
+        "release:smoke": "php tests/release-smoke.php .",
+        "publish-due": "php admin/lib/publish-due.php"
+    }
+}

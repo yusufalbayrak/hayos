@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yazılar - {{ site.name }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.domain }}/notes.html">
+  <meta property="og:title" content="Yazılar - {{ site.name }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.domain }}/notes.html">
+  {{#site.logo}}<meta property="og:image" content="{{ site.logo }}">{{/site.logo}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  {{#site.favicon}}<link rel="icon" href="{{ site.favicon }}">{{/site.favicon}}
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+        {{#site.logo}}<img src="{{ site.logo }}" alt="" width="32" height="32">{{/site.logo}}
+        <span>{{ site.name }}</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana navigasyon">
+        {{#navigation}}
+        <a href="{{ url }}"{{#is_active}} class="active"{{/is_active}}>{{ label }}</a>
+        {{/navigation}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section class="posts-header">
+      <div class="container">
+        <header class="section-header">
+          <h1>Yazılar</h1>
+          <p class="section-desc">{{ site.description }}</p>
+        </header>
+        
+        <!-- Kategori listesi (scriptsiz: baglanti yok, salt liste) -->
+        {{#categories}}
+        <div class="category-filter" role="group" aria-label="Kategori filtresi">
+          <span class="cat-label">Kategoriler:</span>
+          {{#.}}
+          <span class="cat-tag">{{ . }}</span>
+          {{/.}}
+        </div>
+        {{/categories}}
+      </div>
+    </section>
+
+    <section class="posts-grid-section">
+      <div class="container">
+        <div class="posts-grid" role="list" id="postsGrid">
+          {{#posts}}
+          <article class="post-card" role="listitem" data-category="{{ category }}">
+            {{#cover_image}}
+            <a href="{{ url }}" class="post-thumb" aria-label="{{ title }}">
+              <img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="400" height="225">
+            </a>
+            {{/cover_image}}
+            {{^cover_image}}
+            <a href="{{ url }}" class="post-thumb" aria-label="{{ title }}">
+              <div class="post-thumb-placeholder">{{ category }}</div>
+            </a>
+            {{/cover_image}}
+            <div class="post-body">
+              <span class="category">{{ category }}</span>
+              <h2><a href="{{ url }}">{{ title }}</a></h2>
+              <p class="excerpt">{{ description }}</p>
+              <div class="post-meta">
+                <time datetime="{{ published_at }}">{{ published_at_formatted }}</time>
+                <span>{{ reading_minutes }} dk</span>
+              </div>
+            </div>
+          </article>
+          {{/posts}}
+        </div>
+
+        {{^posts}}
+        <div class="no-posts">
+          <p>Henüz yazı yok.</p>
+        </div>
+        {{/posts}}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
+      <nav class="footer-nav" aria-label="Alt menü">
+        {{#navigation}}
+        <a href="{{ url }}">{{ label }}</a>
+        {{/navigation}}
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

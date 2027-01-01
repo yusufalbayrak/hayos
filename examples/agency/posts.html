@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/theme-extra.css" rel="stylesheet">
+</head>
+<body class="page-inner">
+{{{ blocks.header }}}
+<header class="agency-hero">
+  <div class="container text-center">
+    <p class="agency-kicker">Günlük</p>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p class="agency-lead">{{ page.subtitle }}</p>{{/page.subtitle}}
+    {{^page.subtitle}}<p class="agency-lead">{{ page.description }}</p>{{/page.subtitle}}
+  </div>
+</header>
+<main id="main">
+  <section class="page-section">
+    <div class="container">
+      <div class="row g-4">
+        {{#posts}}
+        <div class="col-md-6 col-lg-4">
+          <article class="blog-card h-100">
+            {{#cover_image}}<a href="{{ url }}" class="blog-card-media"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="800" height="500"></a>{{/cover_image}}
+            <div class="blog-card-body">
+              <p class="blog-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+              <h2><a href="{{ url }}">{{ title }}</a></h2>
+              <p class="text-muted mb-0">{{ description }}</p>
+            </div>
+          </article>
+        </div>
+        {{/posts}}
+      </div>
+      {{^posts}}<p class="text-center text-muted py-5">Henüz yazı yok.</p>{{/posts}}
+      {{#pagination}}
+      <div class="d-flex justify-content-between mt-4">
+        {{#has_prev}}<a class="btn btn-outline-dark text-uppercase" href="{{ prev_url }}">← Yeni Yazılar</a>{{/has_prev}}
+        {{#has_next}}<a class="btn btn-dark text-uppercase" href="{{ next_url }}">Eski Yazılar →</a>{{/has_next}}
+      </div>
+      {{/pagination}}
+    </div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

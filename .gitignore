@@ -1,0 +1,68 @@
+.DS_Store
+# Finder/Linux kopya desenleri: macos ac-isaretli artiklar
+* (1).*
+* (2).*
+* (3).*
+* 2.*
+* 3.*
+* 4.*
+*.tmp-*
+*.log
+.env
+.env.local
+admin/config.php
+admin/.panel-secrets/
+admin/.installed
+admin/uploads/*
+!admin/uploads/.gitkeep
+!admin/uploads/.htaccess
+panel-yedekler/
+
+# Runtime: yedekler, yuklenen temalar, cache, release ciktilari (Faz 2)
+storage/backups/*
+!storage/backups/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+storage/releases/*
+!storage/releases/.gitkeep
+storage/seo/*
+!storage/seo/.gitkeep
+storage/themes/*
+!storage/themes/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+!storage/uploads/.htaccess
+storage/logs/*
+!storage/logs/.gitkeep
+
+# Runtime: DB, oturum/tmp, gelistirici artiklari
+storage/*.db
+storage/*.sqlite
+storage/tmp/
+storage/manifest_new.json
+storage/*.zip
+# Runtime: bakim modu durumu (maintenance.php disinda kullanilmaz)
+storage/.maintenance.json
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Uretim ciktisi: atomik tema yayini (Faz 8+). Runtime; release/paket disi.
+public/site/*
+!public/site/.gitkeep
+
+# Tema paketleri panelden yüklenir, repoda taşınmaz
+theme-packages/
+
+# Ajan çalışma dizini (planlar, geçici notlar) repo dışı
+.hermes/
+
+# Playwright E2E cikti ve rapor artekartlari (baseline e2e/__screenshots__ altinda tutulur)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Node: yalnizca build araciligi (production gerektirmez).
+node_modules/
+vendor/

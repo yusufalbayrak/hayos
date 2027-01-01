@@ -1,0 +1,28 @@
+/* Agency - HayOS eklentileri */
+.service-icon { display: inline-flex; width: 5rem; height: 5rem; align-items: center; justify-content: center; border-radius: 50%; background: #ffc800; color: #212529; }
+.portfolio-link { display: block; position: relative; }
+.social-links a { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; margin: 0 .25rem; border-radius: 50%; background: #212529; color: #fff; font-weight: 700; text-decoration: none; }
+.social-links a:hover { background: #ffc800; color: #212529; }
+.agency-hero { background: #212529; color: #fff; padding: 8.5rem 0 4.5rem; }
+.agency-kicker { color: #ffc800; font-family: Montserrat, sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.agency-hero h1 { font-family: 'Roboto Slab', serif; font-size: clamp(2rem, 5vw, 3.5rem); margin: .5rem 0 1rem; }
+.agency-lead { max-width: 720px; margin: 0 auto; color: #ced4da; font-size: 1.1rem; }
+.agency-meta { color: #adb5bd; font-size: .9rem; margin-top: 1rem; }
+.blog-card { background: #fff; border: 1px solid #e9ecef; border-radius: .65rem; overflow: hidden; display: flex; flex-direction: column; }
+.blog-card-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #f1f3f5; }
+.blog-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.blog-card-body { padding: 1.25rem; }
+.blog-card h2 { font-size: 1.25rem; margin: .35rem 0 .6rem; }
+.blog-card h2 a { color: #212529; text-decoration: none; }
+.blog-card h2 a:hover { color: #d3a400; }
+.blog-meta { color: #6c757d; font-size: .78rem; margin-bottom: .25rem; }
+.post-body { font-size: 1.05rem; line-height: 1.8; color: #343a40; }
+.post-body img { max-width: 100%; height: auto; border-radius: .5rem; }
+.post-body h2, .post-body h3 { margin-top: 2rem; color: #212529; }
+.post-body blockquote { border-left: 4px solid #ffc800; padding-left: 1rem; color: #495057; }
+body.page-inner { padding-top: 0; }
+#mainNav:not(.navbar-shrink) { background: transparent; }
+@media (max-width: 991.98px) {
+  #mainNav { background: #212529 !important; }
+  #mainNav .navbar-collapse.show { display: block; }
+}

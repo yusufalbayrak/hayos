@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": "Business Casual",
+  "slug": "business-casual",
+  "version": "1.0.0",
+  "author": "Start Bootstrap",
+  "description": "Sıcak işletme teması: vitrin açılışı, ürün kartları, blog arşivi, tek yazı, CMS sayfası ve 404 şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/scripts.js",
+    "assets/favicon.ico",
+    "assets/img/about.webp",
+    "assets/img/bg.webp",
+    "assets/img/intro.webp",
+    "assets/img/products-01.webp",
+    "assets/img/products-02.webp",
+    "assets/img/products-03.webp"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

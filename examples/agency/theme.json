@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "Agency",
+  "slug": "agency",
+  "version": "1.0.0",
+  "author": "Start Bootstrap",
+  "description": "Kurumsal ajans teması: koyu kapak, hizmetler, portfolyo, süreç, ekip, iletişim formu ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/scripts.js",
+    "assets/favicon.ico",
+    "assets/img/header-bg.webp",
+    "assets/img/map-image.webp",
+    "assets/img/portfolio/1.webp",
+    "assets/img/portfolio/2.webp",
+    "assets/img/portfolio/3.webp",
+    "assets/img/portfolio/4.webp",
+    "assets/img/portfolio/5.webp",
+    "assets/img/portfolio/6.webp",
+    "assets/img/team/1.webp",
+    "assets/img/team/2.webp",
+    "assets/img/team/3.webp",
+    "assets/img/about/1.webp",
+    "assets/img/about/2.webp",
+    "assets/img/about/3.webp",
+    "assets/img/about/4.webp"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

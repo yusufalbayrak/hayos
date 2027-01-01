@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="{{ page.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} - {{ site.name }}</title>
+  <meta name="description" content="{{ post.description }}">
+  <link rel="canonical" href="{{ post.url }}">
+  <meta property="og:title" content="{{ post.title }}">
+  <meta property="og:description" content="{{ post.description }}">
+  {{#post.cover_image}}<meta property="og:image" content="{{ post.cover_image }}">{{/post.cover_image}}
+  {{^post.cover_image}}{{#site.logo}}<meta property="og:image" content="{{ site.domain }}/{{ site.logo }}">{{/site.logo}}{{/post.cover_image}}
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ post.url }}">
+  <meta property="article:published_time" content="{{ post.published_at }}">
+  <meta property="article:section" content="{{ post.category }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ post.title }}">
+  <meta name="twitter:description" content="{{ post.description }}">
+  {{#page.hreflangs}}<link rel="alternate" hreflang="{{ lang }}" href="{{ href }}">{{/page.hreflangs}}
+  <script type="application/ld+json">{{{ post.json_ld }}}</script>
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  {{#site.favicon}}<link rel="icon" href="{{ site.favicon }}">{{/site.favicon}}
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{> header }}
+<main id="main" class="site-main">
+  <article class="post-detail">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Yol haritası">
+        <a href="{{ site.domain }}/">{{ site.name }}</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ site.posts_url }}">Yazılar</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ post.category }}</span>
+      </nav>
+
+      <header class="post-header">
+        <span class="tag">{{ post.category }}</span>
+        <h1>{{ post.title }}</h1>
+        <p class="lede">{{ post.description }}</p>
+
+        <div class="post-meta-header">
+          <div class="author-info">
+            <div>
+              <strong>{{ site.author.name }}</strong>
+              <time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time>
+            </div>
+          </div>
+          <div class="post-stats">
+            <span>{{ post.reading_minutes }} dk okuma</span>
+          </div>
+        </div>
+      </header>
+
+      {{#post.cover_image}}
+      <figure class="post-cover">
+        <img src="{{ post.cover_image }}" alt="{{ post.cover_alt }}">
+        {{#post.cover_alt}}<figcaption>{{ post.cover_alt }}</figcaption>{{/post.cover_alt}}
+      </figure>
+      {{/post.cover_image}}
+
+      <div class="post-content">
+        {{{ post.body_html }}}
+      </div>
+
+      {{#post.faq_html}}
+      <section class="faq-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Sık Sorulan Sorular</h2>
+        {{{ post.faq_html }}}
+      </section>
+      {{/post.faq_html}}
+
+      <aside class="author-card" aria-label="Yazar">
+        {{#site.author.avatar}}<img src="{{ site.author.avatar }}" alt="{{ site.author.name }}" class="author-avatar" width="60" height="60" loading="lazy">{{/site.author.avatar}}
+        <div>
+          <strong>{{ site.author.name }}</strong>
+          <p>{{ site.author.bio }}</p>
+        </div>
+      </aside>
+
+      {{#has_related_posts}}
+      <section class="related-posts" aria-labelledby="related-heading">
+        <h2 id="related-heading">İlgili Yazılar</h2>
+        <div class="related-grid">
+          {{#related_posts}}
+          <a href="{{ url }}" class="related-card">
+            {{#cover_image}}<img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy">{{/cover_image}}
+            <span>{{ title }}</span>
+          </a>
+          {{/related_posts}}
+        </div>
+      </section>
+      {{/has_related_posts}}
+    </div>
+  </article>
+</main>
+{{> footer }}
+</body>
+</html>

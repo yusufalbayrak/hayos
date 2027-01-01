@@ -1,0 +1,13 @@
+<section class="block-content" id="about">
+  <div class="container content-inner">
+    {{#page.about_image}}
+    <div class="content-media">
+      <img src="{{ page.about_image }}" alt="{{ page.about_image_alt }}" loading="lazy">
+    </div>
+    {{/page.about_image}}
+    <div class="content-copy">
+      <h2>{{ page.about_title }}</h2>
+      <div class="content-body">{{{ page.about_body_html }}}</div>
+    </div>
+  </div>
+</section>

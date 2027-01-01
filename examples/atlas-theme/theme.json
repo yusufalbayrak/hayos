@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "Atlas",
+  "slug": "atlas-theme",
+  "version": "1.0.0",
+  "author": "HayOS Core",
+  "description": "Açık, editoryal ve kurumsal başlangıç teması: sıcak kırık beyaz yüzey, koyu mürekkep ve zümrüt marka rengi; bloklu olmayan sade yapı.",
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "not_found": "404.html"
+  },
+  "assets": ["assets/css/style.css", "assets/og-default.png"],
+  "scripts_enabled": false,
+  "php_enabled": false
+}

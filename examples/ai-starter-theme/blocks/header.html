@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
+    {{#navigation}}
+    <nav aria-label="Birincil">
+      <ul class="nav-menu">
+        {{#items}}<li class="{{#active}}active{{/active}}"><a href="{{ url }}">{{ label }}</a></li>{{/items}}
+      </ul>
+    </nav>
+    {{/navigation}}
+  </div>
+</header>

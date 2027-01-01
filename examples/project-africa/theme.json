@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "Project Africa",
+  "slug": "project-africa",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Sivil toplum teması: misyon odaklı hero, proje alanları, bağış çağrısı, etki hikâyeleri ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/home/africa.jpg",
+    "assets/images/home/children.jpg",
+    "assets/images/home/hospital.jpg",
+    "assets/images/home/london.jpg",
+    "assets/images/home/newyork.jpg",
+    "assets/images/home/paris.jpg",
+    "assets/images/home/schools.jpg",
+    "assets/images/home/solar.jpg",
+    "assets/images/home/vaccination.jpg",
+    "assets/images/home/wildlife.jpg",
+    "assets/images/home/women.jpg",
+    "assets/images/people/man.jpg",
+    "assets/images/people/man2.jpg",
+    "assets/images/people/women.jpg",
+    "assets/js/scripts.js",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

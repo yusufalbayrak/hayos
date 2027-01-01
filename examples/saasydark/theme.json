@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": "SaaSy Dark",
+  "slug": "saasydark",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Koyu SaaS teması: güçlü tipografi, ürün panelleri, fiyatlandırma, müşteri yorumları ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/background/dots.png",
+    "assets/images/brand-logos/adobe.png",
+    "assets/images/brand-logos/airbnb.png",
+    "assets/images/brand-logos/google.png",
+    "assets/images/brand-logos/microsoft.png",
+    "assets/images/brand-logos/stripe.png",
+    "assets/images/home/dash.png",
+    "assets/images/home/dashboard.png",
+    "assets/images/home/forest.jpg",
+    "assets/images/home/insights.png",
+    "assets/images/home/mountain.jpg",
+    "assets/images/home/photography.jpg",
+    "assets/images/home/sample.jpg",
+    "assets/images/people/man.jpg",
+    "assets/images/people/man2.jpg",
+    "assets/images/people/women.jpg",
+    "assets/js/scripts.js",
+    "assets/logo/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

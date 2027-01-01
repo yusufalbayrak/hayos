@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/theme-extra.css" rel="stylesheet">
+</head>
+<body>
+{{{ blocks.header }}}
+<main id="main">
+  <section class="page-section clearfix">
+    <div class="container">
+      <div class="intro">
+        <img class="intro-img img-fluid mb-3 mb-lg-0 rounded" src="assets/img/intro.webp" alt="{{ site.name }} vitrin görseli" width="1200" height="900">
+        <div class="intro-text left-0 text-center bg-faded p-5 rounded">
+          <h2 class="section-heading mb-4">
+            <span class="section-heading-upper">Özenle hazırlandı</span>
+            <span class="section-heading-lower">Sizi ağırlamaktan mutluluk duyarız</span>
+          </h2>
+          <p class="mb-3">{{ site.description }}</p>
+          <div class="intro-button mx-auto"><a class="btn btn-primary btn-xl" href="#yazilar">Yazıları okuyun</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="page-section cta" id="yazilar">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-9 mx-auto">
+          <div class="cta-inner bg-faded text-center rounded">
+            <h2 class="section-heading mb-4">
+              <span class="section-heading-upper">Günlük</span>
+              <span class="section-heading-lower">Son yazılar</span>
+            </h2>
+            <div class="text-start blog-list">
+              {{#posts}}
+              <article class="blog-row">
+                {{#cover_image}}<a class="blog-row-media" href="{{ url }}"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="640" height="400"></a>{{/cover_image}}
+                <div class="blog-row-body">
+                  <p class="blog-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+                  <h3><a href="{{ url }}">{{ title }}</a></h3>
+                  <p class="mb-2">{{ description }}</p>
+                  <a class="fw-semibold" href="{{ url }}">Devamını oku →</a>
+                </div>
+              </article>
+              {{/posts}}
+              {{^posts}}<p class="text-center mb-0">Henüz yazı yok.</p>{{/posts}}
+            </div>
+            <p class="mt-4 mb-0"><a class="btn btn-outline-dark" href="{{ site.posts_url }}">Tüm yazılar</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="page-section clearfix">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-9 mx-auto">
+          <div class="bg-faded rounded p-5">
+            <h2 class="section-heading mb-4">
+              <span class="section-heading-upper">Vitrinimiz</span>
+              <span class="section-heading-lower">Öne çıkan ürünler</span>
+            </h2>
+            <div class="row g-4">
+              <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-01.webp" alt="Ev yapımı ürün 1" loading="lazy" width="800" height="600"></div>
+              <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-02.webp" alt="Ev yapımı ürün 2" loading="lazy" width="800" height="600"></div>
+              <div class="col-md-4"><img class="img-fluid rounded product-img" src="assets/img/products-03.webp" alt="Ev yapımı ürün 3" loading="lazy" width="800" height="600"></div>
+            </div>
+            <p class="mt-4 mb-0">Her gün taze hazırlanan ürünlerimizi mağazamızda bulabilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="page-section cta">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-9 mx-auto">
+          <div class="cta-inner bg-faded text-center rounded">
+            <h2 class="section-heading mb-4">
+              <span class="section-heading-upper">Sözümüz</span>
+              <span class="section-heading-lower">Size karşı</span>
+            </h2>
+            <p class="mb-0">Kapımızdan içeri adım attığınız andan itibaren samimi hizmet, sıcak bir atmosfer ve en kaliteli ürünler için buradayız. Memnun kalmazsanız bize söyleyin, düzeltmek için elimizden geleni yaparız.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

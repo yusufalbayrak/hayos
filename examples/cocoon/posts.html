@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}" style="scroll-behavior: smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="font-sans antialiased">
+{{{ blocks.header }}}
+<main id="main">
+  <section class="py-[calc(32px+5vh)]">
+    <div class="mx-auto max-w-5xl px-6 text-center">
+      <p class="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">Günlük</p>
+      <h1 class="mx-auto mt-4 max-w-3xl text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">{{ page.h1 }}</h1>
+      {{#page.subtitle}}<p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">{{ page.subtitle }}</p>{{/page.subtitle}}
+      {{^page.subtitle}}<p class="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">{{ page.description }}</p>{{/page.subtitle}}
+    </div>
+  </section>
+  <section class="pb-[calc(48px+8vh)]">
+    <div class="mx-auto max-w-5xl px-6">
+      <div class="hayos-blog-grid">
+        {{#posts}}
+        <article class="hayos-card">
+          {{#cover_image}}<a class="hayos-card-media" href="{{ url }}"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="800" height="500"></a>{{/cover_image}}
+          <p class="hayos-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+          <h2 class="hayos-card-title"><a href="{{ url }}">{{ title }}</a></h2>
+          <p class="hayos-muted">{{ description }}</p>
+          <a class="hayos-link" href="{{ url }}">Devamını oku →</a>
+        </article>
+        {{/posts}}
+        {{^posts}}<p class="hayos-muted py-12 text-center">Henüz yazı yok.</p>{{/posts}}
+      </div>
+      {{#pagination}}
+      <div class="hayos-pagination">
+        {{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}
+        {{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}
+      </div>
+      {{/pagination}}
+    </div>
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

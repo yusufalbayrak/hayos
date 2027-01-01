@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <link href="assets/css/theme-extra.css" rel="stylesheet">
+</head>
+<body>
+{{{ blocks.header }}}
+<header class="masthead" style="background-image: url('assets/img/home-bg.webp')">
+  <div class="container position-relative px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="site-heading">
+          <h1>{{ site.name }}</h1>
+          <span class="subheading">{{ site.description }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        {{#posts}}
+        <article class="post-preview">
+          <a href="{{ url }}">
+            <h2 class="post-title">{{ title }}</h2>
+            {{#description}}<h3 class="post-subtitle">{{ description }}</h3>{{/description}}
+          </a>
+          <p class="post-meta">
+            {{#category}}<span class="text-uppercase fw-semibold">{{ category }}</span> · {{/category}}
+            <time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk okuma
+          </p>
+        </article>
+        <hr class="my-4">
+        {{/posts}}
+        {{^posts}}<p class="text-muted py-5">Henüz yazı yok.</p>{{/posts}}
+        {{#pagination}}
+        <div class="d-flex justify-content-between mb-4">
+          {{#has_prev}}<a class="btn btn-outline-primary text-uppercase" href="{{ prev_url }}">← Yeni Yazılar</a>{{/has_prev}}
+          {{#has_next}}<a class="btn btn-primary text-uppercase" href="{{ next_url }}">Eski Yazılar →</a>{{/has_next}}
+        </div>
+        {{/pagination}}
+      </div>
+    </div>
+  </div>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

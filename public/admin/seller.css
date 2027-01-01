@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#111827;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.seller-wrap{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+.seller-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.seller-login{max-width:420px;margin:8vh auto 0}
+.seller-login h1{margin:0 0 6px;font-size:1.35rem}
+.seller-login label{display:block;margin-top:14px;font-weight:600;font-size:.9rem}
+.seller-login input{width:100%;margin-top:6px;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+.seller-login button,.seller-header button{margin-top:16px;background:#111827;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.seller-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.seller-header h1{margin:0 0 4px;font-size:1.45rem}
+.seller-header button{margin-top:0;background:#fff;color:#111827;border:1px solid #d1d5db}
+.seller-muted{color:#6b7280;font-size:.88rem;margin:4px 0}
+.seller-error{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:9px 12px;border-radius:8px;font-size:.9rem}
+.seller-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.seller-stat{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px}
+.seller-stat span{display:block;color:#6b7280;font-size:.8rem;margin-bottom:4px}
+.seller-stat strong{font-size:1.15rem}
+.seller-card h2{margin:0 0 10px;font-size:1rem}
+.seller-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.seller-table th{text-align:left;color:#6b7280;font-weight:600;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+.seller-table td{padding:8px 8px;border-bottom:1px solid #f3f4f6;vertical-align:top}
+.seller-table small{color:#9ca3af;margin-left:4px}
+@media (max-width:760px){.seller-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.seller-card{overflow-x:auto}}
+
+.seller-success{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;padding:9px 12px;border-radius:8px;font-size:.9rem}
+.seller-form{margin:10px 0 16px}
+.seller-form label{display:block;margin-top:12px;font-weight:600;font-size:.88rem}
+.seller-form input[type=file],.seller-form input[type=number],.seller-form select,.seller-form textarea{display:block;width:100%;margin-top:6px;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-weight:400;background:#fff}
+.seller-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seller-form-grid label{margin-top:12px}
+.seller-check{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+.seller-check input{width:auto!important;margin:0!important}
+.seller-form button{margin-top:14px;background:#111827;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.seller-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
+.seller-badge-pending{background:#fef3c7;color:#92400e}
+.seller-badge-approved{background:#d1fae5;color:#065f46}
+.seller-badge-rejected{background:#fee2e2;color:#991b1b}
+.seller-inline{display:inline}
+.seller-small{padding:5px 10px!important;margin:0!important;border-radius:6px!important;font-size:.78rem!important}
+.seller-danger{background:#fff!important;color:#b91c1c!important;border:1px solid #fecaca!important}
+@media (max-width:760px){.seller-form-grid{grid-template-columns:1fr}}
+
+.seller-pay-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:12px 0}
+.seller-pay-form label{flex:1 1 260px;margin-top:0}
+.seller-pay-form button{margin-top:0}
+
+.seller-guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.seller-guide-links a{display:inline-block;padding:7px 11px;border:1px solid #d1d5db;border-radius:8px;text-decoration:none;color:#111827;font-size:.85rem;font-weight:600;background:#fff}
+.seller-guide-links a:hover{background:#f9fafb;text-decoration:underline}
+.seller-login + .seller-theme-guide{max-width:420px;margin:16px auto 0}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "AstroWind",
+  "slug": "astrowind",
+  "version": "1.0.0",
+  "author": "onWidget / Arthelokyo",
+  "description": "Yeni nesil kurumsal/SaaS teması: animasyonlu hero, özellik blokları, istatistikler, SSS akordeonu, koyu/açık tema ve modern blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/scripts.js",
+    "assets/favicon.ico",
+    "assets/fonts/inter.woff2",
+    "assets/img/hero.webp",
+    "assets/img/aw-1.webp",
+    "assets/img/aw-2.webp",
+    "assets/img/aw-3.webp",
+    "assets/img/aw-4.webp",
+    "assets/img/aw-5.webp",
+    "assets/img/aw-6.webp",
+    "assets/img/aw-7.webp",
+    "assets/img/aw-8.webp"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

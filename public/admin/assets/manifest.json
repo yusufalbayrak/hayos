@@ -1,0 +1,1308 @@
+{
+  "_chunk-1yWdKMVO.js": {
+    "file": "chunk-1yWdKMVO.js",
+    "name": "file-search",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-5UMgjfQC.js": {
+    "file": "chunk-5UMgjfQC.js",
+    "name": "badge",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-8UvmFfOt.js": {
+    "file": "chunk-8UvmFfOt.js",
+    "name": "checkbox",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-B1usii1v.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-B1usii1v.js": {
+    "file": "chunk-B1usii1v.js",
+    "name": "es2015",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-D9c4Q7uI.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js"
+    ]
+  },
+  "_chunk-BBAW614N.js": {
+    "file": "chunk-BBAW614N.js",
+    "name": "i18n"
+  },
+  "_chunk-BE7J36va.js": {
+    "file": "chunk-BE7J36va.js",
+    "name": "label",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js"
+    ]
+  },
+  "_chunk-BG1k7sVR.js": {
+    "file": "chunk-BG1k7sVR.js",
+    "name": "chevron-up",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BOB7sai0.js": {
+    "file": "chunk-BOB7sai0.js",
+    "name": "list",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BOOMxryA.js": {
+    "file": "chunk-BOOMxryA.js",
+    "name": "schemas",
+    "imports": [
+      "_chunk-BBAW614N.js"
+    ]
+  },
+  "_chunk-BeMs1k4d.js": {
+    "file": "chunk-BeMs1k4d.js",
+    "name": "arrow-up-right",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BeUcIX_Y.js": {
+    "file": "chunk-BeUcIX_Y.js",
+    "name": "play",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BfSY3Co5.js": {
+    "file": "chunk-BfSY3Co5.js",
+    "name": "database-backup",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BkjELSPM.js": {
+    "file": "chunk-BkjELSPM.js",
+    "name": "dist",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-D9c4Q7uI.js",
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-BsZNoFBb.js": {
+    "file": "chunk-BsZNoFBb.js",
+    "name": "file-plus-corner",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-ByFfp6k-.js": {
+    "file": "chunk-ByFfp6k-.js",
+    "name": "plus",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-C-yIOYrZ.js": {
+    "file": "chunk-C-yIOYrZ.js",
+    "name": "wrench",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-C4bnhN3w.js": {
+    "file": "chunk-C4bnhN3w.js",
+    "name": "file-text",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-C5RaioNo.js": {
+    "file": "chunk-C5RaioNo.js",
+    "name": "format-date"
+  },
+  "_chunk-CBFfCV6f.js": {
+    "file": "chunk-CBFfCV6f.js",
+    "name": "bug",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-CCiUsZ4k.js": {
+    "file": "chunk-CCiUsZ4k.js",
+    "name": "useMutation",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-COAIbWVj.js": {
+    "file": "chunk-COAIbWVj.js",
+    "name": "lib",
+    "imports": [
+      "_chunk-BBAW614N.js"
+    ]
+  },
+  "_chunk-CPSmSMdM.js": {
+    "file": "chunk-CPSmSMdM.js",
+    "name": "form-guard"
+  },
+  "_chunk-CSBwvmAI.js": {
+    "file": "chunk-CSBwvmAI.js",
+    "name": "chevron-right",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-CZ57FfvB.js": {
+    "file": "chunk-CZ57FfvB.js",
+    "name": "pencil",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-Ccv9Og-G.js": {
+    "file": "chunk-Ccv9Og-G.js",
+    "name": "dropdown-menu",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-nO7vSmRG.js",
+      "_chunk-B1usii1v.js",
+      "_chunk-xCbm2UDo.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-CjPT-q0J.js": {
+    "file": "chunk-CjPT-q0J.js",
+    "name": "archive",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-Cl5c_eKm.js": {
+    "file": "chunk-Cl5c_eKm.js",
+    "name": "arrow-left",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-CqtFQkgc.js": {
+    "file": "chunk-CqtFQkgc.js",
+    "name": "trash",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-D9c4Q7uI.js": {
+    "file": "chunk-D9c4Q7uI.js",
+    "name": "dist",
+    "imports": [
+      "_chunk-BBAW614N.js"
+    ]
+  },
+  "_chunk-DCoJ7I_t.js": {
+    "file": "chunk-DCoJ7I_t.js",
+    "name": "page",
+    "imports": [
+      "_chunk-BBAW614N.js"
+    ]
+  },
+  "_chunk-DCtDtetl.js": {
+    "file": "chunk-DCtDtetl.js",
+    "name": "ellipsis",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DE5VSm_E.js": {
+    "file": "chunk-DE5VSm_E.js",
+    "name": "eye",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DIR5FyzG.js": {
+    "file": "chunk-DIR5FyzG.js",
+    "name": "tabs",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-nO7vSmRG.js",
+      "_chunk-B1usii1v.js",
+      "_chunk-xCbm2UDo.js"
+    ]
+  },
+  "_chunk-DLzKG4Kq.js": {
+    "file": "chunk-DLzKG4Kq.js",
+    "name": "status-badge",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-5UMgjfQC.js"
+    ]
+  },
+  "_chunk-DNYNHtKS.js": {
+    "file": "chunk-DNYNHtKS.js",
+    "name": "upload",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DNzOIajD.js": {
+    "file": "chunk-DNzOIajD.js",
+    "name": "save",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DWC0oIlP.js": {
+    "file": "chunk-DWC0oIlP.js",
+    "name": "circle-x",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DW_ASzdL.js": {
+    "file": "chunk-DW_ASzdL.js",
+    "name": "send",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DdAuL-BJ.js": {
+    "file": "chunk-DdAuL-BJ.js",
+    "name": "code-editor",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BG1k7sVR.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-Dg9WmoDP.js": {
+    "file": "chunk-Dg9WmoDP.js",
+    "name": "media-picker",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-DNYNHtKS.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-DmjztSOy.js": {
+    "file": "chunk-DmjztSOy.js",
+    "name": "table",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DqmV9etd.js": {
+    "file": "chunk-DqmV9etd.js",
+    "name": "chevron-left",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-DtCQ5Boy.js": {
+    "file": "chunk-DtCQ5Boy.js",
+    "name": "seo-guardrails",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DdAuL-BJ.js",
+      "_chunk-BOB7sai0.js",
+      "src/main.tsx",
+      "_chunk-Dg9WmoDP.js"
+    ]
+  },
+  "_chunk-EqRz-p8M.js": {
+    "file": "chunk-EqRz-p8M.js",
+    "name": "switch",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-KBUbClqs.js": {
+    "file": "chunk-KBUbClqs.js",
+    "name": "download",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-UDMbnF-Q.js": {
+    "file": "chunk-UDMbnF-Q.js",
+    "name": "dist",
+    "imports": [
+      "_chunk-BBAW614N.js"
+    ]
+  },
+  "_chunk-W4QcArvy.js": {
+    "file": "chunk-W4QcArvy.js",
+    "name": "select",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-D9c4Q7uI.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-nO7vSmRG.js",
+      "_chunk-B1usii1v.js",
+      "_chunk-BG1k7sVR.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-a6qGWoZR.js": {
+    "file": "chunk-a6qGWoZR.js",
+    "name": "grip-vertical",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-bT8zAeD8.js": {
+    "file": "chunk-bT8zAeD8.js",
+    "name": "copy",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-gnsF6evT.js": {
+    "file": "chunk-gnsF6evT.js",
+    "name": "rotate-ccw",
+    "imports": [
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-nO7vSmRG.js": {
+    "file": "chunk-nO7vSmRG.js",
+    "name": "dist",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-UDMbnF-Q.js"
+    ]
+  },
+  "_chunk-olbASMFj.js": {
+    "file": "chunk-olbASMFj.js",
+    "name": "alert-dialog",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-UDMbnF-Q.js",
+      "src/main.tsx"
+    ]
+  },
+  "_chunk-rHoTSvya.js": {
+    "file": "chunk-rHoTSvya.js",
+    "name": "card",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js"
+    ]
+  },
+  "_chunk-xCbm2UDo.js": {
+    "file": "chunk-xCbm2UDo.js",
+    "name": "dist",
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-nO7vSmRG.js",
+      "_chunk-B1usii1v.js"
+    ]
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+    "file": "inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+    "file": "inter-cyrillic-wght-normal-DqGufNeO.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+    "file": "inter-greek-ext-wght-normal-DlzME5K_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+    "file": "inter-greek-wght-normal-CkhJZR-_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+    "file": "inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+  },
+  "src/features/analytics/analytics-page.tsx": {
+    "file": "chunk-D6IfM4on.js",
+    "name": "analytics-page",
+    "src": "src/features/analytics/analytics-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-DE5VSm_E.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/dashboard/dashboard-page.tsx": {
+    "file": "chunk-BEi6OAZ1.js",
+    "name": "dashboard-page",
+    "src": "src/features/dashboard/dashboard-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BeMs1k4d.js",
+      "_chunk-ByFfp6k-.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DLzKG4Kq.js",
+      "_chunk-C5RaioNo.js"
+    ]
+  },
+  "src/features/media/media-page.tsx": {
+    "file": "chunk-BeZJ28s1.js",
+    "name": "media-page",
+    "src": "src/features/media/media-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-Ccv9Og-G.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-bT8zAeD8.js",
+      "_chunk-DCtDtetl.js",
+      "_chunk-C4bnhN3w.js",
+      "_chunk-BOB7sai0.js",
+      "_chunk-gnsF6evT.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-C5RaioNo.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/ai-referrals-page.tsx": {
+    "file": "chunk-D9hEh78o.js",
+    "name": "ai-referrals-page",
+    "src": "src/features/operations/ai-referrals-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/api-page.tsx": {
+    "file": "chunk-Bch-FGLz.js",
+    "name": "api-page",
+    "src": "src/features/operations/api-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-bT8zAeD8.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-DW_ASzdL.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/categories-page.tsx": {
+    "file": "chunk-8qpt5UB_.js",
+    "name": "categories-page",
+    "src": "src/features/operations/categories-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-Ccv9Og-G.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DCtDtetl.js",
+      "_chunk-ByFfp6k-.js",
+      "src/main.tsx",
+      "_chunk-DmjztSOy.js",
+      "_chunk-COAIbWVj.js"
+    ]
+  },
+  "src/features/operations/category-edit-page.tsx": {
+    "file": "chunk-NbIaiZrU.js",
+    "name": "category-edit-page",
+    "src": "src/features/operations/category-edit-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-CPSmSMdM.js",
+      "_chunk-Dg9WmoDP.js"
+    ]
+  },
+  "src/features/operations/comments-page.tsx": {
+    "file": "chunk-VVdxcIuT.js",
+    "name": "comments-page",
+    "src": "src/features/operations/comments-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DqmV9etd.js",
+      "_chunk-CSBwvmAI.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-C5RaioNo.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/diff-page.tsx": {
+    "file": "chunk-D_uTLby9.js",
+    "name": "diff-page",
+    "src": "src/features/operations/diff-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-Cl5c_eKm.js",
+      "src/main.tsx"
+    ]
+  },
+  "src/features/operations/fleet-page.tsx": {
+    "file": "chunk-DlUMmDIe.js",
+    "name": "fleet-page",
+    "src": "src/features/operations/fleet-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-bT8zAeD8.js",
+      "_chunk-BeUcIX_Y.js",
+      "_chunk-ByFfp6k-.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/forms-page.tsx": {
+    "file": "chunk-lW08VlW1.js",
+    "name": "forms-page",
+    "src": "src/features/operations/forms-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-BG1k7sVR.js",
+      "_chunk-bT8zAeD8.js",
+      "_chunk-DE5VSm_E.js",
+      "_chunk-a6qGWoZR.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-C5RaioNo.js",
+      "_chunk-DmjztSOy.js"
+    ]
+  },
+  "src/features/operations/geo-engine-page.tsx": {
+    "file": "chunk-D7VH6XkH.js",
+    "name": "geo-engine-page",
+    "src": "src/features/operations/geo-engine-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BsZNoFBb.js",
+      "_chunk-BeUcIX_Y.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/geo-page.tsx": {
+    "file": "chunk-hbc94Q0z.js",
+    "name": "geo-page",
+    "src": "src/features/operations/geo-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DmjztSOy.js"
+    ]
+  },
+  "src/features/operations/integrations-page.tsx": {
+    "file": "chunk-CApJYrKW.js",
+    "name": "integrations-page",
+    "src": "src/features/operations/integrations-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/locations-page.tsx": {
+    "file": "chunk-DLV-SxG_.js",
+    "name": "locations-page",
+    "src": "src/features/operations/locations-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-EqRz-p8M.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/logs-page.tsx": {
+    "file": "chunk-zQX_GyQx.js",
+    "name": "logs-page",
+    "src": "src/features/operations/logs-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CBFfCV6f.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/mail-page.tsx": {
+    "file": "chunk-DktaoBqu.js",
+    "name": "mail-page",
+    "src": "src/features/operations/mail-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-DW_ASzdL.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/menus-page.tsx": {
+    "file": "chunk-BSI8PE7y.js",
+    "name": "menus-page",
+    "src": "src/features/operations/menus-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-CSBwvmAI.js",
+      "_chunk-a6qGWoZR.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx"
+    ]
+  },
+  "src/features/operations/moderation-page.tsx": {
+    "file": "chunk-CEke5RbC.js",
+    "name": "moderation-page",
+    "src": "src/features/operations/moderation-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/payouts-page.tsx": {
+    "file": "chunk-DGa87iuC.js",
+    "name": "payouts-page",
+    "src": "src/features/operations/payouts-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/perf-engine-page.tsx": {
+    "file": "chunk-Draiz8Rl.js",
+    "name": "perf-engine-page",
+    "src": "src/features/operations/perf-engine-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/plugins-page.tsx": {
+    "file": "chunk-gA8zNWBY.js",
+    "name": "plugins-page",
+    "src": "src/features/operations/plugins-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-CqtFQkgc.js",
+      "_chunk-DNYNHtKS.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/redirects-page.tsx": {
+    "file": "chunk-B6FqrVb7.js",
+    "name": "redirects-page",
+    "src": "src/features/operations/redirects-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-gnsF6evT.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DmjztSOy.js"
+    ]
+  },
+  "src/features/operations/search-page.tsx": {
+    "file": "chunk-C4vfUikW.js",
+    "name": "search-page",
+    "src": "src/features/operations/search-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-C4bnhN3w.js",
+      "src/main.tsx",
+      "_chunk-5UMgjfQC.js"
+    ]
+  },
+  "src/features/operations/security-page.tsx": {
+    "file": "chunk-zWdQlnB7.js",
+    "name": "security-page",
+    "src": "src/features/operations/security-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-bT8zAeD8.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/sellers-page.tsx": {
+    "file": "chunk-CbtH3cAK.js",
+    "name": "sellers-page",
+    "src": "src/features/operations/sellers-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/seo-audit-page.tsx": {
+    "file": "chunk-D4XgQjXn.js",
+    "name": "seo-audit-page",
+    "src": "src/features/operations/seo-audit-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-1yWdKMVO.js",
+      "_chunk-BeUcIX_Y.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/seo-dashboard-page.tsx": {
+    "file": "chunk-BiaB2Trm.js",
+    "name": "seo-dashboard-page",
+    "src": "src/features/operations/seo-dashboard-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-DWC0oIlP.js",
+      "_chunk-DNYNHtKS.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DmjztSOy.js"
+    ]
+  },
+  "src/features/operations/seo-index-page.tsx": {
+    "file": "chunk-CGNJWpQU.js",
+    "name": "seo-index-page",
+    "src": "src/features/operations/seo-index-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/seo-page.tsx": {
+    "file": "chunk-CS6QHrqU.js",
+    "name": "seo-page",
+    "src": "src/features/operations/seo-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-DWC0oIlP.js",
+      "_chunk-CqtFQkgc.js",
+      "_chunk-DNYNHtKS.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-DmjztSOy.js"
+    ]
+  },
+  "src/features/operations/settings-page.tsx": {
+    "file": "chunk-DgMuGGyZ.js",
+    "name": "settings-page",
+    "src": "src/features/operations/settings-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-B1usii1v.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-EqRz-p8M.js",
+      "_chunk-CZ57FfvB.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-C-yIOYrZ.js",
+      "src/main.tsx",
+      "_chunk-BOOMxryA.js",
+      "_chunk-rHoTSvya.js",
+      "_chunk-Dg9WmoDP.js"
+    ]
+  },
+  "src/features/operations/store-page.tsx": {
+    "file": "chunk-BNk6bm1s.js",
+    "name": "store-page",
+    "src": "src/features/operations/store-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/subscribers-page.tsx": {
+    "file": "chunk-Dxq3fH4m.js",
+    "name": "subscribers-page",
+    "src": "src/features/operations/subscribers-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DqmV9etd.js",
+      "_chunk-CSBwvmAI.js",
+      "_chunk-KBUbClqs.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-DLzKG4Kq.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/system-page.tsx": {
+    "file": "chunk-B6DiAirB.js",
+    "name": "system-page",
+    "src": "src/features/operations/system-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-CBFfCV6f.js",
+      "_chunk-DWC0oIlP.js",
+      "_chunk-BfSY3Co5.js",
+      "_chunk-KBUbClqs.js",
+      "_chunk-1yWdKMVO.js",
+      "_chunk-DNYNHtKS.js",
+      "_chunk-C-yIOYrZ.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/templates-page.tsx": {
+    "file": "chunk-Dokz1lq9.js",
+    "name": "templates-page",
+    "src": "src/features/operations/templates-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-C4bnhN3w.js",
+      "src/main.tsx",
+      "_chunk-5UMgjfQC.js",
+      "_chunk-C5RaioNo.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/operations/theme-editor-page.tsx": {
+    "file": "chunk-CgzyCGnZ.js",
+    "name": "theme-editor-page",
+    "src": "src/features/operations/theme-editor-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-Ccv9Og-G.js",
+      "_chunk-Cl5c_eKm.js",
+      "_chunk-BeMs1k4d.js",
+      "_chunk-DE5VSm_E.js",
+      "_chunk-DdAuL-BJ.js",
+      "_chunk-gnsF6evT.js",
+      "_chunk-DNzOIajD.js",
+      "src/main.tsx",
+      "_chunk-5UMgjfQC.js",
+      "_chunk-C5RaioNo.js"
+    ]
+  },
+  "src/features/operations/themes-page.tsx": {
+    "file": "chunk-CGQ9Mipu.js",
+    "name": "themes-page",
+    "src": "src/features/operations/themes-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-DIR5FyzG.js",
+      "_chunk-BfSY3Co5.js",
+      "_chunk-KBUbClqs.js",
+      "_chunk-DE5VSm_E.js",
+      "_chunk-BsZNoFBb.js",
+      "_chunk-CZ57FfvB.js",
+      "_chunk-gnsF6evT.js",
+      "_chunk-CqtFQkgc.js",
+      "_chunk-DNYNHtKS.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js"
+    ]
+  },
+  "src/features/operations/users-page.tsx": {
+    "file": "chunk-CKO1T1Yp.js",
+    "name": "users-page",
+    "src": "src/features/operations/users-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-ByFfp6k-.js",
+      "src/main.tsx",
+      "_chunk-DLzKG4Kq.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-CPSmSMdM.js"
+    ]
+  },
+  "src/features/pages/page-editor-page.tsx": {
+    "file": "chunk-DHUFxiSE.js",
+    "name": "page-editor-page",
+    "src": "src/features/pages/page-editor-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DIR5FyzG.js",
+      "_chunk-DtCQ5Boy.js",
+      "_chunk-DE5VSm_E.js",
+      "_chunk-DdAuL-BJ.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-DW_ASzdL.js",
+      "src/main.tsx",
+      "_chunk-rHoTSvya.js",
+      "_chunk-C5RaioNo.js",
+      "_chunk-CPSmSMdM.js",
+      "_chunk-Dg9WmoDP.js"
+    ]
+  },
+  "src/features/pages/pages-page.tsx": {
+    "file": "chunk-C3XKsaQE.js",
+    "name": "pages-page",
+    "src": "src/features/pages/pages-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-Ccv9Og-G.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-CjPT-q0J.js",
+      "_chunk-DqmV9etd.js",
+      "_chunk-CSBwvmAI.js",
+      "_chunk-DCtDtetl.js",
+      "_chunk-ByFfp6k-.js",
+      "src/main.tsx",
+      "_chunk-DLzKG4Kq.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-COAIbWVj.js"
+    ]
+  },
+  "src/features/posts/editor-page.tsx": {
+    "file": "chunk-D5mVAHtn.js",
+    "name": "editor-page",
+    "src": "src/features/posts/editor-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-BE7J36va.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-DIR5FyzG.js",
+      "_chunk-DtCQ5Boy.js",
+      "_chunk-DE5VSm_E.js",
+      "_chunk-DdAuL-BJ.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-DNzOIajD.js",
+      "_chunk-DW_ASzdL.js",
+      "src/main.tsx",
+      "_chunk-BOOMxryA.js",
+      "_chunk-rHoTSvya.js",
+      "_chunk-C5RaioNo.js",
+      "_chunk-CPSmSMdM.js",
+      "_chunk-Dg9WmoDP.js"
+    ]
+  },
+  "src/features/posts/posts-page.tsx": {
+    "file": "chunk-C8-ALgwl.js",
+    "name": "posts-page",
+    "src": "src/features/posts/posts-page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-CCiUsZ4k.js",
+      "_chunk-olbASMFj.js",
+      "_chunk-8UvmFfOt.js",
+      "_chunk-Ccv9Og-G.js",
+      "_chunk-W4QcArvy.js",
+      "_chunk-CjPT-q0J.js",
+      "_chunk-DqmV9etd.js",
+      "_chunk-CSBwvmAI.js",
+      "_chunk-bT8zAeD8.js",
+      "_chunk-DCtDtetl.js",
+      "_chunk-ByFfp6k-.js",
+      "_chunk-gnsF6evT.js",
+      "_chunk-CqtFQkgc.js",
+      "src/main.tsx",
+      "_chunk-DLzKG4Kq.js",
+      "_chunk-C5RaioNo.js",
+      "_chunk-DmjztSOy.js",
+      "_chunk-COAIbWVj.js"
+    ]
+  },
+  "src/login.tsx": {
+    "file": "login-CLc4s5EW.js",
+    "name": "login",
+    "src": "src/login.tsx",
+    "isEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-D9c4Q7uI.js",
+      "_chunk-BOOMxryA.js"
+    ],
+    "css": [
+      "login-Cami1DeS.css"
+    ]
+  },
+  "src/main.tsx": {
+    "file": "app-CUOtC-lD.js",
+    "name": "app",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "imports": [
+      "_chunk-BBAW614N.js",
+      "_chunk-D9c4Q7uI.js",
+      "_chunk-DCoJ7I_t.js",
+      "_chunk-BkjELSPM.js",
+      "_chunk-UDMbnF-Q.js",
+      "_chunk-B1usii1v.js"
+    ],
+    "dynamicImports": [
+      "src/features/dashboard/dashboard-page.tsx",
+      "src/features/media/media-page.tsx",
+      "src/features/operations/subscribers-page.tsx",
+      "src/features/operations/themes-page.tsx",
+      "src/features/operations/theme-editor-page.tsx",
+      "src/features/operations/seo-page.tsx",
+      "src/features/operations/seo-dashboard-page.tsx",
+      "src/features/operations/geo-page.tsx",
+      "src/features/operations/plugins-page.tsx",
+      "src/features/operations/integrations-page.tsx",
+      "src/features/operations/seo-audit-page.tsx",
+      "src/features/operations/seo-index-page.tsx",
+      "src/features/operations/geo-engine-page.tsx",
+      "src/features/operations/ai-referrals-page.tsx",
+      "src/features/operations/perf-engine-page.tsx",
+      "src/features/operations/store-page.tsx",
+      "src/features/operations/sellers-page.tsx",
+      "src/features/operations/moderation-page.tsx",
+      "src/features/operations/payouts-page.tsx",
+      "src/features/operations/fleet-page.tsx",
+      "src/features/operations/settings-page.tsx",
+      "src/features/operations/security-page.tsx",
+      "src/features/operations/system-page.tsx",
+      "src/features/operations/redirects-page.tsx",
+      "src/features/operations/locations-page.tsx",
+      "src/features/operations/mail-page.tsx",
+      "src/features/pages/pages-page.tsx",
+      "src/features/pages/page-editor-page.tsx",
+      "src/features/posts/posts-page.tsx",
+      "src/features/posts/editor-page.tsx",
+      "src/features/operations/categories-page.tsx",
+      "src/features/operations/category-edit-page.tsx",
+      "src/features/analytics/analytics-page.tsx",
+      "src/features/operations/search-page.tsx",
+      "src/features/operations/templates-page.tsx",
+      "src/features/operations/menus-page.tsx",
+      "src/features/operations/diff-page.tsx",
+      "src/features/operations/logs-page.tsx",
+      "src/features/operations/users-page.tsx",
+      "src/features/operations/api-page.tsx",
+      "src/features/operations/comments-page.tsx",
+      "src/features/operations/forms-page.tsx"
+    ],
+    "css": [
+      "app-Dh5SMCUS.css"
+    ],
+    "assets": [
+      "inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "inter-greek-wght-normal-CkhJZR-_.woff2",
+      "inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "inter-latin-wght-normal-Dx4kXJAl.woff2"
+    ]
+  }
+}

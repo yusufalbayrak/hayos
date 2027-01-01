@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": "Celestial",
+  "slug": "celestial",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Yeni nesil SaaS teması: yıldız temalı koyu hero, ürün panosu, özellikler, fiyatlandırma, ekip ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/bootstrap-icons.min.css",
+    "assets/css/fonts/bootstrap-icons.woff",
+    "assets/css/fonts/bootstrap-icons.woff2",
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/brand-logos/adobe.png",
+    "assets/images/brand-logos/google.png",
+    "assets/images/brand-logos/microsoft.png",
+    "assets/images/home/dashboard.png",
+    "assets/images/home/sample.jpg",
+    "assets/images/people/man.jpg",
+    "assets/images/people/man2.jpg",
+    "assets/images/people/women.jpg",
+    "assets/js/index.js",
+    "assets/logo/logo.png",
+    "assets/logo/logo1.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa bulunamadı · {{ site.name }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="Sayfa bulunamadı · {{ site.name }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+        />
+  <link rel="stylesheet" href="assets/css/tailwind-build.css" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/icon?family=Material+Icons"
+        />
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="tw-flex tw-min-h-[100vh] tw-w-full tw-flex-col tw-bg-[#ffffff]">
+{{{ blocks.header }}}
+<main id="main" class="hayos-main hayos-narrow hayos-center">
+  <span class="hayos-kicker">404</span>
+  <h1>Sayfa bulunamadı</h1>
+  <p class="hayos-lead">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
+  <p><a class="hayos-btn hayos-btn-primary" href="{{ site.domain }}/">Ana sayfaya dön</a></p>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/utils.js" defer></script>
+<script src="assets/js/index.js" defer></script>
+</body>
+</html>

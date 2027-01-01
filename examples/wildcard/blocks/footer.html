@@ -1,0 +1,35 @@
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Get the good stuff.<br>One email a month.</h2>
+          <!-- Wire this form: point action at Formspree (https://formspree.io/f/xxxx) or add data-netlify="true" on Netlify. -->
+          <form class="newsletter" action="/api/contact" method="post" data-demo-form novalidate>
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+            <button type="submit">Subscribe &rarr;</button>
+          </form>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul><li><a href="work.html">Work</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#team">Team</a></li><li><a href="contact.html">Contact</a></li></ul>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <ul><li><a href="#main">Instagram</a></li><li><a href="#main">LinkedIn</a></li><li><a href="#main">Behance</a></li><li><a href="#main">Dribbble</a></li></ul>
+        </div>
+        <div>
+          <h3>Say hello</h3>
+          <address>hello@wildcard.example<br>+44 20 0000 0000<br><br>12 Canal Yard<br>London E2 8AA</address>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">wildcard</div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> <span data-zt="brandName">{{ site.name }}</span> Studio Ltd.</span>
+        <nav aria-label="Legal"><a href="#main">Privacy</a><a href="#main">Cookies</a><a href="#main">Imprint</a></nav>
+      </div>
+    </div>
+  
+<div class="hayos-credit">Tasarım: Wildcard / Novpix (MIT)</div>
+</footer>

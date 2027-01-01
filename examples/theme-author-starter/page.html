@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.name }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{#blocks.header}}{{{ blocks.header }}}{{/blocks.header}}
+<main id="main" class="section">
+  <article class="container article">
+    <h1>{{ page.h1 }}</h1>
+    <div>{{{ page.body }}}</div>
+  </article>
+</main>
+{{#blocks.footer}}{{{ blocks.footer }}}{{/blocks.footer}}
+</body>
+</html>

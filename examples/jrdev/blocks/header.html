@@ -1,0 +1,47 @@
+<header
+                    class="tw-relative tw-flex tw-w-full tw-overflow-hidden tw-p-2 max-lg:tw-h-[150px] max-lg:tw-flex-col lg:tw-h-[80px]"
+                >
+                    <!-- tabs section -->
+                    <div
+                        class="tw-absolute tw-left-[50%] tw-top-4 tw-flex tw-h-[60px] tw-translate-x-[-50%] tw-gap-4 tw-overflow-x-auto tw-rounded-md tw-border-2 tw-border-primary tw-p-1 tw-px-4 max-md:tw-w-full md:tw-w-fit"
+                    >
+                        <button
+                            class="tab-btn tab-active"
+                        >
+                            About
+                        </button>
+                        <button
+                            class="tab-btn"
+                        >
+                            Skills
+                        </button>
+                        <button
+                            class="tab-btn"
+                        >
+                            Experience
+                        </button>
+                        <button
+                            class="tab-btn"
+                        >
+                            Schedule call
+                        </button>
+                    </div>
+
+                    <div
+                        class="tw-m-2 tw-ml-auto tw-flex tw-place-items-center tw-gap-2 max-lg:tw-mt-auto"
+                    >
+                        <select
+                            data-theme-select
+                            id="theme-selector"
+                            class="input !tw-h-fit !tw-p-1 tw-text-black dark:tw-text-white"
+                        >
+                            <option value="primary">Primary</option>
+                            <option value="warning" selected>warning</option>
+                            <option value="success">success</option>
+                        </select>
+
+                        <button class="tw-w-[30px]">
+                            <i class="bi bi-sun-fill" id="toggle-mode-icon"></i>
+                        </button>
+                    </div>
+                </header>

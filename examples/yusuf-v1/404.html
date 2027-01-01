@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="{{ page.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa bulunamadı - {{ site.name }}</title>
+  <meta name="description" content="Aradığınız sayfa bulunamadı.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sayfa bulunamadı - {{ site.name }}">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="site-header">
+    <a href="{{ site.domain }}/" class="brand"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Yusuf <b>Albayrak</b></a>
+    <nav class="desktop-nav" aria-label="Ana navigasyon">
+      <div class="nav-mega">
+        <a href="{{ site.domain }}/marka-danismanligi.html" aria-haspopup="true">Marka Danışmanlığı</a>
+        <div class="mega-panel" role="group" aria-label="Marka danışmanlığı alanları">
+          <div class="mega-group">
+            <strong>Strateji</strong>
+            <a href="{{ site.domain }}/marka-danismanligi.html">Marka Danışmanlığı</a>
+            <a href="{{ site.domain }}/marka-stratejisi.html">Marka Stratejisi</a>
+          </div>
+          <div class="mega-group">
+            <strong>Görünürlük</strong>
+            <a href="{{ site.domain }}/seo-danismanligi.html">SEO Danışmanlığı</a>
+          </div>
+          <div class="mega-group">
+            <strong>Deneyim</strong>
+            <a href="{{ site.domain }}/web-stratejisi.html">Web Stratejisi</a>
+          </div>
+          <div class="mega-group">
+            <strong>Büyüme</strong>
+            <a href="{{ site.domain }}/whatsapp-otomasyonu.html">WhatsApp Otomasyonu</a>
+          </div>
+          <div class="mega-group">
+            <strong>Operasyon</strong>
+            <a href="{{ site.domain }}/whatsapp-otomasyonu.html">Otomasyon</a>
+          </div>
+        </div>
+      </div>
+      <a href="{{ site.domain }}/calismalar.html">Çalışmalar</a>
+      <a href="{{ site.domain }}/notes.html">İçgörüler</a>
+      <a href="{{ site.domain }}/hakkimda.html">Hakkımda</a>
+    </nav>
+    <div class="header-tools">
+      <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox">
+      <label class="theme-toggle" for="theme-toggle" aria-label="Koyu temaya geç">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i><span class="theme-light-label">Koyu</span><span class="theme-dark-label">Açık</span>
+      </label>
+      <a href="{{ site.domain }}/iletisim.html" class="header-action">Konuşalım</a>
+      <details class="mobile-nav">
+        <summary aria-label="Menüyü aç veya kapat">Menü</summary>
+        <nav aria-label="Mobil menü">
+          <a href="{{ site.domain }}/marka-danismanligi.html">Marka Danışmanlığı</a>
+          <a href="{{ site.domain }}/calismalar.html">Çalışmalar</a>
+          <a href="{{ site.domain }}/notes.html">İçgörüler</a>
+          <a href="{{ site.domain }}/hakkimda.html">Hakkımda</a>
+          <a href="{{ site.domain }}/iletisim.html">Konuşalım</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container not-found">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1>Aradığınız sayfa bulunamadı</h1>
+      <p>Bağlantı değişmiş veya sayfa kaldırılmış olabilir. Aşağıdan devam edin:</p>
+      <p>
+        <a href="{{ site.domain }}/" class="btn btn-primary">Ana Sayfa</a>
+        <a href="{{ site.domain }}/marka-danismanligi.html" class="btn btn-outline">Marka Danışmanlığı</a>
+        <a href="{{ site.domain }}/notes.html" class="btn btn-outline">İçgörüler</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid footer-sitemap">
+      <div>
+        <a class="brand footer-brand" href="{{ site.domain }}/"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Yusuf <b>Albayrak</b></a>
+        <p>Marka ve dijital strateji danışmanı.</p>
+      </div>
+      <div>
+        <strong>Marka Danışmanlığı</strong>
+        <a href="{{ site.domain }}/marka-danismanligi.html">Genel bakış</a>
+        <a href="{{ site.domain }}/marka-stratejisi.html">Marka Stratejisi</a>
+        <a href="{{ site.domain }}/seo-danismanligi.html">SEO Danışmanlığı</a>
+        <a href="{{ site.domain }}/web-stratejisi.html">Web Stratejisi</a>
+        <a href="{{ site.domain }}/whatsapp-otomasyonu.html">WhatsApp Otomasyonu</a>
+      </div>
+      <div>
+        <strong>Çalışmalar</strong>
+        <a href="{{ site.domain }}/calismalar.html">Tümü</a>
+        <a href="{{ site.domain }}/vaka-psikolog-sitesi.html">Psikolog sitesi</a>
+        <a href="{{ site.domain }}/vaka-e-ticaret-sitesi.html">E-ticaret sitesi</a>
+        <a href="{{ site.domain }}/vaka-aydinlatma-sitesi.html">Aydınlatma sitesi</a>
+      </div>
+      <div>
+        <strong>Yusuf</strong>
+        <a href="{{ site.domain }}/notes.html">İçgörüler</a>
+        <a href="{{ site.domain }}/hakkimda.html">Hakkımda</a>
+        <a href="{{ site.domain }}/iletisim.html">İletişim</a>
+        <a href="{{ site.domain }}/gizlilik-kvkk.html">Gizlilik ve KVKK</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</span>
+      <a href="{{ site.domain }}/">Başa dön ↑</a>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" aria-label="Yukarı çık"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></a>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "Iris",
+  "slug": "iris",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Editoryal kişisel blog teması: sıcak tipografi, yazı akışı, yazar sayfası ve modern blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/author.png",
+    "assets/img/cover-1.png",
+    "assets/img/cover-2.png",
+    "assets/img/cover-3.png",
+    "assets/img/cover-4.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

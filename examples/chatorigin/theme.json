@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "Chat Origin",
+  "slug": "chatorigin",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "AI sohbet/uygulama teması: koyu mor hero, ürün mockup’ları, entegrasyonlar, fiyatlandırma ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/brand-logos/adobe.png",
+    "assets/images/brand-logos/google.png",
+    "assets/images/brand-logos/microsoft.png",
+    "assets/images/home/iphone.png",
+    "assets/images/home/sample.jpg",
+    "assets/images/people/man.jpg",
+    "assets/images/people/man2.jpg",
+    "assets/images/people/women.jpg",
+    "assets/js/scripts.js",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

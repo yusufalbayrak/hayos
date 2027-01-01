@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ current_year }} {{ site.name }}.</p>
+    {{#site.social}}
+    <nav aria-label="Sosyal">
+      {{#x}}<a href="{{x}}">X</a>{{/x}}{{#linkedin}}<a href="{{linkedin}}">LinkedIn</a>{{/linkedin}}{{#instagram}}<a href="{{instagram}}">Instagram</a>{{/instagram}}
+    </nav>
+    {{/site.social}}
+  </div>
+</footer>

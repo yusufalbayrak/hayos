@@ -1,0 +1,34 @@
+.git
+.github
+node_modules
+admin-src
+audit
+docs/screenshots
+assets
+tpl
+vendor
+*.log
+.DS_Store
+admin/config.php
+admin/.panel-secrets
+admin/.installed
+# Sirlar: Dockerfile `COPY . /var/www/html` yaptigi icin .env imaj katmanina
+# gomulurdu (docker history/save ile okunur). .env.example repoda kalir.
+.env
+.env.*
+!.env.example
+storage/backups/*
+!storage/backups/.gitkeep
+storage/cache/*
+!storage/cache/.gitkeep
+storage/releases/*
+!storage/releases/.gitkeep
+storage/themes/*
+!storage/themes/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+!storage/uploads/.htaccess
+storage/logs/*
+!storage/logs/.gitkeep
+public/site/*
+!public/site/.gitkeep

@@ -1,0 +1,25 @@
+:root{--bg:#0f0f0f;--surface:#171717;--ink:#ececec;--muted:#9a9a9a;--brand:#ececec;--line:#2e2e2e;--radius:10px;}
+/* Cocoon - HayOS blog ve icerik eklentileri */
+.hayos-blog-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.25rem; }
+@media (min-width: 640px) { .hayos-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .hayos-blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hayos-card { display: flex; flex-direction: column; gap: .65rem; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-background); }
+.hayos-card-media { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .5rem; background: var(--color-muted); }
+.hayos-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.hayos-meta { color: var(--color-muted-foreground); font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.hayos-card-title { font-size: 1.125rem; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+.hayos-card-title a { color: var(--color-foreground); text-decoration: none; }
+.hayos-card-title a:hover { text-decoration: underline; }
+.hayos-muted { color: var(--color-muted-foreground); font-size: .9rem; line-height: 1.65; }
+.hayos-link { color: var(--color-foreground); font-size: .875rem; font-weight: 500; }
+.hayos-pagination { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.hayos-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .6rem 1rem; border: 1px solid var(--color-border); border-radius: .45rem; background: transparent; color: var(--color-foreground); font-size: .875rem; font-weight: 500; text-decoration: none; }
+.hayos-btn:hover { background: var(--color-muted); }
+.hayos-btn-primary { background: var(--color-primary); color: var(--color-primary-foreground); border-color: var(--color-primary); }
+.hayos-prose { color: var(--color-muted-foreground); font-size: 1.05rem; line-height: 1.8; }
+.hayos-prose h2, .hayos-prose h3 { color: var(--color-foreground); font-weight: 600; letter-spacing: -.02em; margin-top: 2rem; margin-bottom: .65rem; }
+.hayos-prose h2 { font-size: 1.5rem; } .hayos-prose h3 { font-size: 1.2rem; }
+.hayos-prose p { margin-bottom: 1rem; } .hayos-prose a { color: var(--color-foreground); text-decoration: underline; }
+.hayos-prose ul, .hayos-prose ol { padding-left: 1.4rem; margin-bottom: 1rem; } .hayos-prose ul { list-style: disc; } .hayos-prose ol { list-style: decimal; }
+.hayos-prose blockquote { border-left: 3px solid var(--color-foreground); padding-left: 1rem; font-style: italic; margin: 1.5rem 0; }
+.hayos-prose img { max-width: 100%; height: auto; border-radius: .75rem; border: 1px solid var(--color-border); }

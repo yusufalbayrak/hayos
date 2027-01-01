@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "slug": "ornek-eklenti",
+  "name": "Ornek Eklenti",
+  "version": "1.0.0",
+  "author": "HayOS",
+  "description": "Yayinlanan yazilari loga yazar; ayar ornegi icerir.",
+  "entry": "plugin.php",
+  "capabilities": ["hooks", "settings"],
+  "settings": [
+    { "key": "etiket", "type": "text", "label": "Log etiketi", "default": "ornek", "help": "Log satirlarinin basina eklenir." },
+    { "key": "acik", "type": "toggle", "label": "Etkin", "default": true }
+  ]
+}

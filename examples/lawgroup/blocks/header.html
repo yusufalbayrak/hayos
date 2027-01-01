@@ -1,0 +1,64 @@
+<header
+            class="tw-relative tw-z-20 tw-flex tw-h-[80px] tw-w-full tw-place-items-center tw-bg-primary tw-px-[10%] max-lg:tw-px-[5%] max-md:tw-mr-auto"
+        >
+            <div
+                class="tw-relative tw-flex tw-h-full tw-w-full tw-place-items-center"
+            >
+                <div
+                    class="tw-absolute tw-bottom-1 tw-h-[1px] tw-w-[100%] tw-bg-white"
+                ></div>
+
+                <div class="tw-flex tw-w-fit">
+                    <div class="tw-w-[50px] tw-p-1">
+                        <img
+                            src="./assets/logo.png"
+                            alt="law logo"
+                            class="tw-object-contain"
+                        />
+                    </div>
+                </div>
+                <div
+                    class="collapsible-header animated-collapse"
+                    id="collapsed-header-items"
+                >
+                    <div
+                        class="tw-flex tw-h-full tw-w-fit tw-gap-3 tw-text-lg max-lg:tw-mt-[30px] max-lg:tw-flex-col max-lg:tw-place-items-end max-lg:tw-gap-5 lg:tw-place-items-center"
+                    >
+                        {{#navigation}}<a class="header-links" href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a>{{/navigation}}{{^navigation}}<a class="header-links" href="{{ site.domain }}/">Ana Sayfa</a><a class="header-links" href="{{ site.posts_url }}">Yazılar</a>{{/navigation}}
+                        
+                        
+                        
+                    </div>
+                    <div
+                        class="tw-ml-auto tw-flex tw-place-items-center tw-gap-[20px] tw-text-xl tw-text-gray-100 max-md:tw-w-full max-md:tw-place-content-center"
+                    >
+                        <a
+                            href="https://www.facebook.com/"
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            area-label="facebook"
+                            class="tw-transition-colors tw-duration-[0.3s] hover:tw-text-white"
+                        >
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a
+                            href="https://www.twitter.com/"
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            area-label="twitter"
+                            class="tw-transition-colors tw-duration-[0.3s] hover:tw-text-white"
+                        >
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <button
+                    class="bi bi-list tw-absolute tw-right-3 tw-top-5 tw-z-50 tw-text-2xl tw-text-white lg:tw-hidden"
+                    data-toggle-header
+                    aria-label="menu"
+                    id="collapse-btn"
+                >
+                    <!-- <i class="bi bi-list"></i> -->
+                </button>
+            </div>
+        </header>

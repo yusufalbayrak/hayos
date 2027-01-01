@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">{{ site.name }}</a>
+    {{#navigation}}
+    <nav class="nav" aria-label="Ana menü">
+      <ul class="nav-list">
+        {{#items}}
+        <li><a href="{{ url }}">{{ label }}</a></li>
+        {{/items}}
+      </ul>
+    </nav>
+    <details class="menu-toggle">
+      <summary aria-label="Menüyü aç/kapat"><span></span><span></span><span></span></summary>
+      <ul class="mobile-nav">
+        {{#items}}
+        <li><a href="{{ url }}">{{ label }}</a></li>
+        {{/items}}
+      </ul>
+    </details>
+    {{/navigation}}
+  </div>
+</header>

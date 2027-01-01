@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.language }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="hayos-inner">
+{{{ blocks.header }}}
+<main id="main" class="hayos-main hayos-narrow">
+  <header class="hayos-article-head">
+    <span class="hayos-kicker">{{ site.name }}</span>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p class="hayos-lead">{{ page.subtitle }}</p>{{/page.subtitle}}
+  </header>
+  <div class="hayos-prose">{{{ page.body }}}</div>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

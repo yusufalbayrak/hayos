@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} | {{ site.name }}</title>
+  <meta name="description" content="{{ post.description }}">
+  <link rel="canonical" href="{{ post.url }}">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{#blocks.header}}{{{ blocks.header }}}{{/blocks.header}}
+<main id="main" class="section">
+  <article class="container article">
+    <h1>{{ post.title }}</h1>
+    <p class="meta"><time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+    <div>{{{ post.body_html }}}</div>
+  </article>
+</main>
+{{#blocks.footer}}{{{ blocks.footer }}}{{/blocks.footer}}
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>{{ page.title }}</title>
+        <meta
+            name="description"
+            content=""
+        />
+
+        <meta name="twitter:title" content="" />
+        <meta name="twitter:description" content=" " />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:title" content="{{ page.title }}">
+        <meta property="og:description" content="{{ page.description }}">
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="{{ page.canonical }}">
+        <!--Replace with the current website url-->
+        <meta property="og:image" content="" />
+
+        <link
+            rel="shortcut icon"
+            href="assets/logo.png"
+            type="image/x-icon"
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+        />
+
+        <!-- -->
+        <link rel="stylesheet" href="assets/css/tailwind-build.css" />
+        <link rel="stylesheet" href="assets/css/index.css" />
+    
+<link rel="canonical" href="{{ page.canonical }}">
+<link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="tw-flex tw-min-h-[100vh] tw-w-full tw-flex-col tw-text-white tw-bg-[#000]">
+
+        {{{ blocks.header }}}
+
+        <section
+            class="tw-relative tw-flex  tw-h-[100vh] tw-w-full tw-max-w-[100vw] tw-flex-col tw-overflow-hidden max-md:tw-h-[100dvh]"
+            id="hero-section"
+        >
+           
+            <div class="tw-flex max-lg:tw-flex-col tw-gap-2 tw-p-2 tw-w-full tw-h-full">
+                <div
+                    class="tw-flex tw-w-full lg:tw-max-w-[50vw] tw-h-full tw-flex-col
+                             tw-place-content-center tw-place-items-center 
+                            tw-gap-4 tw-p-2 tw-text-white"
+                >   
+                    <div class="tw-flex tw-flex-col tw-w-fit max-lg:tw-place-items-center tw-gap-4">
+                        <h1
+                            class="tw-text-7xl max-lg:tw-leading-relaxed tw-font-semibold max-md:tw-text-center max-md:tw-text-5xl"
+                        >
+                            Eat Healthy with
+                            <br>
+                            Nutrio Restaurant
+                        </h1>
+                        <p class="tw-max-w-[400px] max-lg:tw-text-center">
+                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dicta error eveniet, fugit numquam iste dolorum.
+                        </p>
+                        <a
+                            href="https://"
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            class="tw-flex tw-rounded-sm tw-bg-secondary tw-text-medium tw-p-3 
+                                    tw-px-[20px] tw-w-fit tw-text-white tw-transition-colors tw-duration-[0.3s] 
+                                    hover:tw-bg-primary hover:tw-text-black"
+                        >
+                            Order online
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tw-flex tw-place-content-center tw-place-items-center tw-w-full lg:tw-max-w-[50vw]">
+                    <div class="tw-max-w-[560px] tw-w-full">
+                        <img src="assets/images/homepage/pizza.png" 
+                                alt="food" 
+                                class="tw-object-contain tw-w-full tw-h-full">
+                    </div>
+                </div>
+            </div>
+
+            
+
+        </section>
+
+        <section
+            class="tw-flex tw-min-h-[80vh] tw-w-full tw-place-content-center tw-place-items-center tw-gap-[10%]  tw-p-4 tw-px-[20%] max-md:tw-flex-col max-md:tw-gap-[4%] max-md:tw-px-[5%]"
+        >
+            <div
+                class="tw-flex tw-h-[350px] tw-w-[350px] tw-overflow-hidden tw-rounded-md max-md:tw-mt-[5%] max-md:tw-h-[300px] max-md:tw-w-[300px]"
+            >
+                <img
+                    src="assets/images/homepage/hero.png"
+                    alt="coffee"
+                    class="tw-w-full tw-object-cover"
+                />
+            </div>
+            <div
+                class="tw-flex tw-h-full tw-flex-col tw-gap-[5%] max-md:tw-mt-2 max-md:tw-gap-[3%] max-md:tw-text-center"
+            >
+                <h2
+                    class="tw-text-4xl tw-font-medium max-md:tw-text-2xl"
+                >
+                    <span class="tw-text-5xl tw-text-primary tw-font-medium">10%</span> 
+                    off every wednesday
+                </h2>
+                <div class="tw-mt-6 tw-max-w-[350px] tw-text-justify">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam maxime quis placeat assumenda, eligendi incidunt?
+                </div>
+                <a
+                    href="https://maps.app.goo.gl/"
+                    class="btn tw-mt-5 tw-gap-1 tw-font-medium tw-transition-transform tw-duration-[0.3s] hover:tw-translate-x-2 max-md:tw-mx-auto"
+                >
+                    <span>View on map</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div></div>
+        </section>
+
+        <section
+            class="tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center  tw-p-[5%] max-md:tw-px-[5%]"
+        >
+            <h2 class="tw-text-xl tw-italic">
+                Discover Authentic English Flavours
+            </h2>
+            <h3 class="primary-text-color tw-text-4xl tw-font-semibold">
+                Diners Favorite
+            </h3>
+
+            <div
+                class="tw-mt-[5%] tw-flex tw-w-full tw-place-content-center tw-gap-5 max-md:tw-flex-wrap"
+            >
+                <div
+                    class="tw-flex tw-max-w-[650px] tw-flex-col tw-gap-8 "
+                >
+                    <div class="tw-flex tw-gap-10 max-md:tw-flex-col max-md:tw-place-items-center">
+                        <div class="tw-w-[180px] tw-h-[180px] tw-overflow-hidden tw-rounded-md">
+                            <img
+                                src="assets/images/homepage/coffee.jpg"
+                                alt="authentic wine"
+                                class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                            />
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-gap-2 max-md:tw-place-items-center 
+                                    tw-max-w-[300px]">
+                            <h3 class="tw-text-2xl tw-font-semibold">Special chinese coffee</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, adipisci.
+                            </p>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <a href="http://" class="btn tw-mt-auto">
+                                Order now
+                            </a>
+                        </div>
+                    </div>
+                    <div class="tw-flex tw-gap-10 max-md:tw-flex-col max-md:tw-place-items-center">
+                        <div class="tw-w-[180px] tw-h-[180px] tw-overflow-hidden tw-rounded-md">
+                            <img
+                                src="assets/images/homepage/breakfast.jpg"
+                                alt="authentic wine"
+                                class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                            />
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-max-w-[300px] tw-gap-2  max-md:tw-place-items-center">
+                            <h3 class="tw-text-2xl tw-font-semibold">Bacon and Eggs</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, adipisci.
+                            </p>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <a href="http://" class="btn tw-mt-auto">
+                                Order now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="tw-flex tw-gap-10 max-md:tw-flex-col max-md:tw-place-items-center">
+                        <div class="tw-w-[180px] tw-h-[180px] tw-overflow-hidden tw-rounded-md">
+                            <img
+                                src="assets/images/homepage/dessert.jpg"
+                                alt="authentic wine"
+                                class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                            />
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-gap-2 tw-max-w-[300px] max-md:tw-place-items-center">
+                            <h3 class="tw-text-2xl tw-font-semibold">Red pastry</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laborum, adipisci.
+                            </p>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <a href="http://" class="btn tw-mt-auto">
+                                Order now
+                            </a>
+                        </div>
+                    </div>
+                   
+                </div>
+                
+            </div>
+        </section>
+
+        <section
+            class="tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center  tw-p-[5%] max-md:tw-px-[5%]"
+        >
+            
+            <h3 class="primary-text-color tw-text-4xl tw-font-semibold">
+                Explore our menu
+            </h3>
+
+            <div
+                class="tw-mt-[5%] tw-flex tw-w-full tw-place-content-center tw-gap-5 max-md:tw-flex-wrap"
+            >
+                <div
+                    class="tw-flex tw-max-w-[650px] tw-flex-col tw-gap-5 tw-overflow-clip md:tw-max-h-[700px]"
+                >
+                    <div class="tw-flex tw-gap-5 max-md:tw-flex-col">
+                        <div
+                            class="menu-item-container tw-relative tw-h-[450px] tw-w-[80%] tw-cursor-pointer tw-overflow-clip tw-rounded-lg max-md:tw-w-full"
+                        >
+                            <img
+                                src="assets/images/homepage/coffee.jpg"
+                                alt="authentic wine"
+                                class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                            />
+
+                            <div class="menu-btn tw-text-xl">Coffee</div>
+                        </div>
+                        <div
+                            class="menu-item-container tw-relative tw-h-[450px] tw-w-[80%] tw-cursor-pointer tw-overflow-clip tw-rounded-lg max-md:tw-w-full"
+                        >
+                            <img
+                                src="assets/images/homepage/lunch.jpg"
+                                alt="Lunch"
+                                class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                            />
+
+                            <div class="menu-btn tw-text-xl">Lunch</div>
+                        </div>
+                    </div>
+                    <div
+                        class="menu-item-container tw-relative tw-h-[240px] tw-w-full tw-cursor-pointer tw-overflow-clip tw-rounded-lg"
+                    >
+                        <img
+                            src="assets/images/homepage/dinner.jpg"
+                            alt="authentic wine"
+                            class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                        />
+
+                        <div class="menu-btn tw-text-xl">Dinner</div>
+                    </div>
+                </div>
+                <div class="tw-flex tw-flex-col tw-gap-5 md:tw-h-[700px]">
+                    <div
+                        class="menu-item-container tw-relative tw-h-[33%] tw-w-[350px] tw-cursor-pointer tw-overflow-clip tw-rounded-lg max-md:tw-w-full"
+                    >
+                        <img
+                            src="assets/images/homepage/breakfast.jpg"
+                            alt="authentic wine"
+                            class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                        />
+
+                        <div class="menu-btn tw-text-xl">Breakfast</div>
+                    </div>
+                    <div
+                        class="menu-item-container tw-relative tw-h-[33%] tw-w-[350px] tw-cursor-pointer tw-overflow-clip tw-rounded-lg max-md:tw-w-full"
+                    >
+                        <img
+                            src="assets/images/homepage/wine.jpeg"
+                            alt="authentic wine"
+                            class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                        />
+
+                        <div class="menu-btn tw-text-xl">Drinks</div>
+                    </div>
+                    <div
+                        class="menu-item-container tw-relative tw-h-[33%] tw-w-[350px] tw-cursor-pointer tw-overflow-clip tw-rounded-lg max-md:tw-w-full"
+                    >
+                        <img
+                            src="assets/images/homepage/dessert.jpg"
+                            alt="Desserts"
+                            class="tw-h-full tw-w-full tw-object-cover tw-transition-[scale] tw-duration-[0.4s]"
+                        />
+
+                        <div class="menu-btn tw-text-xl">Desserts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section
+            class="tw-flex tw-w-full tw-place-content-center tw-place-items-center tw-gap-[10%] tw-overflow-hidden tw-bg-[#28282859] tw-p-4 tw-px-[10%] max-md:tw-flex-col"
+            id="reservation"
+        >
+            <div
+                class="tw-flex tw-h-[350px] tw-w-[350px] tw-overflow-hidden tw-rounded-md max-md:tw-hidden"
+            >
+                <img
+                    src="assets/images/homepage/restaurant.jpg"
+                    alt="restaurant"
+                    class="tw-w-full tw-object-cover"
+                />
+            </div>
+            <div class="tw-mt-[5%] tw-flex tw-h-full tw-flex-col tw-gap-[5%]">
+                <div class="tw-flex tw-flex-col tw-gap-2">
+                    <h2
+                        class="primary-text-color tw-text-3xl tw-font-medium max-md:tw-text-xl"
+                    >
+                        Reservation
+                    </h2>
+                    <h3 class="tw-text-5xl max-md:tw-text-3xl">
+                        Book your table
+                    </h3>
+                </div>
+                <form
+                    class="tw-mt-4 tw-flex tw-max-w-[350px] tw-flex-col tw-gap-3"
+                 action="/api/contact" method="post">
+                    <div class="tw-flex tw-flex-col tw-gap-4">
+                        <div class="tw-flex tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">Name</div>
+                            <input
+                                type="text"
+                                class="input"
+                                maxlength="10"
+                                required
+                                placeholder="name"
+                            />
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">Phone</div>
+                            <input
+                                type="text"
+                                class="input"
+                                required
+                                placeholder="phone"
+                            />
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">Email</div>
+                            <input
+                                type="email"
+                                class="input"
+                                required
+                                placeholder="email"
+                                id="email"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="tw-flex tw-gap-4">
+                        <div class="tw-flex tw-w-full tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">Time</div>
+                            <select
+                                name="timings"
+                                id="timings"
+                                class="input"
+                            ></select>
+                        </div>
+                        <div class="tw-flex tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">Date</div>
+                            <input
+                                type="date"
+                                class="input"
+                                required
+                                placeholder="date"
+                                id="date"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="tw-flex tw-w-full tw-gap-4 max-md:tw-flex-col">
+                        <div class="tw-flex tw-w-full tw-flex-col tw-gap-1">
+                            <div class="tw-text-gray-300">People</div>
+                            <input
+                                type="number"
+                                value="2"
+                                min="0"
+                                max="15"
+                                class="input"
+                            />
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn tw-ml-auto tw-mt-5 tw-transition-transform tw-duration-[0.3s] hover:tw-translate-x-2"
+                    >
+                        <span>Book table</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+                <div
+                    class="tw-mt-4 tw-flex tw-flex-col tw-gap-2 tw-text-center"
+                >
+                    <h3 class="tw-text-xl">To book call</h3>
+
+                    <div class="primary-text-color tw-text-3xl">
+                        +123 232 123
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="tw-mt-5 tw-flex tw-w-full tw-flex-col tw-place-items-center tw-p-[5%]"
+        >
+            <h3
+                class="tw-text-primary tw-text-4xl tw-font-medium max-md:tw-text-2xl"
+            >
+                What some of our diners say
+            </h3>
+
+            <div
+                class="tw-mt-[5%] tw-flex tw-w-full tw-place-content-center tw-gap-[5%]"
+            >
+                <div class="review-container tw-flex tw-flex-col">
+                    <div class="tw-flex !tw-h-[150px] tw-max-w-[550px]">
+                        <div
+                            class="slides fade tw-text-justify tw-text-lg max-md:tw-text-base"
+                        >
+                            <q class="tw-italic tw-text-gray-300">
+                                Lorem ipsum dolor sit amet, consectetur
+                                adipisicing elit. Quaerat veritatis assumenda
+                                dolor delectus laborum odio consequatur
+                                accusantium quam? Ad, odit.
+                            </q>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="tw-mt-3">- Trich B</p>
+                        </div>
+
+                        <div
+                            class="slides fade tw-text-justify tw-text-lg max-md:tw-text-base"
+                        >
+                            <q class="tw-italic tw-text-gray-300">
+                                Lorem ipsum dolor sit amet consectetur
+                                adipisicing elit. Totam, sint.
+                            </q>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="tw-mt-3">- Bára Müllerová</p>
+                        </div>
+
+                        <div
+                            class="slides fade tw-text-justify tw-text-lg max-md:tw-text-base"
+                        >
+                            <q class="tw-italic tw-text-gray-300">
+                                Lorem ipsum dolor, sit amet consectetur
+                                adipisicing elit. Dolore sapiente possimus
+                                quibusdam nesciunt, architecto distinctio.
+                            </q>
+                            <div class="tw-mt-2 tw-text-primary">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="tw-mt-3">- Matt freeman</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation dots -->
+                    <div class="dots-container tw-mt-auto">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="tw-mt-[5%] tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center tw-gap-5"
+            >
+                <h2 class="primary-text-color tw-text-3xl">On the map</h2>
+                <iframe
+                    src="https://www.google.com/maps/embed?"
+                    class="tw-h-[350px] tw-w-[600px] max-md:tw-w-full"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+           
+        </section>
+
+       
+
+        {{{ blocks.footer }}}
+    
+<script src="assets/js/scripts.js" defer></script>
+
+</body>
+</html>

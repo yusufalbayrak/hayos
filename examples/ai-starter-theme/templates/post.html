@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} — {{ site.name }}</title>
+  <meta name="description" content="{{ post.description }}">
+  <link rel="stylesheet" href="assets/css/style.css">
+  {{#post.json_ld}}<script type="application/ld+json">{{{ post.json_ld }}}</script>{{/post.json_ld}}
+</head>
+<body>
+  {{#blocks.header}}{{{ blocks.header }}}{{/blocks.header}}
+
+  <main class="container post-content">
+    <h1>{{ post.title }}</h1>
+    {{#post.cover_image}}<img src="{{ post.cover_image }}" alt="{{ post.cover_alt }}" loading="lazy">{{/post.cover_image}}
+    {{{ post.body_html }}}
+  </main>
+
+  {{#blocks.footer}}{{{ blocks.footer }}}{{/blocks.footer}}
+</body>
+</html>

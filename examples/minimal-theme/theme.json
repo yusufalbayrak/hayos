@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "Minimal Theme",
+  "slug": "minimal-theme",
+  "version": "1.2.0",
+  "author": "HayOS Core",
+  "description": "HayOS kalite tabanı başlangıç teması: AA kontrastlı token seti, partial'lı header/footer, erişilebilir ve SEO/GEO hazır.",
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "not_found": "404.html"
+  },
+  "assets": [
+    "assets/css/style.css"
+  ],
+  "scripts_enabled": false
+}

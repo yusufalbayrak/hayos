@@ -1,0 +1,11 @@
+<header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="logo" href="{{ site.domain }}/" aria-label="Meridian Advisory home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="var(--accent)"/></svg>
+        <span data-zt="brandName">{{ site.name }}</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">{{#navigation}}<li><a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}}>{{ label }}</a></li>{{/navigation}}{{^navigation}}<li><a href="{{ site.domain }}/">Ana Sayfa</a></li><li><a href="{{ site.posts_url }}">Yazılar</a></li>{{/navigation}}</ul>
+      <a class="btn btn-primary" href="contact.html">Book a consultation</a>
+    </nav>
+  </header>

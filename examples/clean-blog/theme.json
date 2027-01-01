@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "Clean Blog",
+  "slug": "clean-blog",
+  "version": "1.0.0",
+  "author": "Start Bootstrap",
+  "description": "Gerçek blog teması: Lora başlıklar, büyük kapak görselleri, yazı arşivi, tek yazı, kurumsal sayfa ve 404 şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/styles.css",
+    "assets/css/theme-extra.css",
+    "assets/js/scripts.js",
+    "assets/favicon.ico",
+    "assets/img/home-bg.webp",
+    "assets/img/about-bg.webp",
+    "assets/img/contact-bg.webp",
+    "assets/img/post-bg.webp",
+    "assets/img/post-sample-image.webp"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

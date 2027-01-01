@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.name }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{{#blocks.header}}{{{ blocks.header }}}{{/blocks.header}}
+<main id="main" class="section">
+  <div class="container">
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p class="lead">{{ page.subtitle }}</p>{{/page.subtitle}}
+    {{#posts}}
+    <article class="card">
+      <h2><a href="{{ url }}">{{ title }}</a></h2>
+      <p>{{ description }}</p>
+      <p class="meta"><time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ category }}</p>
+    </article>
+    {{/posts}}
+    {{^posts}}<p>Henüz yazı yok.</p>{{/posts}}
+  </div>
+</main>
+{{#blocks.footer}}{{{ blocks.footer }}}{{/blocks.footer}}
+</body>
+</html>

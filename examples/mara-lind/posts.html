@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ site.language }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="hayos-inner">
+{{{ blocks.header }}}
+<main id="main" class="hayos-main">
+  <header class="hayos-page-head">
+    <span class="hayos-kicker">Günlük</span>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p>{{ page.subtitle }}</p>{{/page.subtitle}}
+    {{^page.subtitle}}<p>{{ page.description }}</p>{{/page.subtitle}}
+  </header>
+  <div class="hayos-blog-grid">
+    {{#posts}}
+    <article class="hayos-card">
+      {{#cover_image}}<a class="hayos-card-media" href="{{ url }}"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="800" height="500"></a>{{/cover_image}}
+      <p class="hayos-meta">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+      <h2><a href="{{ url }}">{{ title }}</a></h2>
+      <p class="hayos-muted">{{ description }}</p>
+      <a class="hayos-link" href="{{ url }}">Devamını oku →</a>
+    </article>
+    {{/posts}}
+    {{^posts}}<p class="hayos-muted hayos-empty">Henüz yazı yok.</p>{{/posts}}
+  </div>
+  {{#pagination}}<div class="hayos-pagination">{{#has_prev}}<a class="hayos-btn" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}{{#has_next}}<a class="hayos-btn hayos-btn-primary" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}</div>{{/pagination}}
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

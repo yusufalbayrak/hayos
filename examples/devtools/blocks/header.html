@@ -1,0 +1,35 @@
+<header class="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+      <div class="flex items-center gap-8">
+        <a href="{{ site.domain }}/" class="flex items-center gap-2">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-foreground text-background"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v4H3zM3 10h12v4H3zM3 17h18v4H3z"/></svg></span>
+          <span class="text-[15px] font-semibold tracking-tight">{{ site.name }}</span>
+        </a>
+        <nav class="hidden items-center gap-6 md:flex">
+          {{#navigation}}
+          <a href="{{ url }}"{{#is_active}} aria-current="page"{{/is_active}} class="text-[13px] transition-colors {{#is_active}}text-foreground font-medium{{/is_active}}{{^is_active}}text-muted-foreground hover:text-foreground{{/is_active}}">{{ label }}</a>
+          {{/navigation}}
+          {{^navigation}}
+          <a href="{{ site.domain }}/" class="text-[13px] text-foreground font-medium">Ana Sayfa</a>
+          <a href="{{ site.posts_url }}" class="text-[13px] text-muted-foreground hover:text-foreground">Yazılar</a>
+          {{/navigation}}
+        </nav>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#features" class="hidden cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground sm:inline-block">Sign in</a>
+        <a href="#features" class="inline-flex cursor-pointer items-center justify-center rounded-md bg-foreground px-3.5 py-1.5 text-[13px] font-semibold text-background hover:opacity-90">Start deploying</a>
+        <button class="-mr-1 rounded-md p-2 text-muted-foreground hover:bg-muted md:hidden" data-nav-toggle aria-label="Menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav data-mobile-nav class="hidden space-y-1 border-t border-border px-6 py-3 md:hidden">
+      {{#navigation}}
+      <a href="{{ url }}" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">{{ label }}</a>
+      {{/navigation}}
+      {{^navigation}}
+      <a href="{{ site.domain }}/" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Ana Sayfa</a>
+      <a href="{{ site.posts_url }}" class="block rounded-md px-2 py-2 text-sm text-muted-foreground hover:bg-muted">Yazılar</a>
+      {{/navigation}}
+    </nav>
+  </header>

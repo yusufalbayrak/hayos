@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": "Amelia & James",
+  "slug": "amelia-james",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Zarif düğün teması: hikaye, program, galeri, RSVP formu ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/floral-corner.png",
+    "assets/img/floral-divider.png",
+    "assets/img/photo-a.png",
+    "assets/img/photo-b.png",
+    "assets/img/photo-c.png",
+    "assets/img/photo-d.png",
+    "assets/img/photo-e.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayfa bulunamadı · {{ site.name }}</title>
+    <meta name="description" content="{{ page.description }}" />
+    <link rel="canonical" href="{{ page.canonical }}" />
+    <meta property="og:title" content="Sayfa bulunamadı · {{ site.name }}" />
+    <meta property="og:description" content="{{ page.description }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ page.canonical }}" />
+    <meta name="theme-color" content="{{ site.theme_color }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/theme-extra.css" />
+  </head>
+  <body class="bg-background font-sans text-foreground">
+    <div class="min-h-screen bg-background font-sans text-foreground">
+      {{{ blocks.header }}}
+<main class="mx-auto max-w-6xl border-x border-border">
+  <section class="px-6 py-24 text-center sm:px-16 lg:px-28">
+    <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">404</span>
+    <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-bold tracking-[-0.03em] sm:text-5xl">Sayfa bulunamadı</h1>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
+    <a class="mt-8 inline-flex rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90" href="{{ site.domain }}/">Ana sayfaya dön</a>
+  </section>
+</main>
+      {{{ blocks.footer }}}
+    </div>
+    <script src="assets/js/scripts.js" defer></script>
+  </body>
+</html>

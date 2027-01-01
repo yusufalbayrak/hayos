@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} · {{ site.name }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ post.title }} · {{ site.name }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="stylesheet" href="assets/css/tailwind-build.css" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#fff]">
+{{{ blocks.header }}}
+<main id="main" class="hayos-main hayos-narrow">
+  <article>
+    <header class="hayos-article-head">
+      <a class="hayos-meta" href="{{ site.posts_url }}">← Tüm yazılar</a>
+      <p class="hayos-meta">{{#post.category}}{{ post.category }} · {{/post.category}}<time datetime="{{ post.published_at }}">{{ post.published_at_formatted }}</time> · {{ post.reading_minutes }} dk okuma</p>
+      <h1>{{ post.title }}</h1>
+      {{#post.description}}<p class="hayos-lead">{{ post.description }}</p>{{/post.description}}
+    </header>
+    {{#post.cover_image}}<figure class="hayos-cover"><img src="{{ post.cover_image }}" alt="{{ post.cover_alt }}" width="1200" height="675"></figure>{{/post.cover_image}}
+    <div class="hayos-prose">{{{ post.body_html }}}</div>
+    {{#has_related_posts}}<aside class="hayos-related"><h2>İlgili yazılar</h2><div class="hayos-blog-grid">{{#related_posts}}<article class="hayos-card"><p class="hayos-meta">{{ category }}</p><h3><a href="{{ url }}">{{ title }}</a></h3><p class="hayos-muted">{{ description }}</p></article>{{/related_posts}}</div></aside>{{/has_related_posts}}
+  </article>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

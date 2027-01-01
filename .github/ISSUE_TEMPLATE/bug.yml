@@ -1,0 +1,14 @@
+name: Bug
+description: Hata bildirimi
+body:
+  - type: input
+    attributes: {label: Sürüm/dal, description: "Örn: product-core 0956396"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Tekrar adımları}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Beklenen / Gerçekleşen}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Log (kişisel veri ve parola koymayın)}

@@ -1,0 +1,1 @@
+function e(e){for(let t of e)if(t.bad)return t;return null}function t(e){if(!e||typeof document>`u`)return;let t=document.getElementById(e);if(t){try{t.scrollIntoView({block:`center`,behavior:`smooth`})}catch{}t instanceof HTMLElement&&t.focus({preventScroll:!0})}}function n(n,r={}){let i=e(n);return i?(r.focus!==!1&&t(i.id),{ok:!1,message:i.message}):{ok:!0}}export{n as t};

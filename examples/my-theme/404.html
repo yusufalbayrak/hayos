@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ page.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayfa bulunamadı - {{ site.name }}</title>
+  <meta name="description" content="Aradığınız sayfa bulunamadı.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="Sayfa bulunamadı - {{ site.name }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  {{#site.favicon}}<link rel="icon" href="{{ site.favicon }}">{{/site.favicon}}
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ site.domain }}/" class="logo" aria-label="{{ site.name }} - Ana Sayfa">
+        <span>{{ site.name }}</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana navigasyon">
+        {{#navigation}}
+        <a href="{{ url }}">{{ label }}</a>
+        {{/navigation}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container not-found">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1>Aradığınız sayfa bulunamadı</h1>
+      <p>Bağlantı değişmiş veya sayfa kaldırılmış olabilir. Ana sayfaya dönün veya yazılara göz atın.</p>
+      <p>
+        <a href="{{ site.domain }}/" class="btn btn-primary">Ana Sayfa</a>
+        <a href="{{ site.domain }}/notes.html" class="btn">Tüm Yazılar</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="{{ site.domain }}/" class="logo">{{ site.name }}</a>
+      <p class="copyright">&copy; {{ current_year }} {{ site.name }}. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>

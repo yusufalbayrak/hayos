@@ -1,0 +1,23 @@
+/* Business Casual - HayOS eklentileri */
+.blog-list { display: flex; flex-direction: column; gap: 1.25rem; }
+.blog-row { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; align-items: start; padding-bottom: 1.25rem; border-bottom: 1px solid #e3d8cc; }
+.blog-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.blog-row-media { display: block; aspect-ratio: 4 / 3; border-radius: .5rem; overflow: hidden; background: #efe7dd; }
+.blog-row-media img { width: 100%; height: 100%; object-fit: cover; }
+.blog-row-body h2 a, .blog-row-body h3 a { color: #2b2118; text-decoration: none; }
+.blog-row-body h2 a:hover, .blog-row-body h3 a:hover { color: #c98a4b; }
+.blog-meta { color: #6f6257; font-size: .78rem; margin-bottom: .3rem; }
+.product-img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.post-body { font-size: 1.05rem; line-height: 1.8; }
+.post-body img { max-width: 100%; height: auto; border-radius: .5rem; }
+.post-body h2, .post-body h3 { margin-top: 2rem; }
+.post-body blockquote { border-left: 4px solid #c98a4b; padding-left: 1rem; color: #5b4c3e; }
+.social-link { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; margin: 0 .2rem .5rem; border-radius: 50%; background: #2b2118; color: #fff; font-weight: 700; text-decoration: none; }
+.social-link:hover { background: #c98a4b; color: #fff; }
+@media (max-width: 575.98px) {
+  .blog-row { grid-template-columns: 1fr; }
+  #navbarSupportedContent.show { display: block; }
+}
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse { display: flex !important; }
+}

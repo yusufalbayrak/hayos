@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "Volt",
+  "slug": "volt",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Enerjik spor salonu teması: ders programı sekmeleri, eğitmenler, üyelik fiyatları, BMI hesaplayıcı ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/coach-1.png",
+    "assets/img/coach-2.png",
+    "assets/img/coach-3.png",
+    "assets/img/coach-4.png",
+    "assets/img/hero-athlete.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

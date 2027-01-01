@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": "Mara Lind",
+  "slug": "mara-lind",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Tasarımcı portfolyo teması: proje vitrini, hakkında, iletişim ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/portrait.png",
+    "assets/img/work-1.png",
+    "assets/img/work-2.png",
+    "assets/img/work-3.png",
+    "assets/img/work-4.png",
+    "assets/img/work-5.png",
+    "assets/img/work-6.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

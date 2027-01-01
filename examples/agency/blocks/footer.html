@@ -1,0 +1,13 @@
+<footer class="footer py-4">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-4 text-lg-start">© {{ site.name }} · Agency (Start Bootstrap, MIT)</div>
+      <div class="col-lg-4 my-3 my-lg-0 text-center social-links">
+        {{#site.social.x}}<a href="{{ site.social.x }}" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>{{/site.social.x}}
+        {{#site.social.linkedin}}<a href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>{{/site.social.linkedin}}
+        {{#site.social.instagram}}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>{{/site.social.instagram}}
+      </div>
+      <div class="col-lg-4 text-lg-end"><a class="link-dark text-decoration-none me-3" href="{{ site.posts_url }}">Yazılar</a><a class="link-dark text-decoration-none" href="{{ site.domain }}/#contact">İletişim</a></div>
+    </div>
+  </div>
+</footer>

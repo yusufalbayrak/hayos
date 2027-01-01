@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html class="2xl:text-[20px]" dir="ltr" lang="{{ site.language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="flex flex-col antialiased bg-page min-h-screen text-default tracking-tight">
+{{{ blocks.header }}}
+<main id="main" class="flex-1">
+  <header class="aw-page-head">
+    <p class="font-bold text-base tracking-wide uppercase" style="color:var(--aw-color-secondary)">Blog</p>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p>{{ page.subtitle }}</p>{{/page.subtitle}}
+    {{^page.subtitle}}<p>{{ page.description }}</p>{{/page.subtitle}}
+  </header>
+  <section class="aw-main">
+    <div class="aw-blog-grid">
+      {{#posts}}
+      <article class="aw-card">
+        {{#cover_image}}<a class="aw-card-media" href="{{ url }}"><img src="{{ cover_image }}" alt="{{ cover_alt }}" loading="lazy" width="900" height="506"></a>{{/cover_image}}
+        <p class="text-sm font-medium text-muted">{{#category}}{{ category }} · {{/category}}<time datetime="{{ published_at }}">{{ published_at_formatted }}</time> · {{ reading_minutes }} dk</p>
+        <h2><a href="{{ url }}">{{ title }}</a></h2>
+        <p class="aw-muted">{{ description }}</p>
+        <a class="font-semibold text-sm" style="color:var(--aw-color-primary)" href="{{ url }}">Devamını oku →</a>
+      </article>
+      {{/posts}}
+      {{^posts}}<p class="aw-muted py-12 text-center col-span-full">Henüz yazı yok.</p>{{/posts}}
+    </div>
+    {{#pagination}}
+    <div class="aw-pagination">
+      {{#has_prev}}<a class="aw-btn aw-btn-outline" href="{{ prev_url }}">← Yeni yazılar</a>{{/has_prev}}
+      {{#has_next}}<a class="aw-btn" href="{{ next_url }}">Eski yazılar →</a>{{/has_next}}
+    </div>
+    {{/pagination}}
+  </section>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

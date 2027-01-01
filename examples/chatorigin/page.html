@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <link rel="stylesheet" href="assets/css/tailwind-build.css" />
+  <link rel="stylesheet" href="assets/css/index.css" />
+  <link rel="stylesheet" href="assets/css/theme-extra.css">
+</head>
+<body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#fff]">
+{{{ blocks.header }}}
+<main id="main" class="hayos-main hayos-narrow">
+  <header class="hayos-article-head">
+    <span class="hayos-kicker">{{ site.name }}</span>
+    <h1>{{ page.h1 }}</h1>
+    {{#page.subtitle}}<p class="hayos-lead">{{ page.subtitle }}</p>{{/page.subtitle}}
+  </header>
+  <div class="hayos-prose">{{{ page.body }}}</div>
+</main>
+{{{ blocks.footer }}}
+<script src="assets/js/scripts.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "Ember & Olive",
+  "slug": "ember-olive",
+  "version": "1.0.0",
+  "author": "Novpix (ZumaTools)",
+  "description": "Sıcak restoran/kafe teması: menü, diyet filtreleri, rezervasyon formu, çalışma saatleri ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css",
+    "assets/css/theme-extra.css",
+    "assets/favicon.png",
+    "assets/img/dish-bread.png",
+    "assets/img/dish-dessert.png",
+    "assets/img/dish-pizza.png",
+    "assets/img/dish-salad.png",
+    "assets/img/dish-soup.png",
+    "assets/img/dish-tart.png",
+    "assets/img/dish-wine.png",
+    "assets/img/hero-plate.png",
+    "assets/js/main.js"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}

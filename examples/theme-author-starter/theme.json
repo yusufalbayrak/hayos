@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "HayOS Tema Yazarı Başlangıç Teması",
+  "slug": "hayos-tema-baslangic",
+  "version": "1.0.0",
+  "author": "HayOS",
+  "description": "Tema yazarları için sözleşmeye uyumlu, bloklu ve sayfa şablonlu örnek paket.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "not_found": "404.html",
+    "page": "page.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "hero": "blocks/hero.html",
+    "features": "blocks/features.html",
+    "content": "blocks/content.html",
+    "cta": "blocks/cta.html",
+    "testimonials": "blocks/testimonials.html",
+    "contact": "blocks/contact.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/style.css"
+  ],
+  "scripts_enabled": false,
+  "php_enabled": false
+}

@@ -1,0 +1,61 @@
+/* AstroWind (MIT) - HayOS uyarlamasi: font, tema degiskenleri, header/footer ve blog */
+@font-face { font-family: Inter; src: url(../fonts/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --aw-font-sans: var(--font-inter); --aw-font-serif: var(--font-inter); --aw-font-heading: var(--font-inter);
+  --aw-color-primary: rgb(1 97 239); --aw-color-secondary: rgb(1 84 207); --aw-color-accent: rgb(109 40 217);
+  --aw-color-text-heading: rgb(0 0 0); --aw-color-text-default: rgb(16 16 16); --aw-color-text-muted: rgb(16 16 16 / 66%);
+  --aw-color-bg-page: rgb(255 255 255);
+}
+.dark {
+  --aw-color-text-heading: rgb(247 248 248); --aw-color-text-default: rgb(229 236 246); --aw-color-text-muted: rgb(229 236 246 / 66%);
+  --aw-color-bg-page: rgb(8 9 10);
+}
+html { scroll-behavior: smooth; }
+.aw-header { position: sticky; top: 0; z-index: 40; width: 100%; background: color-mix(in srgb, var(--aw-color-bg-page) 88%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--aw-color-text-default) 12%, transparent); }
+.aw-header-inner { max-width: 80rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 1.25rem; }
+.aw-brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--aw-color-text-heading); text-decoration: none; white-space: nowrap; }
+.aw-nav { display: none; align-items: center; gap: .25rem; }
+@media (min-width: 1024px) { .aw-nav { display: flex; } .aw-menu-btn { display: none; } }
+.aw-nav-link { padding: .55rem .8rem; border-radius: .5rem; color: var(--aw-color-text-muted); font-size: .92rem; font-weight: 500; text-decoration: none; }
+.aw-nav-link:hover, .aw-nav-link.active { color: var(--aw-color-text-heading); background: color-mix(in srgb, var(--aw-color-text-default) 7%, transparent); }
+.aw-actions { display: flex; align-items: center; gap: .25rem; }
+.aw-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.35rem; height: 2.35rem; border: 0; border-radius: .55rem; background: transparent; color: var(--aw-color-text-muted); font-size: 1.05rem; cursor: pointer; }
+.aw-icon-btn:hover { background: color-mix(in srgb, var(--aw-color-text-default) 8%, transparent); color: var(--aw-color-text-heading); }
+.aw-mobile-nav { border-top: 1px solid color-mix(in srgb, var(--aw-color-text-default) 12%, transparent); padding: .65rem 1.25rem .9rem; display: flex; flex-direction: column; gap: .15rem; background: var(--aw-color-bg-page); }
+.aw-mobile-nav[hidden] { display: none; }
+.aw-mobile-nav a { padding: .55rem .65rem; border-radius: .45rem; color: var(--aw-color-text-muted); font-weight: 500; text-decoration: none; }
+.aw-mobile-nav a:hover { color: var(--aw-color-text-heading); background: color-mix(in srgb, var(--aw-color-text-default) 7%, transparent); }
+.aw-footer { border-top: 1px solid color-mix(in srgb, var(--aw-color-text-default) 12%, transparent); margin-top: 2rem; color: var(--aw-color-text-muted); }
+.aw-footer-inner { max-width: 80rem; margin: 0 auto; padding: 2.25rem 1.25rem; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .aw-footer-inner { grid-template-columns: 1.4fr 1fr auto; align-items: start; } }
+.aw-footer strong { color: var(--aw-color-text-heading); font-size: 1.05rem; }
+.aw-footer-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .9rem; }
+.aw-footer a { color: var(--aw-color-text-muted); text-decoration: none; }
+.aw-footer a:hover { color: var(--aw-color-primary); }
+.aw-blog-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .aw-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.aw-card { display: flex; flex-direction: column; gap: .75rem; }
+.aw-card-media { display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .5rem; background: color-mix(in srgb, var(--aw-color-text-default) 10%, transparent); }
+.aw-card-media img { width: 100%; height: 100%; object-fit: cover; }
+.aw-card h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; color: var(--aw-color-text-heading); }
+.aw-card h2 a { color: inherit; text-decoration: none; }
+.aw-card h2 a:hover { color: var(--aw-color-primary); }
+.aw-muted { color: var(--aw-color-text-muted); font-size: 1.02rem; line-height: 1.65; }
+.aw-page-head { max-width: 52rem; margin: 0 auto; padding: 4.5rem 1.25rem 2rem; text-align: center; }
+.aw-page-head h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.07; color: var(--aw-color-text-heading); }
+.aw-page-head p { margin-top: 1rem; font-size: 1.15rem; color: var(--aw-color-text-muted); }
+.aw-main { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.aw-prose { color: var(--aw-color-text-default); font-size: 1.08rem; line-height: 1.8; }
+.aw-prose h2 { margin: 2rem 0 .75rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; color: var(--aw-color-text-heading); }
+.aw-prose h3 { margin: 1.5rem 0 .5rem; font-size: 1.25rem; font-weight: 700; color: var(--aw-color-text-heading); }
+.aw-prose p { margin-bottom: 1rem; }
+.aw-prose a { color: var(--aw-color-primary); text-decoration: underline; }
+.aw-prose ul, .aw-prose ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+.aw-prose ul { list-style: disc; } .aw-prose ol { list-style: decimal; }
+.aw-prose blockquote { margin: 1.5rem 0; border-left: 3px solid var(--aw-color-primary); padding-left: 1rem; font-style: italic; color: var(--aw-color-text-muted); }
+.aw-prose img { max-width: 100%; height: auto; border-radius: .75rem; margin: 1rem 0; }
+.aw-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .65rem 1.1rem; border-radius: .45rem; font-size: .92rem; font-weight: 600; text-decoration: none; background: var(--aw-color-primary); color: #fff; }
+.aw-btn:hover { background: var(--aw-color-secondary); }
+.aw-btn-outline { background: transparent; color: var(--aw-color-text-heading); border: 1px solid color-mix(in srgb, var(--aw-color-text-default) 22%, transparent); }
+.aw-pagination { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; }

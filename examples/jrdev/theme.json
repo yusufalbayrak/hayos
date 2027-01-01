@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "Jr Dev",
+  "slug": "jrdev",
+  "version": "1.0.0",
+  "author": "PaulleDemon",
+  "description": "Geliştirici portfolyo teması: kod odaklı koyu tasarım, proje vitrini, yetenekler, deneyim ve blog şablonları.",
+  "engine": "mustache",
+  "supports": [
+    "home",
+    "pages",
+    "posts",
+    "categories"
+  ],
+  "templates": {
+    "home": "index.html",
+    "posts": "posts.html",
+    "post": "post.html",
+    "page": "page.html",
+    "not_found": "404.html"
+  },
+  "blocks": {
+    "header": "blocks/header.html",
+    "footer": "blocks/footer.html"
+  },
+  "assets": [
+    "assets/css/index.css",
+    "assets/css/tailwind-build.css",
+    "assets/css/theme-extra.css",
+    "assets/images/home/iphone.png",
+    "assets/images/home/sample.jpg",
+    "assets/images/icons/aws.png",
+    "assets/images/icons/django.png",
+    "assets/images/icons/html5.png",
+    "assets/images/icons/reactjs.png",
+    "assets/images/icons/tailwind.png",
+    "assets/images/people/man.jpg",
+    "assets/js/scripts.js",
+    "assets/logo.png"
+  ],
+  "scripts_enabled": true,
+  "php_enabled": false
+}
