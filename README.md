@@ -19,6 +19,20 @@ The core product is single-site management, static publishing, a safe theme pipe
 
 The detailed scope matrix lives in `docs/PRODUCT.md`. Multi-tenant SaaS, enterprise CRM and a general-purpose CMS race are still not product goals.
 
+## Highlights
+
+![HayOS admin dashboard](docs/screenshots/02-dashboard.png)
+
+- **Static HTML output** — pages, posts and the home page are published as static files by `ThemePublisher`; visitors never hit PHP or the database.
+- **Themes from any AI tool** — copy the AI prompt, drop the ZIP in the panel → `theme.json` contract validation → desktop/tablet/mobile preview → activate. 23 MIT-licensed starter themes included.
+- **Atomic publish + one-click rollback** to the previous theme.
+- **SEO/GEO built in** — sitemap, robots.txt, JSON-LD, canonical, redirects, SEO score gate, `llms.txt`, IndexNow and Search Console, plus a GEO engine that measures AI-assistant visibility.
+- **Performance gate** — Core Web Vitals, CSS/font/image optimisation and a pre-publish report (warn/strict).
+- **Backup/restore, import and updates** from the panel.
+- **Optional modules** — Store (catalog, license keys, Stripe checkout, seller portal), Fleet (multi-site agent, bulk ops, scheduled tasks), plugins/integrations (manifest-based, off by default).
+- **Security model** — CSRF-protected admin API, strict theme validation, previews isolated from the admin origin, PHP in themes off unless `features.theme_php` is enabled.
+- **Tested in CI** — 1,266 unit tests, fresh-install smoke (72 migrations), publish/rollback smoke, preview isolation and E2E flows. No Composer packages at runtime — runs on plain shared hosting.
+
 ## Fresh install
 
 ```bash
