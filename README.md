@@ -33,6 +33,14 @@ The detailed scope matrix lives in `docs/PRODUCT.md`. Multi-tenant SaaS, enterpr
 - **Security model** — CSRF-protected admin API, strict theme validation, previews isolated from the admin origin, PHP in themes off unless `features.theme_php` is enabled.
 - **Tested in CI** — 1,266 unit tests, fresh-install smoke (72 migrations), publish/rollback smoke, preview isolation and E2E flows. No Composer packages at runtime — runs on plain shared hosting.
 
+## Screenshots
+
+![Post editor](docs/screenshots/06-panel-editor.png)
+![Theme gallery](docs/screenshots/07-panel-themes.png)
+![System status](docs/screenshots/10-panel-system.png)
+
+More in `docs/screenshots/`: login, dashboard, posts list, settings and the published site pages.
+
 ## Fresh install
 
 ```bash
