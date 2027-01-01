@@ -1,4 +1,5 @@
-# Davranış Kuralları
+# Code of Conduct
 
-Herkes saygı görür. Taciz, nefret söylemi, kişisel saldırı ve spam yasaktır.
-İhlalleri depo sahibine özel kanaldan bildirin; herkese açık tartışma açmayın.
+Everyone is treated with respect. Harassment, hate speech, personal attacks and spam are not allowed.
+
+Report violations to the repository owner through a private channel; do not open a public discussion.

@@ -1,10 +1,12 @@
 # Security
 
-Desteklenen: `product-core` dalının son hali.
+Supported: the latest state of the `product-core` branch.
 
-Bildirim: güvenlik açığını herkese açık issue olarak açma. Depo sahibine özel kanaldan ulaş:
-konu `SECURITY`, içinde etkilenen sürüm/dal, tekrar adımları ve log (kişisel veri ve parola koyma).
+Report: do not open a public issue. Contact the repository owner through a private channel —
+subject `SECURITY`, include the affected version/branch, reproduction steps and logs
+(do not include personal data or passwords).
 
-Kapsam: auth/session/CSRF, SQLi/XSS, upload güvenliği, rate-limit, yedek/geri yükleme, installer kilidi.
+Scope: auth/session/CSRF, SQLi/XSS, upload security, rate limiting, backup/restore, installer lock.
 
-Kapsam dışı: kişisel demo içeriği, sosyal mühendislik, üçüncü parti çeviri/analytics servislerinin kendi zafiyetleri.
+Out of scope: personal demo content, social engineering, vulnerabilities in third-party
+translation/analytics services themselves.

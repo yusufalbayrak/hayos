@@ -11,12 +11,12 @@ trait ThemePublisherSiteTrait
         $clean = static fn(string $s): string => trim(str_replace(['"', '<', '>'], '', $s));
         $email = $clean((string)($settings['email'] ?? ''));
         $phone = $clean((string)($settings['phone'] ?? ''));
-        if ($phone === '') $phone = '+90 551 169 50 52';
+        $location = $clean((string)($settings['location'] ?? ''));
         return [
-            'email' => $email !== '' ? $email : 'hi@yusufalbayrak.dev',
+            'email' => $email,
             'phone' => $phone,
-            'phone_href' => 'tel:' . preg_replace('/[^\d+]/', '', $phone),
-            'location' => ($location = $clean((string)($settings['location'] ?? ''))) !== '' ? $location : 'Ankara, Türkiye',
+            'phone_href' => $phone !== '' ? 'tel:' . preg_replace('/[^\d+]/', '', $phone) : '',
+            'location' => $location,
         ];
     }
 
