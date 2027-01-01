@@ -26,7 +26,7 @@ Koşucu şunları yapar:
 
 | Dosya | Ne yi? |
 |---|---|
-| `run.php` + `suites/*.php` | `run.php` ince koşucudur; 21 suite dosyası sırayla yüklenir: çekirdek/TOTP/tema doğrulama, içerik/Mustache/renderer, yayın/router/login, servisler, schema/ayarlar/asset, router/sahiplik/bütünlük, önizleme-yayın paritesi, sayfalama/SEO/şema, medya/perf/font/CSS, robots/IndexNow/kontrast, linkler/eklentiler/güncellemeler, entegrasyon/SEO skoru, GEO/AI/hız, mağaza/ödeme/satıcı, Fleet/sözleşme/mimari, ilk yayın hazırlığı, paket/rol erişimi, resmi tema galerisi, E2E kalite kapıları, operasyon (preflight/yedek provası/canlı izleme), ilk yayın süresi ölçümü. Güncel sonuç: `1000 geçti, 0 hata` |
+| `run.php` + `suites/*.php` | `run.php` ince koşucudur; 21 suite dosyası sırayla yüklenir: çekirdek/TOTP/tema doğrulama, içerik/Mustache/renderer, yayın/router/login, servisler, schema/ayarlar/asset, router/sahiplik/bütünlük, önizleme yayın paritesi, sayfalama/SEO/şema, medya/perf/font/CSS, robots/IndexNow/kontrast, linkler/eklentiler/güncellemeler, entegrasyon/SEO skoru, GEO/AI/hız, mağaza/ödeme/satıcı, Fleet/sözleşme/mimari, ilk yayın hazırlığı, paket/rol erişimi, resmi tema galerisi, E2E kalite kapıları, operasyon (preflight/yedek provası/canlı izleme), ilk yayın süresi ölçümü. Güncel sonuç: `1000 geçti, 0 hata` |
 | `fresh-install-smoke.php` | Sıfır VT + schema + 67 migration + başlangıç teması + yayın dosyaları |
 | `publish-rollback-smoke.php` | Yayın sonrası geri alma, admin/`index.php` koruması |
 | `preview-isolation-check.php` | Önizleme CSP'si, sandbox modeli, uzak kaynak temizliği |
@@ -83,5 +83,5 @@ export PANEL_DB_PASS=smoke-parola
 ```
 
 **DİKKAT:** Testler `hayos_smoke` dışında bir VT adıyla koşulursa
-`fresh-install-smoke.php` ve `e2e-flows.php` "Refusing non-disposable
+`fresh-install-smoke.php` ve `e2e-flows.php` "Refusing non disposable
 database" diyerek çıkar; bu bir özellik, bir korumadır.

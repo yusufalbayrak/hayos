@@ -143,7 +143,7 @@ $__pmGood = [
         ['key' => 'adet', 'type' => 'number', 'label' => 'Adet', 'default' => 3],
         ['key' => 'acik', 'type' => 'toggle', 'label' => 'Acik', 'default' => true],
         ['key' => 'renk', 'type' => 'select', 'label' => 'Renk', 'options' => ['kirmizi', 'mavi'], 'default' => 'kirmizi'],
-        ['key' => 'eposta', 'type' => 'email', 'label' => 'E-posta', 'default' => ''],
+        ['key' => 'eposta', 'type' => 'email', 'label' => 'Eposta', 'default' => ''],
     ],
 ];
 $__pmN = PluginManager::normalizeManifest('ornek', $__pmGood);

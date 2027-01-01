@@ -285,7 +285,7 @@ if (is_dir($__pub)) {
         $__dead = array_values(array_filter($__am[1], static fn(string $u): bool => !is_file($__pub . $u . '.html')));
         t('anasayfa: not baglantilari yayinda mevcut', $__dead === []);
         t('anasayfa: eski blog-mini karti kalmadi', !str_contains($__home, 'blog-mini'));
-        t('anasayfa: iletisimde iki eylem var (sayfa + e-posta)', str_contains($__contact, 'contact-actions')
+        t('anasayfa: iletisimde iki eylem var (sayfa + eposta)', str_contains($__contact, 'contact-actions')
             && substr_count($__contact, '<a class="btn ') === 2
             && str_contains($__contact, 'href="/kesif-gorusmesi"') && str_contains($__contact, 'mailto:'));
         // Duyarli kural: bento 3/2/1 kolona inmeli, yatay tasma olmamali.

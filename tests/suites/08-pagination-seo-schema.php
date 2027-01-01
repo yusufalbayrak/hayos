@@ -437,15 +437,15 @@ t('ic link: ortak kelime yoksa ev sayfasindan baglanir', $__ilRep5['linked_orpha
 // --- SEO başlık normalizasyonu (SeoTitle::fit, 25-65 aralığı) ----------------
 require_once dirname(__DIR__, 2) . '/admin/lib/SeoTitle.php';
 t('seo baslik: aralikta olan baslik degismez', SeoTitle::fit('Zaten Uygun Uzunluktaki Başlık', 'Grafin Medya', '') === 'Zaten Uygun Uzunluktaki Başlık');
-t('seo baslik: kisa baslige marka eklenir', SeoTitle::fit('İletişim', 'Grafin Medya', '') === 'İletişim - Grafin Medya');
-t('seo baslik: marka zaten varsa tekrar eklenmez', SeoTitle::fit('E-Ticaret - Grafin Medya', 'Grafin Medya', '') === 'E-Ticaret - Grafin Medya' && SeoTitle::fit('Blog - Grafin Medya', 'Grafin Medya', '') === 'Blog - Grafin Medya');
+t('seo baslik: kisa baslige marka eklenir', SeoTitle::fit('İletişim', 'Grafin Medya', '') === 'İletişim | Grafin Medya');
+t('seo baslik: marka zaten varsa tekrar eklenmez', SeoTitle::fit('E-Ticaret | Grafin Medya', 'Grafin Medya', '') === 'E-Ticaret | Grafin Medya' && SeoTitle::fit('Blog | Grafin Medya', 'Grafin Medya', '') === 'Blog | Grafin Medya');
 t('seo baslik: bos baslik marka olur', SeoTitle::fit('', 'Grafin Medya', '') === 'Grafin Medya');
 $__stLong = SeoTitle::fit('Uzun Başlık Testi İçin Bir Yazı Başlığı Buraya Çok Uzun Olması Gereken Bir Başlık', 'Grafin Medya', '');
 t('seo baslik: uzun baslik 65 sinirinda kelime sinirindan kesilir', mb_strlen($__stLong) <= 65 && !str_contains($__stLong, '  ') && !str_contains($__stLong, 'Gereken'));
-$__stLongBrand = SeoTitle::fit('Uzun Başlık Testi İçin Bir Yazı Başlığı Buraya Çok Uzun Olması Gereken Bir Başlık - Grafin Medya', 'Grafin Medya', '');
-t('seo baslik: uzun baslikta marka korunur', mb_strlen($__stLongBrand) <= 65 && str_ends_with($__stLongBrand, ' - Grafin Medya'));
+$__stLongBrand = SeoTitle::fit('Uzun Başlık Testi İçin Bir Yazı Başlığı Buraya Çok Uzun Olması Gereken Bir Başlık | Grafin Medya', 'Grafin Medya', '');
+t('seo baslik: uzun baslikta marka korunur', mb_strlen($__stLongBrand) <= 65 && str_ends_with($__stLongBrand, ' | Grafin Medya'));
 $__stTag = SeoTitle::fit('İletişim', 'Grafin Medya', 'Dijital Pazarlama ve Web Tasarım Ajansı');
-t('seo baslik: hala kisaysa slogandan eklenir ve araliga girer', mb_strlen($__stTag) >= 25 && mb_strlen($__stTag) <= 65 && str_contains($__stTag, 'İletişim - Grafin Medya - '));
+t('seo baslik: hala kisaysa slogandan eklenir ve araliga girer', mb_strlen($__stTag) >= 25 && mb_strlen($__stTag) <= 65 && str_contains($__stTag, 'İletişim | Grafin Medya | '));
 t('seo baslik: marka eklenince 25 altinda kalan baslik kisa kalir (slogan yoksa)', mb_strlen(SeoTitle::fit('Blog', 'Grafin Medya', '')) === 19);
 
 // --- Meta açıklama hattı (SeoDescription): 70-155 aralığı + çöp ayıklama -----
@@ -470,15 +470,15 @@ t('seo aciklama: 404 aciklamasi 70-155 araliginda', (function (): bool {
 })());
 
 // --- Başlık: site tanıtımı (tagline) ile kısa başlık tamamlama + 404 ---------
-t('seo baslik: site tanitimiyla kisa baslik 25-65 araligina girer', SeoTitle::fit('Grafin Medya', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı') === 'Grafin Medya - Profesyonel Web Tasarım Ajansı');
+t('seo baslik: site tanitimiyla kisa baslik 25-65 araligina girer', SeoTitle::fit('Grafin Medya', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı') === 'Grafin Medya | Profesyonel Web Tasarım Ajansı');
 t('seo baslik: marka + tanitim eklenince sayfa basligi aralikta kalir', (function (): bool {
     $t = SeoTitle::fit('İletişim', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı');
-    return $t === 'İletişim - Grafin Medya - Profesyonel Web Tasarım Ajansı' && mb_strlen($t) >= 25 && mb_strlen($t) <= 65;
+    return $t === 'İletişim | Grafin Medya | Profesyonel Web Tasarım Ajansı' && mb_strlen($t) >= 25 && mb_strlen($t) <= 65;
 })());
-t('seo baslik: 404 basligi marka ile 25 karakteri gecer', SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '') === 'Sayfa bulunamadı - Grafin Medya' && mb_strlen(SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '')) >= 25);
+t('seo baslik: 404 basligi marka ile 25 karakteri gecer', SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '') === 'Sayfa bulunamadı | Grafin Medya' && mb_strlen(SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '')) >= 25);
 t('seo baslik: arsiv baslik cakismasi icin "Yazilari" eki uzunluga girer', (function (): bool {
     $t = SeoTitle::fit('Blog Yazıları', 'Grafin Medya', '');
-    return $t === 'Blog Yazıları - Grafin Medya' && mb_strlen($t) >= 25;
+    return $t === 'Blog Yazıları | Grafin Medya' && mb_strlen($t) >= 25;
 })());
 
 // --- Arşiv iç bağlantıları (ArchiveLinks): öksüz arşivleri bağla ------------

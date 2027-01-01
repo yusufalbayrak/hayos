@@ -10,7 +10,7 @@ $name = getenv('PANEL_DB_NAME') ?: '';
 $user = getenv('PANEL_DB_USER') ?: 'root';
 $pass = getenv('PANEL_DB_PASS') !== false ? (string)getenv('PANEL_DB_PASS') : '';
 if ($name === '' || !preg_match('/(?:smoke|_ci)$/', $name)) {
-    fwrite(STDERR, "Refusing non-disposable database: {$name}\n");
+    fwrite(STDERR, "Refusing non disposable database: {$name}\n");
     exit(2);
 }
 $pdo = new PDO("mysql:host={$host};dbname={$name};charset=utf8mb4", $user, $pass, [
@@ -63,4 +63,4 @@ $perf = json_decode((string)file_get_contents($perfFile), true);
 if (!is_array($perf) || (int)($perf['summary']['warnings'] ?? -1) !== 0) {
     throw new RuntimeException('Performans butcesi uyarili: ' . json_encode($perf['summary'] ?? []));
 }
-echo 'fresh-install ok; migrations=' . count($applied) . '; starter=minimal-theme; seo_gate=0 hata; perf=0 uyari' . "\n";
+echo 'fresh install ok; migrations=' . count($applied) . '; starter=minimal-theme; seo_gate=0 hata; perf=0 uyari' . "\n";

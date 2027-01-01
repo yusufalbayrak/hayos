@@ -178,7 +178,7 @@ try {
     $__poSeller = SellerManager::create($__poPdo, ['name' => 'Zz Store Satici', 'email' => 'zzstore-satici@ornek.test', 'password' => 'sifre12345', 'slug' => 'zzstore-satici', 'commission_rate' => '20', 'payout_note' => 'IBAN TR00']);
     $__poDup = '';
     try { SellerManager::create($__poPdo, ['name' => 'Kopya', 'email' => 'zzstore-satici@ornek.test', 'password' => 'sifre12345']); } catch (Throwable $e) { $__poDup = $e->getMessage(); }
-    t('odeme: satici olusturma, tekil e-posta ve giris dogrulama', ($__poSeller['slug'] ?? '') === 'zzstore-satici' && ($__poSeller['commission_rate'] ?? 0) == 20.0 && !isset($__poSeller['password_hash']) && str_contains($__poDup, 'kayıtlı') && (SellerManager::authenticate($__poPdo, 'zzstore-satici@ornek.test', 'sifre12345')['id'] ?? 0) === (int)$__poSeller['id'] && SellerManager::authenticate($__poPdo, 'zzstore-satici@ornek.test', 'yanlis') === null);
+    t('odeme: satici olusturma, tekil eposta ve giris dogrulama', ($__poSeller['slug'] ?? '') === 'zzstore-satici' && ($__poSeller['commission_rate'] ?? 0) == 20.0 && !isset($__poSeller['password_hash']) && str_contains($__poDup, 'kayıtlı') && (SellerManager::authenticate($__poPdo, 'zzstore-satici@ornek.test', 'sifre12345')['id'] ?? 0) === (int)$__poSeller['id'] && SellerManager::authenticate($__poPdo, 'zzstore-satici@ornek.test', 'yanlis') === null);
     $__poUpd = SellerManager::update($__poPdo, (int)$__poSeller['id'], ['commission_rate' => 30, 'status' => 'suspended']);
     t('odeme: satici komisyonu guncellenir, askiya alinan satici giris yapamaz', ($__poUpd['commission_rate'] ?? 0) == 30.0 && ($__poUpd['status'] ?? '') === 'suspended' && SellerManager::authenticate($__poPdo, 'zzstore-satici@ornek.test', 'sifre12345') === null);
     SellerManager::update($__poPdo, (int)$__poSeller['id'], ['status' => 'active']);
@@ -201,7 +201,7 @@ try {
     $__poTest = StoreOrders::createOrder($__poPdo, $__poStore, $__poCat, 'zzstore-paid', 'ikinci@ornek.test', '', 'test', 'https://www.ornek.test');
     t('odeme: test saglayicisi aninda odemeyi tamamlar', ($__poTest['status'] ?? '') === 'paid' && ($__poTest['license_issued'] ?? false) === true);
 
-    t('odeme: alici e-postasi satici gorunumunde maskelenir', StoreOrders::maskEmail('alici@ornek.test') === 'a***@ornek.test');
+    t('odeme: alici epostasi satici gorunumunde maskelenir', StoreOrders::maskEmail('alici@ornek.test') === 'a***@ornek.test');
     $__poSellerOrders = StoreOrders::listForSeller($__poPdo, $__poStore, 'zzstore-satici', 20);
     $__poMasks = true;
     foreach ($__poSellerOrders as $o) if (str_contains((string)$o['buyer_email'], 'alici@ornek.test') || str_contains((string)$o['buyer_email'], 'ikinci@ornek.test')) $__poMasks = false;

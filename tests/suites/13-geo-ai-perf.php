@@ -247,7 +247,7 @@ $__pfReport = [
     'summary' => ['pages' => 3, 'warnings' => 4, 'breaching_pages' => 2],
     'pages' => [
         ['file' => 'index.html', 'warnings' => [['code' => 'js_size', 'message' => 'Toplam JS 40 KB gzip (hedef <= 30)']]],
-        ['file' => 'sayfa-a.html', 'warnings' => [['code' => 'css_blocking', 'message' => '2 render-blocking CSS dosyası (hedef <= 2)']]],
+        ['file' => 'sayfa-a.html', 'warnings' => [['code' => 'css_blocking', 'message' => '2 render blocking CSS dosyası (hedef <= 2)']]],
         ['file' => 'sayfa-b.html', 'warnings' => []],
     ],
 ];

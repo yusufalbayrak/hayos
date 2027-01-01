@@ -2,7 +2,7 @@
 // Uctan uca akis testi: kendi php -S sunucusunu acar, tam kullanici
 // yolculuklarini HTTP uzerinden kosar, kirlettigi satirlari siler.
 // Kullanim: PANEL_DB_HOST/HOST... env ile `php tests/e2e-flows.php`
-// CI'da fresh-install-smoke sonrasi calisir (bos degil, paylasilan DB).
+// CI'da fresh install-smoke sonrasi calisir (bos degil, paylasilan DB).
 declare(strict_types=1);
 
 $host = getenv('PANEL_DB_HOST') ?: '127.0.0.1';
@@ -318,28 +318,28 @@ t('kurulumsuz giris bayrakli', ($b['admin']['totp_setup_required'] ?? false) ===
 t('kurulumsuz uc kapali (403)', $c === 403 && ($b['error'] ?? '') === 'totp_setup');
 [$c] = reqAs($jarTo, 'e2e_totp', 'E2e-Totp-12345', 'GET', '/admin/api/totp.php?action=status', []);
 t('kurulum ucu acik', $c === 200);
-// E-posta: davette kaydolur, listede gorunur, sifirlama e-postayla da acilir.
-[$c, $b] = req('POST', '/admin/api/users_save.php', ['action' => 'invite', 'username' => 'e2e_mail', 'password' => 'E2e-Mail-12345', 'role' => 'author', 'email' => 'e2e-posta@ornek.com'], $H);
-t('e-postali davet', ($c === 200 || $c === 201) && ($b['ok'] ?? false));
+// Eposta: davette kaydolur, listede gorunur, sifirlama epostayla da acilir.
+[$c, $b] = req('POST', '/admin/api/users_save.php', ['action' => 'invite', 'username' => 'e2e_mail', 'password' => 'E2e-Mail-12345', 'role' => 'author', 'email' => 'e2eposta@ornek.com'], $H);
+t('epostali davet', ($c === 200 || $c === 201) && ($b['ok'] ?? false));
 [$c, $b] = req('GET', '/admin/api/users_list.php', [], $H);
 $found = array_values(array_filter($b['users'] ?? [], static fn($u) => ($u['username'] ?? '') === 'e2e_mail'));
-t('e-posta listede', $c === 200 && (($found[0]['email'] ?? '') === 'e2e-posta@ornek.com'));
-[$c, $b] = req('POST', '/admin/api/users_save.php', ['action' => 'invite', 'username' => 'e2e_kopya', 'password' => 'E2e-Kopya-12345', 'role' => 'author', 'email' => 'e2e-posta@ornek.com'], $H);
-t('kopya e-posta reddedilir', $c === 422 && ($b['error'] ?? '') === 'email_taken');
-[$c] = req('POST', '/admin/api/auth_forgot.php', ['email' => 'e2e-posta@ornek.com']);
+t('eposta listede', $c === 200 && (($found[0]['email'] ?? '') === 'e2eposta@ornek.com'));
+[$c, $b] = req('POST', '/admin/api/users_save.php', ['action' => 'invite', 'username' => 'e2e_kopya', 'password' => 'E2e-Kopya-12345', 'role' => 'author', 'email' => 'e2eposta@ornek.com'], $H);
+t('kopya eposta reddedilir', $c === 422 && ($b['error'] ?? '') === 'email_taken');
+[$c] = req('POST', '/admin/api/auth_forgot.php', ['email' => 'e2eposta@ornek.com']);
 $mailResets = (int)$pdo->query("SELECT COUNT(*) FROM password_resets pr JOIN admins a ON a.id = pr.admin_id WHERE a.username = 'e2e_mail'")->fetchColumn();
-t('e-postayla sifirlama istegi', $c === 200 && $mailResets >= 1);
+t('epostayla sifirlama istegi', $c === 200 && $mailResets >= 1);
 
-// --- 2b. Mail sayfasi: test e-postasi gonderim ucu (yetki + dogrulama + deneme) ---
+// --- 2b. Mail sayfasi: test epostasi gonderim ucu (yetki + dogrulama + deneme) ---
 [$c, $b] = req('POST', '/admin/api/mail_test.php', ['to' => 'gecersiz'], $H);
-t('test e-postasi gecersiz adres (422)', $c === 422 && ($b['error'] ?? '') === 'email');
+t('test epostasi gecersiz adres (422)', $c === 422 && ($b['error'] ?? '') === 'email');
 [$c, $b] = reqAs($jarEd, 'e2e_editor', 'E2e-Editor-12345', 'POST', '/admin/api/mail_test.php', ['to' => 'test@ornek.com']);
-t('editor test e-postasi gonderemez (403)', $c === 403);
+t('editor test epostasi gonderemez (403)', $c === 403);
 // SMTP hedefi kapali port: baglanti reddi deterministik -> gonderim hatasi bildirir.
 [$c] = req('POST', '/admin/api/settings_save.php', ['smtp_host' => '127.0.0.1', 'smtp_port' => '9'], $H);
 t('test SMTP ayari kaydedilir', $c === 200);
 [$c, $b] = req('POST', '/admin/api/mail_test.php', ['to' => 'test@ornek.com', 'subject' => 'Kontrol'], $H);
-t('test e-postasi gonderim hatasi bildirir (422)', $c === 422 && ($b['error'] ?? '') === 'send');
+t('test epostasi gonderim hatasi bildirir (422)', $c === 422 && ($b['error'] ?? '') === 'send');
 [$c] = req('POST', '/admin/api/settings_save.php', ['smtp_host' => '', 'smtp_port' => ''], $H);
 t('SMTP ayari geri alinir', $c === 200);
 

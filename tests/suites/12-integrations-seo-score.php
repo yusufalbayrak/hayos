@@ -635,7 +635,7 @@ try {
     $__gnSaved = GeoNotify::saveChannels($__gdPdo, ['telegram' => true, 'email' => false]);
     t('geo bildirim: telegram kanali acilip kaydedilir', $__gnSaved === ['telegram' => true, 'email' => false] && GeoNotify::channels($__gdPdo)['telegram'] === true);
     GeoNotify::saveChannels($__gdPdo, ['telegram' => false, 'email' => true]);
-    t('geo bildirim: e-posta kanali tek basina secilebilir', GeoNotify::channels($__gdPdo) === ['telegram' => false, 'email' => true]);
+    t('geo bildirim: eposta kanali tek basina secilebilir', GeoNotify::channels($__gdPdo) === ['telegram' => false, 'email' => true]);
     // Donem trendi: sahte bir donem ekleyip oran hesabini dogrula.
     require_once dirname(__DIR__, 2) . '/admin/lib/GeoStore.php';
     $__gdPdo->exec("DELETE FROM geo_runs WHERE period = '2099-01'");

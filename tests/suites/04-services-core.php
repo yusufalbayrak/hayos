@@ -184,7 +184,7 @@ $__sig = \MiniCms\Services\WebhookService::sign('gizli', '{"a":1}');
 t('webhook imzasi kararli', $__sig === hash_hmac('sha256', '{"a":1}', 'gizli'));
 t('webhook olay listesi', in_array('post.published', \MiniCms\Services\WebhookService::EVENTS, true));
 // Form alani + gonderi dogrulama: saf fonksiyonlar.
-$__ff = [['key' => 'ad', 'label' => 'Ad', 'type' => 'text', 'required' => true], ['key' => 'eposta', 'label' => 'E-posta', 'type' => 'email', 'required' => true], ['key' => 'il', 'label' => 'Il', 'type' => 'select', 'required' => false, 'options' => ['A', 'B']]];
+$__ff = [['key' => 'ad', 'label' => 'Ad', 'type' => 'text', 'required' => true], ['key' => 'eposta', 'label' => 'Eposta', 'type' => 'email', 'required' => true], ['key' => 'il', 'label' => 'Il', 'type' => 'select', 'required' => false, 'options' => ['A', 'B']]];
 t('form alan gecerli', \MiniCms\Services\FormService::validateFields($__ff) === []);
 t('form alan bozuk ret', \MiniCms\Services\FormService::validateFields([['key' => 'KOTU!', 'label' => '', 'type' => 'bilinmez']]) !== []);
 $__fs = \MiniCms\Services\FormService::validateSubmission($__ff, ['ad' => 'Ali', 'eposta' => 'a@ornek.com', 'il' => 'A']);

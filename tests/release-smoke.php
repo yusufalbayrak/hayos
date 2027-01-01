@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Release artefaktı temiz-dizin smoke testi.
+// Release artefaktı temiz dizin smoke testi.
 // Kullanım: php tests/release-smoke.php [/path/to/extracted/release]
 $root = rtrim((string)($argv[1] ?? dirname(__DIR__)), '/');
 $fail = static function (string $message) use ($root): never {
