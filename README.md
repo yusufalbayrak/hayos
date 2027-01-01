@@ -4,6 +4,8 @@ An open-source mini CMS for a single site with a single admin, built to run on s
 
 Website: https://yusufalbayrak.dev · [Türkçe README](README.tr.md)
 
+![HayOS](docs/social-preview.png)
+
 ## Promise
 
 Download from GitHub, run the installer, get a working CMS. Upload an HTML/CSS/JS site you built with any AI tool as a ZIP, preview it, activate it — and roll back to the previous theme in one click if something goes wrong.
