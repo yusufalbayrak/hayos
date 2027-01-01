@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""icon-font-to-sprite.py — ikon fontlarini SVG sembol sprite'ina cevirir (IconSpritePipeline CLI).
+"""icon-font-to-sprite.py: ikon fontlarini SVG sembol sprite'ina cevirir (IconSpritePipeline CLI).
 
 Iki alt komut:
 

@@ -171,6 +171,6 @@ if ($asJson) {
         if ($r['group'] !== $cur) { echo "\n[" . strtoupper($r['group']) . "]\n"; $cur = $r['group']; }
         printf("  %s %s\n", $sym[$r['level']], $r['message']);
     }
-    echo "\nSonuc: " . ($fails === 0 ? 'HAZIR' : 'ENGELLI') . " — $fails hata, $warns uyari\n";
+    echo "\nSonuc: " . ($fails === 0 ? 'HAZIR' : 'ENGELLI') . " - $fails hata, $warns uyari\n";
 }
 exit($fails === 0 ? 0 : 1);

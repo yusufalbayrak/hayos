@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""font-subset.py — woff2/ttf fontu karakter setine gore kirpar (FontPipeline CLI).
+"""font-subset.py: woff2/ttf fontu karakter setine gore kirpar (FontPipeline CLI).
 
 Kullanim:
   python3 scripts/font-subset.py <kaynak.ttf|.woff2|.otf> \
