@@ -154,7 +154,7 @@ export function scoreSeo(input: SeoInput): SeoResult {
 
   // 10. SSS (5)
   if (input.faqCount >= 3) {
-    checks.push({ id: 'faq', label: 'SSS', earned: 5, max: 5, hint: `${input.faqCount} soru-cevap.` })
+    checks.push({ id: 'faq', label: 'SSS', earned: 5, max: 5, hint: `${input.faqCount} soru cevap.` })
   } else if (input.faqCount > 0) {
     checks.push({ id: 'faq', label: 'SSS', earned: 3, max: 5, hint: pt('en_az_3_soru_cevap_onerilir') })
   } else {

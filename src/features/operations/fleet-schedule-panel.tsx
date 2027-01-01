@@ -110,7 +110,7 @@ export function FleetSchedulePanel({ sites, schedules, schedForm, setSchedForm, 
                         </AlertDialog>
                       </div>
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{pt('fl_next_run', { tarih: plan.next_run_at || '-' })}{plan.last_run_at ? pt('fl_last_run', { tarih: plan.last_run_at }) : pt('fl_never_ran')}{pt('fl_total_runs', { sayi: plan.run_count })}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{pt('fl_next_run', { tarih: plan.next_run_at || '·' })}{plan.last_run_at ? pt('fl_last_run', { tarih: plan.last_run_at }) : pt('fl_never_ran')}{pt('fl_total_runs', { sayi: plan.run_count })}</p>
                     {ls ? (
                       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                         <span className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${ls.cls}`}>{pt('fl_last_outcome', { etiket: ls.label })}</span>

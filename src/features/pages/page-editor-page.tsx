@@ -164,7 +164,7 @@ export default function PageEditorPage() {
             </div>
             <div className="flex items-center gap-2 pt-1">
               <input type="checkbox" id="no_index" checked={noIndex} onChange={(e) => setNoIndex(e.target.checked)} />
-              <Label htmlFor="no_index" className="font-normal">No-index</Label>
+              <Label htmlFor="no_index" className="font-normal">No index</Label>
             </div>
             <SeoGuardrailsPanel issues={guardrails} />
             <SeoScorePanel result={seo} />

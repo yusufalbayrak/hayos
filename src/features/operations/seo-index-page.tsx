@@ -183,7 +183,7 @@ export default function SeoIndexPage() {
                 <p className="text-sm text-red-600">{yandex.error || pt('idx_yandex_error')}</p>
               ) : (
                 <>
-                  <p className="text-3xl font-bold">{yandex.in_search !== null && yandex.in_search !== undefined ? fmt(yandex.in_search) : '-'} <span className="text-sm font-normal text-muted-foreground">{pt('idx_in_search')}</span></p>
+                  <p className="text-3xl font-bold">{yandex.in_search !== null && yandex.in_search !== undefined ? fmt(yandex.in_search) : '·'} <span className="text-sm font-normal text-muted-foreground">{pt('idx_in_search')}</span></p>
                   {yandex.indexing && Object.keys(yandex.indexing).length > 0 ? (
                     <p className="flex flex-wrap gap-1 text-xs">
                       {Object.entries(yandex.indexing).map(([code, val]) => (

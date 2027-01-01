@@ -83,7 +83,7 @@ export default function SettingsPage() {
         <Card className="shadow-none">
           <CardHeader><CardTitle>{pt('iletisim')}</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <FormInput label="E-posta" id="email" error={form.formState.errors.email?.message} register={form.register('email')} type="email" />
+            <FormInput label="Eposta" id="email" error={form.formState.errors.email?.message} register={form.register('email')} type="email" />
             <FormInput label="Telefon" id="phone" error={form.formState.errors.phone?.message} register={form.register('phone')} />
             <FormInput label="Konum" id="location" error={form.formState.errors.location?.message} register={form.register('location')} />
             <FormInput label={pt("google_analytics_kimligi")} id="ga_id" error={form.formState.errors.ga_id?.message} register={form.register('ga_id')} placeholder="G-XXXXXXXXXX" />

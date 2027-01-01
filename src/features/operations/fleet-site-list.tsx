@@ -41,7 +41,7 @@ export function FleetSiteList({ sites, online, offline, pending, setSelected, va
                       <span className={`rounded px-2 py-0.5 text-[11px] font-medium ${b.cls}`}>{b.label}</span>
                       <a href={site.url} target="_blank" rel="noreferrer" className="text-xs text-primary underline">{site.url}</a>
                       {site.panel_url ? <a href={site.panel_url} target="_blank" rel="noreferrer" className="text-xs text-primary underline">{pt('fl_open_panel')}</a> : null}
-                      <span className="text-xs text-muted-foreground">{pt('fl_key_tail', { deger: site.key_tail || '-' })}</span>
+                      <span className="text-xs text-muted-foreground">{pt('fl_key_tail', { deger: site.key_tail || '·' })}</span>
                       <div className="ml-auto flex gap-2">
                         <Button size="sm" variant="outline" onClick={() => ping.mutate(site.id)} disabled={busy} aria-label={pt('fl_check_site_aria', { ad: site.name })}>{ping.isPending && ping.variables === site.id ? pt('fl_pinging') : pt('sys_check')}</Button>
                         <AlertDialog>
@@ -61,8 +61,8 @@ export function FleetSiteList({ sites, online, offline, pending, setSelected, va
                         {m.theme ? <span className="rounded bg-muted px-2 py-0.5">{pt('fl_theme_chip', { deger: m.theme })}</span> : null}
                         {m.release ? <span className="rounded bg-muted px-2 py-0.5">{pt('fl_release_chip', { surum: m.release })}</span> : null}
                         <span className="rounded bg-muted px-2 py-0.5">{pt('fl_plugins_chip', { sayi: m.plugins_enabled ?? 0 })}</span>
-                        <span className="rounded bg-muted px-2 py-0.5">SEO: {m.seo_score === null || m.seo_score === undefined ? '-' : m.seo_score}</span>
-                        <span className="rounded bg-muted px-2 py-0.5">GEO: {m.geo_score === null || m.geo_score === undefined ? '-' : m.geo_score}</span>
+                        <span className="rounded bg-muted px-2 py-0.5">SEO: {m.seo_score === null || m.seo_score === undefined ? '·' : m.seo_score}</span>
+                        <span className="rounded bg-muted px-2 py-0.5">GEO: {m.geo_score === null || m.geo_score === undefined ? '·' : m.geo_score}</span>
                         <span className="rounded bg-muted px-2 py-0.5">{pt('fl_orders_paid_chip', { sayi: m.orders_paid ?? 0 })}</span>
                         {m.pending_submissions ? <span className="rounded bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">{pt('fl_pending_subs_chip', { sayi: m.pending_submissions })}</span> : null}
                         {m.pending_payouts ? <span className="rounded bg-amber-500/15 px-2 py-0.5 text-amber-700 dark:text-amber-300">{pt('fl_pending_payouts_chip', { sayi: m.pending_payouts })}</span> : null}

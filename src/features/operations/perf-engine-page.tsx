@@ -40,7 +40,7 @@ function MetricCard({ title, value, unit, metric }: { title: string; value: stri
     <Card className="shadow-none">
       <CardHeader className="pb-1"><CardTitle className="flex items-center justify-between text-sm text-muted-foreground">{title}<span className={`rounded px-2 py-0.5 text-[11px] font-medium ${rm.cls}`}>{rm.label}</span></CardTitle></CardHeader>
       <CardContent>
-        <p className="text-3xl font-bold">{metric.samples > 0 ? value : '-'} <span className="text-sm font-normal text-muted-foreground">{metric.samples > 0 ? unit : ''}</span></p>
+        <p className="text-3xl font-bold">{metric.samples > 0 ? value : '·'} <span className="text-sm font-normal text-muted-foreground">{metric.samples > 0 ? unit : ''}</span></p>
         <p className="text-xs text-muted-foreground">{pt('perf_samples_line', { sayi: metric.samples.toLocaleString(panelLocale()), iyi: metric.distribution.good, orta: metric.distribution.ni, zayif: metric.distribution.poor })}</p>
       </CardContent>
     </Card>
@@ -109,9 +109,9 @@ export default function PerfEnginePage() {
               <div key={p.path} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border p-2.5 text-sm">
                 <code className="min-w-0 flex-1 truncate">{p.path}</code>
                 <div className="flex flex-wrap gap-3 text-xs">
-                  <span className={ratingColor(p.lcp_rating)}>LCP {p.lcp_p75 === null ? '-' : `${p.lcp_p75.toLocaleString(panelLocale())} ms`}</span>
-                  <span className={ratingColor(p.cls_rating)}>CLS {p.cls_p75 === null ? '-' : p.cls_p75.toFixed(3)}</span>
-                  <span className={ratingColor(p.inp_rating)}>INP {p.inp_p75 === null ? '-' : `${p.inp_p75.toLocaleString(panelLocale())} ms`}</span>
+                  <span className={ratingColor(p.lcp_rating)}>LCP {p.lcp_p75 === null ? '·' : `${p.lcp_p75.toLocaleString(panelLocale())} ms`}</span>
+                  <span className={ratingColor(p.cls_rating)}>CLS {p.cls_p75 === null ? '·' : p.cls_p75.toFixed(3)}</span>
+                  <span className={ratingColor(p.inp_rating)}>INP {p.inp_p75 === null ? '·' : `${p.inp_p75.toLocaleString(panelLocale())} ms`}</span>
                   <span className="text-muted-foreground">{pt('perf_samples', { sayi: p.samples })}</span>
                 </div>
               </div>

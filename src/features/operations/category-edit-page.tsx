@@ -86,8 +86,8 @@ function CategoryForm({ category, onSubmit, loading }: { category: Category; onS
               <MediaPicker value={ogImage} onChange={setOgImage} />
             </Field>
             <div className="flex items-center gap-2 pt-1">
-              <input type="checkbox" id="cat-no-index" checked={noIndex} onChange={(e) => setNoIndex(e.target.checked)} />
-              <Label htmlFor="cat-no-index" className="font-normal">No-index</Label>
+              <input type="checkbox" id="cat-no index" checked={noIndex} onChange={(e) => setNoIndex(e.target.checked)} />
+              <Label htmlFor="cat-no index" className="font-normal">No index</Label>
             </div>
           </CardContent>
         </Card>

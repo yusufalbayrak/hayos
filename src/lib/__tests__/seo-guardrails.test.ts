@@ -42,7 +42,7 @@ describe('checkGuardrails', () => {
     expect(ids).toContain('dead_link')
   })
 
-  it('slug uzunluğu, kapak alt metni ve no-index uyarır', () => {
+  it('slug uzunluğu, kapak alt metni ve no index uyarır', () => {
     expect(checkGuardrails({ ...base, slug: 'a'.repeat(61) }).map((i) => i.id)).toContain('slug_long')
     expect(checkGuardrails({ ...base, coverAlt: 'kısa' }).map((i) => i.id)).toContain('cover_alt')
     expect(checkGuardrails({ ...base, noIndex: true }).map((i) => i.id)).toContain('noindex')

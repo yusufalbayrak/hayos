@@ -52,7 +52,7 @@ describe('locationError', () => {
     expect(locationError({ ...base, lng: '-181' })).not.toBeNull()
   })
 
-  it('bozuk e-posta reddedilir, bos kabul', () => {
+  it('bozuk eposta reddedilir, bos kabul', () => {
     expect(locationError({ ...base, email: 'bozuk@' })).not.toBeNull()
     expect(locationError({ ...base, email: 'info@ornek.com' })).toBeNull()
   })

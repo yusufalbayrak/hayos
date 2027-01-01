@@ -95,7 +95,7 @@ export default function ThemesPage() {
   function openFileDialog(): void {
     // NOT: value sıfırlama input'un kendi onClick'inde yapılır (Vazgeç
     // durumunda da tutarlı kalır). Input ekran dışında gerçek kutuyla durur;
-    // dosya diyaloğu sorun çıkarırsa sürükle-bırak alternatifi vardır.
+    // dosya diyaloğu sorun çıkarırsa sürükle bırak alternatifi vardır.
     fileRef.current?.click()
   }
   function handleZipFile(file: File | null | undefined): void {

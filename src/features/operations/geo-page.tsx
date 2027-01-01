@@ -494,9 +494,9 @@ export default function GeoPage() {
                     <TableCell>{data.engines[r.engine] ?? r.engine}</TableCell>
                     <TableCell>{r.mentioned ? '✓' : '✗'}</TableCell>
                     <TableCell className="max-w-[260px] truncate">
-                      {r.source_url ? <a className="underline" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.source_url}</a> : '-'}
+                      {r.source_url ? <a className="underline" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.source_url}</a> : '·'}
                     </TableCell>
-                    <TableCell className="max-w-[200px] truncate">{r.note || '-'}</TableCell>
+                    <TableCell className="max-w-[200px] truncate">{r.note || '·'}</TableCell>
                     <TableCell className="text-right">
                       <Button variant="ghost" size="icon" aria-label={pt('sil')} onClick={() => deleteRun.mutate(r.id)} disabled={deleteRun.isPending}>
                         <Trash2 className="size-4 text-destructive" />
@@ -532,7 +532,7 @@ export default function GeoPage() {
               {data.prompts.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell className="whitespace-normal">{p.text}</TableCell>
-                  <TableCell className="w-28 text-sm text-muted-foreground">{p.category || '-'}</TableCell>
+                  <TableCell className="w-28 text-sm text-muted-foreground">{p.category || '·'}</TableCell>
                   <TableCell className="w-28 text-right">
                     <Button variant="ghost" size="sm" aria-label={`${p.text}: ${p.active ? pt('g_deactivate') : pt('g_activate')}`} onClick={() => togglePrompt.mutate(p.id)}>
                       {p.active ? pt('geo_aktif') : pt('geo_pasif')}

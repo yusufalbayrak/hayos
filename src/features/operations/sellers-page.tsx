@@ -96,7 +96,7 @@ export default function SellersPage() {
             <label className="text-xs text-muted-foreground" htmlFor="seller-name">{pt('sel_name_label')}
               <Input id="seller-name" className="mt-1" placeholder={pt('sel_name_ph')} value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
             </label>
-            <label className="text-xs text-muted-foreground" htmlFor="seller-email">E-posta
+            <label className="text-xs text-muted-foreground" htmlFor="seller-email">Eposta
               <Input id="seller-email" className="mt-1" placeholder="satici@ornek.com" type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
             </label>
             <label className="text-xs text-muted-foreground" htmlFor="seller-password">{pt('sel_password_label')}

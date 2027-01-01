@@ -17,7 +17,7 @@ export type Submission = { id: number; data: Record<string, string | string[]>; 
 
 export const FIELD_TYPES: { value: FormField['type']; label: string }[] = [
   { value: 'text', label: 'Metin' },
-  { value: 'email', label: 'E-posta' },
+  { value: 'email', label: 'Eposta' },
   { value: 'phone', label: 'Telefon' },
   { value: 'number', label: pt('sayi') },
   { value: 'date', label: pt('tarih') },

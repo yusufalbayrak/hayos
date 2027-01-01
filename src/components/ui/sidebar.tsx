@@ -610,9 +610,9 @@ function SidebarMenuSubItem({
 }: React.ComponentProps<"li">) {
   return (
     <li
-      data-slot="sidebar-menu-sub-item"
-      data-sidebar="menu-sub-item"
-      className={cn("group/menu-sub-item relative", className)}
+      data-slot="sidebar-menu-sub item"
+      data-sidebar="menu-sub item"
+      className={cn("group/menu-sub item relative", className)}
       {...props}
     />
   )
