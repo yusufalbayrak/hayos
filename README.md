@@ -4,7 +4,7 @@ An open-source mini CMS for a single site with a single admin, built to run on s
 
 Website: https://yusufalbayrak.dev · [Türkçe README](README.tr.md)
 
-![HayOS](docs/social-preview.png)
+![HayOS](docs/social-preview.jpg)
 
 ## Promise
 
