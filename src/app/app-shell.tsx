@@ -47,7 +47,7 @@ const NAV_GROUP_LABELS: Record<NavGroupId, string> = {
 
 const Navigation = ({ items }: { items: NavItem[] }) => {
   const location = useLocation()
-  return <SidebarMenu>{items.map((item) => { const isActive = isRouteActive(location.pathname, item.to); return <SidebarMenuItem key={item.to}><SidebarMenuButton asChild isActive={isActive} tooltip={item.label}><NavLink to={item.to} end={item.to === '/'}><item.icon aria-hidden="true" strokeWidth={1.75} /><span className="capitalize group-data-[collapsible=icon]:hidden">{item.label}</span><span className="sr-only">{isActive ? ', etkin sayfa' : ''}</span></NavLink></SidebarMenuButton></SidebarMenuItem> })}</SidebarMenu>
+  return <SidebarMenu>{items.map((item) => { const isActive = isRouteActive(location.pathname, item.to); return <SidebarMenuItem key={item.to}><SidebarMenuButton asChild isActive={isActive} tooltip={item.label}><NavLink to={item.to} end={item.to === '/'}><item.icon aria-hidden="true" strokeWidth={1.75} /><span className="capitalize group-data-[collapsible=icon]:hidden">{item.label}</span>{" "}<span className="sr-only">{isActive ? `, ${pt('etkin_sayfa')}` : ''}</span></NavLink></SidebarMenuButton></SidebarMenuItem> })}</SidebarMenu>
 }
 
 function loadOpenGroup(groups: NavGroup[], activeId: NavGroupId | null): NavGroupId | null {
@@ -210,6 +210,20 @@ export function AppShell() {
     'Mail': pt('mail'),
     'Yönlendirmeler': pt('yonlendirmeler'),
     'Şubeler': pt('subeler'),
+    'GEO Motoru': pt('geo_motoru'),
+    'AI Yönlendirmeleri': pt('ai_yonlendirmeleri'),
+    'Hız Motoru': pt('hiz_motoru'),
+    'SEO Denetimi': pt('seo_denetimi'),
+    'İndeks Takibi': pt('indeks_takibi'),
+    'Eklentiler': pt('eklentiler'),
+    'Entegrasyonlar': pt('entegrasyonlar'),
+    'Mağaza': pt('magaza'),
+    'Satıcılar': pt('saticilar'),
+    'Ürün Moderasyonu': pt('urun_moderasyonu'),
+    'Hakedişler': pt('hakedisler'),
+    'Analiz': pt('analiz'),
+    'Ara': pt('ara'),
+    'Fleet': pt('fleet'),
   }[label] ?? label)
 
   const shortcutItems = useMemo<NavItem[]>(() => {
@@ -274,7 +288,7 @@ export function AppShell() {
         <header className="z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/95 px-4 backdrop-blur sm:px-6">
           <SidebarTrigger aria-label={pt("menuyu_ac_veya_kapat")} className="size-9" />
           <Button variant="outline" className="hidden h-9 w-72 justify-start gap-2 text-muted-foreground lg:flex" onClick={() => setCommandOpen(true)}>
-            <Search className="size-4" aria-hidden="true" />Ara… <kbd className="ml-auto text-xs">⌘K</kbd>
+            <Search className="size-4" aria-hidden="true" />{pt('ara')}… <kbd className="ml-auto text-xs">⌘K</kbd>
           </Button>
           <div className="flex-1" />
           <div className="flex items-center gap-0.5 rounded-full border border-border bg-muted/30 p-0.5" role="group" aria-label={pt("tema_secimi")}>

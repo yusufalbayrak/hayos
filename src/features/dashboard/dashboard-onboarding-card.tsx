@@ -18,6 +18,29 @@ const onboardingSteps = [
   { id: 'publish', to: '/seo', title: 'gorev_seo_yayin', desc: 'gorev_seo_yayin_aciklama', icon: CheckCircle2 },
 ] as const
 
+// Suresi sunucudan saniye olarak gelir; birimler panel diline gore yazilir.
+const fmtDuration = (seconds: number): string => {
+  const s = Math.max(0, Math.floor(seconds))
+  const sec = pt('sure_birim_sn')
+  const min = pt('sure_birim_dk')
+  const hr = pt('sure_birim_sa')
+  const day = pt('sure_birim_gun')
+  if (s < 60) return `${s} ${sec}`
+  if (s < 3600) {
+    const m = Math.floor(s / 60)
+    const r = s % 60
+    return `${m} ${min}${r > 0 ? ` ${r} ${sec}` : ''}`
+  }
+  if (s < 86400) {
+    const h = Math.floor(s / 3600)
+    const m = Math.floor((s % 3600) / 60)
+    return `${h} ${hr}${m > 0 ? ` ${m} ${min}` : ''}`
+  }
+  const d = Math.floor(s / 86400)
+  const h = Math.floor((s % 86400) / 3600)
+  return `${d} ${day}${h > 0 ? ` ${h} ${hr}` : ''}`
+}
+
 export function OnboardingCard({ stats, onPublished }: { stats: Stats; onPublished?: () => void }) {
   const [state, setState] = useState<OnboardingState>(() => readOnboarding())
   const [themePending, setThemePending] = useState(false)
@@ -61,8 +84,8 @@ export function OnboardingCard({ stats, onPublished }: { stats: Stats; onPublish
           <div className="min-w-0">
             <CardTitle>{pt('baslangic_kontrol_listesi')}</CardTitle>
             <CardDescription>{pt('baslangic_kontrol_listesi_aciklama')}</CardDescription>
-            {stats.first_run?.published && stats.first_run.seconds != null && stats.first_run.formatted ? (
-              <p className="mt-2 text-xs font-medium text-foreground">{pt('ilk_yayin_sure', { sure: stats.first_run.formatted })}</p>
+            {stats.first_run?.published && stats.first_run.seconds != null ? (
+              <p className="mt-2 text-xs font-medium text-foreground">{pt('ilk_yayin_sure', { sure: fmtDuration(stats.first_run.seconds) })}</p>
             ) : stats.first_run?.started_at ? (
               <p className="mt-2 text-xs text-muted-foreground">{pt('ilk_yayin_olculuyor')}</p>
             ) : null}

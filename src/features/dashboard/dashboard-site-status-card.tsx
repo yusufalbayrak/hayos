@@ -48,7 +48,7 @@ export function SiteStatusCard({ stats }: { stats: Stats }) {
       <div className="flex flex-1 flex-col px-(--card-spacing)">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-medium">{pt('seo_dikkat_listesi')}</p>
-          {low.data ? <span className="text-xs tabular-nums text-muted-foreground">{lowSeo.length} kayıt</span> : null}
+          {low.data ? <span className="text-xs tabular-nums text-muted-foreground">{pt('kayit_adet', { sayi: lowSeo.length })}</span> : null}
         </div>
         <div className="mt-2 flex-1">
           {low.isLoading ? (
