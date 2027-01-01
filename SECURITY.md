@@ -2,7 +2,7 @@
 
 Supported: the latest state of the `product-core` branch.
 
-Report: do not open a public issue. Contact the repository owner through a private channel —
+Report: do not open a public issue. Contact the repository owner through a private channel -
 subject `SECURITY`, include the affected version/branch, reproduction steps and logs
 (do not include personal data or passwords).
 

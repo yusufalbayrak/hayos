@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.1.0] - 2026-12-30 — SEO/GEO motoru ve panel denetimi
+## [1.1.0] - 2026-12-30 - SEO/GEO motoru ve panel denetimi
 
 ### SEO motoru (yayın hattı + panel)
 - **GEO Probe dayanıklılık**: geçici API hatalarında (`HTTP 408/425/429/5xx`, boş yanıt, bağlantı hatası) 600ms/1200ms artan bekleme ile en fazla 3 deneme (bağlantı hatasında 2); kalıcı hatalar (401/403/400) tekrar denenmez. Profil özeti hatanın türünü de yazar (`3 hata (HTTP 429)` gibi).
@@ -65,7 +65,7 @@
 - PHP: 1263 test / 0 hata · smoke 5/5 · vitest 2 yeni test · `npm run typecheck` + eslint temiz.
 - Panel assetleri yeniden derlendi (`public/admin`).
 
-## [Unreleased] — React + shadcn/ui admin + public/site sınırı
+## [Unreleased] - React + shadcn/ui admin + public/site sınırı
 - Tek admin: `src/` React/TypeScript modülleri (Vite build → manifestli `public/admin/assets/`, self-host).
 - Resmî shadcn/ui Radix bileşenleri, Lucide, React Hook Form+Zod ve TanStack Query/Table kullanılır; önceki panel kaynakları tamamen kaldırıldı.
 - Eski Tailwind monolit (`admin/app.js|themes.js|style.css|css|vendor`), `resources/admin` kopyaları, `bin/build-admin.sh`, eski seed kaldırıldı.
@@ -76,7 +76,7 @@
 - Editöre Önizle butonu (`preview.php` + `preview-view.php`); backup restore transaction + pre-snapshot; bülten token hash/süre/tek-kullanımlık (015).
 - CI: PHP 8.1-8.4 matrisi + `npm ci/typecheck/lint/build:admin`; release temiz-dizin smoke; healthcheck gerçek uca bağlı.
 
-## [0.1.0] - 2026-09-09 — HayOS ilk kararlı iskelet (tema sistemi)
+## [0.1.0] - 2026-09-09 - HayOS ilk kararlı iskelet (tema sistemi)
 - Temiz kurulum: tek migration kaynagi (database/migrations), installer notr + zip/gd kontrolu.
 - Guvenli tema hatti: allowlist ZIP validasyon, kotu-paket ret testleri, izole onizleme (sandbox+siki CSP).
 - Sablon motoru: MustacheLite alt kumesi (escape/raw-beyazliste/dongu/kosul), ornek tema + SEO sozlesmesi.

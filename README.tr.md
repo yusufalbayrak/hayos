@@ -1,4 +1,6 @@
-# HayOS — powered by Yusuf Albayrak
+# HayOS
+
+Languages: [English](README.md) · Türkçe
 
 Tek site / tek yönetici odaklı, paylaşımlı hostingde kurulabilen açık kaynak mini CMS (PHP 8.1+ + MySQL/MariaDB). Statik HTML üretir; ziyaretçi sayfaları PHP/DB olmadan açılır.
 
