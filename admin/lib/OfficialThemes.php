@@ -24,164 +24,164 @@ final class OfficialThemes
     private const META = [
         'devtools' => [
             'title' => 'DevTools',
-            'categories' => ['SaaS', 'Geliştirici'],
-            'tags' => ['Modern', 'Kod odaklı'],
+            'categories' => ['SaaS', 'Developer'],
+            'tags' => ['Modern', 'Code focused'],
             'appearance' => 'light',
-            'accent' => 'Monokrom, kod odaklı modern SaaS düzeni',
+            'accent' => 'Monochrome, code-focused modern SaaS layout',
         ],
         'cocoon' => [
             'title' => 'Cocoon',
-            'categories' => ['Yapay Zekâ', 'Danışmanlık'],
-            'tags' => ['Animasyonlu', 'Geist'],
+            'categories' => ['AI', 'Consulting'],
+            'tags' => ['Animated', 'Geist'],
             'appearance' => 'dark',
-            'accent' => 'Derin siyah, animasyonlu gradyan ve Geist fontu',
+            'accent' => 'Deep black, animated gradient and Geist typeface',
         ],
         'astrowind' => [
             'title' => 'AstroWind',
-            'categories' => ['SaaS', 'Kurumsal'],
-            'tags' => ['Koyu/Açık', 'Tailwind'],
+            'categories' => ['SaaS', 'Corporate'],
+            'tags' => ['Dark/Light', 'Tailwind'],
             'appearance' => 'mixed',
-            'accent' => 'Canlı mavi vurgu, zengin bölümler ve dark mode',
+            'accent' => 'Vivid blue accent, rich sections and dark mode',
         ],
         'pulse' => [
             'title' => 'Pulse',
-            'categories' => ['SaaS', 'Analitik'],
-            'tags' => ['Dashboard', 'Karanlık'],
+            'categories' => ['SaaS', 'Analytics'],
+            'tags' => ['Dashboard', 'Dark'],
             'appearance' => 'dark',
-            'accent' => 'Mor-cyan gradyan, dashboard görselli hero',
+            'accent' => 'Purple-cyan gradient, hero with dashboard imagery',
         ],
         'sprout' => [
             'title' => 'Sprout',
-            'categories' => ['Mobil Uygulama'],
-            'tags' => ['Parlak', 'Telefon mockup'],
+            'categories' => ['Mobile App'],
+            'tags' => ['Bright', 'Phone mockup'],
             'appearance' => 'light',
-            'accent' => 'Sıcak turuncu, CSS telefon mockup’ları',
+            'accent' => 'Warm orange, CSS phone mockups',
         ],
         'ember-olive' => [
             'title' => 'Ember & Olive',
-            'categories' => ['Restoran', 'Kafe'],
-            'tags' => ['Menü', 'Rezervasyon'],
+            'categories' => ['Restaurant', 'Cafe'],
+            'tags' => ['Menu', 'Reservation'],
             'appearance' => 'light',
-            'accent' => 'Kiremit tonları, menü ve rezervasyon',
+            'accent' => 'Terracotta tones, menu and reservation',
         ],
         'meridian' => [
             'title' => 'Meridian',
-            'categories' => ['Kurumsal', 'Danışmanlık'],
-            'tags' => ['Veri panolu', 'Lacivert'],
+            'categories' => ['Corporate', 'Consulting'],
+            'tags' => ['Data dashboard', 'Navy'],
             'appearance' => 'light',
-            'accent' => 'Lacivert, veri panolu kurumsal düzen',
+            'accent' => 'Navy, corporate layout with data panels',
         ],
         'volt' => [
             'title' => 'Volt',
-            'categories' => ['Spor', 'Fitness'],
+            'categories' => ['Sports', 'Fitness'],
             'tags' => ['Neon', 'BMI'],
             'appearance' => 'dark',
-            'accent' => 'Neon yeşil, enerjik gym tasarımı',
+            'accent' => 'Neon green, energetic gym design',
         ],
         'wildcard' => [
             'title' => 'Wildcard',
-            'categories' => ['Ajans', 'Kreatif'],
-            'tags' => ['Büyük tipografi', 'Kırmızı'],
+            'categories' => ['Agency', 'Creative'],
+            'tags' => ['Large typography', 'Red'],
             'appearance' => 'light',
-            'accent' => 'Büyük tipografi, kırmızı-turuncu vurgu',
+            'accent' => 'Large typography, red-orange accent',
         ],
         'iris' => [
             'title' => 'Iris',
-            'categories' => ['Blog', 'Kişisel'],
-            'tags' => ['Editoryal', 'Sıcak ton'],
+            'categories' => ['Blog', 'Personal'],
+            'tags' => ['Editorial', 'Warm tone'],
             'appearance' => 'mixed',
-            'accent' => 'Sıcak toprak tonları, dergi ritmi',
+            'accent' => 'Warm earth tones, magazine rhythm',
         ],
         'shift' => [
             'title' => 'SHIFT/26',
-            'categories' => ['Etkinlik', 'Konferans'],
-            'tags' => ['Program', 'Bilet'],
+            'categories' => ['Event', 'Conference'],
+            'tags' => ['Schedule', 'Tickets'],
             'appearance' => 'dark',
-            'accent' => 'Mor neon, etkinlik programı düzeni',
+            'accent' => 'Purple neon, event schedule layout',
         ],
         'amelia-james' => [
             'title' => 'Amelia & James',
-            'categories' => ['Düğün', 'Etkinlik'],
-            'tags' => ['Zarif', 'RSVP'],
+            'categories' => ['Wedding', 'Event'],
+            'tags' => ['Elegant', 'RSVP'],
             'appearance' => 'light',
-            'accent' => 'Adaçayı yeşili, romantik tipografi',
+            'accent' => 'Sage green, romantic typography',
         ],
         'mara-lind' => [
             'title' => 'Mara Lind',
-            'categories' => ['Portfolyo', 'Tasarım'],
-            'tags' => ['İllüstrasyon', 'Editoryal'],
+            'categories' => ['Portfolio', 'Design'],
+            'tags' => ['Illustration', 'Editorial'],
             'appearance' => 'light',
-            'accent' => 'Sıcak turuncu, editoryal portfolyo',
+            'accent' => 'Warm orange, editorial portfolio',
         ],
         'celestial' => [
             'title' => 'Celestial',
-            'categories' => ['SaaS', 'Yapay Zekâ'],
-            'tags' => ['Yıldız temalı', 'Canlı mor'],
+            'categories' => ['SaaS', 'AI'],
+            'tags' => ['Star themed', 'Vivid purple'],
             'appearance' => 'light',
-            'accent' => 'Yıldız temalı koyu hero, canlı mor vurgu',
+            'accent' => 'Star-themed dark hero, vivid purple accent',
         ],
         'lawgroup' => [
             'title' => 'Law Group',
-            'categories' => ['Hukuk', 'Kurumsal'],
-            'tags' => ['Lacivert', 'Güven'],
+            'categories' => ['Law', 'Corporate'],
+            'tags' => ['Navy', 'Trust'],
             'appearance' => 'light',
-            'accent' => 'Koyu lacivert, güven odaklı hukuk düzeni',
+            'accent' => 'Deep navy, trust-focused law layout',
         ],
         'saasai' => [
             'title' => 'SaaS AI',
-            'categories' => ['SaaS', 'Yapay Zekâ'],
-            'tags' => ['Gradyan', 'AI'],
+            'categories' => ['SaaS', 'AI'],
+            'tags' => ['Gradient', 'AI'],
             'appearance' => 'dark',
-            'accent' => 'Mor-mavi gradyan, yapay zekâ ürün vitrini',
+            'accent' => 'Purple-blue gradient, AI product showcase',
         ],
         'saasydark' => [
             'title' => 'SaaSy Dark',
             'categories' => ['SaaS'],
-            'tags' => ['Koyu', 'Minimal'],
+            'tags' => ['Dark', 'Minimal'],
             'appearance' => 'dark',
-            'accent' => 'Saf siyah, güçlü tipografi',
+            'accent' => 'Pure black, strong typography',
         ],
         'brickproperty' => [
             'title' => 'Brick Property',
-            'categories' => ['Emlak'],
-            'tags' => ['Portföy', 'Sıcak bakır'],
+            'categories' => ['Real estate'],
+            'tags' => ['Portfolio', 'Warm copper'],
             'appearance' => 'light',
-            'accent' => 'Sıcak bakır tonları, emlak vitrini',
+            'accent' => 'Warm copper tones, real estate showcase',
         ],
         'bistro' => [
             'title' => 'Bistro',
-            'categories' => ['Restoran'],
-            'tags' => ['Sıcak', 'Menü'],
+            'categories' => ['Restaurant'],
+            'tags' => ['Warm', 'Menu'],
             'appearance' => 'light',
-            'accent' => 'Krem zemin, iştah açan restoran düzeni',
+            'accent' => 'Cream background, appetising restaurant layout',
         ],
         'nutrio' => [
             'title' => 'Nutrio',
-            'categories' => ['Restoran', 'Yemek'],
-            'tags' => ['Sağlıklı', 'Taze'],
+            'categories' => ['Restaurant', 'Food'],
+            'tags' => ['Healthy', 'Fresh'],
             'appearance' => 'light',
-            'accent' => 'Taze yeşil, beslenme odaklı düzen',
+            'accent' => 'Fresh green, nutrition-focused layout',
         ],
         'jrdev' => [
             'title' => 'Jr Dev',
-            'categories' => ['Portfolyo', 'Geliştirici'],
-            'tags' => ['Karanlık', 'Kod'],
+            'categories' => ['Portfolio', 'Developer'],
+            'tags' => ['Dark', 'Code'],
             'appearance' => 'light',
-            'accent' => 'Koyu kod teması, cyan vurgu',
+            'accent' => 'Dark code theme, cyan accent',
         ],
         'project-africa' => [
             'title' => 'Project Africa',
-            'categories' => ['STK', 'Kurumsal'],
-            'tags' => ['Misyon', 'Bağış'],
+            'categories' => ['NGO', 'Corporate'],
+            'tags' => ['Mission', 'Donation'],
             'appearance' => 'light',
-            'accent' => 'Sıcak toprak tonları, bağış odaklı düzen',
+            'accent' => 'Warm earth tones, donation-focused layout',
         ],
         'chatorigin' => [
             'title' => 'Chat Origin',
-            'categories' => ['Yapay Zekâ', 'SaaS'],
-            'tags' => ['Sohbet', 'Koyu mor'],
+            'categories' => ['AI', 'SaaS'],
+            'tags' => ['Chat', 'Deep purple'],
             'appearance' => 'light',
-            'accent' => 'Koyu mor, sohbet ürünü vitrini',
+            'accent' => 'Deep purple, chat product showcase',
         ],
     ];
 
@@ -317,7 +317,7 @@ final class OfficialThemes
     public static function previewHtml(string $folder, array $config): string
     {
         $theme = self::find($folder, $config);
-        if ($theme === null) return '<!doctype html><meta charset="utf-8"><p>Tema bulunamadı</p>';
+        if ($theme === null) return '<!doctype html><meta charset="utf-8"><p>Theme not found</p>';
         $dir = self::examplesDir($config) . '/' . $folder;
         $manifest = json_decode((string)@file_get_contents($dir . '/theme.json'), true);
         if (!is_array($manifest)) $manifest = [];
@@ -338,7 +338,7 @@ final class OfficialThemes
         try {
             $html = $renderer->render($home);
         } catch (Throwable $e) {
-            return '<!doctype html><meta charset="utf-8"><p>Önizleme hazırlanamadı.</p>';
+            return '<!doctype html><meta charset="utf-8"><p>Preview could not be prepared.</p>';
         }
         // Onizleme statik calisir: JS yok, form gonderimi yok.
         $html = preg_replace('~<script\b[^>]*>.*?</script>~is', '', $html) ?? $html;
@@ -388,15 +388,15 @@ final class OfficialThemes
         $covers = $coverMap[$folder] ?? [];
         $dir = self::examplesDir($config) . '/' . $folder;
         $titles = [
-            'Yeni bir başlangıç için sade bir yayın rehberi',
-            'İçerik, tasarım ve hızı aynı masada buluşturmak',
-            'Küçük bir ekiple sürdürülebilir dijital ürün üretmek',
+            'A simple publishing guide for a fresh start',
+            'Bringing content, design and speed to the same table',
+            'Building sustainable digital products with a small team',
         ];
-        $cats = ['Rehber', 'Tasarım', 'Üretim'];
+        $cats = ['Guides', 'Design', 'Production'];
         $bodies = [
-            '<p>İyi bir yayın deneyimi, okurun ne aradığını bulmasını kolaylaştıran sade bir düzenle başlar. Başlık, kapak ve okuma ritmi birlikte çalıştığında içerik kendini gösterir.</p><h2>Önce okurun yolculuğu</h2><p>Her sayfanın tek bir amacı olmalı: okuru bir sonraki adıma götürmek. Net başlıklar, kısa paragraflar ve görsel nefes alanları bunu mümkün kılar.</p><blockquote>İyi tasarım, içeriğin önüne geçmeden ona eşlik edendir.</blockquote><p>Yayınladıktan sonra ölçmek, tahmin etmekten her zaman daha öğreticidir.</p>',
-            '<p>Tasarım ve mühendislik aynı hedefe baktığında ortaya hızlı, erişilebilir ve ölçeklenebilir işler çıkar. İyi bir tema bu dengeyi görünmez biçimde kurar.</p><h2>Tek bir tasarım dili</h2><p>Renk, tipografi ve boşluklar tutarlı olduğunda yeni sayfalar eklemek dakikalar alır. İçerik ekibi de tasarım ekibinin hızına yetişir.</p><ul><li>Net bir ızgara sistemi</li><li>Okunabilir tipografi</li><li>Hızlı yüklenen görseller</li></ul><p>Sonuçta ortaya çıkan site hem güven verir hem de yönetmesi kolay olur.</p>',
-            '<p>Her proje birkaç küçük kararın toplamıdır. Doğru soruları sormak, doğru çözümü bulmaktan daha uzun sürebilir; ama sonunda işi sağlam kılan da budur.</p><h2>Yayın sonrası</h2><p>Site yayına girdiğinde iş bitmez. Ziyaretçi davranışını izlemek, geri bildirim toplamak ve içeriği düzenli güncellemek gerekir.</p><blockquote>İyi ürünler yayınlandıktan sonra olgunlaşır.</blockquote><p>Doğru araçlarla bu döngü keyifli bir alışkanlığa dönüşür.</p>',
+            '<p>A good publishing experience starts with a simple layout that helps the reader find what they are looking for. When the headline, cover image and reading rhythm work together, the content speaks for itself.</p><h2>The reader journey first</h2><p>Every page should have a single purpose: move the reader to the next step. Clear headings, short paragraphs and visual breathing space make that possible.</p><blockquote>Good design accompanies the content without getting in its way.</blockquote><p>Measuring after publishing is always more instructive than guessing.</p>',
+            '<p>When design and engineering aim at the same goal, fast, accessible and scalable work comes out. A good theme builds this balance invisibly.</p><h2>One design language</h2><p>When colour, typography and spacing stay consistent, adding new pages takes minutes. The content team keeps up with the design team.</p><ul><li>A clear grid system</li><li>Readable typography</li><li>Fast-loading images</li></ul><p>The resulting site both builds trust and is easy to manage.</p>',
+            '<p>Every project is the sum of a few small decisions. Asking the right questions can take longer than finding the right solution — but that is what makes the work solid in the end.</p><h2>After launch</h2><p>The work does not end when the site goes live. Watch visitor behaviour, collect feedback and update content regularly.</p><blockquote>Good products mature after launch.</blockquote><p>With the right tools this loop turns into a pleasant habit.</p>',
         ];
         $posts = [];
         for ($i = 0; $i < 3; $i++) {
@@ -404,11 +404,11 @@ final class OfficialThemes
             if (isset($covers[$i]) && is_file($dir . '/' . $covers[$i])) $cover = self::assetUrl($folder, $covers[$i]);
             $ts = strtotime('-' . ($i * 4 + 1) . ' days');
             $posts[] = [
-                'id' => $i + 1, 'slug' => 'ornek-yazi-' . ($i + 1),
-                'title' => $titles[$i], 'descr' => 'Örnek yazı açıklaması ' . ($i + 1), 'description' => 'Örnek yazı açıklaması ' . ($i + 1),
-                'summary' => 'Örnek özet ' . ($i + 1), 'category' => $cats[$i],
+                'id' => $i + 1, 'slug' => 'sample-post-' . ($i + 1),
+                'title' => $titles[$i], 'descr' => 'Sample post description ' . ($i + 1), 'description' => 'Sample post description ' . ($i + 1),
+                'summary' => 'Sample summary ' . ($i + 1), 'category' => $cats[$i],
                 'cover_image' => $cover, 'cover_alt' => $titles[$i],
-                'url' => $domain . '/notlar/ornek-yazi-' . ($i + 1) . '.html',
+                'url' => $domain . '/notes/sample-post-' . ($i + 1) . '.html',
                 'body' => $bodies[$i], 'body_html' => $bodies[$i],
                 'faq' => [], 'faq_html' => '',
                 'json_ld' => '', 'published_at' => date('Y-m-d H:i:s', $ts),
@@ -420,25 +420,25 @@ final class OfficialThemes
         $brand = (string)($tokens['brand'] ?? '#1f2937');
         $siteName = 'HayOS';
         $site = [
-            'name' => $siteName, 'domain' => $domain, 'language' => 'tr',
-            'description' => 'Modern, hızlı ve yönetilebilir içerik sitesi',
+            'name' => $siteName, 'domain' => $domain, 'language' => 'en',
+            'description' => 'Modern, fast and manageable content site',
             'logo' => '', 'favicon' => '', 'theme_color' => $brand,
-            'author' => ['name' => 'HayOS Ekibi', 'bio' => '', 'avatar' => ''],
+            'author' => ['name' => 'HayOS Team', 'bio' => '', 'avatar' => ''],
             'ga_id' => '', 'social' => ['x' => '', 'linkedin' => '', 'instagram' => ''],
             'email' => '', 'phone' => '', 'location' => '',
-            'posts_path' => '/notlar', 'posts_url' => $domain . '/notlar',
+            'posts_path' => '/notes', 'posts_url' => $domain . '/notes',
         ];
         $page = [
             'title' => $theme['name'] . ' · ' . $siteName,
-            'h1' => $theme['name'], 'subtitle' => 'HayOS resmi tema',
+            'h1' => $theme['name'], 'subtitle' => 'Official HayOS theme',
             'description' => (string)$theme['description'],
-            'canonical' => $domain . '/', 'language' => 'tr',
+            'canonical' => $domain . '/', 'language' => 'en',
         ];
         $nav = [
-            ['label' => 'Ana Sayfa', 'url' => $domain . '/', 'is_active' => true],
-            ['label' => 'Yazılar', 'url' => $domain . '/notlar', 'is_active' => false],
-            ['label' => 'Hakkımızda', 'url' => $domain . '/hakkimizda', 'is_active' => false],
-            ['label' => 'İletişim', 'url' => $domain . '/iletisim', 'is_active' => false],
+            ['label' => 'Home', 'url' => $domain . '/', 'is_active' => true],
+            ['label' => 'Posts', 'url' => $domain . '/notes', 'is_active' => false],
+            ['label' => 'About', 'url' => $domain . '/about', 'is_active' => false],
+            ['label' => 'Contact', 'url' => $domain . '/contact', 'is_active' => false],
         ];
         return [
             'site' => $site, 'page' => $page, 'post' => $posts[0], 'posts' => $posts,
@@ -452,10 +452,10 @@ final class OfficialThemes
     /** Galeri onizlemesi icin resmi tema asset'lerini guvenli bicimde sunar. */
     public static function serveAsset(string $folder, string $path, array $config): void
     {
-        if (!in_array($folder, self::OFFICIAL, true)) { http_response_code(404); exit('Bulunamadı.'); }
+        if (!in_array($folder, self::OFFICIAL, true)) { http_response_code(404); exit('Not found.'); }
         $base = realpath(self::examplesDir($config) . '/' . $folder);
         $rel = self::normalizeRel($path);
-        if ($base === false || $rel === '' || str_contains($rel, '..')) { http_response_code(404); exit('Bulunamadı.'); }
+        if ($base === false || $rel === '' || str_contains($rel, '..')) { http_response_code(404); exit('Not found.'); }
         $ext = strtolower((string)pathinfo($rel, PATHINFO_EXTENSION));
         $types = [
             'css' => 'text/css; charset=utf-8', 'js' => 'text/javascript; charset=utf-8',
@@ -463,9 +463,9 @@ final class OfficialThemes
             'webp' => 'image/webp', 'gif' => 'image/gif', 'ico' => 'image/x-icon',
             'woff' => 'font/woff', 'woff2' => 'font/woff2',
         ];
-        if (!isset($types[$ext])) { http_response_code(404); exit('Bulunamadı.'); }
+        if (!isset($types[$ext])) { http_response_code(404); exit('Not found.'); }
         $real = realpath($base . '/' . $rel);
-        if ($real === false || !is_file($real) || !str_starts_with($real, $base . DIRECTORY_SEPARATOR)) { http_response_code(404); exit('Bulunamadı.'); }
+        if ($real === false || !is_file($real) || !str_starts_with($real, $base . DIRECTORY_SEPARATOR)) { http_response_code(404); exit('Not found.'); }
         header('Content-Type: ' . $types[$ext]);
         header('X-Content-Type-Options: nosniff');
         header('Access-Control-Allow-Origin: *');
@@ -494,7 +494,7 @@ final class OfficialThemes
     public static function install(PDO $pdo, array $config, string $folder): array
     {
         $theme = self::find($folder, $config);
-        if ($theme === null) return ['ok' => false, 'error' => 'not_found', 'message' => 'Resmi tema bulunamadı'];
+        if ($theme === null) return ['ok' => false, 'error' => 'not_found', 'message' => 'Official theme not found'];
         $slug = (string)$theme['slug'];
         $version = (string)$theme['version'];
         $repo = new ThemeRepository($pdo, (string)($config['paths']['themes_dir'] ?? dirname(__DIR__, 2) . '/storage/themes'));
@@ -502,12 +502,12 @@ final class OfficialThemes
         if ($existing) {
             return ['ok' => true, 'already_installed' => true, 'message' => 'Tema zaten kurulu', 'theme' => ['slug' => $slug, 'version' => $version, 'name' => $theme['name']]];
         }
-        if (!class_exists('ZipArchive')) return ['ok' => false, 'error' => 'zip_missing', 'message' => 'ZIP eklentisi bulunamadı'];
+        if (!class_exists('ZipArchive')) return ['ok' => false, 'error' => 'zip_missing', 'message' => 'ZIP extension not found'];
         $dir = self::examplesDir($config) . '/' . $folder;
         $zipPath = sys_get_temp_dir() . '/hayos-official-' . $slug . '-' . bin2hex(random_bytes(5)) . '.zip';
         $zip = new ZipArchive();
         if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-            return ['ok' => false, 'error' => 'zip_failed', 'message' => 'Tema paketi hazırlanamadı'];
+            return ['ok' => false, 'error' => 'zip_failed', 'message' => 'Theme package could not be prepared'];
         }
         $base = rtrim($dir, '/') . '/';
         $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST);
@@ -526,7 +526,7 @@ final class OfficialThemes
             $validator->cleanup();
             return [
                 'ok' => false, 'error' => 'validation_failed',
-                'message' => (string)($result['errors'][0]['message'] ?? 'Tema doğrulanamadı'),
+                'message' => (string)($result['errors'][0]['message'] ?? 'Theme could not be validated'),
                 'issues' => $result['errors'] ?? [],
             ];
         }
@@ -539,7 +539,7 @@ final class OfficialThemes
         $extractPath = (string)$result['extract_path'];
         if (is_dir($themeDir)) {
             $validator->cleanup();
-            return ['ok' => false, 'error' => 'theme_dir_exists', 'message' => 'Tema klasörü zaten var: ' . basename($themeDir)];
+            return ['ok' => false, 'error' => 'theme_dir_exists', 'message' => 'Theme folder already exists: ' . basename($themeDir)];
         }
         try {
             if (!@rename($extractPath, $themeDir)) {
@@ -564,13 +564,13 @@ final class OfficialThemes
             $validator->cleanup();
             return [
                 'ok' => true, 'already_installed' => false,
-                'message' => 'Tema kuruldu ve doğrulandı',
+                'message' => 'Theme installed and validated',
                 'theme' => ['slug' => $slug, 'version' => $version, 'name' => (string)$manifest['name'], 'warnings' => $result['warnings'] ?? []],
             ];
         } catch (Throwable $e) {
             if (is_dir($themeDir)) self::removeDir($themeDir);
             $validator->cleanup();
-            return ['ok' => false, 'error' => 'store_failed', 'message' => 'Tema kurulamadı: ' . $e->getMessage()];
+            return ['ok' => false, 'error' => 'store_failed', 'message' => 'Theme could not be installed: ' . $e->getMessage()];
         }
     }
 

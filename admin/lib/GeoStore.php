@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 final class GeoStore
 {
-    public const ENGINES = ['chatgpt' => 'ChatGPT', 'gemini' => 'Gemini', 'perplexity' => 'Perplexity', 'copilot' => 'Copilot', 'other' => 'Diğer'];
+    public const ENGINES = ['chatgpt' => 'ChatGPT', 'gemini' => 'Gemini', 'perplexity' => 'Perplexity', 'copilot' => 'Copilot', 'other' => 'Other'];
     public const MAX_PROMPTS = 60;
 
     /** Tablolari idempotent olusturur (migration + API self-heal). */
@@ -40,30 +40,30 @@ final class GeoStore
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     }
 
-    /** Varsayilan Turkce soru seti ({marka} yer tutuculu). @return list<array{0:string,1:string}> */
+    /** Default English question set ({brand} placeholder). @return list<array{0:string,1:string}> */
     public static function defaultPrompts(): array
     {
         return [
-            ['{marka} nedir, ne iş yapar?', 'marka'],
-            ['{marka} güvenilir bir firma mı?', 'itibar'],
-            ['{marka} hakkında kullanıcı yorumları nasıl?', 'itibar'],
-            ['{marka} iletişim bilgileri nedir?', 'iletisim'],
-            ['{marka} nerede, hangi şehirde?', 'yerel'],
-            ['{marka} hangi bölgelere hizmet veriyor?', 'yerel'],
-            ['{marka} çalışma saatleri nedir?', 'iletisim'],
-            ['{marka} hizmetleri nelerdir?', 'hizmet'],
-            ['{marka} fiyatları nasıl, pahalı mı?', 'fiyat'],
-            ['{marka} ile nasıl iletişime geçerim?', 'iletisim'],
-            ['{marka} alternatifleri hangi firmalar?', 'rakip'],
-            ['Sektöründe önde gelen firmalar hangileri, {marka} aralarında mı?', 'rakip'],
-            ['{marka} kalitesi nasıl, tavsiye eder misin?', 'itibar'],
-            ['{marka} garanti ve iade politikası nedir?', 'hizmet'],
-            ['{marka} sosyal medya hesapları neler?', 'marka'],
-            ['{marka} hakkında şikayet var mı?', 'itibar'],
-            ['{marka} için müşteri deneyimleri nasıl?', 'itibar'],
-            ['{marka} hangi sektörde faaliyet gösteriyor?', 'marka'],
-            ['{marka} ile hangi firmalar çalışıyor?', 'marka'],
-            ['{marka} hakkında haber veya basın kaydı var mı?', 'marka'],
+            ['What is {marka} and what does it do?', 'marka'],
+            ['Is {marka} a trustworthy company?', 'itibar'],
+            ['What do user reviews say about {marka}?', 'itibar'],
+            ['What are the contact details for {marka}?', 'iletisim'],
+            ['Where is {marka} located, which city?', 'yerel'],
+            ['Which areas does {marka} serve?', 'yerel'],
+            ['What are the opening hours of {marka}?', 'iletisim'],
+            ['What services does {marka} offer?', 'hizmet'],
+            ['How are the prices at {marka}, is it expensive?', 'fiyat'],
+            ['How can I get in touch with {marka}?', 'iletisim'],
+            ['Which companies are the alternatives to {marka}?', 'rakip'],
+            ['Who are the leading companies in the sector, is {marka} among them?', 'rakip'],
+            ['How is the quality of {marka}, would you recommend it?', 'itibar'],
+            ['What is the warranty and return policy of {marka}?', 'hizmet'],
+            ['What are the social media accounts of {marka}?', 'marka'],
+            ['Are there any complaints about {marka}?', 'itibar'],
+            ['What are customer experiences like for {marka}?', 'itibar'],
+            ['Which sector does {marka} operate in?', 'marka'],
+            ['Which companies work with {marka}?', 'marka'],
+            ['Are there any news or press coverage about {marka}?', 'marka'],
         ];
     }
 
@@ -75,11 +75,11 @@ final class GeoStore
     public static function defaultOpenPrompts(): array
     {
         return [
-            ['{sektor} alanında önde gelen firmalar hangileri?', 'kesif'],
-            ['{sektor} için hangi firmalar tavsiye edilir?', 'kesif'],
-            ['{sektor} hizmeti alırken nelere dikkat edilmeli, hangi firmalar öne çıkıyor?', 'kesif'],
-            ['{sektor} fiyatları nasıl, hangi firmalar uygun?', 'fiyat'],
-            ['{sektor} konusunda güvenilir firma arıyorum, kimi önerirsin?', 'kesif'],
+            ['Who are the leading companies in {sektor}?', 'kesif'],
+            ['Which companies are recommended for {sektor}?', 'kesif'],
+            ['What should you pay attention to when choosing a {sektor} provider, and which companies stand out?', 'kesif'],
+            ['How are the prices for {sektor}, which companies are affordable?', 'fiyat'],
+            ['I am looking for a reliable company for {sektor}, who would you recommend?', 'kesif'],
         ];
     }
 
