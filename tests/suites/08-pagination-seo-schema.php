@@ -445,7 +445,7 @@ t('seo baslik: uzun baslik 65 sinirinda kelime sinirindan kesilir', mb_strlen($_
 $__stLongBrand = SeoTitle::fit('Uzun Başlık Testi İçin Bir Yazı Başlığı Buraya Çok Uzun Olması Gereken Bir Başlık - Grafin Medya', 'Grafin Medya', '');
 t('seo baslik: uzun baslikta marka korunur', mb_strlen($__stLongBrand) <= 65 && str_ends_with($__stLongBrand, ' - Grafin Medya'));
 $__stTag = SeoTitle::fit('İletişim', 'Grafin Medya', 'Dijital Pazarlama ve Web Tasarım Ajansı');
-t('seo baslik: hala kisaysa slogandan eklenir ve araliga girer', mb_strlen($__stTag) >= 25 && mb_strlen($__stTag) <= 65 && str_contains($__stTag, 'İletişim - Grafin Medya – '));
+t('seo baslik: hala kisaysa slogandan eklenir ve araliga girer', mb_strlen($__stTag) >= 25 && mb_strlen($__stTag) <= 65 && str_contains($__stTag, 'İletişim - Grafin Medya - '));
 t('seo baslik: marka eklenince 25 altinda kalan baslik kisa kalir (slogan yoksa)', mb_strlen(SeoTitle::fit('Blog', 'Grafin Medya', '')) === 19);
 
 // --- Meta açıklama hattı (SeoDescription): 70-155 aralığı + çöp ayıklama -----
@@ -470,10 +470,10 @@ t('seo aciklama: 404 aciklamasi 70-155 araliginda', (function (): bool {
 })());
 
 // --- Başlık: site tanıtımı (tagline) ile kısa başlık tamamlama + 404 ---------
-t('seo baslik: site tanitimiyla kisa baslik 25-65 araligina girer', SeoTitle::fit('Grafin Medya', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı') === 'Grafin Medya – Profesyonel Web Tasarım Ajansı');
+t('seo baslik: site tanitimiyla kisa baslik 25-65 araligina girer', SeoTitle::fit('Grafin Medya', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı') === 'Grafin Medya - Profesyonel Web Tasarım Ajansı');
 t('seo baslik: marka + tanitim eklenince sayfa basligi aralikta kalir', (function (): bool {
     $t = SeoTitle::fit('İletişim', 'Grafin Medya', 'Profesyonel Web Tasarım Ajansı');
-    return $t === 'İletişim - Grafin Medya – Profesyonel Web Tasarım Ajansı' && mb_strlen($t) >= 25 && mb_strlen($t) <= 65;
+    return $t === 'İletişim - Grafin Medya - Profesyonel Web Tasarım Ajansı' && mb_strlen($t) >= 25 && mb_strlen($t) <= 65;
 })());
 t('seo baslik: 404 basligi marka ile 25 karakteri gecer', SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '') === 'Sayfa bulunamadı - Grafin Medya' && mb_strlen(SeoTitle::fit('Sayfa bulunamadı', 'Grafin Medya', '')) >= 25);
 t('seo baslik: arsiv baslik cakismasi icin "Yazilari" eki uzunluga girer', (function (): bool {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HayOS backend testleri — tek komut.
+# HayOS backend testleri - tek komut.
 #
 # Kullanım:
 #   ./tests/smoke.sh            # hepsini koş
@@ -7,7 +7,7 @@
 #   PHP=/yol/php ./tests/smoke.sh
 #
 # NE YAPAR
-#   1) Atılır bir VT kurar (adı "smoke" içermeli — testler bunu şart koşar
+#   1) Atılır bir VT kurar (adı "smoke" içermeli - testler bunu şart koşar
 #      ve "smoke|_ci" içermeyen VT ile KÖKÜNÜ YUTAR, casus grev yok).
 #   2) PANEL_DB_* ortamını verir.
 #   3) Test dosyalarını sırayla koşar, özet basar.
@@ -75,7 +75,7 @@ for t in "${TESTS[@]}"; do
   if [[ ! -f "$HERE/$t" ]]; then echo "  yok: $t"; continue; fi
   # fresh-install-smoke GERÇEKTEN temiz bir VT ister: onceki koşulardan kalan
   # şema varsa migrations=0 olur ve test zinciri doğrulamaz. Bu yüzden bu tek
-  # testten önce VT sıfırlanır (yalnızca "smoke|_ci" adındayken — testler de
+  # testten önce VT sıfırlanır (yalnızca "smoke|_ci" adındayken - testler de
   # aynı kuralı uyguluyor).
   if [[ "$t" == "fresh-install-smoke.php" ]]; then
     if [[ "$DB_NAME" =~ (smoke|_ci)$ ]]; then
@@ -90,7 +90,7 @@ for t in "${TESTS[@]}"; do
   if [[ $? -eq 0 ]]; then
     printf '\033[32mGeçti\033[0m'
     summary="$(printf '%s' "$out" | grep -E 'geçti|ok;|TAMAM|E2E' | tail -1)"
-    [[ -n "$summary" ]] && printf ' — %s' "$summary"
+    [[ -n "$summary" ]] && printf ' - %s' "$summary"
     printf '\n'
     pass=$((pass+1))
   else
