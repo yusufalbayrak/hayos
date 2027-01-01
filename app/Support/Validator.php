@@ -23,7 +23,7 @@ final class Validator
     }
 
     /**
-     * Giris alaninda kabul edilen deger: kullanici adi VEYA e-posta.
+     * Giris alaninda kabul edilen deger: kullanici adi VEYA eposta.
      * Form tek alanda ikisini de aldiği icin dogrulama da ikisini kabul eder.
      */
     public static function loginId(string $v): bool

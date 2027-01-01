@@ -52,7 +52,7 @@ final class PublicApi
                 || !Validator::text($message, 5000, 10)) {
                 self::respond($isJson, false, 'required', 422);
             }
-            $subject = mb_substr($need . ' - ' . $name, 0, 200);
+            $subject = mb_substr($need . ': ' . $name, 0, 200);
             // Randevu formundan gelen ek alanlar (opsiyonel): sirket, secilen tarih/saat.
             $company = mb_substr(trim((string)($input['company'] ?? '')), 0, 120);
             $datePref = mb_substr(trim((string)($input['date'] ?? '')), 0, 20);
@@ -133,7 +133,7 @@ Need: {$need}
                 || !Validator::text($note, 2000, 0)) {
                 self::respond($isJson, false, 'required', 422, 'appointment');
             }
-            $subject = mb_substr('Randevu Talebi - ' . $name, 0, 200);
+            $subject = mb_substr('Randevu Talebi: ' . $name, 0, 200);
             $text = 'Telefon: ' . $phone;
             if ($branch !== '') $text .= "
 Branch: " . $branch;
@@ -330,7 +330,7 @@ Branch: " . $branch;
     }
 
     /**
-     * Herkese acik salt-okunur v1: GET /api/v1/posts, /api/v1/pages.
+     * Herkese acik salt okunur v1: GET /api/v1/posts, /api/v1/pages.
      * Kimlik: Authorization: Bearer hayos_... (api_keys). Yalniz yayindakiler.
      * @param 'posts'|'pages' $resource
      */

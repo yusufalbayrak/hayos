@@ -6,7 +6,7 @@ namespace MiniCms\Services;
 use MiniCms\Support\Validator;
 use MiniCms\Security\RateLimit;
 
-// Bülten: çekirdek yalnızca yerel izin kaydı tutar (double opt-in hazır).
+// Bülten: çekirdek yalnızca yerel izin kaydı tutar (double opt in hazır).
 // Gönderim entegrasyonla yapılır: mailchimp | brevo | custom (webhook URL).
 final class NewsletterService
 {
@@ -30,9 +30,9 @@ final class NewsletterService
         $chk = $this->pdo->prepare('SELECT id, status FROM subscribers WHERE email = ? LIMIT 1');
         $chk->execute([$email]);
         $hit = $chk->fetch();
-        // Gercek double opt-in: onay e-postasi gonderilmeden "Kaydoldun" denmez.
+        // Gercek double opt in: onay epostasi gonderilmeden "Kaydoldun" denmez.
         // Su asamada yerel kayit + token uretilir; durum "Bekliyor" kalir.
-        // PII (e-posta) 3. taraf saglayiciya yalniz onay sonrasi aktarilir.
+        // PII (eposta) 3. taraf saglayiciya yalniz onay sonrasi aktarilir.
         // Enumeration onlemi: mevcut kayit da ayni cevapla doner (durum sizdirilmaz).
         if ($hit) return 'Bekliyor';
         // Token: tahmin edilemez (32 hex) + SHA-256 hashli saklama + 7 gun sure.
@@ -162,7 +162,7 @@ final class NewsletterService
         return false;
     }
 
-    // Double opt-in onay e-postasi. Saglayici yoksa PHP mail() denenir;
+    // Double opt in onay epostasi. Saglayici yoksa PHP mail() denenir;
     // basarisizlik loglanir ve durum "Bekliyor" kalir (yanlis "Kaydoldun" yok).
     private function sendConfirmMail(string $email, string $token): void
     {
@@ -185,8 +185,8 @@ final class NewsletterService
         $body = "Click the link to complete your signup:
 $link
 
-If you did not request this e-mail, ignore it.";
-        // Giden e-posta tek kapidan: SMTP ayarlari varsa SMTP, yoksa mail().
+If you did not request this email, ignore it.";
+        // Giden eposta tek kapidan: SMTP ayarlari varsa SMTP, yoksa mail().
         // Basarisizlikta RuntimeException('mail_failed') yukselir; cagiran durumu
         // "Bekliyor" birakir (yanlis "Kaydoldun" yok).
         \MiniCms\Services\Mailer::send($this->pdo, $email, $subject, $body);

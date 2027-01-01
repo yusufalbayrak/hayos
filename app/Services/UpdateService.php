@@ -101,7 +101,7 @@ final class UpdateService
      * ve dosya adindan surum okunamaz; once sadece $zipPath'e bakildigi icin
      * surum kontrolu (`isNewer`) HICCALISMIYORDU: eski surum geri yuklenebiliyor
      * ve "basarili" raporlaniyordu. Surum bildirilmezse guncelleme durdurulur
-     * (fail-closed) - geri yukleme korumasi olmadan yazmak daha kotudur.
+     * (fail closed) - geri yukleme korumasi olmadan yazmak daha kotudur.
      *
      * @return array{version:string,steps:list<string>}
      * @throws \RuntimeException adım adiyla (downloaded, verified, backed_up, extracted, migrated, published)
@@ -196,7 +196,7 @@ final class UpdateService
 
     /**
      * Feed release imzasini acik anahtarla dogrular. Acik anahtar gecersizse
-     * veya imza yoksa false (fail-closed).
+     * veya imza yoksa false (fail closed).
      * @param array<string,mixed> $r
      */
     public static function verifyRelease(array $r, string $publicKeyB64): bool

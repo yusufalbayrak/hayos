@@ -25,7 +25,7 @@ final class Log
             if (is_file($path) && filesize($path) > 2 * 1024 * 1024) {
                 self::rotate($logDir, $path);
             }
-            // Kişisel veri loga yazılmaz: e-posta ve parolaları maskele.
+            // Kişisel veri loga yazılmaz: eposta ve parolaları maskele.
             $line = date('c') . ' [' . $level . '] ' . self::scrub($msg);
             if ($ctx) $line .= ' ' . json_encode($ctx, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             @file_put_contents($path, $line . "\n", FILE_APPEND | LOCK_EX);

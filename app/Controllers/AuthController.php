@@ -41,7 +41,7 @@ final class AuthController
             return ['ok' => false, 'id' => 0, 'error' => 'locked', 'code' => 429];
         }
         try {
-            // Kullanici adi VEYA e-posta ile giris. E-posta NULL olabilir,
+            // Kullanici adi VEYA eposta ile giris. Eposta NULL olabilir,
             // o yuzden eslesme iki alanda tanimli; kullanici adinda "@" olamayacagi
             // icin iki kisisel kayit cakismaz.
             $stmt = $pdo->prepare('SELECT id, username, pass_hash, totp_secret, totp_required FROM admins WHERE username = ? OR email = ? LIMIT 1');

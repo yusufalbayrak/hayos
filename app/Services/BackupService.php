@@ -419,7 +419,7 @@ final class BackupService
      *
      * Once `tempnam(sys_get_temp_dir(), ...)` + `file_put_contents` +
      * `chmod(0600)` kullaniliyordu. Bu sirali yazma sirasinda dosya umask'e
-     * gore 0644 kalir ve TEK KIRACILI (multi-tenant) hostta baska bir yerel
+     * gore 0644 kalir ve TEK KIRACILI (multi tenant) hostta baska bir yerel
      * kullanici tarafindan okunabilir; ayrica exec() senkron oldugu icin
      * unlink geciktiginde parola surekli diskte durur.
      *

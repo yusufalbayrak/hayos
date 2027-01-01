@@ -13,7 +13,7 @@ final class Middleware
     public static function boot(): void
     {
         // Token bazli draft paylasim onizlemesi (/admin/preview.php) kimlik
-        // gerektirmez ve ziyaretci host'unda acilabilmelidir; admin-host esigini
+        // gerektirmez ve ziyaretci host'unda acilabilmelidir; admin host esigini
         // atlar (login girisleri gibi), ancak kendi HMAC dogrulamasini yapar.
         $path = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '');
         // Satici magazasinin herkese acik uclari site hostunda calisir.

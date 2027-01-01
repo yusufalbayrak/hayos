@@ -20,7 +20,7 @@ final class RateLimit
             return self::hitInner($pdo, $bucket, $ip, $key, $max, $windowSec);
         } catch (Throwable $e) {
             // Tablo yoksa (migration koşmamış kurulum) bir kez kurup tekrar dene.
-            // Diğer hatalarda fail-closed: saldırgan DB hatası tetikleyerek
+            // Diğer hatalarda fail closed: saldırgan DB hatası tetikleyerek
             // hız sınırını atlayamasın (kısa süreli PubMed kabul edilir).
             if (self::isMissingTable($e)) {
                 try {
@@ -34,7 +34,7 @@ final class RateLimit
                     return true;
                 }
             }
-            error_log('RateLimit hit failed (fail-closed): ' . $e->getMessage());
+            error_log('RateLimit hit failed (fail closed): ' . $e->getMessage());
             return false;
         }
     }

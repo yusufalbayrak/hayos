@@ -227,7 +227,7 @@ function requireAuth(): int
     // yeniden oturum açilmadan etkili olur (eski/yuksek rolde kalan oturum = yetki kalintisi).
     // Geçersiz/boş DB rolü -> oturumdaki ESKI role düşmez. Düşerse yorumun
     // vaat ettiği yetki iptali gerçekleşmez (rol kaldırma/iptal sessizce
-    // etkisiz kalır). Yetkisiz kalan tek deger '' -> Access::allows fail-closed.
+    // etkisiz kalır). Yetkisiz kalan tek deger '' -> Access::allows fail closed.
     $role = (string)($me['role'] ?? '');
     if (!in_array($role, ['admin', 'editor', 'author'], true)) $role = '';
     $_SESSION['admin_role'] = $role;
