@@ -1,7 +1,7 @@
 <?php
 // SEO kapisi + performans butcesi raporlari: en son yayinin sayfa sayfa
 // hata/uyari listeleri. Raporlar yayin aninda SeoGate / PerfGate tarafindan
-// storage/seo/*.json dosyalarina yazilir; bu uc yalnizca okur (read-only).
+// storage/seo/*.json dosyalarina yazilir; bu uc yalnizca okur (read only).
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 requireAuth();

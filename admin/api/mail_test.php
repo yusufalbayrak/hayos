@@ -1,5 +1,5 @@
 <?php
-// Test e-postasi: ayarlardaki SMTP/Mailer yapilandirmasi ile gonderim dener (admin only).
+// Test epostasi: ayarlardaki SMTP/Mailer yapilandirmasi ile gonderim dener (admin only).
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
@@ -9,12 +9,12 @@ $b = body();
 $to = trim((string)($b['to'] ?? ''));
 if (!\MiniCms\Support\Validator::email($to)) fail('email', 422);
 $subject = trim((string)($b['subject'] ?? ''));
-if ($subject === '') $subject = 'HayOS test e-mail';
+if ($subject === '') $subject = 'HayOS test email';
 if (mb_strlen($subject) > 200) fail('too_long', 422, ['field' => 'subject']);
 try {
-    \MiniCms\Services\Mailer::send($pdo, $to, $subject, "Test e-mail sent from the HayOS panel.
+    \MiniCms\Services\Mailer::send($pdo, $to, $subject, "Test email sent from the HayOS panel.
 
-Your e-mail settings work over SMTP.");
+Your email settings work over SMTP.");
 } catch (\InvalidArgumentException $e) {
     fail('email', 422);
 } catch (\Throwable $e) {

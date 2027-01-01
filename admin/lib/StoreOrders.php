@@ -111,7 +111,7 @@ final class StoreOrders
         foreach ((array)($catalog['items'] ?? []) as $it) if (($it['slug'] ?? '') === $slug) { $item = $it; break; }
         if ($item === null) throw new InvalidArgumentException('Package not found in the catalog: ' . $slug);
         $buyerEmail = strtolower(trim($buyerEmail));
-        if (!filter_var($buyerEmail, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid recipient e-mail.');
+        if (!filter_var($buyerEmail, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter a valid recipient email.');
         if (!isset(PaymentGateway::PROVIDERS[$provider])) throw new InvalidArgumentException('Payment provider is invalid.');
         if (empty($item['license_required']) && ($item['type'] ?? 'free') !== 'paid') throw new InvalidArgumentException('This package is free; no licence order is needed.');
         $amount = (int)($item['price_cents'] ?? 0);
@@ -220,7 +220,7 @@ final class StoreOrders
         return array_map(static fn(array $r): array => self::out($r, false, $pdo, $storageDir), $rows);
     }
 
-    /** @return list<array<string,mixed>> satici gorunumu (alici e-postasi maskeli) */
+    /** @return list<array<string,mixed>> satici gorunumu (alici epostasi maskeli) */
     public static function listForSeller(PDO $pdo, string $storageDir, string $sellerSlug, int $limit = 100): array
     {
         $st = $pdo->prepare('SELECT * FROM store_orders WHERE seller_slug = ? ORDER BY id DESC LIMIT ' . max(1, min(300, $limit)));

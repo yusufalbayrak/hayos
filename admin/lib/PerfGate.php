@@ -3,7 +3,7 @@
  * PerfGate - yayin aninda sayfa basina hiz butcesi olcumu.
  *
  * Katman 4 (HayOS SEO/GEO plani): her sayfa icin olculur ve raporlanir:
- *   - render-blocking CSS dosyasi sayisi (hedef <= 2)
+ *   - render blocking CSS dosyasi sayisi (hedef <= 2)
  *   - toplam CSS (gzip, inline dahil) <= 50 KB
  *   - toplam JS (gzip) <= 30 KB
  *   - font dosyasi sayisi (CSS url() + preload) <= 4
@@ -101,13 +101,13 @@ final class PerfGate
 
         $head = preg_match('#<head[^>]*>(.*?)</head>#is', $html, $hm) ? $hm[1] : $html;
 
-        // --- Stil dosyalari (render-blocking sayimi) ---
+        // --- Stil dosyalari (render blocking sayimi) ---
         $cssFiles = [];
         $blockingKeys = [];
         if (preg_match_all('/<link\b[^>]*>/i', $head, $links)) {
             foreach ($links[0] as $tag) {
                 if (!preg_match('/\brel\s*=\s*["\']?[^"\'>]*stylesheet/i', $tag)) continue;
-                // media=print ya da disabled ise render-blocking degil.
+                // media=print ya da disabled ise render blocking degil.
                 if (preg_match('/\bmedia\s*=\s*["\']?print/i', $tag) || preg_match('/\bdisabled\b/i', $tag)) continue;
                 $href = self::attr($tag, 'href');
                 if ($href === '') continue;
@@ -221,7 +221,7 @@ final class PerfGate
         }
 
         // --- Esik karsilastirmalari ---
-        if ($blocking > $budget['css_files']) $warn('css_blocking', $blocking . ' render-blocking CSS files (target <= ' . $budget['css_files'] . ')');
+        if ($blocking > $budget['css_files']) $warn('css_blocking', $blocking . ' render blocking CSS files (target <= ' . $budget['css_files'] . ')');
         if ($cssKb > $budget['css_gzip_kb']) $warn('css_size', 'Total CSS ' . $cssKb . ' KB gzip (target <= ' . $budget['css_gzip_kb'] . ')');
         if ($jsKb > $budget['js_gzip_kb']) $warn('js_size', 'Total JS ' . $jsKb . ' KB gzip (target <= ' . $budget['js_gzip_kb'] . ')');
         if ($fontCount > $budget['fonts']) $warn('font_count', $fontCount . ' font files (target <= ' . $budget['fonts'] . ')');
@@ -275,7 +275,7 @@ final class PerfGate
 
     /**
      * Katı mod kararı: 'strict' degilse veya rapor temizse null; aksi halde
-     * yayini durduracak hata mesaji. Rapor yoksa fail-closed davranir.
+     * yayini durduracak hata mesaji. Rapor yoksa fail closed davranir.
      * @param array<string,mixed>|null $report
      */
     public static function strictBlock(?array $report, string $mode): ?string

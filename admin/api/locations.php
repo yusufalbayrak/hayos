@@ -53,7 +53,7 @@ foreach ($list as $row) {
     if ($lat !== '' && SchemaService::decimalInRange($lat, -90.0, 90.0) === null) fail('invalid_value', 422, ['field' => 'lat']);
     if ($lng !== '' && SchemaService::decimalInRange($lng, -180.0, 180.0) === null) fail('invalid_value', 422, ['field' => 'lng']);
     $email = trim((string)($row['email'] ?? ''));
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['message' => 'Invalid branch e-mail.']);
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) fail('email', 422, ['message' => 'Invalid branch email.']);
 
     $clean[] = [
         'name' => $name,

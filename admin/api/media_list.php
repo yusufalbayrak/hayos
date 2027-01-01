@@ -53,7 +53,7 @@ try {
     error_log('media_list brokenRefs: ' . $e->getMessage());
     fail('media_scan_failed', 500, ['message' => 'Broken reference scan failed (DB error); results may be incomplete.']);
 }
-// Aktif tema gorselleri (salt-okunur; secicide/yazida `assets/...` olarak kullanilir).
+// Aktif tema gorselleri (salt okunur; secicide/yazida `assets/...` olarak kullanilir).
 // Kutuphaneye aktarilmis olanlar listelenmez: ayni gorsel iki kez gorunmesin.
 // Eslesme degismez theme_path alaniyla yapilir (baslik duzenlense bile bozulmaz).
 $themeAssets = [];

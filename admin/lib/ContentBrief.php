@@ -162,7 +162,7 @@ final class ContentBrief
             'words' => 250,
             'h2' => [
                 'Kısa cevap (ilk 40-60 kelime, sorunun net yanıtı)',
-                mb_substr($subject, 0, 60) . ' - ayrıntılar ve gerekçe',
+                mb_substr($subject, 0, 60) . ': ayrıntılar ve gerekçe',
                 'Sık sorulan benzer sorular',
             ],
             'faq' => [$q],

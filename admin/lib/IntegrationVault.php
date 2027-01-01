@@ -88,8 +88,8 @@ final class IntegrationVault
                 ],
             ],
             'smtp' => [
-                'name' => 'SMTP / E-mail', 'category' => 'Communication',
-                'description' => 'SMTP server for form and system e-mails.',
+                'name' => 'SMTP / Email', 'category' => 'Communication',
+                'description' => 'SMTP server for form and system emails.',
                 'docs' => '',
                 'fields' => [
                     ['key' => 'host', 'label' => 'SMTP host', 'type' => 'text', 'required' => true, 'placeholder' => 'smtp.example.com'],
@@ -97,17 +97,17 @@ final class IntegrationVault
                     ['key' => 'encryption', 'label' => 'Encryption', 'type' => 'select', 'options' => ['tls', 'ssl', 'none'], 'required' => true],
                     ['key' => 'username', 'label' => 'Username', 'type' => 'text', 'required' => true],
                     ['key' => 'password', 'label' => 'Password', 'type' => 'secret', 'required' => true],
-                    ['key' => 'from_email', 'label' => 'Sender e-mail', 'type' => 'email', 'required' => true, 'placeholder' => 'no-reply@example.com'],
+                    ['key' => 'from_email', 'label' => 'Sender email', 'type' => 'email', 'required' => true, 'placeholder' => 'no-reply@example.com'],
                     ['key' => 'from_name', 'label' => 'Sender name', 'type' => 'text', 'required' => false],
                 ],
             ],
             'resend' => [
                 'name' => 'Resend', 'category' => 'Communication',
-                'description' => 'Transactional e-mail delivery via the Resend API.',
+                'description' => 'Transactional email delivery via the Resend API.',
                 'docs' => 'https://resend.com/docs',
                 'fields' => [
                     ['key' => 'api_key', 'label' => 'API key', 'type' => 'secret', 'required' => true, 'placeholder' => 're_...'],
-                    ['key' => 'from_email', 'label' => 'Sender e-mail', 'type' => 'email', 'required' => true],
+                    ['key' => 'from_email', 'label' => 'Sender email', 'type' => 'email', 'required' => true],
                 ],
             ],
             'telegram' => [
@@ -149,7 +149,7 @@ final class IntegrationVault
             ],
             'ai_visibility' => [
                 'name' => 'AI Visibility (GEO)', 'category' => 'SEO',
-                'description' => 'GEO auto-measurement: asks the question set to an OpenAI-compatible chat API endpoint and records whether the brand appeared.',
+                'description' => 'GEO auto-measurement: asks the question set to an OpenAI compatible chat API endpoint and records whether the brand appeared.',
                 'docs' => '',
                 'fields' => [
                     ['key' => 'base_url', 'label' => 'API URL', 'type' => 'url', 'required' => true, 'placeholder' => 'https://api.openai.com/v1', 'help' => '/chat/completions is appended to this address.'],
@@ -339,7 +339,7 @@ final class IntegrationVault
         if ($val === '') return null;
         switch ((string)$f['type']) {
             case 'email':
-                return filter_var($val, FILTER_VALIDATE_EMAIL) ? null : 'not a valid e-mail';
+                return filter_var($val, FILTER_VALIDATE_EMAIL) ? null : 'not a valid email';
             case 'url':
                 return filter_var($val, FILTER_VALIDATE_URL) ? null : 'not a valid URL';
             case 'select':
@@ -404,11 +404,11 @@ final class IntegrationVault
                 $port = $s('port');
                 if ($s('host') === '' || !preg_match('/^\d+$/', $port) || (int)$port < 1 || (int)$port > 65535) return [false, 'SMTP host and a valid port are required.'];
                 if (!in_array($s('encryption'), ['tls', 'ssl', 'none'], true)) return [false, 'Encryption must be tls/ssl/none.'];
-                if (!filter_var($s('from_email'), FILTER_VALIDATE_EMAIL)) return [false, 'Sender e-mail is invalid.'];
+                if (!filter_var($s('from_email'), FILTER_VALIDATE_EMAIL)) return [false, 'Sender email is invalid.'];
                 return [true, 'SMTP settings are valid in format (' . $s('host') . ':' . $port . ').'];
             case 'resend':
                 if (!str_starts_with($s('api_key'), 're_') || mb_strlen($s('api_key')) < 12) return [false, 'Resend key must start with re_.'];
-                if (!filter_var($s('from_email'), FILTER_VALIDATE_EMAIL)) return [false, 'Sender e-mail is invalid.'];
+                if (!filter_var($s('from_email'), FILTER_VALIDATE_EMAIL)) return [false, 'Sender email is invalid.'];
                 return [true, 'Resend details are valid in format.'];
             case 'telegram':
                 if (!preg_match('/^\d+:[A-Za-z0-9_-]{20,}$/', $s('bot_token'))) return [false, 'Bot token must look like 123456:ABC...'];

@@ -23,7 +23,7 @@ final class CssUsage
     private const DYNAMIC_PSEUDO = [
         'hover', 'focus', 'active', 'visited', 'link', 'any-link', 'checked', 'disabled',
         'enabled', 'target', 'focus-within', 'focus-visible', 'placeholder-shown', 'valid',
-        'invalid', 'required', 'optional', 'read-only', 'read-write', 'indeterminate',
+        'invalid', 'required', 'optional', 'read only', 'read-write', 'indeterminate',
         'default', 'autofill', 'open', 'user-invalid', 'user-valid', 'in-range', 'out-of-range',
     ];
 

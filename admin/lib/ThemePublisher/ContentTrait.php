@@ -493,7 +493,7 @@ trait ThemePublisherContentTrait
         if ($title === '') return $html;
         $siteName = trim((string)$this->siteSetting('site_name'));
         if ($siteName !== '') {
-            foreach ([' - ', '  ', ' | '] as $sep) {
+            foreach ([' | ', ' · ', '  '] as $sep) {
                 $suf = $sep . $siteName;
                 if (mb_strlen($title) > mb_strlen($suf) && mb_substr($title, -mb_strlen($suf)) === $suf) {
                     $title = rtrim(mb_substr($title, 0, -mb_strlen($suf)));

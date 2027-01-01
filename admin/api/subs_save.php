@@ -1,5 +1,5 @@
 <?php
-// Abone ekle/guncelle. E-posta benzersizdir. SaaS kalintisi role/plan/bill YOK.
+// Abone ekle/guncelle. Eposta benzersizdir. SaaS kalintisi role/plan/bill YOK.
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 requireRole('editor');

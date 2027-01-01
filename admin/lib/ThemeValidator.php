@@ -131,7 +131,7 @@ class ThemeValidator
     // Izinli harici hostlar: Google Fonts (validator + yayin CSP allowlist'i).
     const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
-    // Uzak dosya yerellestirme (auto-vendor) sinirlari.
+    // Uzak dosya yerellestirme (auto vendor) sinirlari.
     const VENDOR_MAX_BYTES = 2 * 1024 * 1024;   // tek dosya 2 MB
     const VENDOR_MAX_TOTAL = 10 * 1024 * 1024;  // toplam 10 MB
     const VENDOR_TIMEOUT = 10;                  // saniye

@@ -19,7 +19,7 @@ final class GeoAudit
     /** Sorun kodu => [panel etiketi, puan dususu]. Site seviyesi kodlar '-s' degil, ayri listede. */
     public const ISSUE_LABELS = [
         'no_faq' => ['No FAQ structure (FAQPage schema or question headings)', 15],
-        'no_answer_first' => ['No answer-first paragraph (short direct answer)', 12],
+        'no_answer_first' => ['No answer first paragraph (short direct answer)', 12],
         'no_structured_data' => ['No structured data (JSON-LD)', 10],
         'no_entity' => ['No organisation/person entity schema (Organization, LocalBusiness, Person)', 8],
         'no_data' => ['No numeric/historical evidence (number, year, ratio)', 10],

@@ -1,6 +1,6 @@
 <?php
 /**
- * AIThemeAdaptor - Tek-dosya AI temasini gecerli bir HayOS paketine donusturur.
+ * AIThemeAdaptor - Tek dosya AI temasini gecerli bir HayOS paketine donusturur.
  *
  * Girdi: tek bir .html dosyasi (AI tarafindan uretilmis tam statik sayfa).
  * Cikti: gecerli HayOS tema paketi dizini:
@@ -181,7 +181,7 @@ class AIThemeAdaptor
             'slug' => $slug,
             'version' => '1.0.0',
             'author' => '',
-            'description' => 'Adapted from an AI single-file theme.',
+            'description' => 'Adapted from an AI single file theme.',
             'engine' => 'mustache',
             'templates' => $templateOrder,
             'blocks' => $blocksMap,
@@ -245,7 +245,7 @@ class AIThemeAdaptor
             }
             $role = $this->roleOf($node);
             // Thema form kurali: sablon formlari yalnizca
-            // method=post action=/api/contact kullanabilir. AI tek-dosya
+            // method=post action=/api/contact kullanabilir. AI tek dosya
             // temalarinin relative .html action'lari validator'den gelir
             // (XSS_RISK); adaptor cikisini her zaman gecerli uca baglar.
             if ($tag === 'form' || $role === 'contact') {

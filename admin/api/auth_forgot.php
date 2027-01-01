@@ -29,7 +29,7 @@ if (!empty($row)) {
     $token = bin2hex(random_bytes(32));
     $pdo->prepare('INSERT INTO password_resets (admin_id, token_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR))')
         ->execute([(int)$row['id'], hash('sha256', $token)]);
-    // Jeton once kullanicinin kendi e-postasina gider; yoksa settings.email
+    // Jeton once kullanicinin kendi epostasina gider; yoksa settings.email
     // bildirim adresine bilgi duser; hicbiri yoksa sessiz basari.
     try {
         $direct = (string)($row['email'] ?? '');

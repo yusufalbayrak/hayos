@@ -76,7 +76,7 @@ if ($method === 'POST') {
         $enabled = !empty($b['enabled']);
         $pdo->prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)')
             ->execute(['geo_auto_weekly', $enabled ? '1' : '0']);
-        // Ilk acilista hicbir kanal secilmemisse ikisi birden (Telegram + e-posta)
+        // Ilk acilista hicbir kanal secilmemisse ikisi birden (Telegram + eposta)
         // varsayilan olur; kullanici sonra tek tek kapatabilir.
         if ($enabled) {
             require_once __DIR__ . '/../lib/GeoNotify.php';
@@ -125,7 +125,7 @@ if ($method === 'POST') {
         out(['ok' => true, 'providers' => GeoProviders::list($pdo)]);
     }
     if ($action === 'auto_notify') {
-        // Haftalik ozet bildirimi kanallari (Telegram / e-posta).
+        // Haftalik ozet bildirimi kanallari (Telegram / eposta).
         require_once __DIR__ . '/../lib/GeoNotify.php';
         $ch = GeoNotify::saveChannels($pdo, $b);
         audit('geo.auto_notify', ($ch['telegram'] ? 'telegram ' : '') . ($ch['email'] ? 'email' : ''));
@@ -204,7 +204,7 @@ if ($method === 'POST') {
         if (empty($res['ok']) && ($res['error'] ?? '') === 'not_configured') {
             fail('not_configured', 409, ['message' => 'AI Visibility integration is not configured (Integrations → AI Visibility (GEO)).']);
         }
-        if (empty($res['ok'])) fail('auto_run_failed', 422, ['message' => 'Auto-measurement could not be started: ' . (string)($res['error'] ?? 'bilinmeyen')]);
+        if (empty($res['ok'])) fail('auto_run_failed', 422, ['message' => 'Auto measurement could not be started: ' . (string)($res['error'] ?? 'bilinmeyen')]);
         audit('geo_auto_run', 'asked=' . (int)$res['asked'] . ' mentioned=' . (int)$res['mentioned'] . ' period=' . (string)$res['period']);
         out(array_merge(['ok' => true], $res));
     }

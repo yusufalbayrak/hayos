@@ -19,7 +19,7 @@ require_once dirname(__DIR__) . '/app/Security/ThemePolicy.php';
 // gelistirme testleri icin HTTP serbest kalir.
 // AYNI KURULUMDAKI DIGER KAPILAR: install.php bootstrap.php YUKLEMEZ
 // (kimliksiz calisabilmesi icin), dolayisiyla Middleware::boot()'un
-// admin-host siniri burada hic uygulanmiyordu. MINICMS_ADMIN_HOST ayarli bir
+// admin host siniri burada hic uygulanmiyordu. MINICMS_ADMIN_HOST ayarli bir
 // kurulumda kurucu site host'undan da acilabiliyordu. Politika tek kaynaktan
 // gelsin diye ayni kontrol burada da yapilir. Loopback her zaman gecer (gelistirme).
 $__loopback = \MiniCms\Http\Request::isLoopback();
@@ -141,7 +141,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             foreach ([
                 'Site adı' => $siteName, 'Yazar adı' => $authorName,
                 'Sunucu' => $host, 'Veritabanı adı' => $name, 'Kullanıcı' => $user,
-                'Yönetici kullanıcı adı' => $auser, 'Yönetici e-postası' => $aemail,
+                'Yönetici kullanıcı adı' => $auser, 'Yönetici epostası' => $aemail,
                 'Yönetici parolası' => $apass,
             ] as $__lbl => $__val) {
                 if ($__val === '') { $err = $__lbl . ' zorunlu.'; break; }
@@ -164,11 +164,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if ($err === '' && mb_strlen($apass) < 12) {
                 $err = 'Yönetici parolası en az 12 karakter olmalı (şu an ' . mb_strlen($apass) . ' karakter).';
             }
-            // E-posta: sifre sifirlama akisi (auth_forgot.php) yoneticinin
-            // e-postasina bakiyor. E-posta yoksa "Sifremi unuttum" sessizce
+            // Eposta: sifre sifirlama akisi (auth_forgot.php) yoneticinin
+            // epostasina bakiyor. Eposta yoksa "Sifremi unuttum" sessizce
             // calismaz, bu yuzden kurulumda zorunlu.
             if ($err === '' && !filter_var($aemail, FILTER_VALIDATE_EMAIL)) {
-                $err = 'Yönetici e-postası geçerli bir adres olmalı (örnek: ornek@site.com).';
+                $err = 'Yönetici epostası geçerli bir adres olmalı (örnek: ornek@site.com).';
             }
         }
         // Dogrulama temizse kurulumu yap.
@@ -393,7 +393,7 @@ input:not(:placeholder-shown):invalid ~ .field-hint{display:block}
 </details>
 <h2>Yönetici</h2>
 <label>Kullanıcı adı <span class="req">*</span><input name="auser" value="<?= $__old('auser') ?>" placeholder="yonetici" pattern="[a-z0-9_]{3,32}" title="3-32 karakter; küçük harf, rakam ve alt çizgi." required><span class="field-hint">3-32 karakter; yalnızca küçük harf, rakam ve alt çizgi.</span></label>
-<label>E-posta <span class="req">*</span><input name="aemail" type="email" value="<?= $__old('aemail') ?>" placeholder="ornek@site.com" required></label>
+<label>Eposta <span class="req">*</span><input name="aemail" type="email" value="<?= $__old('aemail') ?>" placeholder="ornek@site.com" required></label>
 <label>Parola (en az 12 karakter) <span class="req">*</span><input name="apass" type="password" minlength="12" placeholder="En az 12 karakter" required><span class="field-hint">Parola en az 12 karakter olmalı.</span></label>
 <h2>Ortam</h2>
 <?php if ($blockers === []): ?>

@@ -16,7 +16,7 @@
 - Zamanlanmis yayin yalnızca cron ile çalışır: `* * * * * php /YOL/admin/lib/publish-due.php`
 - Site uretimi otomatik: yayin/durum/silme sonrasi `notlar.html`, `index.html`,
   `article-*.html`, `sitemap.xml` yeniden yazilir.
-- Iletisim formu panelde talep acar. Paneldeki not alani e-posta gondermez; yalnizca dahili not tutar.
+- Iletisim formu panelde talep acar. Paneldeki not alani eposta gondermez; yalnizca dahili not tutar.
 
 ## Operasyon
 - Test: `sh admin/test.sh`. Kimlikli test icin `PANEL_TEST_USER` ve `PANEL_TEST_PASS` ortam degiskenlerini ver.

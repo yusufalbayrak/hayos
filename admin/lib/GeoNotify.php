@@ -1,11 +1,11 @@
 <?php
 /**
- * GeoNotify - haftalik GEO olcum ozetini Telegram ve/veya e-posta ile bildirir.
+ * GeoNotify - haftalik GEO olcum ozetini Telegram ve/veya eposta ile bildirir.
  *
  * Ayarlar: settings.geo_auto_notify = "telegram,email" (bos = kapali).
  * Telegram: entegrasyon kasasindaki `telegram` (bot_token, chat_id) ile
  *   Bot API sendMessage cagrisi (curl, 10 sn).
- * E-posta: settings.email -> yoksa admin rolu e-postasi; Mailer::send ile
+ * Eposta: settings.email -> yoksa admin rolu epostasi; Mailer::send ile
  *   (SMTP/Resend yapilandirmasi kullanilir).
  * Hatalar akisi bozmaz; kanal -> sonuc ("ok" | kisa hata) haritasi doner.
  */
@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 final class GeoNotify
 {
-    public const CHANNELS = ['telegram' => 'Telegram', 'email' => 'E-posta'];
+    public const CHANNELS = ['telegram' => 'Telegram', 'email' => 'Eposta'];
 
     /** @return array{telegram:bool,email:bool} */
     public static function channels(PDO $pdo): array

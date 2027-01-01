@@ -45,7 +45,7 @@ if ($action === 'subscribe') {
         fail($e->getMessage() === 'email' ? 'email' : 'store', $e->getMessage() === 'email' ? 422 : 500);
     }
     // Onay gonderilmeden "Kaydoldun" denmez; dogru durum her zaman doner.
-    out(['ok' => true, 'state' => $state, 'message' => 'Confirmation e-mail sent. Please verify your e-mail.'], 201);
+    out(['ok' => true, 'state' => $state, 'message' => 'Confirmation email sent. Please verify your email.'], 201);
 }
 if ($action === 'confirm' || $action === 'unsubscribe') {
     $token = (string)($_GET['token'] ?? '');

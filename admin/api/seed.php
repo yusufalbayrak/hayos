@@ -21,7 +21,7 @@ foreach ($demo as $d) {
     $body = '<p>' . $d[3] . ' This text alone does not meet the 200-word rule; check the SEO panel for publishing rules.</p>';
     $ins->execute([
         'slug' => $d[0], 'file' => $d[0] . '.html', 'title' => $d[1],
-        'descr' => mb_substr($d[1] . ' - demo description text, visible in search results.', 0, 160),
+        'descr' => mb_substr($d[1] . ': demo description text, visible in search results.', 0, 160),
         'cat' => $d[2], 'ozet' => $d[3], 'body' => $body,
     ]);
 }

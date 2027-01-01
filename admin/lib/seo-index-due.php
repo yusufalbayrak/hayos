@@ -95,7 +95,7 @@ function hayos_seo_index_schedule(PDO $pdo, int $intervalHours = 24): array
 }
 
 if ((php_sapi_name() === 'cli' || php_sapi_name() === 'phpdbg') && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === realpath(__FILE__)) {
-    // CLI'de HTTP_HOST yoktur; bootstrap'taki admin-host esigini asmak icin
+    // CLI'de HTTP_HOST yoktur; bootstrap'taki admin host esigini asmak icin
     // .env'deki MINICMS_ADMIN_HOST degerini kullan.
     if (empty($_SERVER['HTTP_HOST'])) {
         $envHost = '';

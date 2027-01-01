@@ -51,7 +51,7 @@ function hayos_geo_probe_due(PDO $pdo, string $storageDir, ?int $nowTs = null, i
     if (empty($res['ok']) && ($res['error'] ?? '') === 'not_configured') {
         return ['ok' => false, 'ran' => false, 'reason' => 'not_configured'];
     }
-    // Ozet bildirimi: secili kanallar (telegram / e-posta) varsa gonderilir.
+    // Ozet bildirimi: secili kanallar (telegram / eposta) varsa gonderilir.
     $notify = [];
     try {
         require_once __DIR__ . '/GeoNotify.php';

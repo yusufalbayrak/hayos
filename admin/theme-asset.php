@@ -1,5 +1,5 @@
 <?php
-// Authenticated, read-only theme assets for sandboxed previews.
+// Authenticated, read only theme assets for sandboxed previews.
 declare(strict_types=1);
 
 require __DIR__ . '/../app/bootstrap.php';

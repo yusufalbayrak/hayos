@@ -9,7 +9,7 @@ if ((int)$pdo->query('SELECT COUNT(*) c FROM mails')->fetch()['c'] === 0) {
     $mails = [
         ['Murat K.', 'murat@ornek.com', 'Restoran için site teklifi', 'Merhaba, restoranım için site ve harita kaydı istiyorum. Fiyat alabilir miyim? Menü ve rezervasyon bölümü de olsun.', 'Gelen Kutusu', 1],
         ['Elif S.', 'elif@ornek.com', 'Reklamlar tıklanıyor ama satış yok', 'Meta reklamlarım tıklanıyor ama satış gelmiyor. Hesabı inceleyip ön görüşmede konuşabilir miyiz? Günlük bütçem 500 TL.', 'Gelen Kutusu', 1],
-        ['Hakan D.', 'hakan@ornek.com', 'Sepet terk oranı yüksek', 'E-ticaret sitemde sepet terk oranı %78. Otomasyon ve hatırlatma e-postası kuruyor musunuz?', 'Gelen Kutusu', 0],
+        ['Hakan D.', 'hakan@ornek.com', 'Sepet terk oranı yüksek', 'E-ticaret sitemde sepet terk oranı %78. Otomasyon ve hatırlatma epostası kuruyor musunuz?', 'Gelen Kutusu', 0],
         ['Bülten', 'sistem', 'Ağustos bülteni gönderildi', 'Ağustos bülteni 1.240 aboneye gönderildi. Açılma oranı %42, tıklama %9.', 'Gelen Kutusu', 0],
     ];
     $st = $pdo->prepare('INSERT INTO mails (sender_name, sender_email, subject, body, folder, unread) VALUES (?, ?, ?, ?, ?, ?)');

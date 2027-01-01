@@ -34,7 +34,7 @@ if (!isset($_FILES['theme_zip']) || $_FILES['theme_zip']['error'] !== UPLOAD_ERR
     exit;
 }
 
-/** @var string $tmpPath Girilecek paketin yolu (ZIP). Tek-dosya HTML'de gecici ZIP'e donusturulur. */
+/** @var string $tmpPath Girilecek paketin yolu (ZIP). Tek dosya HTML'de gecici ZIP'e donusturulur. */
 $tmpPath = $_FILES['theme_zip']['tmp_name'];
 $uploadName = (string)($_FILES['theme_zip']['name'] ?? '');
 
@@ -42,7 +42,7 @@ $uploadName = (string)($_FILES['theme_zip']['name'] ?? '');
 $finfo = new finfo(FILEINFO_MIME_TYPE);
 $mime = (string)$finfo->file($tmpPath);
 
-// Tek-dosya AI teması (HTML) mı? ZIP degilse ve text/html ise AIThemeAdaptor
+// Tek dosya AI teması (HTML) mı? ZIP degilse ve text/html ise AIThemeAdaptor
 // ile gecerli bir HayOS paketine cevir; uretim ZIP'i normal validator akisina
 // verilir. Adaptor ciktisi yine guvenilmez girdi sayilir (validator taranir).
 if ($mime !== 'application/zip' && $mime !== 'application/x-zip-compressed') {

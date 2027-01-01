@@ -148,14 +148,14 @@ if (is_array($themeCapture) && ($themeCapture['ok'] ?? false) && $sourceUrl !== 
             'report_dir' => (string)(($config['paths']['storage'] ?? (__DIR__ . '/../../storage')) . '/cache/visual-diff'),
         ]);
         if (($visualDiff['skipped'] ?? false) === true) {
-            $warnings[] = 'Pixel-diff atlandi: ' . (string)($visualDiff['error'] ?? 'no runner');
+            $warnings[] = 'Pixel diff atlandi: ' . (string)($visualDiff['error'] ?? 'no runner');
         } elseif (($visualDiff['pass'] ?? false) !== true) {
-            $warnings[] = 'Pixel-diff esigi asildi: %' . (string)($visualDiff['changed_pct'] ?? '?');
+            $warnings[] = 'Pixel diff esigi asildi: %' . (string)($visualDiff['changed_pct'] ?? '?');
         }
         audit('transfer_visual_diff', ($visualDiff['pass'] ?? false) ? 'pass' : 'fail/skip');
     } catch (Throwable $e) {
         $visualDiff = ['ok' => false, 'skipped' => true, 'error' => $e->getMessage()];
-        $warnings[] = 'Pixel-diff atlandi: ' . $e->getMessage();
+        $warnings[] = 'Pixel diff atlandi: ' . $e->getMessage();
     }
 }
 audit('transfer_import', json_encode(array_map(static function ($c) { return $c['insert'] ?? 0; }, $counts), JSON_UNESCAPED_UNICODE));

@@ -39,7 +39,7 @@ trait ThemePublisherPublishTrait
         // Tek hostta scriptli yayin sandbox'lidir (router CSP); ayri host
         // sarti kalkti. Uyarilar temanin script_warning alaninda tasinir.
         // Tema PHP'si sunucuda yurutulur (WordPress guven siniri: yukleyen
-        // admin'e guvenilir). Global kill-switch kapaliysa yayin durur.
+        // admin'e guvenilir). Global kill switch kapaliysa yayin durur.
         $phpWanted = !empty($manifest['php_enabled']);
         $phpAllowed = $phpWanted && ($this->config['features']['theme_php'] ?? false);
         if ($phpWanted && !$phpAllowed) {

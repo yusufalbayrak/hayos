@@ -5,7 +5,7 @@ declare(strict_types=1);
 trait ThemeValidatorVendorTrait
 {
     /**
-     * Uzak kaynak yerellestirme (auto-vendor). HTML/CSS/JS dosyalarindaki
+     * Uzak kaynak yerellestirme (auto vendor). HTML/CSS/JS dosyalarindaki
      * uzak script/style referanslarini indirir, tarar, assets/vendor/ altina
      * gomer ve URL'yi locale cevirir. Indirilemeyen -> hata.
      * @param list<string> $allFiles

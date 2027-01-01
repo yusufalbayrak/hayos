@@ -24,7 +24,7 @@ foreach ($demo as $d) {
     $body = '<p>' . $d[3] . ' Bu metin en az 200 kelime kuralını tek başına karşılamaz; yayın kurallarını görmek için SEO paneline bak.</p>';
     $ins->execute([
         'slug' => $d[0], 'file' => $d[0] . '.html', 'title' => $d[1],
-        'descr' => mb_substr($d[1] . ' - demo açıklama metni, arama sonucunda görünür.', 0, 160),
+        'descr' => mb_substr($d[1] . ': demo açıklama metni, arama sonucunda görünür.', 0, 160),
         'cat' => $d[2], 'ozet' => $d[3], 'body' => $body,
     ]);
 }

@@ -231,7 +231,7 @@ trait ThemePublisherRenderTrait
         // Sayfali yazi arsivinde (notlar-2.html ...) baslik sayfa 1'le ayni
         // kalmasin: " - Sayfa N" eklenir; h1 sayfa 1 basligi olarak kalir.
         $postsH1Title = $postsPageTitle;
-        if ($page > 1) $postsPageTitle .= ' - Sayfa ' . $page;
+        if ($page > 1) $postsPageTitle .= ' | Sayfa ' . $page;
         // Yazilar sayfasi aciklamasi bos kalirsa (site aciklamasi tanimsiz):
         // ilk yazilarin basliklarindan dogal bir aciklama uretilir, yoksa
         // aciklama sayfanin footer metninden geliyordu.
@@ -461,7 +461,7 @@ trait ThemePublisherRenderTrait
                 // sayar.
                 $catData['page']['json_ld'] = $this->postsIndexJsonLd(
                     $catData,
-                    $cname . ' - ' . $siteData['site']['name'],
+                    $cname . ' | ' . $siteData['site']['name'],
                     $catDescr,
                     $domain . '/' . $this->prettyPath($cfile)
                 );
@@ -485,8 +485,8 @@ trait ThemePublisherRenderTrait
                 foreach ($this->extraPageNumbers($cf) as $pn) {
                     $catPageData = $this->paginateData($catFull, $pn, $cfile, $domain);
                     // Sayfali kategori arsivinin title'i sayfa 1'le cakisir; " - Sayfa N" eklenir.
-                    $catPageData['page']['title'] = $this->fitSeoTitle($catTitle . ' - Sayfa ' . $pn, $siteData);
-                    $catPageData['page']['json_ld'] = $this->postsIndexJsonLd($catPageData, $cname . ' - ' . $siteData['site']['name'], (string)($catPageData['page']['description'] ?? $catDescr), (string)$catPageData['page']['canonical']);
+                    $catPageData['page']['title'] = $this->fitSeoTitle($catTitle . ' | Sayfa ' . $pn, $siteData);
+                    $catPageData['page']['json_ld'] = $this->postsIndexJsonLd($catPageData, $cname . ' | ' . $siteData['site']['name'], (string)($catPageData['page']['description'] ?? $catDescr), (string)$catPageData['page']['canonical']);
                     $this->renderer->setData($catPageData);
                     $catPageHtml = $this->prefixRelativeUrls($this->renderer->render($templates['posts']), '../');
                     $catPageHtml = $this->applyPageSeo($catPageHtml, ['no_index' => $catNoindex, 'og_image' => '', 'description' => $catDescr, 'url' => (string)($catPageData['page']['canonical'] ?? '')], (string)($catPageData['page']['json_ld'] ?? ''));

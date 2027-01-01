@@ -171,7 +171,7 @@ final class PluginManager
                 return mb_substr($s, 0, 500);
             case 'email':
                 $s = trim((string)$v);
-                if ($s !== '' && !filter_var($s, FILTER_VALIDATE_EMAIL)) { $err = 'gecerli e-posta degil'; return ''; }
+                if ($s !== '' && !filter_var($s, FILTER_VALIDATE_EMAIL)) { $err = 'gecerli eposta degil'; return ''; }
                 return mb_substr($s, 0, 200);
             case 'textarea':
                 return mb_substr(trim((string)$v), 0, 5000);

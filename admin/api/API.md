@@ -40,7 +40,7 @@ Ziyaretçi iletişim ucu admin API'sinden ayrıdır: `POST /api/contact`. JSON v
 ## İletişim talepleri
 - POST `/api/contact` {name,phone,email,need,message,website?} -> JSON için `{ok}`, HTML formu için güvenli yönlendirme (herkese açık, IP başına 5/saat)
 - GET `mails_list.php` -> {mails:[...]} (oturum gerekli)
-- POST `mails_note.php` {id,note} -> {ok} (yalnızca iç not; e-posta göndermez)
+- POST `mails_note.php` {id,note} -> {ok} (yalnızca iç not; eposta göndermez)
 - POST `mails_delete.php` {id} -> {id}
 
 ## Operasyon

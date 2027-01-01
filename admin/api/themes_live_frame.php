@@ -207,7 +207,7 @@ if ($method === 'POST') {
     // olarak gom. Asset ucu diskteki dosyayi sunar; kaydedilmemis CSS/JS
     // yalnizca bu yolla cerceveye girer. Sablon ve blok dosyalari ise
     // yukarida overlay ile dogrudan cozuldu.
-    // NOT: limit 20'den 60'a cikarildi; auto-vendor inline-*.js ureten temalar
+    // NOT: limit 20'den 60'a cikarildi; auto vendor inline-*.js ureten temalar
     // (or. 24 JS dosya) yoksa haksiz yere 422 yiyordu. Tek dosya 300 KB +
     // govde 1 MB sinirlari aynen durur (derinlik savunmasi).
     $html = $inlineDraftAssets($html, $clean);

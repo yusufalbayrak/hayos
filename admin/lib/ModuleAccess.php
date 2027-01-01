@@ -22,7 +22,7 @@ final class ModuleAccess
     /** Yalniz Commerce pakette acilan moduller. */
     private const COMMERCE_MODULES = ['store', 'sellers', 'store_moderation', 'payouts'];
 
-    /** Modul -> minimum rol. Bilinmeyen modul fail-closed: admin. */
+    /** Modul -> minimum rol. Bilinmeyen modul fail closed: admin. */
     private const MIN_ROLE = [
         'pages' => 'editor', 'posts' => 'author', 'categories' => 'editor', 'media' => 'editor',
         'subscribers' => 'editor', 'search' => 'author', 'analytics' => 'author', 'comments' => 'editor',

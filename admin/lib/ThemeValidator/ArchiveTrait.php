@@ -205,7 +205,7 @@ trait ThemeValidatorArchiveTrait
             }
         }
 
-        // 12. Uzak kaynak yerellestirme (auto-vendor): uzak script/style
+        // 12. Uzak kaynak yerellestirme (auto vendor): uzak script/style
         // indirilir, taranir, pakete gomulur, URL locale cevrilir.
         // Indirilemeyen -> hata; uzak img -> uyari (yayinda calisir).
         $this->localizeExternalResources($allFiles);

@@ -10,7 +10,7 @@ use MiniCms\Http\Request;
 use MiniCms\Security\RateLimit;
 
 if (Request::method() !== 'POST') fail('method', 405);
-// Login CSRF onlemi: POST govdesiyle form-based cross-site istekte tarayici
+// Login CSRF onlemi: POST govdesiyle form-based cross site istekte tarayici
 // Origin veya Referer gonderir. Eslesmeyen kaynak reddedilir (login, logout'un
 // aksine oturum-bagli CSRF token tasimaz).
 $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');

@@ -17,7 +17,7 @@ final class SeoTitle
 {
     public const MIN = 25;
     public const MAX = 65;
-    public const SEP = ' - ';
+    public const SEP = ' | ';
 
     public static function fit(string $title, string $siteName = '', string $tagline = ''): string
     {
@@ -55,10 +55,10 @@ final class SeoTitle
 
         // 3) Hâlâ kısa: slogan ekle (ör. "İletişim - Grafin Medya" 23 kalıyorsa)
         if (mb_strlen($title) < self::MIN && $tag !== '') {
-            $room = self::MAX - mb_strlen($title) - mb_strlen(' - ');
+            $room = self::MAX - mb_strlen($title) - mb_strlen(' | ');
             if ($room >= 6) {
                 $part = self::truncate($tag, $room);
-                if ($part !== '') $title .= ' - ' . $part;
+                if ($part !== '') $title .= ' | ' . $part;
             }
         }
         return $title;

@@ -103,7 +103,7 @@ function mm_translate_plain(string $text, string $lang): string {
             while (true) {
                 $attempt++;
                 $q = ['q' => $chTxt, 'langpair' => 'tr|' . $lang];
-                // MyMemory e-posta kimligiyle kota yukselir (sitenin kendi iletisim adresi).
+                // MyMemory eposta kimligiyle kota yukselir (sitenin kendi iletisim adresi).
                 if (!empty($GLOBALS['MM_DE']) && filter_var($GLOBALS['MM_DE'], FILTER_VALIDATE_EMAIL)) $q['de'] = $GLOBALS['MM_DE'];
                 $url = 'https://api.mymemory.translated.net/get?' . http_build_query($q);
                 curl_setopt($ch, CURLOPT_URL, $url);

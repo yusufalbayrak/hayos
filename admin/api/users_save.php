@@ -19,7 +19,7 @@ if ($password !== '' && (mb_strlen($password) < 12 || mb_strlen($password) > 200
 $ex = $pdo->prepare('SELECT id FROM admins WHERE username = ? LIMIT 1');
 $ex->execute([$username]);
 $row = $ex->fetch();
-// 043 oncesi sema: e-posta kolonu yoksa sessizce atlanir (migrate sonrasi dolar).
+// 043 oncesi sema: eposta kolonu yoksa sessizce atlanir (migrate sonrasi dolar).
 $hasEmail = true;
 try {
     $hasEmail = (bool)$pdo->query("SHOW COLUMNS FROM admins LIKE 'email'")->fetch();

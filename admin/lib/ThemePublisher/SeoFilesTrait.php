@@ -676,7 +676,7 @@ trait ThemePublisherSeoFilesTrait
 
         // CSS birleştirme: bir sayfadaki yerel stylesheet linkleri (ayni dizinde
         // ve media'si ekran/print disi degilse) LINK SIRASINI koruyarak tek
-        // dosyada toplanir. Amac: render-blocking stylesheet sayisini 2'nin
+        // dosyada toplanir. Amac: render blocking stylesheet sayisini 2'nin
         // altina indirmek (PerfGate css_files butcesi). Bundle dosyasi: varsa
         // assets/css/site.css, yoksa ilk linklenen dosya. Baska sayfada hala
         // linklenen dosyalar silinmez.
@@ -686,7 +686,7 @@ trait ThemePublisherSeoFilesTrait
         }
 
         // Bos CSS baglantisi: 0 baytlik (ya da dosyasi olmayan) stylesheet
-        // <link>'i tarayicida bosuna render-blocking istek. HTML'den dusur.
+        // <link>'i tarayicida bosuna render blocking istek. HTML'den dusur.
         foreach ($htmlDocs as $rel => $html) {
             if (!isset($htmlPaths[$rel])) continue;
             $newHtml = $html;
