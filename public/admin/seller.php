@@ -1,6 +1,6 @@
 <?php
-// Satici portali: e-posta + sifre ile giris; kendi urunleri, satislari ve
-// gelir ozetini gorur (alici e-postalari maskeli). Panelden bagimsiz durur;
+// Satici portali: eposta + sifre ile giris; kendi urunleri, satislari ve
+// gelir ozetini gorur (alici epostalari maskeli). Panelden bagimsiz durur;
 // hesaplar admin tarafindan "Saticilar" ekranindan olusturulur.
 declare(strict_types=1);
 
@@ -110,7 +110,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             $row = SellerManager::authenticate($pdo, (string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
             if ($row === null) {
-                $err = 'E-posta veya şifre hatalı ya da hesap askıya alınmış.';
+                $err = 'Eposta veya şifre hatalı ya da hesap askıya alınmış.';
             } else {
                 SellerManager::login((int)$row['id']);
                 header('Location: seller.php');
@@ -159,7 +159,7 @@ function sellerThemeGuide(): string
     <form method="post" action="seller.php">
       <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
       <input type="hidden" name="action" value="login">
-      <label>E-posta<input type="email" name="email" required autocomplete="username"></label>
+      <label>Eposta<input type="email" name="email" required autocomplete="username"></label>
       <label>Şifre<input type="password" name="password" required autocomplete="current-password"></label>
       <button type="submit">Giriş yap</button>
     </form>
