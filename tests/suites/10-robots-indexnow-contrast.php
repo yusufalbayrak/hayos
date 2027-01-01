@@ -31,9 +31,9 @@ t('indexnow: anahtar 32 karakter ve gecerli', strlen($__inKey) === 32 && IndexNo
 t('indexnow: gecersiz anahtar reddedilir', !IndexNow::isValidKey('kisa') && !IndexNow::isValidKey(str_repeat('a', 129)) && !IndexNow::isValidKey('bosluk var'));
 t('indexnow: host ayiklar', IndexNow::host('https://example.com:8443/yol?x=1') === 'example.com' && IndexNow::host('ornek.com') === 'ornek.com');
 t('indexnow: yerel/test alan adlari atlanir', !IndexNow::shouldPing('http://localhost:8090', true) && !IndexNow::shouldPing('x.test', true) && !IndexNow::shouldPing('site.example.com', true) && !IndexNow::shouldPing('127.0.0.1', true));
-t('indexnow: gercek alan adi ve ayar anahtari', IndexNow::shouldPing('https://example.com', true) === true && IndexNow::shouldPing('https://example.com', false) === false);
+t('indexnow: gercek alan adi ve ayar anahtari', IndexNow::shouldPing('https://ornek-site.com', true) === true && IndexNow::shouldPing('https://ornek-site.com', false) === false);
 putenv('HAYOS_INDEXNOW=0');
-t('indexnow: ortam anahtari kapatir', IndexNow::shouldPing('https://example.com', true) === false);
+t('indexnow: ortam anahtari kapatir', IndexNow::shouldPing('https://ornek-site.com', true) === false);
 putenv('HAYOS_INDEXNOW');
 $__inPay = IndexNow::payload('example.com', $__inKey, ['https://example.com/', 'https://example.com/', 'https://baska.com/x', 'http://example.com/a', 'ftp://example.com/b', '']);
 t('indexnow: govde temizlenir (host filtresi + tekilleştirme)', $__inPay['host'] === 'example.com' && $__inPay['keyLocation'] === 'https://example.com/' . $__inKey . '.txt' && $__inPay['urlList'] === ['https://example.com/', 'http://example.com/a']);
