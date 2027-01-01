@@ -1,14 +1,17 @@
+import { pt } from '@/lib/i18n'
+
 export type PageStatus = 'draft' | 'scheduled' | 'published' | 'archived'
 export type PagePurpose = 'normal' | 'home' | 'posts' | 'checkout' | 'privacy' | 'terms' | 'distance'
-export const PURPOSE_NOTE: Record<PagePurpose, string> = {
-  normal: 'Sıradan içerik sayfası.',
-  home: 'Alan adı kökünü temsil eder; yayında tek olur.',
-  posts: 'Yazı listesini temsil eder; yayında tek olur.',
-  checkout: 'Ödeme sayfası; yayında arama motoruna kapatılır (noindex).',
-  privacy: 'Gizlilik politikası metni; yayında tek olur.',
-  terms: 'Şartlar ve koşullar metni; yayında tek olur.',
-  distance: 'Mesafeli satış sözleşmesi; yayında tek olur.',
+const PURPOSE_KEY: Record<PagePurpose, string> = {
+  normal: 'purpose_normal',
+  home: 'purpose_home',
+  posts: 'purpose_posts',
+  checkout: 'purpose_checkout',
+  privacy: 'purpose_privacy',
+  terms: 'purpose_terms',
+  distance: 'purpose_distance',
 }
+export const purposeNote = (purpose: PagePurpose): string => pt(PURPOSE_KEY[purpose])
 export type PageDetail = {
   id: number; slug: string; title: string; short: string; body: string; status: string; template: string | null
   purpose?: string | null;

@@ -1,1 +1,0 @@
-function e(e){let t=new Date(e.endsWith(`Z`)||e.includes(`T`)?e:e.replace(` `,`T`)+`+03:00`);return Number.isNaN(t.getTime())?e:new Intl.DateTimeFormat(`tr-TR`,{dateStyle:`short`,timeStyle:`short`}).format(t)}export{e as t};

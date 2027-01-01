@@ -4,6 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { FileSearch, Play, RefreshCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api/client'
+import { pt } from '@/lib/i18n'
+import { panelLocale } from '@/lib/format-date'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ErrorState, LoadingState, PageBody, PageHeader } from '@/components/shared/page'
@@ -79,7 +81,7 @@ export default function SeoAuditPage() {
   const missingAction = useMutation({
     mutationFn: (payload: { action: 'ignore' | 'redirect'; id: number; to?: string }) => api.post<{ ok: true }>('seo_audit.php', payload),
     onSuccess: (_res, vars) => {
-      toast.success(vars.action === 'redirect' ? 'Yönlendirme eklendi, site yeniden yayınlandı' : 'Kayıp URL yoksayıldı')
+      toast.success(vars.action === 'redirect' ? pt('audit_redirect_added') : pt('audit_missing_ignored'))
       void q.refetch()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -88,7 +90,7 @@ export default function SeoAuditPage() {
     mutationFn: (b: UnifiedBrief) =>
       api.post<{ ok: true; id: number; slug?: string }>('seo_audit.php', { action: 'brief_draft', source: b.source ?? 'seo', path: b.path, key: b.key ?? '' }),
     onSuccess: (res) => {
-      toast.success('Taslak sayfa oluşturuldu, düzenleyiciye gidiliyor')
+      toast.success(pt('audit_draft_created'))
       void client.invalidateQueries({ queryKey: ['pages'] })
       navigate(`/pages/${res.id}`)
     },
@@ -97,7 +99,7 @@ export default function SeoAuditPage() {
   const allowIndex = useMutation({
     mutationFn: (path: string) => api.post<{ ok: true; changed?: number }>('seo_audit.php', { action: 'allow_index', path }),
     onSuccess: () => {
-      toast.success('Sayfa indekslenebilir yapıldı, site yeniden yayınlandı. Denetimi yenileyince puana yansır.')
+      toast.success(pt('audit_index_allowed'))
       void q.refetch()
     },
     onError: (error: Error) => toast.error(error.message),
@@ -105,7 +107,7 @@ export default function SeoAuditPage() {
   const run = useMutation({
     mutationFn: () => api.post<{ ok: true; report: Report }>('seo_audit.php', {}),
     onSuccess: (res) => {
-      toast.success(`SEO denetimi tamamlandı: puan ${res.report.summary.score} (${res.report.summary.grade})`)
+      toast.success(pt('audit_done', { skor: res.report.summary.score, harf: res.report.summary.grade }))
       client.setQueryData(['seo-audit'], { ok: true, report: res.report, labels: res.report.issue_labels })
     },
     onError: (error: Error) => toast.error(error.message),
@@ -126,61 +128,61 @@ export default function SeoAuditPage() {
   return (
     <PageBody>
       <PageHeader
-        title="SEO Denetimi"
+        title={pt('seo_denetimi')}
         action={report ? (
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" onClick={() => void q.refetch()}><RefreshCw className="mr-1 h-4 w-4" /> Yenile</Button>
+            <Button variant="outline" size="sm" onClick={() => void q.refetch()}><RefreshCw className="mr-1 h-4 w-4" /> {pt('yenile')}</Button>
             <Button size="sm" onClick={() => run.mutate()} disabled={run.isPending}>
-              <Play className="mr-1 h-4 w-4" /> {run.isPending ? 'Taranıyor…' : 'Denetimi yeniden çalıştır'}
+              <Play className="mr-1 h-4 w-4" /> {run.isPending ? pt('audit_scanning') : pt('audit_rerun')}
             </Button>
           </div>
         ) : undefined}
       />
-      <p className="text-sm text-muted-foreground">Yayındaki sayfaların başlık, açıklama, H1, kelime sayısı, görsel alt metinleri, canonical ve iç bağlantıları taranır; eksikler ve iç link önerileri listelenir. Eşikler SEO kapısıyla aynıdır.</p>
+      <p className="text-sm text-muted-foreground">{pt('audit_intro')}</p>
 
       {!report ? (
         <Card className="shadow-none">
           <CardContent className="flex flex-col items-start gap-3 py-6">
-            <p className="text-sm text-muted-foreground">Henüz rapor yok. Siteyi yayınladıktan sonra denetimi çalıştırın.</p>
-            <Button size="sm" onClick={() => run.mutate()} disabled={run.isPending}><FileSearch className="mr-1 h-4 w-4" /> Denetimi çalıştır</Button>
+            <p className="text-sm text-muted-foreground">{pt('audit_no_report')}</p>
+            <Button size="sm" onClick={() => run.mutate()} disabled={run.isPending}><FileSearch className="mr-1 h-4 w-4" /> {pt('audit_run')}</Button>
           </CardContent>
         </Card>
       ) : (
         <>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Card className="shadow-none">
-              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">Site SEO puanı</CardTitle></CardHeader>
+              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">{pt('audit_site_score')}</CardTitle></CardHeader>
               <CardContent>
                 <div className="flex items-baseline gap-2">
                   <span className={`text-4xl font-bold ${scoreClass(report.summary.score)}`}>{report.summary.score}</span>
                   <span className={`rounded px-2 py-0.5 text-xs font-medium ${gradeBadge(report.summary.grade)}`}>{report.summary.grade}</span>
                   <span className="text-xs text-muted-foreground">/ 100</span>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">Son tarama: {new Date(report.generated_at).toLocaleString('tr-TR')}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{pt('audit_last_scan', { tarih: new Date(report.generated_at).toLocaleString(panelLocale()) })}</p>
               </CardContent>
             </Card>
             <Card className="shadow-none">
-              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">Sayfalar</CardTitle></CardHeader>
+              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">{pt('sayfalar')}</CardTitle></CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{report.summary.pages}</div>
-                <p className="text-xs text-muted-foreground">{report.summary.words_total.toLocaleString('tr-TR')} kelime · {report.summary.missing_meta} sayfada eksik meta</p>
+                <p className="text-xs text-muted-foreground">{pt('audit_words_meta', { kelime: report.summary.words_total.toLocaleString(panelLocale()), eksik: report.summary.missing_meta })}</p>
               </CardContent>
             </Card>
             <Card className="shadow-none">
-              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">Yetim / ince içerik</CardTitle></CardHeader>
+              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">{pt('audit_orphan_thin')}</CardTitle></CardHeader>
               <CardContent>
-                <div className="text-2xl font-semibold">{report.summary.orphans} <span className="text-base font-normal text-muted-foreground">yetim</span> · {report.summary.thin_pages} <span className="text-base font-normal text-muted-foreground">ince</span></div>
-                <p className="text-xs text-muted-foreground">{report.summary.broken_internal_links} kırık iç bağlantı · {report.summary.suggestions} iç link önerisi</p>
+                <div className="text-2xl font-semibold">{report.summary.orphans} <span className="text-base font-normal text-muted-foreground">{pt('audit_orphan_word')}</span> · {report.summary.thin_pages} <span className="text-base font-normal text-muted-foreground">{pt('audit_thin_word')}</span></div>
+                <p className="text-xs text-muted-foreground">{pt('audit_broken_suggestions', { kirik: report.summary.broken_internal_links, oneri: report.summary.suggestions })}</p>
               </CardContent>
             </Card>
             <Card className="shadow-none">
-              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">Sorun dağılımı</CardTitle></CardHeader>
+              <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">{pt('audit_issue_dist')}</CardTitle></CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-1">
                   {Object.entries(report.summary.issues).filter(([code]) => code !== 'noindex').map(([code, count]) => (
                     <span key={code} className="rounded bg-muted px-1.5 py-0.5 text-[11px] text-foreground/75">{labels[code] ?? code}: {count}</span>
                   ))}
-                  {Object.keys(report.summary.issues).filter((c) => c !== 'noindex').length === 0 ? <span className="text-xs text-emerald-700 dark:text-emerald-400">Sorun yok</span> : null}
+                  {Object.keys(report.summary.issues).filter((c) => c !== 'noindex').length === 0 ? <span className="text-xs text-emerald-700 dark:text-emerald-400">{pt('geo_no_issue')}</span> : null}
                 </div>
               </CardContent>
             </Card>
@@ -188,11 +190,11 @@ export default function SeoAuditPage() {
 
           {report.suggestions.length > 0 ? (
             <Card className="shadow-none">
-              <CardHeader><CardTitle className="text-base">İç link önerileri ({report.suggestions.length})</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">{pt('audit_internal_suggestions', { sayi: report.suggestions.length })}</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 {report.suggestions.map((s, i) => (
                   <div key={`${s.from}-${s.to}-${i}`} className="rounded-md border border-border p-2.5 text-sm">
-                    <p><span className="font-medium">{s.from_title || s.from}</span> <span className="text-muted-foreground">→</span> <span className="font-medium">{s.to_title || s.to}</span> <span className="ml-1 text-xs text-muted-foreground">({s.score} ortak kelime)</span></p>
+                    <p><span className="font-medium">{s.from_title || s.from}</span> <span className="text-muted-foreground">→</span> <span className="font-medium">{s.to_title || s.to}</span> <span className="ml-1 text-xs text-muted-foreground">{pt('audit_common_words', { sayi: s.score })}</span></p>
                     <p className="text-xs text-muted-foreground">{s.reason} · <code>{s.from}</code> → <code>{s.to}</code></p>
                   </div>
                 ))}
@@ -202,42 +204,42 @@ export default function SeoAuditPage() {
 
           {allBriefs.length > 0 ? (
             <Card className="shadow-none">
-              <CardHeader><CardTitle className="text-base">İçerik brifleri ({allBriefs.length})</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">{pt('audit_content_briefs', { sayi: allBriefs.length })}</CardTitle></CardHeader>
               <CardContent className="space-y-2">
-                <p className="text-xs text-muted-foreground">İnce ya da düşük puanlı sayfalar ve GEO'da düşen sorular için tek listede yazım taslağı: hedef kelimeler, önerilen başlıklar, SSS soruları, iç link fikirleri ve eksikler. Metni sayfa düzenleyicisinden yazın; SSS şeması otomatik basılır.</p>
+                <p className="text-xs text-muted-foreground">{pt('audit_brief_desc')}</p>
                 {allBriefs.map((b) => (
                   <details key={b.key ?? b.path} className="rounded-md border border-border p-2.5 text-sm">
                     <summary className="cursor-pointer">
                       {b.source === 'geo' ? (
                         <>
-                          <span className="mr-1.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] text-amber-700 dark:text-amber-300">GEO sorusu</span>
+                          <span className="mr-1.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] text-amber-700 dark:text-amber-300">{pt('audit_geo_question')}</span>
                           <span className="font-medium">{b.question ?? b.title}</span>
                         </>
                       ) : (
                         <span className="font-medium"><code>{b.path}</code></span>
                       )}
                       {b.title ? <span className="ml-2 text-muted-foreground">{b.title}</span> : null}
-                      <span className="ml-2 text-xs text-muted-foreground">{b.source === 'geo' ? `hedef ~${b.target_words} kelime` : `${b.words} → ${b.target_words} kelime`}</span>
+                      <span className="ml-2 text-xs text-muted-foreground">{b.source === 'geo' ? pt('audit_target_words', { sayi: b.target_words }) : pt('audit_words_arrow', { mevcut: b.words, hedef: b.target_words })}</span>
                     </summary>
                     <div className="mt-2 space-y-2 text-xs">
                       <div>
-                        <Button size="sm" variant="outline" onClick={() => briefDraft.mutate(b)} disabled={briefDraft.isPending}>Taslak sayfa aç</Button>
-                        <span className="ml-2 text-muted-foreground">Sayfa düzenleyicide taslak (yayınlanmamış) sayfa açar.</span>
+                        <Button size="sm" variant="outline" onClick={() => briefDraft.mutate(b)} disabled={briefDraft.isPending}>{pt('audit_open_draft')}</Button>
+                        <span className="ml-2 text-muted-foreground">{pt('audit_open_draft_hint')}</span>
                       </div>
                       {b.keywords.length > 0 ? (
-                        <p className="flex flex-wrap items-center gap-1"><span className="text-muted-foreground">Hedef kelimeler:</span>{b.keywords.map((k) => <span key={k} className="rounded bg-muted px-1.5 py-0.5">{k}</span>)}</p>
+                        <p className="flex flex-wrap items-center gap-1"><span className="text-muted-foreground">{pt('audit_target_keywords')}</span>{b.keywords.map((k) => <span key={k} className="rounded bg-muted px-1.5 py-0.5">{k}</span>)}</p>
                       ) : null}
                       {b.headings.length > 0 ? (
-                        <div><p className="text-muted-foreground">Önerilen başlıklar:</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.headings.map((h) => <li key={h}>{h}</li>)}</ul></div>
+                        <div><p className="text-muted-foreground">{pt('audit_suggested_titles')}</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.headings.map((h) => <li key={h}>{h}</li>)}</ul></div>
                       ) : null}
                       {b.faq.length > 0 ? (
-                        <div><p className="text-muted-foreground">SSS soruları:</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.faq.map((q) => <li key={q}>{q}</li>)}</ul></div>
+                        <div><p className="text-muted-foreground">{pt('audit_faq_questions')}</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.faq.map((q) => <li key={q}>{q}</li>)}</ul></div>
                       ) : null}
                       {b.link_ideas.length > 0 ? (
-                        <div><p className="text-muted-foreground">İç link fikirleri:</p><ul className="mt-0.5 space-y-0.5">{b.link_ideas.map((l) => <li key={l.path}><code>{l.path}</code> <span className="text-muted-foreground">({l.reason})</span></li>)}</ul></div>
+                        <div><p className="text-muted-foreground">{pt('audit_link_ideas')}</p><ul className="mt-0.5 space-y-0.5">{b.link_ideas.map((l) => <li key={l.path}><code>{l.path}</code> <span className="text-muted-foreground">({l.reason})</span></li>)}</ul></div>
                       ) : null}
                       {b.notes.length > 0 ? (
-                        <div><p className="text-muted-foreground">Eksikler:</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.notes.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                        <div><p className="text-muted-foreground">{pt('audit_gaps')}</p><ul className="mt-0.5 list-inside list-disc space-y-0.5">{b.notes.map((n) => <li key={n}>{n}</li>)}</ul></div>
                       ) : null}
                     </div>
                   </details>
@@ -250,12 +252,12 @@ export default function SeoAuditPage() {
             <Card className="shadow-none">
               <CardHeader><CardTitle className="text-base">Noindex sayfalar ({noindexPages.length})</CardTitle></CardHeader>
               <CardContent className="space-y-2 text-sm">
-                <p className="text-xs text-muted-foreground">Arama motorlarına kapalı sayfalar. İçerik olarak güçlü bulduğunuz sayfayı indekslenebilir yapabilirsiniz; yardımcı sayfalar ve ince arşivler politika gereği açılmaz.</p>
+                <p className="text-xs text-muted-foreground">{pt('audit_noindex_desc')}</p>
                 {noindexPages.map((p) => (
                   <div key={p.file} className="flex flex-wrap items-center gap-2 rounded-md border border-border p-2">
                     <code className="min-w-0 flex-1 truncate text-xs">{p.path}</code>
                     <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{p.title}</span>
-                    <Button size="sm" variant="outline" onClick={() => allowIndex.mutate(p.path)} disabled={allowIndex.isPending}>İndekslenebilir yap</Button>
+                    <Button size="sm" variant="outline" onClick={() => allowIndex.mutate(p.path)} disabled={allowIndex.isPending}>{pt('audit_make_indexable')}</Button>
                   </div>
                 ))}
               </CardContent>
@@ -264,15 +266,15 @@ export default function SeoAuditPage() {
 
           <Card className="shadow-none">
             <CardHeader className="flex-row items-center justify-between gap-2">
-              <CardTitle className="text-base">Sayfa bazlı sonuçlar (en düşük puandan)</CardTitle>
+              <CardTitle className="text-base">{pt('audit_page_results')}</CardTitle>
               <select
                 className="h-8 rounded-md border border-border bg-background px-2 text-xs"
                 value={issueFilter}
                 onChange={(e) => setIssueFilter(e.target.value === 'hreflang' ? 'hreflang' : 'all')}
                 aria-label="Sorun filtresi"
               >
-                <option value="all">Tümü</option>
-                <option value="hreflang">Yalnız hreflang sorunları</option>
+                <option value="all">{pt('audit_all')}</option>
+                <option value="hreflang">{pt('audit_only_hreflang')}</option>
               </select>
             </CardHeader>
             <CardContent>
@@ -283,7 +285,7 @@ export default function SeoAuditPage() {
                       <p className="min-w-0 text-sm font-medium"><code>{p.path}</code>{p.title ? <span className="ml-2 font-normal text-muted-foreground">{p.title}</span> : null}</p>
                       <span className={`text-sm font-bold ${scoreClass(p.score)}`}>{p.score}</span>
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{p.words} kelime · gelen {p.inbound} · giden {p.outbound} · derinlik {p.depth === null ? 'erişilemez' : p.depth}{p.h1 !== 1 ? ` · H1: ${p.h1}` : ''}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{pt('audit_page_stats', { kelime: p.words, gelen: p.inbound, giden: p.outbound, derinlik: p.depth === null ? pt('audit_unreachable') : p.depth })}{p.h1 !== 1 ? ` · H1: ${p.h1}` : ''}</p>
                     {p.issues.length > 0 ? (
                       <p className="mt-1.5 flex flex-wrap gap-1">
                         {p.issues.map((code) => (
@@ -295,17 +297,17 @@ export default function SeoAuditPage() {
                 ))}
                 {pagesView.length > 12 ? (
                   <div className="flex justify-center pt-1">
-                    <Button size="sm" variant="outline" onClick={() => setShowAllPages((v) => !v)}>{showAllPages ? 'İlk 12 sayfayı göster' : `Tüm sayfaları göster (${pagesView.length})`}</Button>
+                    <Button size="sm" variant="outline" onClick={() => setShowAllPages((v) => !v)}>{showAllPages ? pt('audit_show_first') : pt('audit_show_all', { sayi: pagesView.length })}</Button>
                   </div>
                 ) : null}
-                {pagesView.length === 0 ? <p className="py-2 text-xs text-muted-foreground">Bu filtrede sayfa yok.</p> : null}
+                {pagesView.length === 0 ? <p className="py-2 text-xs text-muted-foreground">{pt('audit_no_pages_filter')}</p> : null}
               </div>
             </CardContent>
           </Card>
 
           {report.broken_internal.length > 0 ? (
             <Card className="shadow-none">
-              <CardHeader><CardTitle className="text-base">Kırık iç bağlantılar ({report.broken_internal.length})</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-base">{pt('audit_broken_links', { sayi: report.broken_internal.length })}</CardTitle></CardHeader>
               <CardContent className="space-y-1 text-sm">
                 {report.broken_internal.slice(0, 30).map((b, i) => (
                   <p key={i} className="text-xs text-muted-foreground"><code>{b.from}</code> → <code>{b.to}</code></p>
@@ -320,24 +322,24 @@ export default function SeoAuditPage() {
       <Card className="shadow-none">
         <CardHeader>
           <CardTitle className="text-base">
-            Kayıp URL&apos;ler (404)
-            {q.data?.missing_counts && q.data.missing_counts.open > 0 ? ` · ${q.data.missing_counts.open} açık` : ''}
+            {pt('audit_missing_title')}
+            {q.data?.missing_counts && q.data.missing_counts.open > 0 ? ` · ${pt('audit_open_count', { sayi: q.data.missing_counts.open })}` : ''}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
-          <p className="text-xs text-muted-foreground">Ziyaretçilerin bulamadığı adresler 404 sayfasından bildirilir. Yönlendirme eklediğinizde kural kaydedilir ve site yeniden yayınlanır.</p>
+          <p className="text-xs text-muted-foreground">{pt('audit_missing_desc')}</p>
           {(q.data?.missing ?? []).length === 0 ? (
-            <p className="py-2 text-xs text-muted-foreground">Henüz kayıp URL bildirimi yok.</p>
+            <p className="py-2 text-xs text-muted-foreground">{pt('audit_no_missing')}</p>
           ) : (
             (q.data?.missing ?? []).map((m) => (
               <div key={m.id} className={`flex flex-wrap items-center gap-2 rounded-md border border-border p-2 ${m.status !== 'open' ? 'opacity-60' : ''}`}>
                 <code className="min-w-0 flex-1 truncate text-xs">{m.path}</code>
-                <span className="text-xs text-muted-foreground">{m.hits} istek · {m.last_seen}</span>
+                <span className="text-xs text-muted-foreground">{pt('audit_requests', { sayi: m.hits })} · {m.last_seen}</span>
                 {m.status === 'open' ? (
                   <>
                     <input
                       className="h-8 w-44 rounded-md border border-border bg-background px-2 text-xs"
-                      placeholder="/hedef-adres"
+                      placeholder="/target-path"
                       value={targets[m.id] ?? ''}
                       onChange={(e) => setTargets({ ...targets, [m.id]: e.target.value })}
                     />
@@ -347,21 +349,21 @@ export default function SeoAuditPage() {
                       onClick={() => {
                         const to = (targets[m.id] ?? '').trim()
                         if (!to) {
-                          toast.error('Hedef adres girin')
+                          toast.error(pt('audit_enter_target'))
                           return
                         }
                         missingAction.mutate({ action: 'redirect', id: m.id, to })
                       }}
                       disabled={missingAction.isPending}
                     >
-                      Yönlendir
+                      {pt('audit_redirect')}
                     </Button>
                     <Button size="sm" variant="ghost" onClick={() => missingAction.mutate({ action: 'ignore', id: m.id })} disabled={missingAction.isPending}>
-                      Yoksay
+                      {pt('audit_ignore')}
                     </Button>
                   </>
                 ) : (
-                  <span className="text-xs text-muted-foreground">{m.status === 'ignored' ? 'yoksayıldı' : 'yönlendirildi'}</span>
+                  <span className="text-xs text-muted-foreground">{m.status === 'ignored' ? pt('audit_ignored') : pt('audit_redirected')}</span>
                 )}
               </div>
             ))
