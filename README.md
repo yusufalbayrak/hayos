@@ -12,7 +12,7 @@ Download from GitHub, run the installer, get a working CMS. Upload an HTML/CSS/J
 
 ## Scope
 
-The core product is single site management, static publishing, a safe theme pipeline, SEO/GEO and backup/restore. The `product-core` branch extends the scope with:
+The core product is single site management, static publishing, a safe theme pipeline, SEO/GEO and backup/restore. The extended product branch adds:
 
 - **Store:** local catalog, license keys, Stripe checkout, seller portal, product moderation and seller payouts.
 - **Fleet:** manage several HayOS sites from one panel, bulk operations and scheduled tasks.
@@ -28,7 +28,7 @@ The detailed scope matrix lives in `docs/PRODUCT.md`. Multi tenant SaaS, enterpr
 - **Static HTML output**: pages, posts and the home page are published as static files by `ThemePublisher`; visitors never hit PHP or the database.
 - **Themes from any AI tool**: copy the AI prompt, drop the ZIP in the panel → `theme.json` contract validation → desktop/tablet/mobile preview → activate. 23 MIT licensed starter themes included.
 - **Atomic publish + one click rollback** to the previous theme.
-- **SEO/GEO built in**: sitemap, robots.txt, JSON-LD, canonical, redirects, SEO score gate, `llms.txt`, IndexNow and Search Console, plus a GEO engine that measures AI assistant visibility.
+- **SEO/GEO built in**: sitemap, robots.txt, structured data, canonical, redirects, SEO score gate, `llms.txt`, IndexNow and Search Console, plus a GEO engine that measures AI assistant visibility.
 - **Performance gate**: Core Web Vitals, CSS/font/image optimisation and a report before publish (warn/strict).
 - **Backup/restore, import and updates** from the panel.
 - **Optional modules**: Store (catalog, license keys, Stripe checkout, seller portal), Fleet (multi site agent, bulk ops, scheduled tasks), plugins/integrations (manifest based, off by default).
@@ -81,24 +81,24 @@ Security model: theme files are untrusted input; PHP runs only with `engine=php`
 
 ## Layout
 
-- `app/` PSR-4 core (Controllers, Services, Repositories, Security, Support, Config, DB, Http, Theme)
+- `app/` PSR 4 core (Controllers, Services, Repositories, Security, Support, Config, DB, Http, Theme)
 - `config/defaults.php` product contract
 - `database/` single source of migrations
 - `examples/minimal-theme/` safe starter theme copied and published during install
 - `storage/` output and working area (uploads, backups, cache, logs, themes, releases)
 - `public/` single canonical document root (`public/admin/` immutable panel, `public/site/` atomic theme output)
 - `src/` React+TypeScript panel source (Vite+Tailwind+shadcn/ui, self hosted build → `public/admin/assets/`)
-- `admin/api/` panel API endpoints (session+CSRF), `app/` PSR-4 core
+- `admin/api/` panel API endpoints (session+CSRF), `app/` PSR 4 core
 - `admin/lib/ThemePublisher.php` + `admin/lib/ThemePublisher/*Trait.php` (publish pipeline) and `admin/lib/ThemeValidator.php` + `admin/lib/ThemeValidator/*Trait.php` (theme security validation) are thin entry classes over trait groups.
 
 ## Creating a release
 
 ```bash
 git tag v1.1.0 && git push origin v1.1.0
-# .github/workflows/release.yml builds only the runtime files + SHA-256
+# .github/workflows/release.yml builds only the runtime files + SHA 256
 ```
 
-The CMS uses no third party PHP packages at runtime; it ships its own PSR-4 autoloader. `vendor/` is added to neither the source repo nor the release ZIP.
+The CMS uses no third party PHP packages at runtime; it ships its own PSR 4 autoloader. `vendor/` is added to neither the source repo nor the release ZIP.
 
 ## Docs
 

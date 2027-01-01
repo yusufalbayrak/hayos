@@ -12,7 +12,7 @@ GitHub'dan indir, kurucuyu çalıştır, çalışan CMS elde et. Başka bir yapa
 
 ## Kapsam
 
-Çekirdek ürün tek site yönetimi, statik yayın, güvenli tema hattı, SEO/GEO ve yedek/geri yüklemedir. `product-core` dalında kapsam genişledi:
+Çekirdek ürün tek site yönetimi, statik yayın, güvenli tema hattı, SEO/GEO ve yedek/geri yüklemedir. genişletilmiş ürün dalı şunları ekler:
 
 - **Mağaza:** yerel katalog, lisans anahtarları, Stripe ödeme akışı, satıcı portalı, ürün moderasyonu ve satıcı hakedişleri.
 - **Fleet:** merkezi panelden birden fazla HayOS sitesine erişim, toplu işlem ve zamanlanmış görevler.
@@ -56,24 +56,24 @@ Güven modeli: tema dosyaları güvenilmeyen girdi; PHP yalnızca `engine=php` +
 
 ## Yapı
 
-- `app/` PSR-4 çekirdek (Controllers, Services, Repositories, Security, Support, Config, DB, Http, Theme)
+- `app/` PSR 4 çekirdek (Controllers, Services, Repositories, Security, Support, Config, DB, Http, Theme)
 - `config/defaults.php` ürün sözleşmesi
 - `database/` tek migration kaynağı
 - `examples/minimal-theme/` kurulumda otomatik kopyalanıp yayınlanan güvenli başlangıç teması
 - `storage/` çıktı ve çalışma alanı (uploads, backups, cache, logs, themes, releases)
 - `public/` tek canonical document root (`public/admin/` değişmez panel, `public/site/` atomik tema yayını)
 - `src/` React+TypeScript panel kaynağı (Vite+Tailwind+shadcn/ui, self host build → `public/admin/assets/`)
-- `admin/api/` panel API uçları (oturum+CSRF), `app/` PSR-4 çekirdek
+- `admin/api/` panel API uçları (oturum+CSRF), `app/` PSR 4 çekirdek
 - `admin/lib/ThemePublisher.php` + `admin/lib/ThemePublisher/*Trait.php` (yayın hattı) ve `admin/lib/ThemeValidator.php` + `admin/lib/ThemeValidator/*Trait.php` (tema güvenlik doğrulaması) ince giriş sınıfları ve trait gruplarıdır.
 
 ## Release oluşturma
 
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
-# .github/workflows/release.yml: yalnızca gerekli runtime dosyaları + SHA-256 üretir.
+# .github/workflows/release.yml: yalnızca gerekli runtime dosyaları + SHA 256 üretir.
 ```
 
-CMS çalışma zamanında üçüncü taraf PHP paketi kullanmaz; kendi PSR-4 yükleyicisi vardır. `vendor/` ne kaynak depoya ne release ZIP'ine eklenir.
+CMS çalışma zamanında üçüncü taraf PHP paketi kullanmaz; kendi PSR 4 yükleyicisi vardır. `vendor/` ne kaynak depoya ne release ZIP'ine eklenir.
 
 ## Belgeler
 
