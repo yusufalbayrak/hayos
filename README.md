@@ -41,8 +41,10 @@ The detailed scope matrix lives in `docs/PRODUCT.md`. Multi-tenant SaaS, enterpr
 ![Posts list](docs/screenshots/03-posts.png)
 ![Site setup](docs/screenshots/04-settings.png)
 ![SEO dashboard](docs/screenshots/06-seo-dashboard.png)
+![Theme gallery](docs/screenshots/07-themes.png)
+![System status](docs/screenshots/08-system.png)
 
-More in `docs/screenshots/`: dashboard, post editor, posts list, site setup, media library and the SEO dashboard.
+More in `docs/screenshots/`: dashboard, post editor, posts list, site setup, media library, SEO dashboard, theme gallery, system status, SEO audit, GEO tracking and integrations.
 
 ## Fresh install
 
