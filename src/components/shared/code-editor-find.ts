@@ -6,7 +6,7 @@ export function escapeRegExp(text: string): string {
 
 export function findMatches(code: string, query: string, caseSensitive: boolean): FindMatch[] {
   if (!query) return []
-  // NOT: toLowerCase + indexOf kullanılmaz — 'İ'.toLowerCase() === 'i̇'
+  // NOT: toLowerCase + indexOf kullanılmaz - 'İ'.toLowerCase() === 'i̇'
   // (2 karakter) olur ve küçük harfe çevrilmiş kopyadaki indeksler orijinal
   // metindeki indekslerle 1 kayar. RegExp ile orijinal metinde arama yapınca
   // match.index her zaman doğru konumu verir.

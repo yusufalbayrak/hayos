@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { checkGuardrails, GUARD_LIMITS, type GuardrailInput } from '../seo-guardrails'
 
 const base: GuardrailInput = {
-  title: 'İbay Boya — Elektrostatik Toz Boya İkitelli',
+  title: 'İbay Boya - Elektrostatik Toz Boya İkitelli',
   descr: 'İstanbul İkitelli’de elektrostatik toz boya uygulama fabrikası. Kumlama, fırın kürleme ve RAL renk seçenekleriyle hizmet veriyoruz.',
   slug: 'elektrostatik-toz-boya',
   body: '<p>Yeterince uzun bir gövde metni burada yer alıyor.</p><h2>Başlık</h2><p>İçerik.</p>',

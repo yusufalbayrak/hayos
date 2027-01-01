@@ -18,7 +18,7 @@ type Resp = { ok: true; payouts: Payout[]; balances: Balance[]; stats: { request
 const money = (c: number, cur = 'TRY'): string => `${(c / 100).toLocaleString(panelLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`
 const fmtMap = (m: Record<string, number>): string => {
   const keys = Object.keys(m).sort()
-  return keys.length === 0 ? '—' : keys.map((k) => money(m[k], k)).join(' · ')
+  return keys.length === 0 ? '-' : keys.map((k) => money(m[k], k)).join(' · ')
 }
 const badge = (s: string): { label: string; cls: string } => s === 'paid' ? { label: pt('pay_paid'), cls: 'bg-emerald-500/15 text-emerald-600' } : s === 'rejected' ? { label: pt('mod_rejected_label'), cls: 'bg-red-500/15 text-red-600' } : { label: pt('pay_requested'), cls: 'bg-amber-500/15 text-amber-700' }
 

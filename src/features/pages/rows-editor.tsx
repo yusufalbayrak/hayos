@@ -1,5 +1,5 @@
 // Satir > sutun > oge gorsel duzenleyici (yerli, WPBakery duzeni).
-// Veri: {rows:[{id, layout, columns:[[el]]}]} — kayit sekliyle birebir.
+// Veri: {rows:[{id, layout, columns:[[el]]}]} - kayit sekliyle birebir.
 import { useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, GripVertical, HelpCircle, Image, Info, Megaphone, Minus, MousePointerClick, MoveVertical, Pencil, Plus, Trash2, Type, FileText } from 'lucide-react'
 import { Button } from '@/components/ui/button'

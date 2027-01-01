@@ -97,7 +97,7 @@ export default function AiReferralsPage() {
         <Card className="shadow-none">
           <CardHeader className="pb-1"><CardTitle className="text-sm text-muted-foreground">{pt('ai_top_source')}</CardTitle></CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{top ? top.label : '—'}</p>
+            <p className="text-2xl font-bold">{top ? top.label : '-'}</p>
             <p className="text-xs text-muted-foreground">{top ? pt('ai_visits', { sayi: top.count.toLocaleString(panelLocale()) }) : pt('ai_no_referral')}</p>
           </CardContent>
         </Card>

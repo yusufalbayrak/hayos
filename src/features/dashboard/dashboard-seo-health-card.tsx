@@ -48,8 +48,8 @@ export function SeoHealthCard() {
         {!q.isLoading && !h ? <p className="px-2 py-3 text-sm text-muted-foreground">{pt('saglik_ozeti_okunamadi')}</p> : null}
         {h ? (
           <div className="flex items-center gap-3 rounded-md bg-muted/40 px-2 py-2">
-            <span className={`text-2xl font-bold tabular-nums ${tone(h.overall)}`}>{h.overall === null ? '—' : h.overall}</span>
-            <span className={`rounded px-2 py-0.5 text-xs font-medium ${gradeChip(h.grade)}`}>{h.grade ?? '—'}</span>
+            <span className={`text-2xl font-bold tabular-nums ${tone(h.overall)}`}>{h.overall === null ? '-' : h.overall}</span>
+            <span className={`rounded px-2 py-0.5 text-xs font-medium ${gradeChip(h.grade)}`}>{h.grade ?? '-'}</span>
             <span className="flex-1 text-xs text-muted-foreground">{pt('birlesik_skor')}</span>
           </div>
         ) : null}
@@ -59,12 +59,12 @@ export function SeoHealthCard() {
               <span className="block font-medium">{r.label}</span>
               <span className="block truncate text-xs text-muted-foreground">{r.sub}</span>
             </span>
-            <span className={`text-sm font-semibold tabular-nums ${tone(r.score)}`}>{r.score === null ? '—' : r.score}</span>
+            <span className={`text-sm font-semibold tabular-nums ${tone(r.score)}`}>{r.score === null ? '-' : r.score}</span>
           </Link>
         ))}
         {h?.vitals ? (
           <p className="border-t border-border px-2 pt-3 text-xs text-muted-foreground">
-            {pt('gercek_kullanici_30gun')}: LCP {h.vitals.lcp.p75 ?? '—'} ms ({ratingText(h.vitals.lcp.rating)}) · CLS {h.vitals.cls.p75 ?? '—'} · INP {h.vitals.inp.p75 ?? '—'} ms
+            {pt('gercek_kullanici_30gun')}: LCP {h.vitals.lcp.p75 ?? '-'} ms ({ratingText(h.vitals.lcp.rating)}) · CLS {h.vitals.cls.p75 ?? '-'} · INP {h.vitals.inp.p75 ?? '-'} ms
           </p>
         ) : null}
       </CardContent>

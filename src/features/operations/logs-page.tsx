@@ -79,7 +79,7 @@ export default function LogsPage() {
                           <tr key={a.id} className="align-top">
                             <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-muted-foreground">{a.created_at}</td>
                             <td className="whitespace-nowrap px-3 py-2 font-medium">{a.action}</td>
-                            <td className="max-w-xl truncate px-3 py-2 text-xs text-muted-foreground" title={a.detail}>{a.detail || '—'}</td>
+                            <td className="max-w-xl truncate px-3 py-2 text-xs text-muted-foreground" title={a.detail}>{a.detail || '-'}</td>
                           </tr>
                         ))}
                       </tbody>

@@ -61,7 +61,7 @@ export default function DiffPage() {
         <div className="rounded-md border border-border overflow-hidden">
           {diff.map((line, idx) => (
             <div key={idx} className={`px-3 py-0.5 text-xs font-mono ${line.type === 'removed' ? 'bg-red-100 dark:bg-red-950/30 text-red-800 dark:text-red-300' : line.type === 'added' ? 'bg-green-100 dark:bg-green-950/30 text-green-800 dark:text-green-300' : 'text-muted-foreground'}`}>
-              <span className="mr-2 inline-block w-3">{line.type === 'removed' ? '−' : line.type === 'added' ? '+' : ' '}</span>
+              <span className="mr-2 inline-block w-3">{line.type === 'removed' ? '-' : line.type === 'added' ? '+' : ' '}</span>
               {line.text || ' '}
             </div>
           ))}
