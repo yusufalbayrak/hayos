@@ -1,4 +1,5 @@
 import { Clock, RefreshCw } from 'lucide-react'
+import { pt } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { ErrorState, LoadingState, PageBody, PageHeader } from '@/components/shared/page'
 import { FleetBatchPanel } from './fleet-batch-panel'
@@ -37,16 +38,16 @@ export default function FleetPage() {
         title="Fleet"
         action={data.sites.length > 0 ? (
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="outline" onClick={() => scheduleRunDue.mutate()} disabled={scheduleRunDue.isPending || schedules.length === 0} title={schedules.length === 0 ? 'Henüz zamanlanmış plan yok' : undefined}><Clock className="mr-1 h-4 w-4" /> {scheduleRunDue.isPending ? 'Çalıştırılıyor…' : 'Vadesi gelenleri çalıştır'}</Button>
-            <Button size="sm" variant="outline" onClick={() => pingAll.mutate()} disabled={pingAll.isPending}><RefreshCw className="mr-1 h-4 w-4" /> {pingAll.isPending ? 'Yoklanıyor…' : 'Tümünü kontrol et'}</Button>
+            <Button size="sm" variant="outline" onClick={() => scheduleRunDue.mutate()} disabled={scheduleRunDue.isPending || schedules.length === 0} title={schedules.length === 0 ? pt('fl_no_schedules_short') : undefined}><Clock className="mr-1 h-4 w-4" /> {scheduleRunDue.isPending ? pt('fl_running') : pt('fl_run_due')}</Button>
+            <Button size="sm" variant="outline" onClick={() => pingAll.mutate()} disabled={pingAll.isPending}><RefreshCw className="mr-1 h-4 w-4" /> {pingAll.isPending ? pt('fl_pinging') : pt('fl_ping_all')}</Button>
           </div>
         ) : undefined}
       />
-      <p className="text-sm text-muted-foreground">Birden çok HayOS sitesini tek panelden izleyin; sürüm, yayın, tema, eklenti, SEO/GEO ve mağaza özetini görün. Site anahtarları şifreli saklanır.</p>
+      <p className="text-sm text-muted-foreground">{pt('fl_intro')}</p>
 
       {data.sites.length === 0 ? (
         <>
-          <div className="rounded-lg border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">Henüz site eklenmedi. İlk sitenizi eklediğinizde durum kartları, toplu işlemler ve zamanlanmış planlar burada görünecek.</div>
+          <div className="rounded-lg border border-dashed border-border px-4 py-3 text-sm text-muted-foreground">{pt('fl_empty')}</div>
           <FleetSiteAddCard form={form} setForm={setForm} add={add} />
         </>
       ) : (
